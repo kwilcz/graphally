@@ -86,6 +86,22 @@ async function checkTextHits(dir, out) {
     /marker-overlap: box=t text="Review the claim"/, 'marker-overlap');
 }
 
+// Labels a page would shrink below 9px (a 1500-wide figure at the theme's 13px) are a warning that
+// names the --text-size to set; at that size, or in a figure a page shows whole, nothing is said.
+async function checkSmallText(dir, out) {
+  const cards = '<div style="display: flex; gap: 40px"><div class=card>Orders API</div>' +
+    '<div class=card style="width: 1200px">Customer records and order history</div></div>';
+  const small = await render(write(dir, pageDiagram(cards, '', 'width=1500')), out);
+  check(small.code === 0 && /warning: text-small: labels=13px width=1548 shown=7\.4px .*--text-size: 16px/.test(small.text),
+    `expected a text-small warning naming --text-size: 16px: ${tail(small.text)}`);
+  const sized = pageDiagram(`<style>:root { --text-size: 16px }</style>${cards}`, '', 'width=1500');
+  const narrow = pageDiagram('<div class=card>Orders API</div>');
+  for (const fine of [sized, narrow]) {
+    const result = await render(write(dir, fine), out);
+    check(!/text-small/.test(result.text), `a legible figure reports small text: ${tail(result.text)}`);
+  }
+}
+
 export async function pageProblems() {
   const dir = folder('page-problems');
   const out = path.join(dir, 'out');
@@ -97,6 +113,7 @@ export async function pageProblems() {
   await checkSharedGap(dir, out);
   await checkShortEnds(dir, out);
   await checkTextHits(dir, out);
+  await checkSmallText(dir, out);
   const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
   const wide = await render(write(dir, tooWide), out);
   checkReported(wide, /page-overflow: width=600 content=9\d\d/, 'page-overflow');
