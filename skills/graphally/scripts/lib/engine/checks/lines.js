@@ -166,8 +166,8 @@ function crossingLines(routes, problems) {
     if (!a.runs.some(run => b.runs.some(other => crosses(run, other)))) continue;
     problems.push({
       rule: 'lines-cross', warn: true, a: a.route.edge.key, b: b.route.edge.key,
-      hint: 'place the boxes so they need not cross (things that connect share a row or a column), or give '
-        + 'one other sides; leave it when no layout avoids it',
+      hint: 'move a box so they need not cross (things that connect share a row or a column), or give one '
+        + 'other sides; keep every line the figure needs: a crossing is better than a line left out',
     });
   }
 }
