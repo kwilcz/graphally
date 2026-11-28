@@ -7,7 +7,7 @@ same on every machine.
 
 ## Contents
 
-- [Choosing type](#choosing-type): the brand's face first, then a voice, two families at most
+- [Choosing type](#choosing-type): the brand's face first, else the theme's, and voices on request
 - [A Google font](#a-google-font): `fonts="…"` on `<diagram>`
 - [A font file of your own](#a-font-file-of-your-own): a licensed brand font, in `@font-face`
 - [Licences and embedding](#licences-and-embedding)
@@ -19,16 +19,8 @@ same on every machine.
 
 - **The client's brand font**, when it has one: its readers know it from everything else they
   receive. Ask for the files, or use the Google font its brand guide names.
-- **Two families at most**: one display face for titles, big numbers and labels, one text face
-  for sentences, or one family in two weights. A third family reads as noise (Visme's design
-  guide; Lupton, *Thinking with Type*).
-- **Pair by clear contrast, or stay in one family**: a condensed display face over a
-  normal-width text face of the same build, a serif title over a sans text, a heavy weight over
-  a regular one. Two faces that differ only a little conflict, and read as a mistake (Williams,
-  *The Non-Designer's Design Book*: concord, conflict, contrast).
-- **Plain by default**: one family, Inter (the theme's), IBM Plex Sans with Plex Mono, or Arimo
-  (Arial's metrics), with weight for the hierarchy. The voices below are for a user or brand
-  that asks for a display face; pick one family from its list, with no test renders:
+- **The theme's Inter otherwise.** When the user or the brand asks for a different character,
+  the voices below are starting points; pick from the list, with no test renders:
   - condensed grotesques fit many big numbers and long titles in little width: industry,
     operations, logistics (Sofia Sans Condensed, Antonio, Archivo Narrow, Oswald, Saira
     Condensed, Roboto Condensed, IBM Plex Sans Condensed, Barlow Condensed, Fjalla One);

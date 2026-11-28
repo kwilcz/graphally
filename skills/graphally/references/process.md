@@ -28,17 +28,12 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's *BPMN Method and S
   gateway splits or merges, not both (Silver): a path that skips a check (a claim under the
   limit) runs past the check's gateway to the step after it, never into the gateway, which
   would put the question to it too.
-- **Colour adds no BPMN meaning**: shapes stay outlined in ink on the card and lanes may be
-  tinted. The emphasis that carries the point (the end states a claim can reach, the path most
-  cases take, the step where they wait) may take the accent and a short callout, named in a key.
-- **Flow left to right**, lines orthogonal, crossings avoided.
-- **Compact.** A lane is as low as its content (padding 16 to 24px, one row unless it holds two
-  paths at once). A step takes the column after the one it follows; the alternatives after a
-  gateway share columns in their own lanes; so the figure is as wide as its longest path, and
-  no lane stands mostly empty.
-- **Long processes.** At a README's width about nine columns stay legible. A longer process
-  keeps its main phases on one figure and folds the detail of a phase into a collapsed
-  `subprocess` (its + marker), drawn in a figure of its own, when the reader needs both.
+- **Colour adds no BPMN meaning**: whatever a colour marks (the end states, the path most cases
+  take) is named in a key.
+- **The flow reads in one direction**, left to right by convention.
+- **Long processes.** A process too long to read where it is shown keeps its main phases on one
+  figure and folds the detail of a phase into a collapsed `subprocess` (its + marker), drawn in a
+  figure of its own, when the reader needs both.
 
 ```html
 <diagram width=1200 title="Expense claim process">
@@ -203,9 +198,8 @@ cross-functional one, and without BPMN's events and gateways:
   "no", "above 2%").
 - **Every path ends** at a terminator; a step is an imperative ("Read order lines"), a decision
   a question ("In stock?").
-- **The main path runs straight** down one column, its branches to the side they leave by, each
-  on its decision's row; with all branches on one side, the main path is the first column. Colour, when it is
-  used, means one thing (a failure path in red) and the figure says so in a `key` (`format.md`).
+- **Colour**, when it is used, means one thing (a failure path) and a `key` says what
+  (`format.md`).
 
 ```html
 <diagram width=850 title="Order handling">

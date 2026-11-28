@@ -1,8 +1,9 @@
 # Networks
 
 VNets hold subnets, subnets hold what is deployed into them, and peering, VPN and private
-links join them. Draw each VNet as a `group vnet`, each subnet as a `group subnet` inside
-it, and place the VNets with a grid map.
+links join them. The blocks for them are `group vnet` and `group subnet`; a grid map places
+them. This page is a lookup for those techniques: the example shows the blocks working
+together, not a layout to copy.
 
 ```html
 <diagram width=1500 title="Retail network" subtitle="Hub and spoke, West Europe">
@@ -52,9 +53,8 @@ it, and place the VNets with a grid map.
 
 ## How to
 
-- **Place the VNets with a map.** `grid-template-areas` in a `<style>` names the cells; each
-  group takes one with `[grid-area:hub]`. Put the internet and on-premises on top, the hub
-  in the middle, spokes beside it, shared PaaS in a `band` at the bottom.
+- **Placing the VNets**: `grid-template-areas` in a `<style>` names the cells, and each group
+  takes one with `[grid-area:hub]`; where each goes is the design's choice.
 - **Address ranges** go in the group title's `<small>`: `<h4>snet-pe <small>10.10.2.0/24</small></h4>`.
   A title is a flex row, where `<br>` does nothing: two names in one title (a pair of subnets
   drawn as one) are two lines in `<h4 class="flex-col items-start">`, each
@@ -66,17 +66,15 @@ it, and place the VNets with a grid map.
   on its `<h4>`. Its columns are as wide as their subnets; `grid-cols-2` makes two equal columns
   that may be narrower than a subnet, which then sticks out of the VNet.
 - **Peering** is a connection between the two VNet groups (their ids), `"both": true`.
-- **Items are figures**: an icon over its name and a `<small>` line, with no frame; the
-  subnet around it is the frame. Give them one width (`.figure { width: 150px; }`), so a
-  line between two stacked items runs straight.
-- **A spoke lower than the hub**: `self-end` on its group aligns it to the bottom of its row;
-  never a margin of a guessed size.
-- **Shared services** used by many groups (DNS, Key Vault, monitoring) are drawn once, in
-  the band, and marked with a `badge` in each user's title instead of a line from each:
+- **Straight lines between stacked items**: items of one width (`.figure { width: 150px; }`)
+  share a centre, so a line between them runs straight.
+- **Aligning a group to the bottom of its row**: `self-end` on it, rather than a margin of a
+  guessed size.
+- **A shared service used by many groups** (DNS, Key Vault, monitoring) can be drawn once and
+  marked with a `badge` in each user's title instead of a line from each:
   `<h4>vnet-hub<span class=badges><span class=badge><icon name="private dns"></icon></span></span></h4>`.
-  Add the badge to the key.
-- **Outside your control** (internet users, on-premises, third parties): `figure external`
-  (muted) in a `group external` (dashed).
+- **Outside your control** (internet users, on-premises, third parties): `figure external` and
+  `group external` mark it.
 
 ## Pitfalls
 
@@ -85,4 +83,3 @@ it, and place the VNets with a grid map.
   or a centred one (`items-center` on the group) blocks a line as one box: keep titles to two
   lines without vertical padding, at the start of the group, or point the line at the group
   instead of the item inside it.
-- Do not draw a line from every VNet to a shared service; badge it.

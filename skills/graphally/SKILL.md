@@ -29,24 +29,20 @@ network for a README, a BPMN process, a slide). Write it in a few lines, in your
 comment in the file:
 
 1. **The point**: who reads the figure, and the one thing it must make obvious to them.
-2. **The hero**: three candidate forms, one sentence each, then the one only this content has.
-   A conveyor whose two slow stations are red; the floors of a building for the layers of a
-   platform; walls in rings around what must be protected. When the brief needs every
-   component or step drawn, the topology or the notation is the hero and the point is in the
-   emphasis: the one path, gate or end state it is about takes the accent and a short callout.
-3. **The numbers**: what the brief compares (ranges, durations, shares), drawn to scale;
-   counts written large; nothing drawn that the brief does not measure.
-4. **The rest**: callouts, the key, and a finish (what is assumed or left out, the source).
+2. **The hero**: three candidate forms, one sentence each, each from a different source, then
+   the one only this content has. A conveyor whose two slow stations stand out; the floors of a
+   building for the layers of a platform; walls in rings around what must be protected.
+3. **The numbers**: what the brief compares (ranges, durations, shares), drawn to scale; counts
+   written; nothing drawn that the brief does not measure.
+4. **The rest**: callouts, the key, and a note of what is assumed or left out.
 5. **The build**: the techniques that make it: grid areas, `shape=`, `clip-path`, the
    drawing script.
 
-The method, its research and the standard every figure keeps (one hero, one plain family, a
-small title or none, two or three colours that each mean one thing, nothing measured that
-isn't, nothing the brief does not say, sizes for where it is read):
-[references/design.md](references/design.md). Read it before designing any figure. A notation
-keeps its own rules as well ([references/process.md](references/process.md),
-[references/sequence.md](references/sequence.md)); slides, printed pages and posts add
-[references/infographics.md](references/infographics.md).
+What a figure must hold, the research behind it and the checklist before handing over:
+[references/design.md](references/design.md). Read it before designing any figure. The look is
+the design's own choice. A notation keeps its standard as well
+([references/process.md](references/process.md), [references/sequence.md](references/sequence.md));
+slides, printed pages and posts add [references/infographics.md](references/infographics.md).
 
 A request to make a figure better, clearer or more advanced asks for a new hero, built for this
 content with whatever techniques it needs.
@@ -66,7 +62,7 @@ designs than those who plan longer (Dow et al., *Creativity & Cognition*, 2009).
 
 ```
 - [ ] 1. Design: the point, three candidate heroes and the one chosen, the numbers, the rest, the build
-- [ ] 2. Read the references for the techniques the build uses (table below), and no others
+- [ ] 2. Read design.md (and a notation's standard); look up techniques in the others as needed
 - [ ] 3. Sketch: the layout as plain boxes, rendered with --png; change it until the form reads
 - [ ] 4. Write diagram.html on the sketch's layout
 - [ ] 5. Render: node ${CLAUDE_SKILL_DIR}/scripts/graphally.mjs render diagram.html --png
@@ -79,9 +75,9 @@ designs than those who plan longer (Dow et al., *Creativity & Cognition*, 2009).
 1. **Design.** A few short lines, in your reply or a comment in the file. The design
    decides the figure; the references only build it. Decide the broad form here and the
    details on the page: a sketch shows in a minute what a long deliberation would guess at.
-2. **The references.** Read the ones your entry skill names and the one for the figure's kind
-   (table below), not the others. `format.md` is a lookup: search it for the class, shape or
-   call you need rather than reading it whole. Everything the format offers is in these
+2. **The references.** Read `design.md` and, for a notation, its standard (the rules at the
+   top of `process.md` or `sequence.md`). Every other reference is a lookup: search it for the
+   technique, class, shape or call you need rather than reading it whole. Everything the format offers is in these
    references and the format in brief below: the engine's code in `scripts/` never needs
    reading.
 3. **Sketch.** Write the layout first as plain boxes: the regions and the main items with their
@@ -121,9 +117,8 @@ new design: start again at step 1, and render with `--recompute`.
 
 ## Examples
 
-A topology: the system's parts, where they run, and how they communicate. Items are icons
-over their names (`figure`), with no frame; groups carry the structure, labelled lines the
-flow.
+Two examples of the format at work, not looks to copy. A topology: the system's parts in
+groups, as `figure` items (an icon over a name), joined by labelled lines.
 
 ```html
 <diagram width=1200 title="Orders platform" subtitle="Production, West Europe">
@@ -220,7 +215,7 @@ all('.slow').forEach((s, i) => draw.moveTo(s.bottom).lineTo(pt(s.center.x, stall
   company's own set from a folder or a sprite (`icon-sets="acme: ../brand/icons"` on
   `<diagram>`, then `acme:shield`). An unknown name is reported with the nearest names.
   [references/icons.md](references/icons.md) has the names, weights, colours and own sets.
-- **Fonts**: Inter unless the figure says otherwise: one plain family (Inter, IBM Plex, Arimo).
+- **Fonts**: the theme's Inter unless the figure says otherwise.
   `fonts="IBM Plex Sans:400,600"` on `<diagram>` with `:root { font-family: 'IBM Plex Sans',
   sans-serif }` sets the whole figure, title included; an `@font-face` rule in the `<style>` loads a
   font file of your own (a licensed brand font, the path relative to the diagram). Both are
@@ -269,19 +264,19 @@ The whole format, with every class, shape, option and call: [references/format.m
 
 ## References
 
-Read only what the figure needs: your entry skill names it, and the table gives the one
-reference for the figure's kind. `format.md` is for looking things up.
+`design.md` is read before designing, and a notation's standard with it; the rest are
+lookups for techniques, searched when the build needs one.
 
 | Techniques | Reference |
 |---|---|
-| Designing any figure: the method (point, hero, numbers, the rest), the standard, the hand-over list | [references/design.md](references/design.md) |
+| Designing any figure: what it holds (point, hero, numbers, the rest), what the reader needs, the hand-over list | [references/design.md](references/design.md) |
 | Slides, printed pages and posts: formats, sizes, numbers drawn to scale | [references/infographics.md](references/infographics.md) |
 | Fonts: choosing type, Google fonts, a company's licensed font files, licences and embedding | [references/fonts.md](references/fonts.md) |
 | Icons: choosing a set, cloud services, line icons, a company's own icon set | [references/icons.md](references/icons.md) |
 | Containers in containers (VNets, subnets), a map of named areas, peering and private links | [references/network.md](references/network.md) |
 | One column per leaf and one row per level; a bus from a parent to its children | [references/hierarchy.md](references/hierarchy.md) |
-| Lanes, events and gateways; a happy path with its branches | [references/process.md](references/process.md) |
-| Participants across, messages down in time, fragments | [references/sequence.md](references/sequence.md) |
+| BPMN and flowchart standards; lanes, events and gateways | [references/process.md](references/process.md) |
+| UML sequence standard; participants, messages, fragments | [references/sequence.md](references/sequence.md) |
 | Dates as grid columns: bars, milestones, dependencies | [references/plan.md](references/plan.md) |
 | Rows lined up across stages (subgrid), phase chevrons, gates on boundaries, matrices | [references/charts.md](references/charts.md) |
 | Shapes cut with `clip-path`, placing by angle and distance, geometry drawn around the layout | [references/documents.md](references/documents.md) |

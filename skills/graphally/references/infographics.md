@@ -16,7 +16,7 @@ techniques for numbers drawn to scale.
 ## Formats and sizes
 
 - **A slide on a screen**, 1600px wide: big numbers 48 to 80px, labels 16 to 20px, sentences
-  15 to 17px, tick marks and axis labels 12 to 13px, never less; outer margins of 64px.
+  15 to 17px, tick marks and axis labels 12 to 13px, never less.
 - **A page that will be printed** is sized from the paper: 1600px across A4 or Letter landscape,
   or 1200px across portrait, makes a point about 2px, so sentences at 10 to 12pt are 20 to 24px
   and nothing is under 7pt, 14px (Butterick, *Practical Typography*: 10 to 12pt for body text in
