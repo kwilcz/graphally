@@ -117,6 +117,7 @@ export function checkLines(figure, routes) {
   overlappingLines(routes, figure.problems);
   shortEnds(routes, figure.drawings, figure.problems);
   unevenWidths(routes, figure.problems);
+  crossingLines(routes, figure.problems);
 }
 
 // A drawn text's box, its width judged leniently (half the size a character), so only text that
@@ -155,6 +156,21 @@ function crosses([a, b], [c, d]) {
 
 // How many of the other runs one run crosses.
 const crossingsOf = (run, others) => others.filter(other => crosses(run, other)).length;
+
+// Two lines from different bundles that cross: a reader follows a line with no crossings most
+// easily (Purchase, Graph Drawing, 1997). A warning: some layouts cannot avoid one.
+function crossingLines(routes, problems) {
+  const lines = routes.map(route => ({ route, runs: segmentsOf(route.points) }));
+  for (const [a, b] of pairsOf(lines)) {
+    if (a.route.tree && a.route.tree === b.route.tree) continue;
+    if (!a.runs.some(run => b.runs.some(other => crosses(run, other)))) continue;
+    problems.push({
+      rule: 'lines-cross', warn: true, a: a.route.edge.key, b: b.route.edge.key,
+      hint: 'place the boxes so they need not cross (things that connect share a row or a column), or give '
+        + 'one other sides; leave it when no layout avoids it',
+    });
+  }
+}
 
 // How many times the routed lines cross each other, for the render's stats.
 export function countCrossings(routes) {

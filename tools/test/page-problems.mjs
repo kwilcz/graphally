@@ -92,7 +92,8 @@ async function checkSmallText(dir, out) {
   const cards = '<div style="display: flex; gap: 40px"><div class=card>Orders API</div>' +
     '<div class=card style="width: 1200px">Customer records and order history</div></div>';
   const small = await render(write(dir, pageDiagram(cards, '', 'width=1500')), out);
-  check(small.code === 0 && /warning: text-small: labels=13px width=1548 shown=7\.4px .*--text-size: 16px/.test(small.text),
+  const named = /warning: text-small: labels=13px width=1548 shown=7\.4px .*--text-size: 16px/.test(small.text);
+  check(small.code === 0 && named,
     `expected a text-small warning naming --text-size: 16px: ${tail(small.text)}`);
   const sized = pageDiagram(`<style>:root { --text-size: 16px }</style>${cards}`, '', 'width=1500');
   const narrow = pageDiagram('<div class=card>Orders API</div>');
@@ -100,6 +101,17 @@ async function checkSmallText(dir, out) {
     const result = await render(write(dir, fine), out);
     check(!/text-small/.test(result.text), `a legible figure reports small text: ${tail(result.text)}`);
   }
+}
+
+// Two lines that must cross (a plus: top to bottom, left to right) are a warning naming both.
+const PLUS = '<style>.x { display: grid; grid-template-columns: repeat(3, 120px); gap: 60px }</style>' +
+  '<div class=x><div class=card id=t style="grid-area: 1 / 2">T</div>' +
+  '<div class=card id=l style="grid-area: 2 / 1">L</div><div class=card id=r style="grid-area: 2 / 3">R</div>' +
+  '<div class=card id=b style="grid-area: 3 / 2">B</div></div>';
+async function checkCrossing(dir, out) {
+  const result = await render(write(dir, pageDiagram(PLUS, "connect('t', 'b'); connect('l', 'r')")), out);
+  check(result.code === 0 && /warning: lines-cross: a=t->b b=l->r/.test(result.text),
+    `expected a lines-cross warning for t->b and l->r: ${tail(result.text)}`);
 }
 
 export async function pageProblems() {
@@ -114,6 +126,7 @@ export async function pageProblems() {
   await checkShortEnds(dir, out);
   await checkTextHits(dir, out);
   await checkSmallText(dir, out);
+  await checkCrossing(dir, out);
   const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
   const wide = await render(write(dir, tooWide), out);
   checkReported(wide, /page-overflow: width=600 content=9\d\d/, 'page-overflow');

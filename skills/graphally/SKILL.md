@@ -262,6 +262,7 @@ The whole format, with every class, shape, option and call: [references/format.m
 | `warning: font-missing` | a Google family or an `@font-face` file could not be loaded: check the name on fonts.google.com, or the file's path; the text falls back |
 | `warning: box-overflow` | a box or text sticks out of the drawn box holding it: widen the holder or narrow what is inside. A warning, so the render passes: leave it when it is meant |
 | `warning: text-small` | a page shows the figure at most 880px wide, and its labels would shrink below 9px: set the `--text-size` it names, or narrow the figure; a slide or a print shown at full size can leave it |
+| `warning: lines-cross` | two lines cross: place the boxes so they need not (things that connect share a row or a column), or give one other sides; leave it when no layout avoids it |
 | `script-error` | the message and line say what failed in a script |
 
 ## References
