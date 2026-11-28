@@ -65,7 +65,7 @@ export const BLOCK_CSS = `
   border: 1.3px solid var(--ink);
   border-radius: 6px;
   font-weight: 500;
-  line-height: 16px;
+  line-height: ${textSize(16)};
 }
 :where(.graphally-page .node:has(> icon)) { grid-template-columns: auto 1fr; }
 :where(.graphally-page .node > icon) { grid-row: 1 / span 2; width: 26px; height: 26px; }
@@ -73,7 +73,7 @@ export const BLOCK_CSS = `
   grid-column: -2;
   font-size: ${textSize(11.5)};
   font-weight: 400;
-  line-height: 15px;
+  line-height: ${textSize(15)};
   color: var(--muted);
 }
 :where(.graphally-page :is(.node, .tile).external) { border-style: dashed; border-color: var(--muted); }
@@ -97,7 +97,7 @@ export const BLOCK_CSS = `
   text-align: center;
   font-size: ${textSize(12.5)};
   font-weight: 500;
-  line-height: 15px;
+  line-height: ${textSize(15)};
 }
 :where(.graphally-page .tile > icon) { width: 40px; height: 40px; }
 :where(.graphally-page .figure) {
@@ -109,7 +109,7 @@ export const BLOCK_CSS = `
   text-align: center;
   font-size: ${textSize(12.5)};
   font-weight: 500;
-  line-height: 15px;
+  line-height: ${textSize(15)};
 }
 :where(.graphally-page .figure > icon) { width: 48px; height: 48px; }
 /* An item without an icon among siblings with one keeps the icon's room, so the names line up:
