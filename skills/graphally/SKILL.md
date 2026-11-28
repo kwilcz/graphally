@@ -29,8 +29,8 @@ network for a README, a BPMN process, a slide). Write it in a few lines, in your
 comment in the file:
 
 1. **The point**: who reads the figure, and the one thing it must make obvious to them.
-2. **The hero**: three candidate forms, one sentence each, each from a different source, then
-   the one only this content has. A conveyor whose two slow stations stand out; the floors of a
+2. **The hero**: three candidate forms (metaphors a reader already knows), one sentence each,
+   each from a different source, then the one only this content has. A conveyor whose two slow stations stand out; the floors of a
    building for the layers of a platform; walls in rings around what must be protected.
 3. **The numbers**: what the brief compares (ranges, durations, shares), drawn to scale; counts
    written; nothing drawn that the brief does not measure.
@@ -100,7 +100,8 @@ designs than those who plan longer (Dow et al., *Creativity & Cognition*, 2009).
    would, labels last: the form alone shows the point from step 1. Then go through
    `design.md`'s list (Before you hand it over): one element draws the eye first, numbers
    that compare are to scale, every colour is in the key, nothing is invented. When the form
-   misses the point, change the form.
+   misses the point, change the form; improve it until it would stand among the best figures
+   of a design-led showcase.
 8. **Check.** Iterate on the light half-size preview; render `--png1x --themes` once at the
    end, to see the full size and the dark copy.
 9. **Hand over.** The render adds a header to the `.html` (a doctype and a `<script>`

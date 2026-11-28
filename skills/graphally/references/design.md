@@ -15,6 +15,7 @@ features, even its flaws, when asked for something new (Jansson and Smith, *Desi
 
 - [The method](#the-method): the point, the hero, the numbers, the rest
 - [Inventing the hero](#inventing-the-hero): three candidates, then the one only this content has
+- [What shape and space say](#what-shape-and-space-say)
 - [What the reader needs](#what-the-reader-needs)
 - [Building any form](#building-any-form)
 - [Before you hand it over](#before-you-hand-it-over)
@@ -68,6 +69,24 @@ another subject unchanged is generic; drop it, however polished it would look. G
 form one idea of its own that a reader remembers: a single element that breaks the pattern, a
 boundary that one item crosses, an empty space where something is missing.
 
+## What shape and space say
+
+Shape, region and position carry meaning before any label does, so each is chosen for what it
+says (Moody, "The Physics of Notations", *IEEE TSE* 35, 2009):
+
+- **A thing's shape comes from what it is**: a stage, an actor, an area, a record each take a
+  form of their own. Rows of identical boxes read as a form to fill in, not as a picture; where a
+  notation fixes the shapes (BPMN, UML), its shapes stay.
+- **A frame means a boundary**: something is inside it. A shared region or band says "part of"
+  without a line (common region: Palmer, *Cognitive Psychology* 24, 1992), and a band or bridge
+  between two things says "joined" more strongly than a thin line (connectedness: Palmer and
+  Rock, *Psychonomic Bulletin & Review* 1, 1994).
+- **A boundary makes inside and outside places**: what lies beyond it is outside, and a line
+  that crosses it is a way in or out.
+- **Things that connect share a row or a column**, so the line between them runs straight: a
+  reader follows a line with few bends and no crossings most easily (Purchase, *Graph Drawing*,
+  1997).
+
 ## What the reader needs
 
 - **The point, carried by the hero**, found before any label is read.
@@ -107,6 +126,8 @@ the content, the reader or the brand asks for something else: [fonts.md](fonts.m
 | a callout | a short line of text beside its mark, in the page's grid, or `text()` with a thin leader drawn to the mark |
 | a scale | a row of marks sized `calc(var(--v) / max * 100%)` on one axis (`infographics.md`, Lengths to scale) |
 | marks a page sits on (a route, a field) | an inline `<svg>` filled by a before-script (`infographics.md`, Shapes the page sits on) |
+| a band or region behind boxes it does not hold (a zone, a peering bridge) | a box placed in the same grid cells, before them in the HTML: it paints behind them and blocks no line (`format.md`, what blocks `connect`) |
+| items lined up across bands, so lines between them run straight | one grid whose columns every band shares through `subgrid` (`format.md`, `charts.md`) |
 | a group that stands out from its neighbours | a lane ground as its background (`--lane-a` to `--lane-d`, which follow the dark theme) with its border and lines in the matching token; a tint with opacity mixes with what lies under it |
 
 ## Before you hand it over
