@@ -63,48 +63,42 @@ designs than those who plan longer (Dow et al., *Creativity & Cognition*, 2009).
 ```
 - [ ] 1. Design: the point, three candidate heroes and the one chosen, the numbers, the rest, the build
 - [ ] 2. Read design.md (and a notation's standard); look up techniques in the others as needed
-- [ ] 3. Sketch: the layout as plain boxes, rendered with --png; change it until the form reads
-- [ ] 4. Write diagram.html on the sketch's layout
-- [ ] 5. Render: node ${CLAUDE_SKILL_DIR}/scripts/graphally.mjs render diagram.html --png
-- [ ] 6. Fix every reported problem; render again until it prints ok
-- [ ] 7. Look at diagram.png: the form shows the point before the labels are read; rework until it does
-- [ ] 8. Render once more with --png1x --themes: check the full size and the dark copy
-- [ ] 9. Hand over diagram.svg and diagram.html; a PNG to share is rendered with --png2x
+- [ ] 3. Write diagram.html
+- [ ] 4. Render: node ${CLAUDE_SKILL_DIR}/scripts/graphally.mjs render diagram.html --png
+- [ ] 5. Fix every reported problem; render again until it prints ok
+- [ ] 6. Look at diagram.png: the form shows the point before the labels are read; rework until it does
+- [ ] 7. Render once more with --png1x --themes: check the full size and the dark copy
+- [ ] 8. Hand over diagram.svg and diagram.html; a PNG to share is rendered with --png2x
 ```
 
 1. **Design.** A few short lines, in your reply or a comment in the file. The design
    decides the figure; the references only build it. Decide the broad form here and the
-   details on the page: a sketch shows in a minute what a long deliberation would guess at.
+   details on the page.
 2. **The references.** Read `design.md` and, for a notation, its standard (the rules at the
    top of `process.md` or `sequence.md`). Every other reference is a lookup: search it for the
    technique, class, shape or call you need rather than reading it whole. Everything the format offers is in these
    references and the format in brief below: the engine's code in `scripts/` never needs
    reading.
-3. **Sketch.** Write the layout first as plain boxes: the regions and the main items with their
-   names, in the grid you mean to use, with no styling, icons or connections. Render it with
-   `--png` and look: does the form show the point, does it fill the page, is anything cramped?
-   Move things until it does. When two candidate forms seem equally good, sketch both and keep
-   the better. Then build the real figure on the sketch's grid.
-4. **Write.** Start from the sketch and from an example below or in a reference, and change it
+3. **Write.** Start from an example below or in a reference, and change it
    as far as the design asks. Ids name what the connections and the script refer to; text is
    what the reader sees.
-5. **Render.** The command writes `diagram.svg` (the deliverable) and `diagram.png` (a
+4. **Render.** The command writes `diagram.svg` (the deliverable) and `diagram.png` (a
    half-size preview: enough to read every label and judge the form, at a quarter of the
    tokens), then prints `ok` or one line per problem. Overlaps and overflows are the
    problems' job, not the picture's; `--png1x` gives a full-size look when one is needed.
    `${CLAUDE_SKILL_DIR}` is this skill's directory: Claude Code fills it in; elsewhere,
    use the path of the folder that holds this file.
-6. **Fix.** Each problem names its cause and a fix (table below). Edit the file and render
+5. **Fix.** Each problem names its cause and a fix (table below). Edit the file and render
    again. Change the file with small edits rather than rewriting it.
-7. **Look.** `ok` means nothing collides, not that the figure works. Read it as its reader
+6. **Look.** `ok` means nothing collides, not that the figure works. Read it as its reader
    would, labels last: the form alone shows the point from step 1. Then go through
    `design.md`'s list (Before you hand it over): one element draws the eye first, numbers
    that compare are to scale, every colour is in the key, nothing is invented. When the form
    misses the point, change the form; improve it until it would stand among the best figures
    of a design-led showcase.
-8. **Check.** Iterate on the light half-size preview; render `--png1x --themes` once at the
+7. **Check.** Iterate on the light half-size preview; render `--png1x --themes` once at the
    end, to see the full size and the dark copy.
-9. **Hand over.** The render adds a header to the `.html` (a doctype and a `<script>`
+8. **Hand over.** The render adds a header to the `.html` (a doctype and a `<script>`
    that loads graphally's viewer), so the file itself shows the diagram when opened in a
    browser, with nothing installed. Keep the header; anyone can edit the text and reload.
    Where a font's licence keeps it out of the SVG (`embed-fonts="no"`), readers outside get
