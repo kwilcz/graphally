@@ -40,9 +40,10 @@ features, even its flaws, when asked for something new (Jansson and Smith, *Desi
    Quantitative Information*, 1983). A brief with no numbers to compare has nothing to draw to
    scale: the hero carries the point alone.
 4. **The rest.** Callouts by what they explain (spatial contiguity: Mayer, *Multimedia
-   Learning*, 2009), a key for every colour, line style or shape that means something, and a
-   note for what the figure assumes or leaves out. Source and owner come from the brief; when it
-   names neither, leave them out rather than invent them, and say so to the user.
+   Learning*, 2009), a key for every colour, line style or shape that means something (at the
+   foot, from the left), and a note for what the figure assumes or leaves out. Source and owner
+   come from the brief; when it names neither, leave them out rather than invent them, and say
+   so to the user.
 
 One figure per point. A brief with several points gets several figures, or one figure whose
 sections each carry one.
