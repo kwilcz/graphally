@@ -102,6 +102,27 @@ async function checkSmallText(dir, out) {
   }
 }
 
+// A line between two items that nearly share a column meets them off their centres; items
+// lined up, and a fan of lines from one side of an item, are not reported.
+const COLUMN = '<style>.c { display: grid; grid-template-columns: 320px; row-gap: 80px; justify-items: center }' +
+  '</style><div class=c><div class=figure id=top><icon name=browser></icon>Customers</div>' +
+  '<div class=figure id=low style="SHIFT"><icon name="app gateway"></icon>Gateway</div></div>';
+const FAN = '<style>.f { display: grid; grid-template-columns: 1fr 1fr; gap: 80px 40px }</style><div class=f>' +
+  '<div class=card id=hub style="grid-column: 1 / -1">Hub</div><div class=card id=a>A</div>' +
+  '<div class=card id=b>B</div></div>';
+async function checkOffCentre(dir, out) {
+  const shifted = pageDiagram(COLUMN.replace('SHIFT', 'margin-left: 40px'), "connect('top', 'low')");
+  const result = await render(write(dir, shifted), out);
+  check(result.code === 0 && /warning: off-centre: line=top->low by=\d+px/.test(result.text),
+    `expected an off-centre warning for top->low: ${tail(result.text)}`);
+  const aligned = pageDiagram(COLUMN.replace('SHIFT', ''), "connect('top', 'low')");
+  const fan = pageDiagram(FAN, "connect('hub', 'a'); connect('hub', 'b')");
+  for (const fine of [aligned, fan]) {
+    const lined = await render(write(dir, fine), out);
+    check(lined.code === 0 && !/off-centre/.test(lined.text), `lined-up items report off-centre: ${tail(lined.text)}`);
+  }
+}
+
 export async function pageProblems() {
   const dir = folder('page-problems');
   const out = path.join(dir, 'out');
@@ -114,6 +135,7 @@ export async function pageProblems() {
   await checkShortEnds(dir, out);
   await checkTextHits(dir, out);
   await checkSmallText(dir, out);
+  await checkOffCentre(dir, out);
   const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
   const wide = await render(write(dir, tooWide), out);
   checkReported(wide, /page-overflow: width=600 content=9\d\d/, 'page-overflow');

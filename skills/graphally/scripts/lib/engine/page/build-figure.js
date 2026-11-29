@@ -11,6 +11,7 @@ import { checkFlows } from '../checks/flows.js';
 import { checkBoxes, checkPageWidth } from '../checks/boxes.js';
 import { checkTakenClasses } from '../checks/taken-classes.js';
 import { checkTextSize } from '../checks/text-size.js';
+import { checkAlignment } from '../checks/alignment.js';
 import { createFigure, measurePage } from './figure.js';
 import { resolvePageIcons } from './page-icons.js';
 import { pageSize } from './page-size.js';
@@ -34,6 +35,7 @@ export function buildFigure(setup) {
   const size = pageSize(figure);
   const routes = routeConnections(figure, size);
   checkLines(figure, routes);
+  checkAlignment(figure, routes);
   checkPageWidth(figure, size);
   checkCutText(figure, routes, size);
   checkFlows(figure);
