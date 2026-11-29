@@ -88,10 +88,13 @@ says (Moody, "The Physics of Notations", *IEEE TSE* 35, 2009):
 
 ## What the reader needs
 
-- **The point, carried by the hero**, found before any label is read.
+- **A glance is enough.** The point, and what happens, read from the form in a few seconds,
+  before any label or note. What would need a sentence to be read is a form to change, not a
+  note to add: notes stay few and short.
 - **Every mark means something**, and the figure says what: each colour, line style or shape
   stands for one thing throughout, named in the key; a mark that explains nothing goes
-  (coherence: Mayer, 2009).
+  (coherence: Mayer, 2009). Marks too thin or too many to see one by one (seventy hairline
+  slices) read as texture and say nothing: draw marks the eye can count or compare.
 - **Nothing the brief does not say**, unless it is marked as assumed: a technical detail from
   general knowledge (SNAT on the firewall, a SKU, a region read from a name) is left out or
   labelled "assumed", and named to the user. A number worked out from the brief (a payback
@@ -103,6 +106,10 @@ says (Moody, "The Physics of Notations", *IEEE TSE* 35, 2009):
   source into the reports, traffic through a firewall), so the reader follows it without a
   legend.
 - **A clear order to read it in**: one direction, or steps numbered when their order matters.
+- **No space without a job.** Each box is as large as what it holds, regions sit close, and the
+  figure is as compact as its content: an empty box reads as something missing, and dead space
+  shrinks every label when a page scales the figure down. Where room is left, the content grows
+  into it (data density: Tufte, *The Visual Display of Quantitative Information*, 1983).
 - **Legible where it is read.** A figure in a page (a README, a wiki, a report) is shown at
   most about 880px wide: a wider one is scaled down, so at 1000 to 1400 wide its labels are 15
   to 17px, 13px at the least (`:root { --text-size: 16px }` raises every default size, line
@@ -133,7 +140,8 @@ the content, the reader or the brand asks for something else: [fonts.md](fonts.m
 
 Render with `--png1x` and look at the image at full size, as the reader will:
 
-- [ ] The point reads from the hero alone, in a few seconds
+- [ ] A glance is enough: the point reads from the form in a few seconds, no note needed
+- [ ] No box or region larger than what it holds, no dead space
 - [ ] The hero belongs to this content: it would not fit another client unchanged
 - [ ] Numbers that compare are drawn to scale and labelled; counts are written, not drawn
 - [ ] Every colour, line style and shape that means something is in the key; callouts sit by
