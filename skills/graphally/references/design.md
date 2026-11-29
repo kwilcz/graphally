@@ -79,7 +79,9 @@ says (Moody, "The Physics of Notations", *IEEE TSE* 35, 2009):
 - **A frame means a boundary**: something is inside it. A shared region or band says "part of"
   without a line (common region: Palmer, *Cognitive Psychology* 24, 1992), and a band or bridge
   between two things says "joined" more strongly than a thin line (connectedness: Palmer and
-  Rock, *Psychonomic Bulletin & Review* 1, 1994).
+  Rock, *Psychonomic Bulletin & Review* 1, 1994). A single item (a source, a service, a
+  consumer) is its icon and its name, and its lines meet the icon: a card around one item claims
+  a boundary with nothing else inside it.
 - **A boundary makes inside and outside places**: what lies beyond it is outside, and a line
   that crosses it is a way in or out.
 - **Things that connect share a row or a column**, so the line between them runs straight: a
@@ -142,6 +144,7 @@ Render with `--png1x` and look at the image at full size, as the reader will:
 
 - [ ] A glance is enough: the point reads from the form in a few seconds, no note needed
 - [ ] No box or region larger than what it holds, no dead space
+- [ ] A single item is its icon and its name, with no card around it
 - [ ] The hero belongs to this content: it would not fit another client unchanged
 - [ ] Numbers that compare are drawn to scale and labelled; counts are written, not drawn
 - [ ] Every colour, line style and shape that means something is in the key; callouts sit by
