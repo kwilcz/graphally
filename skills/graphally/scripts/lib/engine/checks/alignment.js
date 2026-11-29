@@ -29,7 +29,7 @@ function itemsById(boxes) {
   for (const entry of boxes) {
     const { element } = entry;
     if (!element.id || items.has(element.id) || element.closest('.key') || holdsNamed(element)) continue;
-    const icon = boxes.find(other => other.element.tagName === 'ICON' && element.contains(other.element));
+    const icon = boxes.find(other => other.element.tagName === 'ICON' && other.element.parentElement === element);
     items.set(element.id, { box: entry.box, icon: icon?.box, framed: entry.painted && !entry.plain });
   }
   return items;

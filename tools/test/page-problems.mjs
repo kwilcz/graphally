@@ -103,7 +103,7 @@ async function checkSmallText(dir, out) {
 }
 
 // A line between two items that nearly share a column meets them off their centres; items
-// lined up, and a fan of lines from one side of an item, are not reported.
+// lined up, a fan of lines from one side of an item, and a badge at an icon's corner are not.
 const COLUMN = '<style>.c { display: grid; grid-template-columns: 320px; row-gap: 80px; justify-items: center }' +
   '</style><div class=c><div class=figure id=top><icon name=browser></icon>Customers</div>' +
   '<div class=figure id=low style="SHIFT"><icon name="app gateway"></icon>Gateway</div></div>';
@@ -117,9 +117,12 @@ async function checkOffCentre(dir, out) {
     `expected an off-centre warning for top->low: ${tail(result.text)}`);
   const aligned = pageDiagram(COLUMN.replace('SHIFT', ''), "connect('top', 'low')");
   const fan = pageDiagram(FAN, "connect('hub', 'a'); connect('hub', 'b')");
-  for (const fine of [aligned, fan]) {
+  const badged = pageDiagram(COLUMN.replace('SHIFT', '').replace('<icon name="app gateway"></icon>',
+    '<icon name="app gateway"></icon><span class=badges><span class=badge><icon name=kv></icon></span></span>'),
+    "connect('top', 'low')");
+  for (const fine of [aligned, fan, badged]) {
     const lined = await render(write(dir, fine), out);
-    check(lined.code === 0 && !/off-centre/.test(lined.text), `lined-up items report off-centre: ${tail(lined.text)}`);
+    check(lined.code === 0 && !/warning/.test(lined.text), `lined-up items report a warning: ${tail(lined.text)}`);
   }
 }
 

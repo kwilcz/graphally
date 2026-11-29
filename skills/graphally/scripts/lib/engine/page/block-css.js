@@ -112,6 +112,10 @@ export const BLOCK_CSS = `
   line-height: ${textSize(15)};
 }
 :where(.graphally-page .figure > icon) { width: 48px; height: 48px; }
+/* Badges on a figure sit at its icon's top-right corner: the shared services that item uses. */
+:where(.graphally-page .figure:has(> .badges)) { position: relative; }
+:where(.graphally-page .figure > .badges) { position: absolute; top: -6px; left: calc(50% + 14px); margin: 0; }
+:where(.graphally-page .figure > .badges icon) { width: 14px; height: 14px; }
 /* An item without an icon among siblings with one keeps the icon's room, so the names line up:
    a node's beside where the icon would be, a tile's and a figure's below it. */
 :where(.graphally-page :has(> .node > icon) > .node:not(:has(> icon))) { padding-left: 48px; }

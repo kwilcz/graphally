@@ -188,7 +188,7 @@ all('.slow').forEach((s, i) => draw.moveTo(s.bottom).lineTo(pt(s.center.x, stall
 - **Building blocks**: `figure` (an icon over its name and a `<small>` line, with no
   frame: the item of a topology; `external` mutes it, `accent` colours it), `node` (the
   same in a framed card), `group` with an `<h4>` title (`plain`, `dashed`, `external`,
-  `vnet`, `subnet`, `region`; `badges` of `badge` icons in the title), `tile` (an icon over
+  `vnet`, `subnet`, `region`; `badges` of `badge` icons in the title, or at a figure's icon), `tile` (an icon over
   its name in a small frame), `band` (a strip of shared services), `key` with `swatch` (a
   legend), `card`, `box`, `pill`, `tag`, `banner`; `disabled` on any of them greys a
   part that is there but does not run, icon and lines included. These class names are taken, and so are

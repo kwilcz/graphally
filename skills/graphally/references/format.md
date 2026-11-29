@@ -158,7 +158,9 @@ A class that reads like a utility but means nothing is reported as `unknown-util
 **Building blocks** look like the rest of graphally. A utility or a rule of your own overrides
 them:
 - `figure`: an icon over its name, with a `<small>` line under it, and no frame: the item
-  of a topology. Add `external` to mute it, or `accent` to colour it blue.
+  of a topology. Add `external` to mute it, or `accent` to colour it blue. `badges` holding
+  `badge` icons, put after its icon, sit at the icon's top-right corner: the shared services the
+  item uses.
 - `node`: the same in a framed card, the icon beside the name. Add `external` to dash it,
   or `accent` to make it blue.
 - `group` with an `<h4>` title (an icon and a `<small>` may go in it). Variants: `dashed`
