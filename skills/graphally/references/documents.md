@@ -143,20 +143,20 @@ draw.moveTo(el('core').top).lineTo(el('core').top.up(330)).style({ color: 'card'
 ## Drawing on the layout: the solution stack
 
 Each layer is a row: an empty cell on the left, where the script draws an isometric slab,
-and a card on the right with what the layer holds. The layout decides where each layer
+and beside it the layer's name, in its colour, over what it holds. The layout decides where each layer
 is; the script only draws around those points.
 
 ```html
-<diagram width=1000 title="The solution, layer by layer" subtitle="Each layer and what it is built from">
+<diagram width=620 title="The solution, layer by layer" subtitle="Each layer and what it is built from">
 <style>
   .stack { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: repeat(3, 96px); column-gap: 24px; }
-  .layer { align-self: center; padding: 10px 16px; border-radius: 8px; background: var(--card); border-left: 4px solid; font-size: 12px; color: var(--muted); }
-  .layer b { display: block; font-size: 14px; color: var(--ink); }
+  .layer { align-self: center; font-size: 12px; color: var(--muted); }
+  .layer b { display: block; font-size: 14px; }
 </style>
 <div class=stack>
-  <i class=slab></i><div class="layer border-woad"><b>Experience</b>mobile app, customer portal</div>
-  <i class=slab></i><div class="layer border-purple"><b>Applications</b>claims service, rules engine</div>
-  <i class=slab></i><div class="layer border-muted"><b>Landing zone</b>network, identity, policy</div>
+  <i class=slab></i><div class=layer><b class=text-woad>Experience</b>mobile app, customer portal</div>
+  <i class=slab></i><div class=layer><b class=text-purple>Applications</b>claims service, rules engine</div>
+  <i class=slab></i><div class=layer><b class=text-muted>Landing zone</b>network, identity, policy</div>
 </div>
 <script type="graphally">
 // An isometric slab around each empty .slab cell, drawn from the bottom up so each one sits
