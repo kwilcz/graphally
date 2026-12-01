@@ -37,7 +37,9 @@ Design each figure for its reader before writing any HTML, by one method for eve
 network for a README, a BPMN process, a slide). Write it in a few lines, in your reply or a
 comment in the file:
 
-1. **The point**: who reads the figure, and the one thing it must make obvious to them.
+1. **The point**: who reads the figure, and the one thing it must make obvious to them. A brief
+   that asks one figure to carry several concerns gets a suggestion of one figure per concern
+   (design.md, The method); the user decides.
 2. **The hero**: three candidate forms (metaphors a reader already knows), one sentence each,
    each from a different source, then the one only this content has. A conveyor whose two slow stations stand out; the floors of a
    building for the layers of a platform; walls in rings around what must be protected.

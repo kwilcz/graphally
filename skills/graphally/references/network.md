@@ -96,7 +96,11 @@ for (const [from, to, edge, label] of crossings) {
   `class="group vnet grid grid-cols-[repeat(2,auto)] gap-x-36 gap-y-11"` with `class=col-span-full`
   on its `<h4>`. Its columns are as wide as their subnets; `grid-cols-2` makes two equal columns
   that may be narrower than a subnet, which then sticks out of the VNet.
-- **Peering** is a connection between the two VNet groups (their ids), `"both": true`.
+- **Peering** is a connection between the two VNet groups (their ids), `"both": true`, or a light
+  bar from one VNet's edge to the other's, drawn by the script as a filled path
+  (`.style({ fill: 'color-mix(in srgb, var(--line) 22%, transparent)', width: 0 })`) and named
+  along its side (`text(p, 'peering', { rotate: -90 })`). The traffic between the two VNets runs
+  through the bar: a `via` point inside it puts a line there.
 - **Marking a crossing**: a `via` point on the zone's edge fixes where the line crosses, and
   anything the script draws at that point sits on the line: a shape, an icon (`icon(p, 'front
   door')`, `icon(p, 'private link')`), a number in a disc explained in a list. A disc drawn first
@@ -110,6 +114,36 @@ for (const [from, to, edge, label] of crossings) {
 - **A shared service used by many groups** (DNS, Key Vault, monitoring) can be drawn once and
   marked with a `badge` in each user's title instead of a line from each:
   `<h4>vnet-hub<span class=badges><span class=badge><icon name="private dns"></icon></span></span></h4>`.
+
+## What a reviewer checks in an Azure hub and spoke
+
+A reviewer reads a hub-and-spoke figure for whether its routing and name resolution can be
+traced. Show each that applies, or say in the note that it is left out:
+
+- **Peering** to each spoke, and gateway transit when spokes reach on-premises through the
+  hub's gateway: *Allow gateway transit* on the hub's side, *Use remote gateways* on the spoke's.
+- **Route tables**: the subnets whose table sends 0.0.0.0/0 to the firewall (with gateway route
+  propagation off, or traffic to on-premises skips the firewall), and the GatewaySubnet's table
+  sending each spoke's exact range to it. A badge on each such subnet, explained in the key.
+- **Private endpoints** add a /32 route that bypasses a 0.0.0.0/0 route unless network policies
+  are on for their subnet: say whether their traffic passes the firewall. A service has one
+  private endpoint per VNet, so several clients in one VNet share one crossing.
+- **DNS**: Private DNS zones (`privatelink.*`) linked to the hub, spokes and on-premises
+  resolving through the DNS Private Resolver's inbound endpoint. Its inbound and outbound
+  endpoints each take a delegated subnet of their own, /28 to /24.
+- **Subnets with set names and sizes**: AzureFirewallSubnet and AzureBastionSubnet /26 or larger,
+  GatewaySubnet /27 or larger. A Container Apps environment that takes route tables, private
+  endpoints or Front Door Private Link is a workload profiles one, in a delegated subnet of /27
+  or more; a consumption-only one (/23) takes none of them. Every subnet has its range, or none
+  does.
+- **Event Grid** cannot deliver to a private endpoint: it delivers to a queue (Storage, Service
+  Bus) with its managed identity and the function pulls over a private endpoint, or the
+  function's public endpoint admits only the AzureEventGrid service tag. Draw the one used.
+
+Sources: Microsoft Learn, *Deploy and configure Azure Firewall in a hybrid network*, *Azure
+Firewall scenarios to inspect traffic destined to a private endpoint*, *Azure DNS Private
+Resolver overview*, *Networking in Azure Container Apps environment* and *Enable managed
+identities for Event Grid topics*.
 
 ## Pitfalls
 

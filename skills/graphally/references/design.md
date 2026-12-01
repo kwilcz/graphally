@@ -48,6 +48,13 @@ features, even its flaws, when asked for something new (Jansson and Smith, *Desi
 One figure per point. A brief with several points gets several figures, or one figure whose
 sections each carry one.
 
+A brief that asks one figure to carry several concerns (a landing zone's routing, its
+application flows, its data, its operations) makes every reader sort through what is not
+theirs. Say so and suggest an overview plus one figure per concern, the views of an
+architecture description (ISO/IEC/IEEE 42010:2022) or the levels of the C4 model (Brown, *The
+C4 Model for Visualising Software Architecture*, 2018). When the user wants the one figure,
+draw it, and keep in it what each concern's reviewer checks.
+
 ## Inventing the hero
 
 Sketch three candidates in words before drawing any, one sentence each, each from a different

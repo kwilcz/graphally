@@ -136,6 +136,20 @@ async function checkPinnedStraight(dir, out) {
   check(corners(edgePath(svg, 's->across')) === 0, `the line from s to across steps: ${edgePath(svg, 's->across')}`);
 }
 
+// An item that no line, no line to a group holding it, no badge and no drawn arrow reaches is
+// reported; one inside a group a line reaches, and one a badge names, are not.
+async function checkLoneItem(dir, out) {
+  const page = '<style>.g { display: grid; grid-template-columns: repeat(3, 160px); gap: 60px }</style><div class=g>' +
+    '<div class=figure id=a><icon name=kv></icon><span class=badges><span class=badge><icon name=sql></icon></span></span>A</div>' +
+    '<div class=figure id=b><icon name=kv></icon>B</div><div class=figure id=c><icon name=kv></icon>C</div>' +
+    '<div class=group id=box><h4>Box</h4><div class=figure id=inside><icon name=aks></icon>Inside</div></div>' +
+    '<div class=figure id=used><icon name=sql></icon>Used</div><div class=figure id=alone><icon name=redis></icon>Alone</div></div>';
+  const result = await render(write(dir, pageDiagram(page, "connect('a', 'b'); connect('b', 'c'); connect('c', 'box')")), out);
+  checkSucceeded(result);
+  check(/item-alone: item=alone/.test(result.text), `no item-alone for the lone item: ${result.text.slice(-400)}`);
+  check(!/item=(inside|used|a|b|c)\b/.test(result.text), `item-alone for a reached item: ${result.text.slice(-400)}`);
+}
+
 // Lines that share a side and face their other ends across it meet it straight across from
 // them: three lines into t's left side, each at its box's middle, with no bend.
 async function checkSharedSide(dir, out) {
@@ -277,6 +291,7 @@ export async function pageRouting() {
   await checkSectionRule(dir, out);
   await checkCornerVia(dir, out);
   await checkPinnedStraight(dir, out);
+  await checkLoneItem(dir, out);
   await checkLabelNear(dir, out);
   await checkVia(dir, out);
   await checkViaLabel(dir, out);
