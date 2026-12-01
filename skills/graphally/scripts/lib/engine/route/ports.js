@@ -52,6 +52,11 @@ function portAtStandoff(rect, side, coord, grid, near, standoff) {
 // that far before it may turn; else at the clearance. longer: a first choice further out (a
 // bundle's marked end, so its trunk turns away from the box). Null when no standoff is free.
 export function portAt(end, side, coord, grid, clearance, longer = 0) {
+  // A waypoint carries no arrowhead: the line may turn right beside it (beside the mark drawn on
+  // it), so the turn stays where the author left room, not an end length out; further out only
+  // where that point is taken (a waypoint in text).
+  const close = end.rect.virtual && portAtStandoff(end.rect, side, coord, grid, 2, 2);
+  if (close) return close;
   const near = end.isGroup ? CONTAINER_MARGIN : clearance;
   const standoffs = [...new Set([longer, grid.endLength, near])].filter(out => out >= near).sort((a, b) => b - a);
   for (const standoff of standoffs) {

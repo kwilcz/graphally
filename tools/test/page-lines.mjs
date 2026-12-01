@@ -1,9 +1,10 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // Lines on a page: how far a drawing reaches, script errors, routing and bundled lines.
+import fs from 'node:fs';
 import path from 'node:path';
 import { readLayout } from '../../skills/graphally/scripts/lib/snapshot.mjs';
 import {
-  CARD_A, check, checkReported, checkSucceeded, countOf, edgePath, folder, nodeRect, pageDiagram, pointsOf, render,
+  CARD_A, check, checkReported, checkSucceeded, root, countOf, edgePath, folder, nodeRect, pageDiagram, pointsOf, render,
   renderedSvg, svgOf, twoGroups, write,
 } from './helpers.mjs';
 
@@ -211,6 +212,18 @@ async function checkThroughMark(dir, out) {
   const db = nodeRect(file, 'db'), x = db[0] + db[2] / 2, net = nodeRect(file, 'net'), y = net[1] + net[3];
   const under = points.filter(point => Math.abs(point.x - x) > 0.5 && Math.abs(point.y - y) < 15);
   check(!under.length, `the line turns under the mark: ${JSON.stringify(points)}`);
+  // ...and turns close beside it, not an end length out, where it would take its label's room.
+  const turn = points.filter(point => Math.abs(point.x - x) < 0.5 && point.y < y).map(point => point.y);
+  check(turn.length && y - Math.min(...turn) <= 26, `the line turns ${y - Math.min(...turn)}px above the border: ${JSON.stringify(points)}`);
+}
+
+// A network a fresh agent drew (tools/test/fixtures/crossing.html): a private endpoint marked on
+// the spoke's edge, the line to it labelled. The line turns close beside the mark, not an end
+// length out, where it took its label's room and pushed the label onto a name.
+async function checkMarkedCrossing(dir, out) {
+  const source = fs.readFileSync(path.join(root, 'tools/test/fixtures/crossing.html'), 'utf8');
+  const result = await render(write(dir, source), out, ['--recompute']);
+  check(result.code === 0 && !/label-crowded/.test(result.text), `the marked crossing crowds a label: ${result.text.slice(-400)}`);
 }
 
 export async function pageRouting() {
@@ -225,6 +238,7 @@ export async function pageRouting() {
   await checkViaLabel(dir, out);
   await checkViaThrough(dir, out);
   await checkThroughMark(dir, out);
+  await checkMarkedCrossing(dir, out);
   await checkHop(dir, out);
 }
 
