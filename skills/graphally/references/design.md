@@ -2,8 +2,11 @@
 
 Every figure, a network for a README as much as a slide for a proposal, earns its place the same
 way: its form shows the point, and the reader sees what matters before reading a label. This page
-says what a figure must hold and how to find its form. How it looks is the design's own choice,
-made from the content, the reader and the brand; a notation (BPMN, a flowchart, UML) keeps its
+says what a figure must hold and how to find its form. Its look is the theme's, made for the
+documents it goes into (Word, PDF, print): a white ground, near-black text, regions filled in
+grey with a visible border, ordinary lines in dark grey and one accent for what the point is
+about. Keep it unless the brand brings its own colours, set as the theme's tokens
+([format.md](format.md), a brand palette); a notation (BPMN, a flowchart, UML) keeps its
 standard too ([process.md](process.md), [sequence.md](sequence.md)). Slides, printed pages and
 posts add their sizes and techniques: [infographics.md](infographics.md).
 

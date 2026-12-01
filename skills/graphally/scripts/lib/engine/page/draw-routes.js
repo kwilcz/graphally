@@ -19,7 +19,7 @@ const sidesOf = (route, fixed) => ({
 
 function lineOf(figure, route, markers, steps, hops) {
   const { edge } = route;
-  const plainTone = edge.accent ? 'var(--woad)' : 'var(--ink)';
+  const plainTone = edge.accent ? 'var(--woad)' : 'var(--wire)';
   const tone = edge.off ? 'var(--muted)' : figure.colorOf(toneOf(edge.color)) || plainTone;
   const width = lineWidth(edge), geometry = lineEnds(edge.ends, width, routeRoom(route.points, S.edge.radius));
   const path = roundedPath(tuckedPoints(route.points, geometry), S.edge.radius, hops, S.edge.hop);

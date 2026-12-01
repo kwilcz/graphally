@@ -72,8 +72,9 @@ is about choosing one.
 - So a component's own CSS carries over: a card's shadow, a badge's dot made with
   `::before`, a focus ring, a truncated name, a chevron turned with `rotate(45deg)`.
 - Colours: any CSS colour, or the theme tokens, which follow the dark theme: `var(--ink)`
-  (text), `--muted`, `--line`, `--card` (white), `--wash`, `--bg`; strong `--woad` (blue),
-  `--rust` (red), `--teal`, `--green`, `--purple`, `--amber`; pale `--lane-a` (blue),
+  (text), `--muted`, `--line` (borders), `--wire` (connections), `--card` (white), `--wash`,
+  `--bg`; strong `--woad` (blue), `--rust` (red), `--teal`, `--green`, `--purple`, `--amber`;
+  pale `--lane-a` (blue),
   `--lane-b` (green), `--lane-c` (purple), `--lane-d` (orange). Literal colours stay as
   written in both themes. Custom properties of your own (`:root { --brand: #0b3d2e }`, or on any
   element) work as in a page, in CSS and as colours of the drawing script and the connections.

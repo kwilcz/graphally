@@ -225,13 +225,14 @@ all('.slow').forEach((s, i) => draw.moveTo(s.bottom).lineTo(pt(s.center.x, stall
   `shape`.
 - **Helpers**: `<script type="graphally" before>` calls `schedule()` and `timeline()`
   (plans) or `sequence()` (sequence diagrams) before layout.
-- **Colour tokens**: `--ink`, `--muted`, `--line`, `--woad` (blue), `--rust` (red), `--teal`,
-  `--green`, `--purple`, `--amber`; grounds `--bg`, `--card`, `--wash`, `--icon-soft`, `--vnet`,
-  `--note`, and lane tints `--lane-a` to `--lane-d`. Each has a dark value, so a figure built
-  from them follows the dark theme. A CSS `color-mix()` of tokens is worked out once, in the
-  light theme: for a tint that follows the dark one, use a lane or ground token (`--lane-a`,
-  `--wash`, `--icon-soft`). A colour with opacity (`rgb(31 99 182 / 12%)`) follows too, but
-  darkens on the dark ground, so a light-to-strong run of tints flattens there.
+- **Colour tokens**: `--ink`, `--muted`, `--line`, `--wire` (lines), `--woad` (blue), `--rust`
+  (red), `--teal`, `--green`, `--purple`, `--amber`; grounds `--bg`, `--card`, `--wash`,
+  `--icon-soft`, `--vnet`, `--note`, and lane tints `--lane-a` to `--lane-d`. Each has a dark
+  value, so a figure built from them follows the dark theme. A CSS `color-mix()` of tokens is
+  worked out once, in the light theme: for a tint that follows the dark one, use a lane or
+  ground token (`--lane-a`, `--wash`, `--icon-soft`). A colour with opacity (`rgb(31 99 182 /
+  12%)`) follows too, but darkens on the dark ground, so a light-to-strong run of tints flattens
+  there.
 - **Themes**: `--themes` writes `diagram-dark.svg` beside the light one; `--dark` draws
   dark only.
 
