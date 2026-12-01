@@ -354,7 +354,7 @@ open diamond at the source). `connect` also
 takes `out` and `in` (`top`, `right`, `bottom`, `left`: the sides it leaves and enters),
 `near: 'from'` or `'to'` (its label as close to that end as the space allows, rather than at
 the line's middle),
-`via: [points]` (waypoints it passes through) and `flow: true` (see Motion).
+`via: [points]` (waypoints it passes through; the label goes on the longest leg between them) and `flow: true` (see Motion).
 
 ## Lines
 

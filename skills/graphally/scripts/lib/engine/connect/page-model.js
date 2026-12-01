@@ -3,6 +3,7 @@
 // cross into it), the rest are nodes (lines go round them). Text that sits in no node is an
 // obstacle too, so lines do not run through headings or free text.
 import { excerpt } from '../shared/messages.js';
+import { markBox } from '../script/geometry.js';
 
 // Whole pixels: the router's grid is rounded, and a fractional box edge (a 1fr column) rounds
 // inside its own box and blocks every port on that side.
@@ -46,6 +47,18 @@ function runsOfPath(path) {
 const takenRuns = drawings => drawings
   .filter(drawing => drawing.kind === 'path')
   .flatMap(drawing => runsOfPath(drawing.path));
+
+// The script's marks at a point (an icon, a shape, a gate, a text), which line labels keep off. A
+// text's width is estimated from its size and length: close enough to keep a label clear of it.
+function markRects(drawings) {
+  return drawings.filter(drawing => drawing.at).map(drawing => {
+    if (drawing.kind !== 'text') return markBox(drawing);
+    const { at, options = {} } = drawing, size = options.size || 12;
+    const w = drawing.text.length * size * 0.56, h = size * 1.3;
+    const x = options.anchor === 'start' ? at.x : options.anchor === 'end' ? at.x - w : at.x - w / 2;
+    return { x, y: at.y - h / 2, w, h };
+  });
+}
 
 // Each box's name for the router: its id, else its tag and classes and a number (div.lane@2).
 function keysOf(boxes) {
@@ -122,7 +135,7 @@ class PageModel {
     // The author set the gaps; a 6px clearance lets lines use any gap wider than 12px.
     this.geometry = {
       nodes: new Map(), groups: new Map(), extraObstacles: [],
-      ...size, nodePad: 6, taken: takenRuns(drawings),
+      ...size, nodePad: 6, taken: takenRuns(drawings), marks: markRects(drawings),
     };
     this.roles = new BoxRoles(boxes, calls);
     this.keyOf = keysOf(boxes);

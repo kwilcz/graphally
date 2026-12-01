@@ -53,7 +53,7 @@ function originAt(words, box) {
 }
 
 // The box a drawn mark covers, for an animation's origin.
-function markBox(mark) {
+export function markBox(mark) {
   const points = mark.points || mark.ends;
   if (points) {
     const xs = points.map(point => point.x), ys = points.map(point => point.y);

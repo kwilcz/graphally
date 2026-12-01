@@ -46,8 +46,21 @@ function edgeOf(call, index, from, to, key, problems) {
   };
 }
 
+// The leg that carries a line's label: the longest from stop to stop, so the label has room (a
+// waypoint on a boundary leaves a short leg beside it). The middle leg when a stop is unknown.
+function labelLeg(geometry, stops) {
+  const centre = id => {
+    const box = geometry.nodes.get(id) || geometry.groups.get(id);
+    return box && { x: box.x + box.w / 2, y: box.y + box.h / 2 };
+  };
+  const points = stops.map(centre);
+  if (points.some(point => !point)) return (stops.length - 1) >> 1;
+  const lengths = points.slice(1).map((point, index) => Math.abs(point.x - points[index].x) + Math.abs(point.y - points[index].y));
+  return lengths.indexOf(Math.max(...lengths));
+}
+
 // via: each waypoint is a point the router passes through (it blocks nothing), and the line is
-// routed leg by leg; joinLegs joins the legs again. The label goes on the middle leg.
+// routed leg by leg; joinLegs joins the legs again. The label goes on the longest leg.
 function addLegs({ model, geometry, rootGroup }, edge, via) {
   const waypoints = via.map((point, index) => {
     const id = `${edge.key}~${index + 1}`, node = { id, parent: rootGroup };
@@ -57,6 +70,7 @@ function addLegs({ model, geometry, rootGroup }, edge, via) {
     return id;
   });
   const stops = [edge.from, ...waypoints, edge.to], count = stops.length - 1;
+  const labelled = labelLeg(geometry, stops);
   const { override, ...shared } = edge;
   for (let index = 0; index < count; index++) {
     const fixed = {
@@ -66,7 +80,7 @@ function addLegs({ model, geometry, rootGroup }, edge, via) {
     model.edges.push({
       ...shared, id: `${edge.id}~${index}`, key: `${edge.key}~${index}`,
       from: stops[index], to: stops[index + 1],
-      label: index === count >> 1 ? edge.label : '', stmt: 0, leg: { edge, index, count },
+      label: index === labelled ? edge.label : '', stmt: 0, leg: { edge, index, count },
       ...(Object.keys(fixed).length ? { override: fixed } : {}),
     });
   }

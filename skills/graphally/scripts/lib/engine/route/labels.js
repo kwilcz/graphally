@@ -7,8 +7,9 @@ import { intersects } from './geometry.js';
 
 const HEIGHT = 14;
 
-// What a label may not cover: nodes (their routing margin aside), drawn lines, and the borders
-// of boxes, which a label straddling them would read as part of.
+// What a label may not cover: nodes (their routing margin aside), drawn lines, the script's marks
+// (a lock where a line crosses a boundary), and the borders of boxes, which a label straddling
+// them would read as part of.
 function blocksOf(router) {
   const { geometry, obstacles, clearance } = router, inner = clearance - 3, edge = 3;
   const blocks = obstacles.map(o => ({
@@ -19,6 +20,7 @@ function blocksOf(router) {
     const x = Math.min(run.x1, run.x2) - 3, y = Math.min(run.y1, run.y2) - 3;
     blocks.push({ x, y, w: Math.abs(run.x2 - run.x1) + 6, h: Math.abs(run.y2 - run.y1) + 6 });
   }
+  for (const mark of geometry.marks || []) blocks.push({ x: mark.x - 2, y: mark.y - 2, w: mark.w + 4, h: mark.h + 4 });
   for (const rect of geometry.groups.values()) {
     if (rect.group.style === 'plain') continue;
     blocks.push({ x: rect.x - edge, y: rect.y - edge, w: rect.w + 2 * edge, h: 2 * edge });

@@ -169,6 +169,19 @@ async function checkLabelNear(dir, out) {
   checkReported(bad, /bad-option: option=near value=middle/, 'bad-option for near');
 }
 
+const ROW = '<style>.r { display: flex; justify-content: space-between; align-items: center }</style>' +
+  '<div class=r><div class=card id=a>A</div><div class=card id=b>B</div></div>';
+
+// A waypoint near one end (a crossing marked on a boundary): the label goes on the long leg,
+// clear of the mark drawn at the waypoint.
+async function checkViaLabel(dir, out) {
+  const svg = await renderedSvg(dir, out, pageDiagram(ROW, "const door = el('b').left.left(40); " +
+    "connect('a', 'b', { via: [door], label: 'crossing' }); shape('circle', door, { size: 12 })"));
+  const door = nodeRect(path.join(out, 'diagram.svg'), 'b')[0] - 40;
+  const x = Number(svg.match(/<text[^>]*class="g-edge"[^>]*x="([\d.]+)"[^>]*>crossing</)[1]);
+  check(x < door - 50, `the label starts at x=${x}, by the mark at x=${door}`);
+}
+
 export async function pageRouting() {
   const dir = folder('page-routing');
   const out = path.join(dir, 'out');
@@ -178,6 +191,7 @@ export async function pageRouting() {
   await checkSpreadSide(dir, out);
   await checkLabelNear(dir, out);
   await checkVia(dir, out);
+  await checkViaLabel(dir, out);
   await checkHop(dir, out);
 }
 

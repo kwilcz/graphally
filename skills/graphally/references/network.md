@@ -3,14 +3,20 @@
 A network figure shows where each part runs and which boundaries its traffic crosses, so each
 **zone** is a region of its own on the page: the internet (users, third-party services), the
 cloud estate (a region or subscription: its VNets, and the platform services outside them) and
-on-premises, each that the content has. The part that guards a crossing (Front Door, an
+on-premises, each that the content has. Global services (Front Door, a CDN, public DNS) stand
+between the internet and the region, in no VNet. Inside the estate, each VNet is a zone of its
+own; its subnets divide it further.
+
+Each **crossing** between zones is marked so the reader sees where it happens, how (the
+protocol or link: HTTPS, an IPsec VPN, ExpressRoute, Private Link, peering) and why (what it
+carries, and what checks it on the way). The part that guards a crossing (Front Door, an
 Application Gateway, a firewall, a VPN or ExpressRoute gateway) sits at the edge of the zone it
-guards, so a line through it visibly crosses there, and a line that crosses unguarded shows
-that too. Global services (Front Door, a CDN, public DNS) stand between the internet and the
-region, in no VNet. Inside the estate, VNets and subnets are zones within the zone. These are
-the trust boundaries of a threat model's data-flow diagram (Shostack, *Threat Modeling:
-Designing for Security*, 2014) and the zones of network security zoning, each crossed at a
-defined interface point (Communications Security Establishment, ITSG-22, 2007).
+guards, and a crossing with no guard shows that too. A mark on the zone's edge with a label,
+numbered steps explained beside the figure, a callout: the form is the figure's own choice.
+Zones and crossings are the trust boundaries of a threat model's data-flow diagram (Shostack,
+*Threat Modeling: Designing for Security*, 2014) and the zones of network security zoning,
+each crossed at a defined interface point (Communications Security Establishment, ITSG-22,
+2007).
 
 The blocks: `group region` for the cloud estate, `group external` for on-premises and third
 parties, a `plain` group of `figure external` items for the internet, and `group vnet` and
@@ -23,12 +29,13 @@ not a layout to copy.
   .map { grid-template-columns: auto 1fr auto; }
   .estate { grid-template-areas: "title title" "spoke hub" "paas ."; }
   .figure { width: 150px; align-self: center; }
+  .ring { width: 10px; height: 10px; border: 2px solid var(--rust); border-radius: 50%; }
 </style>
 <div class="map grid items-start gap-x-12">
   <div class="group plain"><h4>Internet</h4>
     <div class="figure external" id=shopper><icon name=browser></icon>Customers<small>web browser</small></div>
   </div>
-  <div class="group region estate grid justify-between gap-x-16 gap-y-20"><h4 class="[grid-area:title]">Azure <small>West Europe</small></h4>
+  <div id=azure class="group region estate grid justify-between gap-x-16 gap-y-20"><h4 class="[grid-area:title]">Azure <small>West Europe</small></h4>
     <div class="group vnet gap-[40px] [grid-area:spoke]" id=spoke><h4><icon name=vnet></icon>vnet-shop <small>10.10.0.0/16</small></h4>
       <div class="group subnet"><h4>snet-agw <small>10.10.0.0/24</small></h4>
         <div class=figure id=agw><icon name="app gateway"></icon>Application Gateway<small>WAF v2</small></div></div>
@@ -50,17 +57,28 @@ not a layout to copy.
 <div class="key flex-row gap-[24px] mt-6">
   <span><i class="swatch border-0 h-2" id=k1></i>traffic</span>
   <span><i class="swatch box"></i>outside our control</span>
+  <span><i class=ring></i>a crossing between zones</span>
 </div>
 <script type="application/json">
 [
-  ["shopper", "agw", "HTTPS"],
-  ["dc", "gw", "VPN"],
   ["gw", "fw", "UDR 0.0.0.0/0"],
-  { "from": "spoke", "to": "hub", "label": "peering", "both": true },
-  ["pe", "sql", "private link"]
+  { "from": "spoke", "to": "hub", "label": "peering", "both": true }
+
 ]
 </script>
-<script type="graphally">arrow(el('k1').left, el('k1').right);</script>
+<script type="graphally">
+arrow(el('k1').left, el('k1').right);
+// Each crossing: a waypoint on the zone's edge, and a mark on it.
+const crossings = [
+  ['shopper', 'agw', pt(el('#azure').x, el('agw').center.y), 'HTTPS · orders'],
+  ['dc', 'gw', pt(el('#azure').right.x, el('gw').center.y), 'IPsec VPN · corporate traffic'],
+  ['pe', 'sql', pt(el('pe').center.x, el('#spoke').bottom.y), 'private link · order data'],
+];
+for (const [from, to, edge, label] of crossings) {
+  connect(from, to, { via: [edge], label });
+  shape('circle', edge, { size: 12, fill: 'var(--card)', stroke: 'var(--rust)', width: 2 });
+}
+</script>
 </diagram>
 ```
 
@@ -79,6 +97,9 @@ not a layout to copy.
   on its `<h4>`. Its columns are as wide as their subnets; `grid-cols-2` makes two equal columns
   that may be narrower than a subnet, which then sticks out of the VNet.
 - **Peering** is a connection between the two VNet groups (their ids), `"both": true`.
+- **Marking a crossing**: a `via` point on the zone's edge fixes where the line crosses, and a
+  mark drawn at that point sits on the line, as in the example. The label goes on the line's
+  longest leg, clear of the mark.
 - **Straight lines between stacked items**: items of one width, centred in their groups
   (`.figure { width: 150px; align-self: center; }`), share a centre, so a line between them
   runs straight.
