@@ -281,7 +281,7 @@ lookups for techniques, searched when the build needs one.
 | Slides, printed pages and posts: formats, sizes, numbers drawn to scale | [references/infographics.md](references/infographics.md) |
 | Fonts: choosing type, Google fonts, a company's licensed font files, licences and embedding | [references/fonts.md](references/fonts.md) |
 | Icons: choosing a set, cloud services, line icons, a company's own icon set | [references/icons.md](references/icons.md) |
-| Containers in containers (VNets, subnets), a map of named areas, peering and private links | [references/network.md](references/network.md) |
+| Zones (internet, cloud estate, on-premises), containers in containers (VNets, subnets), peering and private links | [references/network.md](references/network.md) |
 | One column per leaf and one row per level; a bus from a parent to its children | [references/hierarchy.md](references/hierarchy.md) |
 | BPMN and flowchart standards; lanes, events and gateways | [references/process.md](references/process.md) |
 | UML sequence standard; participants, messages, fragments | [references/sequence.md](references/sequence.md) |
