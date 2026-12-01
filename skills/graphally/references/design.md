@@ -15,8 +15,6 @@ features, even its flaws, when asked for something new (Jansson and Smith, *Desi
 
 - [The method](#the-method): the point, the hero, the numbers, the rest
 - [Inventing the hero](#inventing-the-hero): three candidates, then the one only this content has
-- [What shape and space say](#what-shape-and-space-say)
-- [What the reader needs](#what-the-reader-needs)
 - [Building any form](#building-any-form)
 - [Before you hand it over](#before-you-hand-it-over)
 
@@ -69,66 +67,11 @@ another subject unchanged is generic; drop it, however polished it would look. G
 form one idea of its own that a reader remembers: a single element that breaks the pattern, a
 boundary that one item crosses, an empty space where something is missing.
 
-## What shape and space say
-
-Shape, region and position carry meaning before any label does, so each is chosen for what it
-says (Moody, "The Physics of Notations", *IEEE TSE* 35, 2009):
-
-- **A thing's shape comes from what it is**: a stage, an actor, an area, a record each take a
-  form of their own. Rows of identical boxes read as a form to fill in, not as a picture; where a
-  notation fixes the shapes (BPMN, UML), its shapes stay.
-- **A frame means a boundary**: something is inside it. A shared region or band says "part of"
-  without a line (common region: Palmer, *Cognitive Psychology* 24, 1992), and a band or bridge
-  between two things says "joined" more strongly than a thin line (connectedness: Palmer and
-  Rock, *Psychonomic Bulletin & Review* 1, 1994). A single item (a source, a service, a
-  consumer) is its icon and its name, and its lines meet the icon: a card around one item claims
-  a boundary with nothing else inside it.
-- **A boundary makes inside and outside places**: what lies beyond it is outside, and a line
-  that crosses it is a way in or out.
-- **Things that connect share a row or a column**, so the line between them runs straight: a
-  reader follows a line with few bends and no crossings most easily (Purchase, *Graph Drawing*,
-  1997).
-
-## What the reader needs
-
-- **A glance is enough.** The point, and what happens, read from the form in a few seconds,
-  before any label or note. What would need a sentence to be read is a form to change, not a
-  note to add: notes stay few and short.
-- **Every mark means something**, and the figure says what: each colour, line style or shape
-  stands for one thing throughout, named in the key; a mark that explains nothing goes
-  (coherence: Mayer, 2009). Marks too thin or too many to see one by one (seventy hairline
-  slices) read as texture and say nothing: draw marks the eye can count or compare.
-- **Nothing the brief does not say**, unless it is marked as assumed: a technical detail from
-  general knowledge (SNAT on the firewall, a SKU, a region read from a name) is left out or
-  labelled "assumed", and named to the user. A number worked out from the brief (a payback
-  year, a share of a total) says so in the note.
-- **Nothing looks measured that isn't.** Bars of different lengths, slices, a filled level and
-  an area read as quantities: they come only from a number the brief gives. Illustrative marks
-  (records, examples, a crowd) are alike, and a note says they are not counts.
-- **What the figure follows stays recognisable** from where it starts to where it ends (a
-  source into the reports, traffic through a firewall), so the reader follows it without a
-  legend.
-- **A clear order to read it in**: one direction, or steps numbered when their order matters.
-- **No space without a job.** Each box is as large as what it holds, regions sit close, and the
-  figure is as compact as its content: an empty box reads as something missing, and dead space
-  shrinks every label when a page scales the figure down. Where room is left, the content grows
-  into it (data density: Tufte, *The Visual Display of Quantitative Information*, 1983).
-- **Legible where it is read.** A figure in a page (a README, a wiki, a report) is shown at
-  most about 880px wide: a wider one is scaled down, so at 1000 to 1400 wide its labels are 15
-  to 17px, 13px at the least (`:root { --text-size: 16px }` raises every default size, line
-  labels included), and one that fits in 880 is shown at its size. Text keeps a contrast of
-  4.5:1 with its ground, 3:1 when large (WCAG 2.2, 1.4.3). Slides, print and posts:
-  [infographics.md](infographics.md).
-
-The look is free. The theme's defaults (Inter, its colours and tokens, a 15px title) hold until
-the content, the reader or the brand asks for something else: [fonts.md](fonts.md),
-[icons.md](icons.md).
-
 ## Building any form
 
 | To build | Use |
 |---|---|
-| areas, alignment, rows across stages | grid, `grid-template-areas`, subgrid (`charts.md`, `network.md`) |
+| areas, alignment, rows across stages | grid, `grid-template-areas`, subgrid (`charts.md`) |
 | a shape | `shape=` (chevron, hexagon, semicircle, trapezoid, cylinder …) or `clip-path: polygon(…)` for any straight-edged one (`documents.md`) |
 | a position no grid gives | a before-script that sets `left` and `top` (`documents.md`, placing by angle) |
 | a mark with no box | the drawing script around elements the layout placed: `draw` paths, `draw.arc`, `text`, `icon`, `shape` (`format.md`, The script) |
@@ -143,9 +86,6 @@ the content, the reader or the brand asks for something else: [fonts.md](fonts.m
 
 Render with `--png1x` and look at the image at full size, as the reader will:
 
-- [ ] A glance is enough: the point reads from the form in a few seconds, no note needed
-- [ ] No box or region larger than what it holds, no dead space
-- [ ] A single item is its icon and its name, with no card around it
 - [ ] The hero belongs to this content: it would not fit another client unchanged
 - [ ] Numbers that compare are drawn to scale and labelled; counts are written, not drawn
 - [ ] Every colour, line style and shape that means something is in the key; callouts sit by

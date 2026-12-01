@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // Labels too small where the figure is read. A page (a README, a wiki, a report) shows a figure
 // at most about 880px wide and scales a wider one down, its labels with it; under about 9px they
-// stop being read (design.md, Legible where it is read).
+// stop being read (format.md, --text-size).
 const SHOWN = 880;
 const LEAST = 9;
 const THEME_SIZE = 13;

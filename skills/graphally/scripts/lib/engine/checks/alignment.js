@@ -1,8 +1,8 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // A line that meets an item away from its centre, or steps aside a little between two items: the
-// items nearly line up, and a near alignment reads as a mistake rather than a choice (design.md,
-// Things that connect share a row or a column). Lines that share a side of an item (a fan, a
-// merge) spread along it on purpose, and a box that holds others takes lines anywhere.
+// items nearly line up, and a near alignment reads as a mistake rather than a choice; a straight
+// line is the easiest to follow (Purchase, Graph Drawing, 1997). Lines that share a side of an
+// item (a fan, a merge) spread along it on purpose, and a box that holds others takes lines anywhere.
 
 // An offset this small is not seen; a step longer than STEP, or a line further than FAR from an
 // item's centre (a long bar met at one end), is a layout, not a slip.
