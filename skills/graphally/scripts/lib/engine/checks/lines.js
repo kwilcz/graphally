@@ -92,9 +92,10 @@ function marksNearEnds(routes, drawings, problems) {
       const room = (end === 'head' ? total - at : at) - Math.max(mark.w, mark.h) / 2;
       const needs = route.edge.ends?.[end] !== 'none' ? 16 : 8;
       if (room >= needs) return;
+      const shown = Math.max(0, Math.floor(room));
       problems.push({
-        rule: 'mark-near-end', line: route.edge.key, end, room: `${Math.max(0, Math.round(room))}px`,
-        hint: `the mark on the line leaves ${Math.max(0, Math.round(room))}px before its ${end === 'head' ? 'arrowhead' : 'start'}: `
+        rule: 'mark-near-end', line: route.edge.key, end, room: `${shown}px`,
+        hint: `the mark on the line leaves ${shown}px before its ${end === 'head' ? 'arrowhead' : 'start'}: `
           + `move ${end === 'head' ? route.edge.to : route.edge.from} further from the mark (${needs}px of line at least)`,
       });
     };
