@@ -26,13 +26,14 @@ function pathLabel(figure, { ends: [from, to], via, options }) {
   }, escapeXml(options.label));
 }
 
+// width: 0 draws no outline: a filled shape alone.
 function pathMark(figure, drawing, markers, labels) {
   const { options } = drawing, color = colorOf(figure, options.color || options.tone, 'var(--ink)');
-  const width = options.width || S.edge.width, ends = endsOf(options, false, figure.problems);
+  const width = options.width === 0 ? 0 : options.width || S.edge.width, ends = endsOf(options, false, figure.problems);
   const geometry = lineEnds(ends, width);
   const path = svgElement('path', {
     d: tuckedPath(drawing.path, geometry),
-    style: `fill: ${colorOf(figure, options.fill, 'none')}; stroke: ${color}`,
+    style: `fill: ${colorOf(figure, options.fill, 'none')}; stroke: ${width ? color : 'none'}`,
     'stroke-width': width,
     ...markers.endAttributes(ends, color, geometry),
   });
@@ -55,13 +56,17 @@ function gateMark(figure, { at: { x, y }, label, options }) {
 }
 
 // halo: a rim of the colour under the text, as edge labels have. font: a family the diagram loads.
+// rotate: degrees clockwise about the point, so a name can run along an upright bar (-90 reads
+// bottom to top).
 function textMark(figure, { at, text, options }) {
   const size = options.size || 12, color = colorOf(figure, options.color || options.tone, 'var(--ink)');
   const halo = options.halo ? `; ${haloAt(figure.boxes, at.x, at.y)}` : '';
   const family = options.font ? `'${String(options.font).replace(/['";]/g, '')}', ${FONT}` : FONT;
   const font = `${options.italic ? 'italic ' : ''}${options.weight || 400} ${size}px ${family}`;
+  const turn = Number(options.rotate) || 0;
   return [svgElement('text', {
     x: fmt(at.x), y: fmt(at.y + size * 0.35), 'text-anchor': options.anchor || 'middle',
+    ...(turn ? { transform: `rotate(${fmt(turn)} ${fmt(at.x)} ${fmt(at.y)})` } : {}),
     style: `font: ${font}; fill: ${color}${halo}`,
   }, escapeXml(text))];
 }

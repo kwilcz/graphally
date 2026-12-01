@@ -330,10 +330,10 @@ also run as a page script when the file is opened in a browser (reported as `pla
 | `depend(a, b, { color, dashed })` | a dependency on a time chart: from the end of a to the start of b, clear of every other dated element and of other dependencies |
 | `draw.moveTo(p).lineTo(p).quadraticCurveTo(c, p).bezierCurveTo(c1, c2, p).closePath()` | any path, as on a canvas |
 | `draw.arc(centre, r, fromDeg, toDeg)` | an arc; degrees clockwise from the right |
-| `.style({ color, width, dashed, fill, head, tail })` | styles a `draw` path, which has no ends unless `head` or `tail` gives one; `fill` takes a token or any CSS colour, `color-mix()` of tokens included |
+| `.style({ color, width, dashed, fill, head, tail })` | styles a `draw` path, which has no ends unless `head` or `tail` gives one; `fill` takes a token or any CSS colour, `color-mix()` of tokens included; `width: 0` fills it with no outline |
 | `shape('gateway parallel', p, { size, w, h, fill, stroke, width, dashed })` | a shape centred on a point, from the list above |
 | `gate(p, 'G1', { fill, size })` | a red decision diamond with a label, for phase charts |
-| `text(p, 'str', { size, weight, italic, color, anchor, halo, font })` | text centred on a point; `anchor`: `start`, `middle`, `end`; `halo: true` rims it in the colour under it, so a line through it does not cross the words; `font` a family named in `fonts` |
+| `text(p, 'str', { size, weight, italic, color, anchor, halo, font, rotate })` | text centred on a point; `anchor`: `start`, `middle`, `end`; `halo: true` rims it in the colour under it, so a line through it does not cross the words; `font` a family named in `fonts`; `rotate` turns it by degrees about the point (`-90` runs it up an upright bar) |
 | `icon(p, 'name', { size, color })` | an icon centred on a point; `color` paints a line icon or a one-colour icon of your own |
 | `animate(target, keyframes, { duration, iterations, origin, … })` | moves an element or a drawn mark when the figure is shown, as `element.animate` does in a browser (see Motion) |
 

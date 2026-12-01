@@ -49,6 +49,14 @@ const takenRuns = drawings => drawings
   .filter(drawing => drawing.kind === 'path')
   .flatMap(drawing => runsOfPath(drawing.path));
 
+// A box turned a quarter about a point: its extent along x becomes its extent along y.
+function turnedBox(box, at, degrees) {
+  const corners = [[box.x, box.y], [box.x + box.w, box.y], [box.x, box.y + box.h], [box.x + box.w, box.y + box.h]]
+    .map(([x, y]) => (degrees > 0 ? [at.x - (y - at.y), at.y + (x - at.x)] : [at.x + (y - at.y), at.y - (x - at.x)]));
+  const xs = corners.map(corner => corner[0]), ys = corners.map(corner => corner[1]);
+  return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+}
+
 // The script's marks at a point (an icon, a shape, a gate, a text), which line labels keep off. A
 // text's width is estimated from its size and length: close enough to keep a label clear of it.
 export function markRects(drawings) {
@@ -57,7 +65,10 @@ export function markRects(drawings) {
     const { at, options = {} } = drawing, size = options.size || 12;
     const w = drawing.text.length * size * 0.56, h = size * 1.3;
     const x = options.anchor === 'start' ? at.x : options.anchor === 'end' ? at.x - w : at.x - w / 2;
-    return { x, y: at.y - h / 2, w, h };
+    const box = { x, y: at.y - h / 2, w, h };
+    // Turned upright (rotate ±90), the box turns about the point with it.
+    if (Math.abs(Math.abs(Number(options.rotate) || 0) - 90) > 1) return box;
+    return turnedBox(box, at, Number(options.rotate));
   });
 }
 
