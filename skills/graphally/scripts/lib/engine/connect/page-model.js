@@ -50,7 +50,7 @@ const takenRuns = drawings => drawings
 
 // The script's marks at a point (an icon, a shape, a gate, a text), which line labels keep off. A
 // text's width is estimated from its size and length: close enough to keep a label clear of it.
-function markRects(drawings) {
+export function markRects(drawings) {
   return drawings.filter(drawing => drawing.at).map(drawing => {
     if (drawing.kind !== 'text') return markBox(drawing);
     const { at, options = {} } = drawing, size = options.size || 12;
@@ -166,6 +166,20 @@ class PageModel {
     return group;
   }
 
+  // An unframed item (a figure: an icon over its name) shows only its icon and its words: those
+  // are what a line's label keeps off, not the empty room of its box around them.
+  addVisibleParts(boxes, texts) {
+    for (const entry of boxes) {
+      if (entry.painted && !entry.plain) continue;
+      const id = this.keyOf.get(entry), rect = this.geometry.nodes.get(id);
+      if (!rect || rect.virtual || this.objectOf.get(entry)?.id !== id) continue;
+      const icons = boxes.filter(other => other.element.tagName === 'ICON' && entry.element.contains(other.element))
+        .map(other => wholePixels(other.box));
+      const words = texts.filter(text => insideNode(text, rect)).map(({ x, y, w, h }) => ({ x, y, w, h }));
+      if (icons.length + words.length) rect.parts = [...icons, ...words];
+    }
+  }
+
   addTextObstacles(texts) {
     const nodes = [...this.geometry.nodes.values()];
     for (const text of texts.filter(each => !nodes.some(rect => insideNode(each, rect)))) {
@@ -178,5 +192,6 @@ export function pageModel(page) {
   const built = new PageModel(page);
   page.boxes.forEach(entry => built.ensure(entry));
   built.addTextObstacles(page.texts);
+  built.addVisibleParts(page.boxes, page.texts);
   return { model: built.model, geometry: built.geometry, keyOf: built.keyOf, rootGroup: built.rootGroup };
 }

@@ -10,12 +10,21 @@ const HEIGHT = 14;
 // What a label may not cover: nodes (their routing margin aside), drawn lines, the script's marks
 // (a lock where a line crosses a boundary), and the borders of boxes, which a label straddling
 // them would read as part of.
-function blocksOf(router) {
-  const { geometry, obstacles, clearance } = router, inner = clearance - 3, edge = 3;
-  const blocks = obstacles.map(o => ({
+// What of an obstacle a label keeps off: an unframed item's icon and words, 6px clear, so a label
+// may sit in the empty room of its box but not against its name, where it would read as part of
+// it; a framed one's box.
+const WORDS_CLEAR = 6;
+function solidOf(o, inner) {
+  if (o.parts) return o.parts.map(part => ({ x: part.x - WORDS_CLEAR, y: part.y - WORDS_CLEAR, w: part.w + 2 * WORDS_CLEAR, h: part.h + 2 * WORDS_CLEAR }));
+  return [{
     x: o.x + (o.node ? inner : 0), y: o.y + (o.node ? inner : 0),
     w: o.w - (o.node ? 2 * inner : 0), h: o.h - (o.node ? 2 * inner : 0),
-  }));
+  }];
+}
+
+function blocksOf(router) {
+  const { geometry, obstacles, clearance } = router, inner = clearance - 3, edge = 3;
+  const blocks = obstacles.flatMap(o => solidOf(o, inner));
   for (const run of geometry.taken || []) {
     const x = Math.min(run.x1, run.x2) - 3, y = Math.min(run.y1, run.y2) - 3;
     blocks.push({ x, y, w: Math.abs(run.x2 - run.x1) + 6, h: Math.abs(run.y2 - run.y1) + 6 });
@@ -64,7 +73,9 @@ function spotsAt(run, t, { w: width, h: height }, away = null) {
   const score = away ?? middle + Math.abs(t - 0.5) * 0.4;
   const at = (x, y, extra, inline) => ({ x, y, w: width, h: height, score: score + extra, ...inline });
   const spots = [];
-  if (horizontal && length >= Math.min(width + 16, width * 0.75 + 24)) {
+  // Above or below a level run is a label's best place, so a short run takes one a little longer
+  // than itself, overhanging its ends.
+  if (horizontal && length >= Math.min(width + 16, width * 0.75 + 24, width * 0.8)) {
     spots.push(at(cx - width / 2, cy - height - 3, 0), at(cx - width / 2, cy + 4, 0.15));
   }
   if (!horizontal && length >= height + 16) {
@@ -107,9 +118,20 @@ class LabelSpace {
   constructor(router, routes) {
     this.geometry = router.geometry;
     this.obstacles = router.obstacles;
+    this.solids = router.obstacles.flatMap(o => solidOf(o, router.clearance - 3).map(rect => ({ ...rect, node: o.node, id: o.id })));
     this.blocks = blocksOf(router);
     this.placed = [];
     this.nearLines = routes.map(route => nearBoxes(route.points));
+    // Each route's own runs, as drawn: a label beside one run must not lie across another.
+    this.ownRuns = routes.map(route => route.points.slice(1).map((q, i) => {
+      const p = route.points[i];
+      return { x: Math.min(p.x, q.x) - 1, y: Math.min(p.y, q.y) - 1, w: Math.abs(p.x - q.x) + 2, h: Math.abs(p.y - q.y) + 2 };
+    }));
+  }
+
+  // A label off its line (not on it, halo and all) that lies across its own line elsewhere.
+  crossesOwn(spot, index) {
+    return !spot.inline && this.ownRuns[index].some(run => intersects(spot, run));
   }
 
   offPage(r) {
@@ -127,20 +149,21 @@ class LabelSpace {
 
   // Best: touches nothing. Next: lies over another line (its halo cuts the line).
   cleanSpot(candidates, index) {
-    return candidates.find(c => !this.hits(c) && !this.crossesLine(c, index)) || candidates.find(c => !this.hits(c));
+    const free = c => !this.hits(c) && !this.crossesOwn(c, index);
+    return candidates.find(c => free(c) && !this.crossesLine(c, index)) || candidates.find(free);
   }
 
   // Nowhere clean: the spot that covers the least, text and boxes weighing most.
   leastCovering(candidates, index) {
-    const cost = c => 10 * covered(c, this.obstacles) + 10 * covered(c, this.placed) + 3 * covered(c, this.blocks)
-      + (this.crossesLine(c, index) ? 1 : 0) + c.score + (this.offPage(c) ? 100 : 0);
+    const cost = c => 10 * covered(c, this.solids) + 10 * covered(c, this.placed) + 3 * covered(c, this.blocks)
+      + (this.crossesLine(c, index) ? 1 : 0) + (this.crossesOwn(c, index) ? 10 : 0) + c.score + (this.offPage(c) ? 100 : 0);
     return candidates.reduce((best, c) => (!best || cost(c) < cost(best) ? c : best), null);
   }
 
   // Only a label over a node, over an obstacle whose id has a '#', or over another label is a
   // problem worth a re-render; touching a box border is the best the space allows.
   isCrowded(spot) {
-    return this.obstacles.some(o => intersects(spot, o) && (o.node || o.id.includes('#')))
+    return this.solids.some(o => intersects(spot, o) && (o.node || o.id.includes('#')))
       || this.placed.some(b => intersects(spot, b));
   }
 

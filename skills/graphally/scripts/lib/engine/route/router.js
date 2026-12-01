@@ -24,7 +24,7 @@ function containersOf(geometry) {
 function obstaclesOf(geometry, clearance) {
   const nodes = [...geometry.nodes].filter(([, rect]) => !rect.virtual);
   return [
-    ...nodes.map(([id, rect]) => ({ id, ...inflate(rect, clearance), node: true })),
+    ...nodes.map(([id, rect]) => ({ id, ...inflate(rect, clearance), node: true, ...(rect.parts ? { parts: rect.parts } : {}) })),
     ...(geometry.extraObstacles || []).map(text => ({ ...inflate(text, 4), id: text.id })),
   ];
 }

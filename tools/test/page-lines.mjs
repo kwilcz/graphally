@@ -219,11 +219,16 @@ async function checkThroughMark(dir, out) {
 
 // A network a fresh agent drew (tools/test/fixtures/crossing.html): a private endpoint marked on
 // the spoke's edge, the line to it labelled. The line turns close beside the mark, not an end
-// length out, where it took its label's room and pushed the label onto a name.
+// length out, where it took its label's room and pushed the label onto a name; and what still
+// reads wrong in it is reported.
 async function checkMarkedCrossing(dir, out) {
   const source = fs.readFileSync(path.join(root, 'tools/test/fixtures/crossing.html'), 'utf8');
   const result = await render(write(dir, source), out, ['--recompute']);
-  check(result.code === 0 && !/label-crowded/.test(result.text), `the marked crossing crowds a label: ${result.text.slice(-400)}`);
+  check(!/label-crowded/.test(result.text), `the marked crossing crowds a label: ${result.text.slice(-400)}`);
+  // The same figure's flaws a reader sees, reported: a private endpoint's mark that leaves the
+  // arrowhead into Azure SQL a few pixels of line, and "product data" between two lines.
+  check(/mark-near-end: line=aks->sql end=head/.test(result.text), `no mark-near-end for aks->sql: ${result.text.slice(-400)}`);
+  check(/label-ambiguous: label=product data/.test(result.text), `no label-ambiguous for product data: ${result.text.slice(-400)}`);
 }
 
 export async function pageRouting() {

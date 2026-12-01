@@ -5,6 +5,7 @@ import { pointsOfPath } from '../page/page-size.js';
 import { pairsOf } from '../shared/maps.js';
 import { lineWidth } from '../page/line-ends.js';
 import { inkOf } from './boxes.js';
+import { markRects } from '../connect/page-model.js';
 
 // An end mark needs a run this long before it, or it sits on the bend.
 const SHORTEST_END = 12;
@@ -21,6 +22,88 @@ function crowdedLabels(routes, problems) {
       rule: 'label-crowded', edge: `${edge.from} -> ${edge.to}`, label: edge.label,
       hint: 'widen the gap the line runs through, or shorten the label',
     });
+  }
+}
+
+// How far a box lies from a straight run (0 where they touch).
+function gap(box, [p, q]) {
+  const x1 = Math.min(p.x, q.x), x2 = Math.max(p.x, q.x), y1 = Math.min(p.y, q.y), y2 = Math.max(p.y, q.y);
+  const dx = Math.max(0, x1 - (box.x + box.w), box.x - x2), dy = Math.max(0, y1 - (box.y + box.h), box.y - y2);
+  return Math.hypot(dx, dy);
+}
+
+// Whether two straight segments cross (touching ends aside).
+function cross([a, b], [c, d]) {
+  const side = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+}
+
+// The point of a straight run nearest a point.
+const nearestOn = ([p, q], point) => ({
+  x: Math.min(Math.max(point.x, Math.min(p.x, q.x)), Math.max(p.x, q.x)),
+  y: Math.min(Math.max(point.y, Math.min(p.y, q.y)), Math.max(p.y, q.y)),
+});
+
+// A label that another line comes nearly as close to as its own: a reader gives a label to the
+// nearest line (proximity, Wertheimer 1923), so between two lines it may read as the other's.
+// Another line nearer than three times the label's own gap, and within 24px, is reported, unless
+// the label's own line runs between them (the label on the outside of its line).
+function ambiguousLabels(routes, problems) {
+  for (const route of routes) {
+    if (!route.label) continue;
+    const ownRuns = segmentsOf(route.points), own = Math.min(...ownRuns.map(run => gap(route.label, run)));
+    const middle = { x: route.label.x + route.label.w / 2, y: route.label.y + route.label.h / 2 };
+    for (const other of routes) {
+      if (other === route || (route.tree && route.tree === other.tree)) continue;
+      const runs = segmentsOf(other.points).map(run => ({ run, near: gap(route.label, run) }));
+      const { run, near } = runs.reduce((best, each) => (each.near < best.near ? each : best));
+      if (near > 24 || near >= 3 * Math.max(own, 3)) continue;
+      const toOther = [middle, nearestOn(run, middle)];
+      if (ownRuns.some(ownRun => cross(toOther, ownRun))) continue;
+      problems.push({
+        rule: 'label-ambiguous', warn: true, label: route.edge.label, line: route.edge.key, near: other.edge.key,
+        hint: `the label is ${Math.round(own)}px from its line and ${Math.round(near)}px from ${other.edge.key}, so it may read as that line's: `
+          + 'give its line a level run with room above it, move the lines apart, or set near: \'from\' or \'to\'',
+      });
+      break;
+    }
+  }
+}
+
+// A mark the script drew on a line (a crossing on a zone's edge, on a waypoint or not) that
+// leaves the arrowhead next to it too little line to be seen as one: 16px from the mark's edge
+// to the end with a head, 8px without.
+function marksNearEnds(routes, drawings, problems) {
+  const marks = markRects(drawings).filter(m => m.w > 0 && m.h > 0)
+    .map(m => ({ ...m, centre: { x: m.x + m.w / 2, y: m.y + m.h / 2 } }));
+  const along = (points, point) => {
+    let travelled = 0;
+    for (const [p, q] of segmentsOf(points)) {
+      if (gap({ x: point.x, y: point.y, w: 0, h: 0 }, [p, q]) < 1) return travelled + distance(p, point);
+      travelled += distance(p, q);
+    }
+    return null;
+  };
+  for (const route of routes) {
+    const total = segmentsOf(route.points).reduce((sum, [p, q]) => sum + distance(p, q), 0);
+    const check = (point, end, mark) => {
+      const at = along(route.points, point);
+      if (at == null) return;
+      const room = (end === 'head' ? total - at : at) - Math.max(mark.w, mark.h) / 2;
+      const needs = route.edge.ends?.[end] !== 'none' ? 16 : 8;
+      if (room >= needs) return;
+      problems.push({
+        rule: 'mark-near-end', line: route.edge.key, end, room: `${Math.max(0, Math.round(room))}px`,
+        hint: `the mark on the line leaves ${Math.max(0, Math.round(room))}px before its ${end === 'head' ? 'arrowhead' : 'start'}: `
+          + `move ${end === 'head' ? route.edge.to : route.edge.from} further from the mark (${needs}px of line at least)`,
+      });
+    };
+    // The marks whose middle lies on the line: the one nearest each end is checked.
+    const onLine = marks.map(mark => ({ mark, at: along(route.points, mark.centre) })).filter(each => each.at != null);
+    if (!onLine.length) continue;
+    const byPlace = onLine.sort((a, b) => a.at - b.at), head = byPlace.at(-1), tail = byPlace[0];
+    check(head.mark.centre, 'head', head.mark);
+    if (tail !== head) check(tail.mark.centre, 'tail', tail.mark);
   }
 }
 
@@ -116,6 +199,8 @@ export function checkLines(figure, routes) {
   crowdedLabels(routes, figure.problems);
   overlappingLines(routes, figure.problems);
   shortEnds(routes, figure.drawings, figure.problems);
+  marksNearEnds(routes, figure.drawings, figure.problems);
+  ambiguousLabels(routes, figure.problems);
   unevenWidths(routes, figure.problems);
 }
 

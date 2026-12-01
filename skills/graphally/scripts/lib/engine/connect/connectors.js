@@ -106,6 +106,7 @@ function markAt(geometry, point) {
 }
 
 function addLegs({ model, geometry, rootGroup }, edge, via) {
+  edge.waypoints = via.map(point => ({ x: point.x, y: point.y }));
   const waypoints = via.map((point, index) => {
     const id = `${edge.key}~${index + 1}`, node = { id, parent: rootGroup };
     model.nodes.set(id, node);
