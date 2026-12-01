@@ -46,17 +46,40 @@ function edgeOf(call, index, from, to, key, problems) {
   };
 }
 
-// The leg that carries a line's label: the longest from stop to stop, so the label has room (a
-// waypoint on a boundary leaves a short leg beside it). The middle leg when a stop is unknown.
-function labelLeg(geometry, stops) {
+// The centre of each stop of a line: its ends' boxes and its waypoints; null where one is unknown.
+function stopCentres(geometry, stops) {
   const centre = id => {
     const box = geometry.nodes.get(id) || geometry.groups.get(id);
     return box && { x: box.x + box.w / 2, y: box.y + box.h / 2 };
   };
   const points = stops.map(centre);
-  if (points.some(point => !point)) return (stops.length - 1) >> 1;
+  return points.some(point => !point) ? null : points;
+}
+
+// The leg that carries a line's label: the longest from stop to stop, so the label has room (a
+// waypoint on a boundary leaves a short leg beside it). The middle leg when a stop is unknown.
+function labelLeg(points, count) {
+  if (!points) return count >> 1;
   const lengths = points.slice(1).map((point, index) => Math.abs(point.x - points[index].x) + Math.abs(point.y - points[index].y));
   return lengths.indexOf(Math.max(...lengths));
+}
+
+// A waypoint the line runs on through, the stops before and after it on either side of it along
+// the line's main direction, is passed straight: the leg into it enters by the side facing the
+// stop before, the leg out leaves by the opposite side. Free to turn there, a leg could leave it
+// backwards and loop round it (a waypoint on a boundary between two items in a row).
+function throughSides(points) {
+  const sides = new Map();
+  if (!points) return sides;
+  const first = points[0], last = points.at(-1);
+  const across = Math.abs(last.x - first.x) >= Math.abs(last.y - first.y);
+  const [axis, before, after] = across ? ['x', 'left', 'right'] : ['y', 'top', 'bottom'];
+  for (let index = 1; index < points.length - 1; index++) {
+    const into = Math.sign(points[index][axis] - points[index - 1][axis]);
+    const onward = Math.sign(points[index + 1][axis] - points[index][axis]);
+    if (into && into === onward) sides.set(index, (into > 0 ? [before, after] : [after, before]).map(side => SIDES.indexOf(side)));
+  }
+  return sides;
 }
 
 // via: each waypoint is a point the router passes through (it blocks nothing), and the line is
@@ -70,10 +93,12 @@ function addLegs({ model, geometry, rootGroup }, edge, via) {
     return id;
   });
   const stops = [edge.from, ...waypoints, edge.to], count = stops.length - 1;
-  const labelled = labelLeg(geometry, stops);
+  const points = stopCentres(geometry, stops), labelled = labelLeg(points, count), through = throughSides(points);
   const { override, ...shared } = edge;
   for (let index = 0; index < count; index++) {
     const fixed = {
+      ...(through.has(index) ? { out: through.get(index)[1] } : {}),
+      ...(through.has(index + 1) ? { in: through.get(index + 1)[0] } : {}),
       ...(index === 0 && override?.out != null ? { out: override.out } : {}),
       ...(index === count - 1 && override?.in != null ? { in: override.in } : {}),
     };
@@ -84,6 +109,48 @@ function addLegs({ model, geometry, rootGroup }, edge, via) {
       ...(Object.keys(fixed).length ? { override: fixed } : {}),
     });
   }
+}
+
+// Where two upright or level runs meet: the crossing of a vertical and a horizontal one, or,
+// for two on one line, the shared point furthest along the second; null where they do not meet.
+function meeting([a, b], [c, d]) {
+  const within = (value, p, q) => value >= Math.min(p, q) - 0.5 && value <= Math.max(p, q) + 0.5;
+  const level = (p, q) => Math.abs(p.y - q.y) < 0.5;
+  if (level(a, b) !== level(c, d)) {
+    const [h1, h2, v1, v2] = level(a, b) ? [a, b, c, d] : [c, d, a, b];
+    return within(v1.x, h1.x, h2.x) && within(h1.y, v1.y, v2.y) ? { x: v1.x, y: h1.y } : null;
+  }
+  const axis = level(a, b) ? 'y' : 'x', along = axis === 'y' ? 'x' : 'y';
+  if (Math.abs(a[axis] - c[axis]) >= 0.5) return null;
+  const shared = [d, c].find(point => within(point[along], a[along], b[along]));
+  return shared ? { ...shared } : null;
+}
+
+// A joined route that comes back onto itself (a waypoint closer to an end than the line's first
+// run out of it, so the leg overshoots and turns back) runs on from where it meets itself: the
+// loop goes, and nothing new is drawn, as what is left was already part of the route.
+function withoutLoops(points) {
+  let path = points.map(point => ({ x: point.x, y: point.y }));
+  for (let again = true; again;) {
+    again = false;
+    for (let j = 2; j < path.length - 1 && !again; j++) {
+      for (let i = 0; i < j - 1 && !again; i++) {
+        const at = meeting([path[i], path[i + 1]], [path[j], path[j + 1]]);
+        if (!at) continue;
+        path = [...path.slice(0, i + 1), at, ...path.slice(j + 1)];
+        again = true;
+      }
+    }
+  }
+  // Points in the middle of a straight run say nothing.
+  return path.filter((point, index) => {
+    const before = path[index - 1], after = path[index + 1];
+    if (!before || !after) return true;
+    const same = (p, q) => Math.abs(p.x - q.x) < 0.5 && Math.abs(p.y - q.y) < 0.5;
+    if (same(point, before)) return false;
+    return !((Math.abs(before.x - point.x) < 0.5 && Math.abs(point.x - after.x) < 0.5)
+      || (Math.abs(before.y - point.y) < 0.5 && Math.abs(point.y - after.y) < 0.5));
+  });
 }
 
 // The legs of a line routed through waypoints, joined back into one route.
@@ -103,9 +170,10 @@ function joinLegs(routes) {
     if (routed.length !== routed[0].edge.leg.count) continue;   // a leg failed: reported as unroutable
     joined.push({
       edge,
-      points: legs.flatMap((route, index) => (index ? route.points.slice(1) : route.points)),
+      points: withoutLoops(legs.flatMap((route, index) => (index ? route.points.slice(1) : route.points))),
       label: legs.find(route => route.label)?.label,
       labelCrowded: legs.some(route => route.labelCrowded),
+      legs: legs.length,
       out: legs[0].out,
       in: legs.at(-1).in,
     });

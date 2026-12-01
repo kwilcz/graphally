@@ -71,6 +71,10 @@ export function markBox(mark) {
 function findBoxes(figure, reference) {
   if (reference && reference.el) return [reference];
   if (Array.isArray(reference)) return reference.flatMap(each => findBoxes(figure, each));
+  if (reference && typeof reference.x === 'number' && typeof reference.y === 'number') {
+    throw new Error('a point where an element is needed: connect and depend join elements; '
+      + 'give the point as a via point, or draw the line with arrow or curve');
+  }
   const name = String(reference), { root } = figure;
   const found = [...root.querySelectorAll(SELECTOR.test(name) ? name : `#${CSS.escape(name)}`)];
   if (found.length) return found.map(element => boxGeometry(element, figure.boxOf(element)));

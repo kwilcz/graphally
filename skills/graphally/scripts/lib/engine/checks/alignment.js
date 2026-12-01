@@ -3,6 +3,9 @@
 // items nearly line up, and a near alignment reads as a mistake rather than a choice; a straight
 // line is the easiest to follow (Purchase, Graph Drawing, 1997). Lines that share a side of an
 // item (a fan, a merge) spread along it on purpose, and a box that holds others takes lines anywhere.
+// And a line between two items that do line up which goes round: the text in its straight way
+// (a group's title, as a rule) is named.
+import { excerpt } from '../shared/messages.js';
 
 // An offset this small is not seen; a step longer than STEP, or a line further than FAR from an
 // item's centre (a long bar met at one end), is a layout, not a slip.
@@ -64,6 +67,33 @@ function stepped(points, ends) {
   return offset >= LEAST && offset <= STEP ? { offset, axis: flat(p, q) ? 'y' : 'x', step: true } : null;
 }
 
+const crosses = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+// The strip a straight line would take between two items that share a column or a row, or null.
+function straightWay(a, b) {
+  const apart = (p, q, axis, size) => p[axis] + p[size] <= q[axis] || q[axis] + q[size] <= p[axis];
+  if (Math.abs(middle(a, 'x') - middle(b, 'x')) < LEAST && apart(a, b, 'y', 'h')) {
+    const top = Math.min(a.y + a.h, b.y + b.h), bottom = Math.max(a.y, b.y);
+    return { x: (middle(a, 'x') + middle(b, 'x')) / 2 - 1, y: top, w: 2, h: bottom - top };
+  }
+  if (Math.abs(middle(a, 'y') - middle(b, 'y')) < LEAST && apart(a, b, 'x', 'w')) {
+    const left = Math.min(a.x + a.w, b.x + b.w), right = Math.max(a.x, b.x);
+    return { x: left, y: (middle(a, 'y') + middle(b, 'y')) / 2 - 1, w: right - left, h: 2 };
+  }
+  return null;
+}
+
+// The text named: a group's whole title when the text is part of one.
+function detourMessage(edge, text) {
+  const title = text.owner?.closest?.('h4');
+  const words = title ? title.textContent.trim().replace(/\s+/g, ' ') : text.text;
+  return {
+    rule: 'detour', warn: true, line: edge.key, [title ? 'title' : 'text']: `"${excerpt(words)}"`,
+    hint: `it stands in the straight way from ${edge.from} to ${edge.to}, so the line goes round it: move it `
+      + 'clear (order: 9 on a title puts it below the items; justify-end at the far end, if it is short) or move the items',
+  };
+}
+
 const slipMessage = (edge, slip) => ({
   rule: 'off-centre', warn: true, line: edge.key, by: `${Math.round(slip.offset)}px`,
   hint: `${edge.from} and ${edge.to} nearly share a ${slip.axis === 'x' ? 'column' : 'row'}, so the line `
@@ -73,8 +103,18 @@ const slipMessage = (edge, slip) => ({
 
 export function checkAlignment(figure, routes) {
   const items = itemsById(figure.boxes), sides = linesPerSide(routes);
-  for (const { edge, points, tree, out, in: into } of routes) {
+  for (const { edge, points, tree, out, in: into, legs } of routes) {
     if (tree) continue;
+    const way = points.length > 2 && !legs && items.has(edge.from) && items.has(edge.to)
+      && straightWay(items.get(edge.from).box, items.get(edge.to).box);
+    // Text of an item in the way (its name) means the item is in the way: not this warning.
+    const inItem = each => [...items.values()].some(({ box }) => each.x >= box.x - 1 && each.y >= box.y - 1
+      && each.x + each.w <= box.x + box.w + 1 && each.y + each.h <= box.y + box.h + 1);
+    const text = way && figure.texts.find(each => crosses(each, way) && !inItem(each));
+    if (text) {
+      figure.problems.push(detourMessage(edge, text));
+      continue;
+    }
     const lone = [[edge.from, out], [edge.to, into]]
       .filter(([id, side]) => items.has(id) && sides.get(`${id}|${side}`) === 1).map(([id]) => items.get(id));
     const slip = offCentre(points, lone) || stepped(points, lone);

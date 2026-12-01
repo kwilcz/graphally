@@ -182,6 +182,19 @@ async function checkViaLabel(dir, out) {
   check(x < door - 50, `the label starts at x=${x}, by the mark at x=${door}`);
 }
 
+const FRAMED = '<style>.r { display: flex; gap: 70px; align-items: center }</style>' +
+  '<div class=r><div class="group vnet" id=net><h4>vnet</h4><div class=figure id=pe><icon name="private endpoint"></icon>Endpoint</div></div>' +
+  '<div class=figure id=db><icon name=sql></icon>Database</div></div>';
+
+// A waypoint on a group's border, closer to the line's start than its first run: the line passes
+// straight through it, with no loop back.
+async function checkViaThrough(dir, out) {
+  const svg = await renderedSvg(dir, out, pageDiagram(FRAMED,
+    "connect('pe', 'db', { via: [pt(el('net').right.x, el('pe').center.y)] })"), ['--recompute']);
+  const points = pointsOf(edgePath(svg, 'pe->db'));
+  check(points.length === 2, `the line through the waypoint has ${points.length} points: ${JSON.stringify(points)}`);
+}
+
 export async function pageRouting() {
   const dir = folder('page-routing');
   const out = path.join(dir, 'out');
@@ -192,6 +205,7 @@ export async function pageRouting() {
   await checkLabelNear(dir, out);
   await checkVia(dir, out);
   await checkViaLabel(dir, out);
+  await checkViaThrough(dir, out);
   await checkHop(dir, out);
 }
 

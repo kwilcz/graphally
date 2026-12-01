@@ -126,6 +126,20 @@ async function checkOffCentre(dir, out) {
   }
 }
 
+const TITLED = '<style>.figure { width: 150px; align-self: center }</style>' +
+  '<div class="group vnet gap-[40px]"><h4>vnet-hub</h4>' +
+  '<div class="group subnet"><h4>AzureFirewallSubnet</h4><div class=figure id=fw><icon name=firewall></icon>Firewall</div></div>' +
+  '<div class="group subnet"><h4 TITLE>GatewaySubnet for the hub <small>10.0.0.0/27</small></h4>' +
+  '<div class=figure id=gw><icon name="vpn gateway"></icon>Gateway</div></div></div>';
+
+// A title across the straight way between two lined-up items is named; below the items, it is not.
+async function checkDetour(dir, out) {
+  const blocked = await render(write(dir, pageDiagram(TITLED.replace(' TITLE', ''), "connect('gw', 'fw')", 'width=420')), out);
+  check(/warning: detour: line=gw->fw title="GatewaySubnet/.test(blocked.text), `expected a detour warning: ${tail(blocked.text)}`);
+  const clear = await render(write(dir, pageDiagram(TITLED.replace(' TITLE', ' style="order: 9"'), "connect('gw', 'fw')", 'width=420')), out);
+  check(clear.code === 0 && !/warning/.test(clear.text), `a title below the items still warns: ${tail(clear.text)}`);
+}
+
 export async function pageProblems() {
   const dir = folder('page-problems');
   const out = path.join(dir, 'out');
@@ -139,6 +153,7 @@ export async function pageProblems() {
   await checkTextHits(dir, out);
   await checkSmallText(dir, out);
   await checkOffCentre(dir, out);
+  await checkDetour(dir, out);
   const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
   const wide = await render(write(dir, tooWide), out);
   checkReported(wide, /page-overflow: width=600 content=9\d\d/, 'page-overflow');

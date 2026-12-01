@@ -266,6 +266,7 @@ The whole format, with every class, shape, option and call: [references/format.m
 | `warning: class-taken` | a class of yours shares a building block's name, and the block's look stays under your rule: set what it names, or rename your class |
 | `warning: font-missing` | a Google family or an `@font-face` file could not be loaded: check the name on fonts.google.com, or the file's path; the text falls back |
 | `warning: box-overflow` | a box or text sticks out of the drawn box holding it: widen the holder or narrow what is inside. A warning, so the render passes: leave it when it is meant |
+| `warning: detour` | a title stands in a line's straight way between two lined-up items, so the line goes round it: move the title as the hint says |
 | `warning: off-centre` | two connected items nearly share a column or row, so the line meets one off its centre or steps: line up their centres as the hint says |
 | `warning: text-small` | a page shows the figure at most 880px wide, and its labels would shrink below 9px: set the `--text-size` it names, or narrow the figure; a slide or a print shown at full size can leave it |
 | `script-error` | the message and line say what failed in a script |

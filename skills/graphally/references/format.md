@@ -342,7 +342,7 @@ for `animate`. Only a `draw` path takes `.style({…})`; `arrow`, `curve`, `conn
 the rest take their style as options. `text` without `font` is set in the theme's Inter: name
 the figure's family when it has another.
 
-`a`, `b` and `p` take an element, an id, a selector, or a point.
+`a`, `b` and `p` take an element, an id, a selector, or a point; `connect` and `depend` join elements, so a routed line that must pass a point takes it as a `via` point.
 
 Options of lines (`connect`, `arrow`, `curve`): `color` (a CSS colour, a token name:
 `'teal'`, `'rust'`, or a custom property: `'var(--brand)'`), `width`, `dashed`, `dotted`, `head` and `tail` (`arrow`, `open`,
@@ -439,6 +439,7 @@ else does.
 | `warning: flow-missing` | a BPMN step with an id that no sequence flow reaches (`no flow reaches it`) or leaves (`no flow leaves it`): a flow left out of the list. A start event and a boundary event need only a flow out, an end event only one in; message flows do not count, and steps in a `key` are left alone |
 | `marker-overlap` | a task's label runs under its type's marker in the top-left corner: keep the task's default 26px `padding-left` (a `padding` rule of yours takes it back), or shorten the label |
 | `warning: box-overflow` | a box, an icon or a line of text sticks out of the drawn box that holds it (a node wider than its group, a word wider than its card): widen the holder or narrow what is inside. A warning: the render passes, and when the overflow is meant, leave it. What is placed with `position: absolute` (a badge on a corner, a timer on a task's edge) is not reported |
+| `warning: detour` | a line between two items that share a column or row goes round, because a text (a group's title, as a rule) stands in its straight way: the warning names it. Move it below the items (`order: 9` on the `<h4>`), to the far end (`justify-end`) when it is short, or move the items |
 | `warning: off-centre` | two connected items nearly share a column or row, so the line between them meets one away from its centre, or steps aside by `by`: a near miss reads as a mistake. Line up their centres (one grid column or row, matching widths, `justify-self` or `align-self: center`). Lines that share a side of an item (a fan, a merge), boxes that hold other named boxes, lines from the side into an icon above its name, and lines more than 64px from an item's centre (a long bar met at one end) are not reported |
 | `warning: text-small` | the figure is wider than a page shows one (about 880px), and the size most of its text is set in would read under 9px there: `labels` is that size, `shown` what it becomes. Set `:root { --text-size: … }` to the size the hint names, which raises every default size, or narrow the figure. A slide, a printed page or a figure opened at full size is read at its size: leave it there |
 | `bad-attribute`, `bad-option` | a value that is not allowed (`width=1200px`, a `head` name, a side that is not `top`, `right`, `bottom` or `left`) |

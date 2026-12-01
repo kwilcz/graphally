@@ -113,8 +113,13 @@ for (const [from, to, edge, label] of crossings) {
 
 ## Pitfalls
 
-- A subnet's, a VNet's or a lane's title in the way of a vertical line makes it jog: widen the
-  items so the line runs clear of the title, or move the title. A title taller than 48px (two lines with padding)
-  or a centred one (`items-center` on the group) blocks a line as one box: keep titles to two
-  lines without vertical padding, at the start of the group, or point the line at the group
-  instead of the item inside it.
+- Any group's title (a zone's, a VNet's, a subnet's, a lane's) across a line's straight way
+  makes the line go round it, and the render names it (`detour`). Below the items (`order: 9`
+  on the `<h4>`) clears it for a line from above; at the far end (`justify-end`) clears it when
+  the title is short; or widen the items so the line runs clear. A title taller than 48px (two
+  lines with padding) or a centred one (`items-center` on the group) blocks a line as one box:
+  keep titles to two lines without vertical padding, or point the line at the group instead of
+  the item inside it.
+- A group's padding and gap move what it holds off the lines of the grid around it, so items in
+  two groups that look lined up can miss by a few pixels (`off-centre`): give the groups the same
+  padding, or put the items that a straight line joins in one grid.
