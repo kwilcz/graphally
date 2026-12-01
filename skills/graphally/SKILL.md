@@ -235,7 +235,7 @@ all('.slow').forEach((s, i) => draw.moveTo(s.bottom).lineTo(pt(s.center.x, stall
   `shape`.
 - **Helpers**: `<script type="graphally" before>` calls `schedule()` and `timeline()`
   (plans) or `sequence()` (sequence diagrams) before layout.
-- **Colour tokens**: `--ink`, `--muted`, `--line`, `--wire` (lines), `--woad` (blue), `--rust`
+- **Colour tokens**: `--ink`, `--muted`, `--line`, `--rule` (light separators), `--wire` (lines), `--woad` (blue), `--rust`
   (red), `--teal`, `--green`, `--purple`, `--amber`; grounds `--bg`, `--card`, `--wash`,
   `--icon-soft`, `--vnet`, `--note`, and lane tints `--lane-a` to `--lane-d`. Each has a dark
   value, so a figure built from them follows the dark theme. A CSS `color-mix()` of tokens is

@@ -160,11 +160,16 @@ class LabelSpace {
     return candidates.reduce((best, c) => (!best || cost(c) < cost(best) ? c : best), null);
   }
 
-  // Only a label over a node, over an obstacle whose id has a '#', or over another label is a
-  // problem worth a re-render; touching a box border is the best the space allows.
+  // Only a label over a node, over an obstacle whose id has a '#', over another label or across
+  // a line the script drew (a separator) is a problem worth a re-render; touching a box border
+  // is the best the space allows.
   isCrowded(spot) {
     return this.solids.some(o => intersects(spot, o) && (o.node || o.id.includes('#')))
-      || this.placed.some(b => intersects(spot, b));
+      || this.placed.some(b => intersects(spot, b))
+      || (this.geometry.taken || []).some(run => intersects(spot, {
+        x: Math.min(run.x1, run.x2) - 1, y: Math.min(run.y1, run.y2) - 1,
+        w: Math.abs(run.x2 - run.x1) + 2, h: Math.abs(run.y2 - run.y1) + 2,
+      }));
   }
 
   // A placed label keeps its neighbours a little apart.
