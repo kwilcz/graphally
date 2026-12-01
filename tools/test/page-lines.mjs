@@ -152,7 +152,7 @@ async function checkHop(dir, out) {
   check(arcs[0] + arcs[1] === 1, `expected one hop at the crossing, got ${arcs.join(' and ')}`);
 }
 
-const TALL_GAP = '<style>.c { display: grid; justify-items: start; row-gap: 420px }</style>' +
+const TALL_GAP = '<style>.c { display: grid; justify-items: start; row-gap: 420px } .c .card { width: 320px }</style>' +
   '<div class=c><div class=card id=a>A</div><div class=card id=b>B</div></div>';
 
 // The y of the line label whose text is given.

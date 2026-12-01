@@ -61,7 +61,7 @@ function ambiguousLabels(routes, problems) {
       const toOther = [middle, nearestOn(run, middle)];
       if (ownRuns.some(ownRun => cross(toOther, ownRun))) continue;
       problems.push({
-        rule: 'label-ambiguous', warn: true, label: route.edge.label, line: route.edge.key, near: other.edge.key,
+        rule: 'label-ambiguous', label: route.edge.label, line: route.edge.key, near: other.edge.key,
         hint: `the label is ${Math.round(own)}px from its line and ${Math.round(near)}px from ${other.edge.key}, so it may read as that line's: `
           + 'give its line a level run with room above it, move the lines apart, or set near: \'from\' or \'to\'',
       });

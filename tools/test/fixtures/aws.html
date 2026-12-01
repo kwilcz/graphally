@@ -53,7 +53,7 @@
   { "from": "cdn", "to": "waf", "arrow": false },
   ["cdn", "apigw", "API"],
   ["apigw", "upload", "upload request"], { "from": "apigw", "to": "feed", "label": "feed request", "out": "bottom" },
-  ["upload", "s3", "photo"], ["upload", "ddb", "metadata"], ["feed", "ddb", "query"],
+  { "from": "upload", "to": "s3", "label": "photo", "near": "to" }, { "from": "upload", "to": "ddb", "label": "metadata", "near": "to" }, ["feed", "ddb", "query"],
   { "from": "s3", "to": "queue", "label": "photo lands", "dashed": true },
   { "from": "queue", "to": "thumb", "label": "reads", "dashed": true },
   ["thumb", "s3", "thumbnails"],
