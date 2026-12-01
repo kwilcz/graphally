@@ -99,8 +99,11 @@ function marksNearEnds(routes, drawings, problems) {
           + `move ${end === 'head' ? route.edge.to : route.edge.from} further from the mark (${needs}px of line at least)`,
       });
     };
-    // The marks whose middle lies on the line: the one nearest each end is checked.
-    const onLine = marks.map(mark => ({ mark, at: along(route.points, mark.centre) })).filter(each => each.at != null);
+    // The marks whose middle lies on the line, the largest of those drawn at one place (an icon
+    // on its disc): the one nearest each end is checked.
+    const onLine = marks.map(mark => ({ mark, at: along(route.points, mark.centre) })).filter(each => each.at != null)
+      .filter((each, _, all) => !all.some(other => Math.abs(other.at - each.at) < 1
+        && Math.max(other.mark.w, other.mark.h) > Math.max(each.mark.w, each.mark.h)));
     if (!onLine.length) continue;
     const byPlace = onLine.sort((a, b) => a.at - b.at), head = byPlace.at(-1), tail = byPlace[0];
     check(head.mark.centre, 'head', head.mark);
