@@ -66,12 +66,13 @@ function textMark(figure, { at, text, options }) {
   }, escapeXml(text))];
 }
 
-// color paints a line icon (ph:…), which draws in the current colour.
+// color paints a line icon (ph:…), which draws in the current colour: the theme's ink unless
+// given, so it turns light with the dark theme rather than staying the SVG's default black.
 function iconMark(figure, { at, symbol, options }) {
-  const size = options.size || 24, color = options.color && colorOf(figure, options.color, null);
+  const size = options.size || 24, color = (options.color && colorOf(figure, options.color, null)) || 'var(--ink)';
   return [svgElement('use', {
     href: `#${symbol}`, x: fmt(at.x - size / 2), y: fmt(at.y - size / 2), width: size, height: size,
-    ...(color ? { style: `color: ${color}` } : {}),
+    style: `color: ${color}`,
   })];
 }
 

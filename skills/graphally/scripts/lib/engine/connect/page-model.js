@@ -15,11 +15,12 @@ function wholePixels(rect) {
 const near = (a, b) => Math.abs(a - b) <= 2;
 const holds = (outer, inner) => inner.x >= outer.x - 0.5 && inner.y >= outer.y - 0.5
   && inner.x + inner.w <= outer.x + outer.w + 0.5 && inner.y + inner.h <= outer.y + outer.h + 0.5;
-const isFramed = element => {
+const sidesDrawn = element => {
   const style = getComputedStyle(element);
   return ['Top', 'Right', 'Bottom', 'Left']
-    .every(side => style[`border${side}Style`] !== 'none' && parseFloat(style[`border${side}Width`]) > 0);
+    .filter(side => style[`border${side}Style`] !== 'none' && parseFloat(style[`border${side}Width`]) > 0).length;
 };
+const isFramed = element => sidesDrawn(element) === 4;
 
 const PATH_COMMAND = /([MLQCAZ])\s*(?:(-?[\d.]+),(-?[\d.]+))?/g;
 
@@ -93,6 +94,14 @@ class BoxRoles {
       && Math.abs(entry.box.w - entry.parent.box.w) <= 6 && entry.box.h <= 48;
   }
 
+  // So is a rule beside words (a section's name over a line, a quote's bar): a box no line ends
+  // at, without a fill, that draws some of its sides. A line crosses the rule; the words still
+  // block it.
+  isRule(entry) {
+    const { element } = entry, sides = sidesDrawn(element);
+    return !this.isGroup(entry) && !this.lineEnds.has(element) && !entry.background && sides > 0 && sides < 4;
+  }
+
   // So is a box painted behind boxes it does not hold in the HTML (a lane's or a band's
   // background in the same grid cells): it would otherwise wall in everything on top of it.
   isBackdrop(entry) {
@@ -102,7 +111,7 @@ class BoxRoles {
   }
 
   isPartOfParent(entry) {
-    return this.isStrip(entry) || this.isBackdrop(entry)
+    return this.isStrip(entry) || this.isRule(entry) || this.isBackdrop(entry)
       || (this.isDecor(entry) && entry.parent && !this.isGroup(entry.parent));
   }
 

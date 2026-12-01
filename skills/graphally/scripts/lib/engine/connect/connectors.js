@@ -93,8 +93,28 @@ function throughSides(geometry, points) {
     const into = Math.sign(points[index][axis] - points[index - 1][axis]);
     const onward = Math.sign(points[index + 1][axis] - points[index][axis]);
     if (into && into === onward) sides.set(index, (into > 0 ? [before, after] : [after, before]).map(side => SIDES.indexOf(side)));
+    else {
+      const turn = turnSides(points[index - 1], points[index], points[index + 1]);
+      if (turn) sides.set(index, turn);
+    }
   }
   return sides;
+}
+
+// The side of a point that faces another point straight across or down from it; null when the
+// two are not in line.
+function facingSide(point, other) {
+  if (Math.abs(point.x - other.x) <= 1.5 && Math.abs(point.y - other.y) > 1.5) return other.y > point.y ? 'bottom' : 'top';
+  if (Math.abs(point.y - other.y) <= 1.5 && Math.abs(point.x - other.x) > 1.5) return other.x > point.x ? 'right' : 'left';
+  return null;
+}
+
+// A waypoint the line turns at, with the stops before and after both in line with it (a corner
+// the author placed): the leg in enters by the side facing the stop before, the leg out leaves by
+// the side facing the stop after, so the line turns on the point rather than stepping beside it.
+function turnSides(before, point, after) {
+  const into = facingSide(point, before), onward = facingSide(point, after);
+  return into && onward && into !== onward ? [into, onward].map(side => SIDES.indexOf(side)) : null;
 }
 
 // via: each waypoint is a point the router passes through (it blocks nothing), and the line is

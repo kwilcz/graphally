@@ -100,6 +100,42 @@ async function checkAcrossLanes() {
   check(corners(edgePath(svg, 'a->b')) === 0, 'the line from lane One to lane Three goes round lane Two');
 }
 
+// A section's name over a rule across the page: the line between the items above and below
+// crosses the rule straight; only the name's words block it.
+async function checkSectionRule(dir, out) {
+  const page = '<style>.s { display: grid; justify-items: center; row-gap: 40px; width: 600px } ' +
+    '.zone { justify-self: stretch; border-bottom: 1px solid var(--rule); padding-bottom: 6px }</style>' +
+    '<div class=s><div class=card id=a>A</div><div class=zone>Section</div><div class=card id=b>B</div></div>';
+  const svg = await renderedSvg(dir, out, pageDiagram(page, "connect('a', 'b')"), ['--recompute']);
+  check(corners(edgePath(svg, 'a->b')) === 0, `the line from a to b goes round the section rule: ${edgePath(svg, 'a->b')}`);
+}
+
+// A waypoint in line with the stops before and after it is a corner: the line turns on it,
+// rather than stepping beside it. A script's line icon takes the theme's ink.
+async function checkCornerVia(dir, out) {
+  const page = '<style>.g { display: grid; grid-template-columns: 160px 160px; gap: 90px 120px }</style>' +
+    '<div class=g><div class=card id=a>A</div><div></div><div></div><div class=card id=b>B</div></div>';
+  const script = "const p = pt(el('a').center.x, el('b').center.y); connect('a', 'b', { via: [p] }); icon(el('a').right.right(40), 'lock')";
+  const svg = await renderedSvg(dir, out, pageDiagram(page, script), ['--recompute']);
+  const inLine = (p, q, r) => (Math.abs(p.x - q.x) < 0.5 && Math.abs(q.x - r.x) < 0.5) || (Math.abs(p.y - q.y) < 0.5 && Math.abs(q.y - r.y) < 0.5);
+  const all = pointsOf(edgePath(svg, 'a->b')), file = path.join(out, 'diagram.svg');
+  const points = all.filter((point, k) => k === 0 || k === all.length - 1 || !inLine(all[k - 1], point, all[k + 1]));
+  const a = nodeRect(file, 'a'), b = nodeRect(file, 'b'), x = a[0] + a[2] / 2, y = b[1] + b[3] / 2;
+  check(points.length === 3 && Math.abs(points[1].x - x) <= 1 && Math.abs(points[1].y - y) <= 1,
+    `the line turns at ${JSON.stringify(points[1])}, not on the waypoint (${x}, ${y}): ${JSON.stringify(points)}`);
+  check(/href="#pg-g-lock"[^>]*style="color: var\(--ink\)"/.test(svg), 'the script icon is not in the theme ink');
+}
+
+// Of two lines on one side, the one whose other end lies straight across meets it there, even
+// though the other cannot run straight: it turns beside it instead of both stepping.
+async function checkPinnedStraight(dir, out) {
+  const page = '<style>.g { display: grid; grid-template-columns: 160px 160px; gap: 40px 120px; align-items: center } .s { height: 120px }</style>' +
+    '<div class=g><div></div><div class=card id=up>Up</div><div class="card s" id=s>S</div><div class=card id=across>Across</div></div>';
+  const script = "connect('s', 'up', { out: 'right' }); connect('s', 'across')";
+  const svg = await renderedSvg(dir, out, pageDiagram(page, script), ['--recompute']);
+  check(corners(edgePath(svg, 's->across')) === 0, `the line from s to across steps: ${edgePath(svg, 's->across')}`);
+}
+
 // Lines that share a side and face their other ends across it meet it straight across from
 // them: three lines into t's left side, each at its box's middle, with no bend.
 async function checkSharedSide(dir, out) {
@@ -238,6 +274,9 @@ export async function pageRouting() {
   await checkAcrossLanes();
   await checkSharedSide(dir, out);
   await checkSpreadSide(dir, out);
+  await checkSectionRule(dir, out);
+  await checkCornerVia(dir, out);
+  await checkPinnedStraight(dir, out);
   await checkLabelNear(dir, out);
   await checkVia(dir, out);
   await checkViaLabel(dir, out);
