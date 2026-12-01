@@ -77,14 +77,16 @@ is about choosing one.
   `--lane-b` (green), `--lane-c` (purple), `--lane-d` (orange). Literal colours stay as
   written in both themes. Custom properties of your own (`:root { --brand: #0b3d2e }`, or on any
   element) work as in a page, in CSS and as colours of the drawing script and the connections.
+  A brand palette redefines the tokens themselves in `:root` (`--woad: #0b5fff; --ink: #000`):
+  the light copy carries them, and the dark copy keeps the dark theme's.
 - `title` and `subtitle` on `<diagram>` add the standard heading; or write your own `<h1>`.
 - Fonts: `fonts="Barlow Condensed:700,800; Barlow:400,600"` on `<diagram>` loads Google fonts; a
   font file of your own (a licensed brand font) is an `@font-face` rule in the `<style>`. Both are
   measured for layout and embedded in the SVG. Choosing, loading and licensing: `fonts.md`.
-- Every figure paints its own background, the theme's `--bg`: `background="#fff"` on
-  `<diagram>` sets a colour, `background="none"` leaves it transparent. `theme=dark` draws
-  the dark theme; `render --themes` writes both (`diagram.svg`, `diagram-dark.svg`). Use the
-  tokens for colours, so the dark copy follows.
+- Every figure paints its own background, the theme's `--bg` (white, for a document):
+  `background="#fff"` on `<diagram>` sets a colour, `background="none"` leaves it transparent.
+  `theme=dark` draws the dark theme; `render --themes` writes both (`diagram.svg`,
+  `diagram-dark.svg`). Use the tokens for colours, so the dark copy follows.
 - A file may hold several `<diagram>` elements, among HTML of its own (a report, a wiki
   page). Each keeps its `<style>`, scripts, connections and ids to itself, and the page's
   CSS does not reach it, so two diagrams may both have `id=api` and a `.lane` of their own.

@@ -52,6 +52,10 @@ export async function pageCssPaint() {
   // A plain rule drawn edge to edge, and a label turned upright in a narrow column, stay inside the page.
   const rule = "draw.moveTo(el('w').left).lineTo(el('w').right).style({ dashed: true });";
   checkSucceeded(await render(write(dir, pageDiagram(UPRIGHT_LABEL, rule, 'width=300')), out));
+  // A brand palette: the tokens redefined in :root travel with the SVG, after the theme's.
+  const brand = pageDiagram('<style>:root { --woad: #0b5fff }</style><div class="card accent">A</div>');
+  check(/<style>svg\.graphally \{ --woad: #0b5fff; \}<\/style>/.test(await renderedSvg(dir, out, brand)),
+    'a token redefined in :root is not carried into the SVG');
 }
 
 const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 10">' +
