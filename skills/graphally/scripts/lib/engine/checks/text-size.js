@@ -29,7 +29,7 @@ export function checkTextSize(figure, size) {
   figure.problems.push({
     rule: 'text-small', warn: true, labels: `${Math.round(label)}px`, width: Math.round(size.width),
     shown: `${shown}px`,
-    hint: `a page shows a figure ${SHOWN}px wide at most: set :root { --text-size: ${needed}px } or narrow `
-      + 'the figure; a slide or a print shown at full size can leave it',
+    hint: `a page shows a figure ${SHOWN}px wide at most: set :root { --text-size: ${needed}px } and give `
+      + 'the layout room to match, or narrow the figure; a slide or a print shown at full size can leave it',
   });
 }

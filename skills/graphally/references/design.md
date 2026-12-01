@@ -2,13 +2,10 @@
 
 Every figure, a network for a README as much as a slide for a proposal, earns its place the same
 way: its form shows the point, and the reader sees what matters before reading a label. This page
-says what a figure must hold and how to find its form. Its look is the theme's, made for the
-documents it goes into (Word, PDF, print): a white ground, near-black text, regions filled in
-grey with a visible border, ordinary lines in dark grey and one accent for what the point is
-about. Keep it unless the brand brings its own colours, set as the theme's tokens
-([format.md](format.md), a brand palette); a notation (BPMN, a flowchart, UML) keeps its
-standard too ([process.md](process.md), [sequence.md](sequence.md)). Slides, printed pages and
-posts add their sizes and techniques: [infographics.md](infographics.md).
+says what a figure must hold, how to find its form and how to give it a look of its own
+([The look](#the-look)); a notation (BPMN, a flowchart, UML) keeps its standard too
+([process.md](process.md), [sequence.md](sequence.md)). Slides, printed pages and posts add
+their sizes and techniques: [infographics.md](infographics.md).
 
 This reference holds no finished figure on purpose: a designer shown one example reproduces its
 features, even its flaws, when asked for something new (Jansson and Smith, *Design Studies*,
@@ -18,6 +15,7 @@ features, even its flaws, when asked for something new (Jansson and Smith, *Desi
 
 - [The method](#the-method): the point, the hero, the numbers, the rest
 - [Inventing the hero](#inventing-the-hero): three candidates, then the one only this content has
+- [The look](#the-look): colour that means something, each element built for this figure
 - [Building any form](#building-any-form)
 - [Before you hand it over](#before-you-hand-it-over)
 
@@ -41,8 +39,9 @@ features, even its flaws, when asked for something new (Jansson and Smith, *Desi
    Quantitative Information*, 1983). A brief with no numbers to compare has nothing to draw to
    scale: the hero carries the point alone.
 4. **The rest.** Callouts by what they explain (spatial contiguity: Mayer, *Multimedia
-   Learning*, 2009), a key for every colour, line style or shape that means something (at the
-   foot, from the left), and a note for what the figure assumes or leaves out. Source and owner
+   Learning*, 2009), each colour, line style or shape that means something explained once, by
+   a label beside it in its colour or in a key at the foot, from the left, and a note for what
+   the figure assumes or leaves out. Source and owner
    come from the brief; when it names neither, leave them out rather than invent them, and say
    so to the user.
 
@@ -70,6 +69,32 @@ another subject unchanged is generic; drop it, however polished it would look. G
 form one idea of its own that a reader remembers: a single element that breaks the pattern, a
 boundary that one item crosses, an empty space where something is missing.
 
+## The look
+
+The theme's defaults (a white ground, near-black text, Inter, regions filled in grey with a
+visible border) suit a document; the figure's look is designed on them, for its content and its
+reader. The type stays the theme's Inter unless the user or the brand names another; their
+colours and type are set as the theme's tokens and with `fonts=` ([format.md](format.md), a
+brand palette; [fonts.md](fonts.md)).
+
+- **Colour carries meaning and draws attention.** Give each path, kind or group a colour of its
+  own and carry it into that path's lines, labels and markers, so the reader follows it with no
+  key; give what the reader must notice first the strongest colour on the page. One distinct
+  hue is found at a glance, and a few hues sort items into groups before a label is read (Ware,
+  *Information Visualization: Perception for Design*, 2021). Three or four colours on the
+  neutral ground, each meaning one thing throughout.
+- **Each element is built for this figure.** Headings set as type, often small and
+  letter-spaced, over a thin light rule; sections parted by a light line or a pale tint; notes
+  as text set beside what they explain; numbers large where they carry the point; items sized
+  to the form they belong to. Ready parts give a figure a generated look: white cards around
+  things that need no frame, notes in boxes with a coloured rule down one side, heavy black
+  rules between sections, a stock shape (a chevron, a pill) where the content asks for its own
+  form, everything one size and one colour.
+- **Lines follow the form.** Routed `connect` lines turn at right angles and suit boxes on a
+  grid; a fork, streams into a store, a path across open space or a flow between free-standing
+  marks reads better curved: `curve(a, b, { bend })`, or `draw` paths with
+  `bezierCurveTo` ([format.md](format.md), The script).
+
 ## Building any form
 
 | To build | Use |
@@ -78,7 +103,7 @@ boundary that one item crosses, an empty space where something is missing.
 | a shape | `shape=` (chevron, hexagon, semicircle, trapezoid, cylinder …) or `clip-path: polygon(…)` for any straight-edged one (`documents.md`) |
 | a position no grid gives | a before-script that sets `left` and `top` (`documents.md`, placing by angle) |
 | a mark with no box | the drawing script around elements the layout placed: `draw` paths, `draw.arc`, `text`, `icon`, `shape` (`format.md`, The script) |
-| a callout | a short line of text beside its mark, in the page's grid, or `text()` with a thin leader drawn to the mark |
+| a callout | a short line of text beside its mark, in the page's grid, with no box or rule around it, or `text()` with a thin leader drawn to the mark |
 | a scale | a row of marks sized `calc(var(--v) / max * 100%)` on one axis (`infographics.md`, Lengths to scale) |
 | marks a page sits on (a route, a field) | an inline `<svg>` filled by a before-script (`infographics.md`, Shapes the page sits on) |
 | a band or region behind boxes it does not hold (a zone, a peering bridge) | a box placed in the same grid cells, before them in the HTML: it paints behind them and blocks no line (`format.md`, what blocks `connect`) |
@@ -91,8 +116,10 @@ Render with `--png1x` and look at the image at full size, as the reader will:
 
 - [ ] The hero belongs to this content: it would not fit another client unchanged
 - [ ] Numbers that compare are drawn to scale and labelled; counts are written, not drawn
-- [ ] Every colour, line style and shape that means something is in the key; callouts sit by
-  their marks
+- [ ] Every colour, line style and shape that means something is explained once (a label in its
+  colour, or the key); callouts sit by their marks as text
+- [ ] Each element built for this figure: no card around a single thing, no boxed or ruled
+  notes, light separators
 - [ ] Sources, owner and details as the brief gives them; none invented, assumptions marked
 - [ ] Every label is legible at the size the figure is shown
 - [ ] The render prints ok, or only warnings you meant

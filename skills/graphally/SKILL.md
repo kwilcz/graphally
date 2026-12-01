@@ -24,6 +24,15 @@ and stretch; none of them lists the figures allowed.
 
 ## Design the figure first
 
+**Two kinds of figure; decide which one the job is.** A working diagram records a system for the
+people who build and run it: a topology in a design document, a process in its notation, a
+plan. It builds on the building blocks and the theme's look. A designed figure makes a point
+land with a reader: an explainer, a one-pager, a slide, a wiki page on how something works, a
+figure for readers outside the team or with numbers to show. It takes the method below in full,
+a look of its own ([references/design.md](references/design.md), The look) and, for a page of
+its own, [references/infographics.md](references/infographics.md). The job and the reader decide,
+not the wording of the request or the skill that sent you here.
+
 Design each figure for its reader before writing any HTML, by one method for every figure (a
 network for a README, a BPMN process, a slide). Write it in a few lines, in your reply or a
 comment in the file:
@@ -79,9 +88,10 @@ designs than those who plan longer (Dow et al., *Creativity & Cognition*, 2009).
    technique, class, shape or call you need rather than reading it whole. Everything the format offers is in these
    references and the format in brief below: the engine's code in `scripts/` never needs
    reading.
-3. **Write.** Start from an example below or in a reference, and change it
-   as far as the design asks. Ids name what the connections and the script refer to; text is
-   what the reader sees.
+3. **Write.** Build each element the design needs for this content (`design.md`, The look).
+   The examples and the building blocks show techniques and suit working diagrams; a figure
+   meant to explain or persuade takes nothing from them unchanged. Ids name what the
+   connections and the script refer to; text is what the reader sees.
 4. **Render.** The command writes `diagram.svg` (the deliverable) and `diagram.png` (a
    half-size preview: enough to read every label and judge the form, at a quarter of the
    tokens), then prints `ok` or one line per problem. Overlaps and overflows are the
@@ -152,7 +162,7 @@ order's path, so no lines join the stations; the red stops and their notes carry
   .track { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; height: 36px; background: var(--icon-soft); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%); }
   .stop { grid-row: 2; align-self: center; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--woad); color: var(--card); font-weight: 700; }
   .stop.slow { background: var(--rust); }
-  .stall { grid-row: 3; width: 200px; padding: 8px 12px; border-left: 4px solid var(--rust); background: var(--card); font-size: 12px; line-height: 16px; }
+  .stall { grid-row: 3; width: 200px; font-size: 12px; line-height: 16px; color: var(--muted); }
   .stall b { display: block; font-size: 15px; color: var(--rust); }
 </style>
 <div class=line>
