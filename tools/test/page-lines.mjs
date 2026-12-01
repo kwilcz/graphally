@@ -195,6 +195,24 @@ async function checkViaThrough(dir, out) {
   check(points.length === 2, `the line through the waypoint has ${points.length} points: ${JSON.stringify(points)}`);
 }
 
+const ZONE = '<style>.z { display: grid; grid-template-columns: 1fr 1fr; row-gap: 40px; width: 600px }</style>' +
+  '<div class=z><div class="group vnet col-span-2 grid grid-cols-2 pb-[24px]" id=net><h4 class=col-span-full>vnet</h4>' +
+  '<div class="figure justify-self-center" id=gw><icon name="app gateway"></icon>Gateway</div>' +
+  '<div class="figure justify-self-center" id=api><icon name=aks></icon>API</div></div>' +
+  '<div class="figure justify-self-center" id=db><icon name=sql></icon>Database</div></div>';
+
+// A mark on a waypoint on a group's border: the line crosses the border square on, straight
+// through the whole mark, rather than turning under it, so it does not look broken.
+async function checkThroughMark(dir, out) {
+  const script = "const p = pt(el('db').center.x, el('net').bottom.y); connect('api', 'db', { via: [p] }); " +
+    "shape('circle', p, { size: 28, fill: 'var(--bg)' })";
+  const svg = await renderedSvg(dir, out, pageDiagram(ZONE, script, 'width=700'), ['--recompute']);
+  const points = pointsOf(edgePath(svg, 'api->db')), file = path.join(out, 'diagram.svg');
+  const db = nodeRect(file, 'db'), x = db[0] + db[2] / 2, net = nodeRect(file, 'net'), y = net[1] + net[3];
+  const under = points.filter(point => Math.abs(point.x - x) > 0.5 && Math.abs(point.y - y) < 15);
+  check(!under.length, `the line turns under the mark: ${JSON.stringify(points)}`);
+}
+
 export async function pageRouting() {
   const dir = folder('page-routing');
   const out = path.join(dir, 'out');
@@ -206,6 +224,7 @@ export async function pageRouting() {
   await checkVia(dir, out);
   await checkViaLabel(dir, out);
   await checkViaThrough(dir, out);
+  await checkThroughMark(dir, out);
   await checkHop(dir, out);
 }
 

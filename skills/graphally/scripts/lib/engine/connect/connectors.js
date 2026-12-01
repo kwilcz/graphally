@@ -64,17 +64,32 @@ function labelLeg(points, count) {
   return lengths.indexOf(Math.max(...lengths));
 }
 
-// A waypoint the line runs on through, the stops before and after it on either side of it along
-// the line's main direction, is passed straight: the leg into it enters by the side facing the
-// stop before, the leg out leaves by the opposite side. Free to turn there, a leg could leave it
-// backwards and loop round it (a waypoint on a boundary between two items in a row).
-function throughSides(points) {
+// The axis a waypoint on a group's border crosses it along: 'y' on a top or bottom edge, 'x' on a
+// side; null for a waypoint on no border.
+function borderAxis(geometry, point) {
+  const near = (a, b) => Math.abs(a - b) <= 1.5, between = (v, a, b) => v >= a - 1.5 && v <= b + 1.5;
+  for (const rect of geometry.groups.values()) {
+    if (rect.w == null) continue;
+    const { x, y, w, h } = rect;
+    if ((near(point.y, y) || near(point.y, y + h)) && between(point.x, x, x + w)) return 'y';
+    if ((near(point.x, x) || near(point.x, x + w)) && between(point.y, y, y + h)) return 'x';
+  }
+  return null;
+}
+
+// A waypoint the line runs on through is passed straight: the leg into it enters by the side
+// facing the stop before, the leg out leaves by the opposite side. A waypoint on a group's border
+// is crossed square to that border; any other, along the line's main direction, when the stops
+// before and after lie on either side of it. Free to turn there, a leg could leave it backwards and
+// loop round it, or turn under the mark drawn on it, so that the line looks broken.
+function throughSides(geometry, points) {
   const sides = new Map();
   if (!points) return sides;
   const first = points[0], last = points.at(-1);
-  const across = Math.abs(last.x - first.x) >= Math.abs(last.y - first.y);
-  const [axis, before, after] = across ? ['x', 'left', 'right'] : ['y', 'top', 'bottom'];
+  const main = Math.abs(last.x - first.x) >= Math.abs(last.y - first.y) ? 'x' : 'y';
   for (let index = 1; index < points.length - 1; index++) {
+    const axis = borderAxis(geometry, points[index]) || main;
+    const [before, after] = axis === 'x' ? ['left', 'right'] : ['top', 'bottom'];
     const into = Math.sign(points[index][axis] - points[index - 1][axis]);
     const onward = Math.sign(points[index + 1][axis] - points[index][axis]);
     if (into && into === onward) sides.set(index, (into > 0 ? [before, after] : [after, before]).map(side => SIDES.indexOf(side)));
@@ -84,16 +99,28 @@ function throughSides(points) {
 
 // via: each waypoint is a point the router passes through (it blocks nothing), and the line is
 // routed leg by leg; joinLegs joins the legs again. The label goes on the longest leg.
+// The mark the script drew on a waypoint (a disc, an icon): the line runs straight through it.
+function markAt(geometry, point) {
+  return (geometry.marks || []).find(mark => point.x >= mark.x && point.x <= mark.x + mark.w
+    && point.y >= mark.y && point.y <= mark.y + mark.h && mark.w > 0 && mark.h > 0) || null;
+}
+
 function addLegs({ model, geometry, rootGroup }, edge, via) {
   const waypoints = via.map((point, index) => {
     const id = `${edge.key}~${index + 1}`, node = { id, parent: rootGroup };
     model.nodes.set(id, node);
-    const at = { x: Math.round(point.x), y: Math.round(point.y), w: 0, h: 0 };
+    // A waypoint with a mark on it is as big as the mark, centred on the waypoint: the legs meet
+    // its sides, so the line runs straight across the mark rather than turning under it.
+    const mark = markAt(geometry, point);
+    const half = mark ? { w: Math.min(point.x - mark.x, mark.x + mark.w - point.x), h: Math.min(point.y - mark.y, mark.y + mark.h - point.y) } : null;
+    const at = half
+      ? { x: Math.round(point.x - half.w), y: Math.round(point.y - half.h), w: Math.round(2 * half.w), h: Math.round(2 * half.h) }
+      : { x: Math.round(point.x), y: Math.round(point.y), w: 0, h: 0 };
     geometry.nodes.set(id, { ...at, node, round: true, virtual: true });
     return id;
   });
   const stops = [edge.from, ...waypoints, edge.to], count = stops.length - 1;
-  const points = stopCentres(geometry, stops), labelled = labelLeg(points, count), through = throughSides(points);
+  const points = stopCentres(geometry, stops), labelled = labelLeg(points, count), through = throughSides(geometry, points);
   const { override, ...shared } = edge;
   for (let index = 0; index < count; index++) {
     const fixed = {
@@ -170,7 +197,12 @@ function joinLegs(routes) {
     if (routed.length !== routed[0].edge.leg.count) continue;   // a leg failed: reported as unroutable
     joined.push({
       edge,
-      points: withoutLoops(legs.flatMap((route, index) => (index ? route.points.slice(1) : route.points))),
+      // Legs meet at a point, or at the two sides of a waypoint's mark: then the run across it joins them.
+      points: withoutLoops(legs.flatMap((route, index) => {
+        const last = index && legs[index - 1].points.at(-1), first = route.points[0];
+        const meets = last && Math.abs(last.x - first.x) < 0.5 && Math.abs(last.y - first.y) < 0.5;
+        return index && meets ? route.points.slice(1) : route.points;
+      })),
       label: legs.find(route => route.label)?.label,
       labelCrowded: legs.some(route => route.labelCrowded),
       legs: legs.length,
