@@ -97,9 +97,11 @@ for (const [from, to, edge, label] of crossings) {
   on its `<h4>`. Its columns are as wide as their subnets; `grid-cols-2` makes two equal columns
   that may be narrower than a subnet, which then sticks out of the VNet.
 - **Peering** is a connection between the two VNet groups (their ids), `"both": true`.
-- **Marking a crossing**: a `via` point on the zone's edge fixes where the line crosses, and a
-  mark drawn at that point sits on the line, as in the example. The label goes on the line's
-  longest leg, clear of the mark.
+- **Marking a crossing**: a `via` point on the zone's edge fixes where the line crosses, and
+  anything the script draws at that point sits on the line: a shape, an icon (`icon(p, 'front
+  door')`, `icon(p, 'private link')`), a number in a disc explained in a list. A disc drawn first
+  (`shape('circle', p, { size: 30, fill: 'var(--bg)' })`) hides the line under an icon. The
+  label goes on the line's longest leg, clear of the mark.
 - **Straight lines between stacked items**: items of one width, centred in their groups
   (`.figure { width: 150px; align-self: center; }`), share a centre, so a line between them
   runs straight.
