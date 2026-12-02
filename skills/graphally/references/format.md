@@ -382,7 +382,7 @@ the line's middle),
 
 `line(points, options)` draws one long line through any number of points, in order (or, as
 `connect` takes them, `line('a', 'f', { via: ['b', 'c', 'd', 'e'] })`): a flow
-that climbs through stages, falls back, branches, loops round or runs beside another, with
+that climbs through stages, turns back, branches, loops round or runs beside another, with
 nothing drawn by hand. `track(points, options)` is the same line drawn thick and smooth, with a
 marker at every point, as on a transit map. The points are elements (often empty ones placed in
 the page's grid, a station's name beside them as page text) or points.
@@ -407,8 +407,8 @@ the page's grid, a station's name beside them as page text) or points.
   (`line` ends in an arrow, `track` in none; `arrow: false` drops it).
 
 ```js
-track(['merge', 'build', 'deploy', { at: 'smoke', mark: 'diamond' }, 'swap', 'done']);
-track(['smoke', { at: 'paged', icon: 'ph:bell', color: 'rust' }], { color: 'rust', width: 4, turn: 'round', stations: false, labels: ['fail'] });
+track(['depot', 'sorting', 'van', { at: 'door', mark: 'diamond' }, 'neighbour', 'delivered']);
+track(['door', { at: 'locker', icon: 'ph:package', color: 'amber' }], { color: 'amber', width: 4, turn: 'round', stations: false, labels: ['nobody home'] });
 line(['author', { at: 'gate', dir: 'v' }, { at: 'archive', dir: 90 }], { labels: ['submits', 'files'] });
 ```
 

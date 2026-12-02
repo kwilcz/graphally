@@ -112,7 +112,7 @@ brand palette; [fonts.md](fonts.md)).
   form, everything one size and one colour.
 - **Lines follow the form.** Routed `connect` lines turn at right angles and suit boxes on a
   grid; `"radius": 40` softens their jogs into S-bends. A flow that climbs through stages,
-  falls back or branches is one `line` (or a thick `track`) through points the layout placed,
+  turns back or branches is one `line` (or a thick `track`) through points the layout placed,
   each passed level, upright, at an angle or straight on, turning in rounded right angles or
   smooth curves, marking its stops and labelling its legs by itself
   ([format.md](format.md), Lines through points).
