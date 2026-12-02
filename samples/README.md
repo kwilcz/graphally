@@ -25,8 +25,8 @@ technical ones are drawn in depth, from the brief an engineer would write.
 | [Terraform repository](#terraform-repository) | drafted from the code | [Scope target](#scope-target) | in scope, options, out of scope |
 | [Process (BPMN)](#process-bpmn) | expense approval in four lanes | [Solution stack](#solution-stack) | the platform as layers |
 | [Flowchart](#flowchart) | release pipeline, height as exposure | | |
-| [Sequence](#sequence) | checkout with 3-D Secure | | |
-| [Hierarchy](#hierarchy) | management groups | | |
+| [Sequence](#sequence) | only the webhook marks it paid | | |
+| [Hierarchy](#hierarchy) | a strand per subscription | | |
 | [Icon diagram](#icon-diagram) | Entra application proxy | | |
 
 | Designed for the point | | Technical, in depth | |
@@ -87,10 +87,10 @@ from head office, and rearranged the services.
 Real BPMN, designed within the notation: one pool, four lanes, typed tasks and a
 non-interrupting timer, with colour and size used as BPMN 2.0.2 section 7.5 allows. The
 £1,000 check is the one large gateway; green leads only to payment, red only to rejection,
-blue into Finance, the readers' own lane. Each notice is a message end event, since the
-four lanes share one pool.
+blue into Finance, the readers' own lane. Each notice is a throwing message event, its
+envelope dark inside a ring of its outcome's colour, since the four lanes share one pool.
 **Technique:** `shape=` events, gateways and typed tasks in a lane grid; connection colours
-by outcome; branch labels in their line's colour from the drawing script.
+by outcome with `labelColor`; `--marker` keeps the envelopes dark.
 [Brief](process/brief.md) · [source](process/diagram.html) · [PNG](process/diagram.png)
 
 ### Flowchart
@@ -108,17 +108,26 @@ script, IBM Plex through `fonts=`.
 
 ### Sequence
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="sequence/diagram-dark.svg"><img alt="Checkout sequence" src="sequence/diagram.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="sequence/diagram-dark.svg"><img alt="Checkout sequence: only Stripe's webhook marks the order paid" src="sequence/diagram.svg"></picture>
 
-Numbered steps, activation bars, an `alt` for 3-D Secure, a `par` with a polling `loop`.
+UML 2.5, designed within the notation. Columns tinted by owner (the shopper, third parties,
+our Azure services) with the trust boundary as a line, a ring where each message crosses it.
+The webhook that marks the order paid is the one red passage, with a note beside it; polling
+is grey. A rail of chapters names the step ranges the runbook refers to.
+**Technique:** `sequence()` for rows and fragments; owner tints and the boundary from the
+drawing script; labels placed at the sender.
 [Brief](sequence/brief.md) · [source](sequence/diagram.html) · [PNG](sequence/diagram.png)
 
 ### Hierarchy
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="hierarchy/diagram-dark.svg"><img alt="Management group hierarchy" src="hierarchy/diagram.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="hierarchy/diagram-dark.svg"><img alt="Fabrikam: ten subscriptions, one root" src="hierarchy/diagram.svg"></picture>
 
-One column per leaf and one row per level: each parent spans its children, and one
-connection per parent draws its bus.
+Each subscription is one strand, traced from the tenant root to its leaf; a bundle is as thick
+as the subscriptions under its group, and each strand keeps its branch's colour.
+Decommissioned is a dashed thread ending in an empty slot. The four levels the brief asks for
+are columns with counts.
+**Technique:** level bands as grid columns; the strands as curves from the drawing script,
+offset within each bundle.
 [Brief](hierarchy/brief.md) · [source](hierarchy/diagram.html) · [PNG](hierarchy/diagram.png)
 
 ### Icon diagram
