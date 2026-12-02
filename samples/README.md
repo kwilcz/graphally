@@ -294,22 +294,25 @@ the region's edge, badges on the items that use the shared services, connections
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="aws-telemetry/diagram-dark.svg"><img alt="Telemetry is validated once, then split three ways" src="aws-telemetry/diagram.svg"></picture>
 
-Validated once, then split three ways: live dashboards, the data lake and the failure
-path, each in a tinted lane. The two availability zones are drawn around the one
-component that runs in each; a note says why the regional services are not.
-**Technique:** `icons=aws`, lanes as tinted groups in a grid, and a bundle of connections
-fanning out of the validation step.
+Every record passes one Lambda check, drawn as a slab standing across three tinted lanes:
+live dashboards, the data lake and analytics, and the failure path. Solid lines move
+records; dashed ones carry only table definitions or a metric. No zone is drawn: a note
+says every service here is regional and runs across both zones itself.
+**Technique:** `icons=aws`, the region and the lanes as boxes behind the items of one grid,
+and the gate spanning the lane rows so its lines leave straight.
 [Brief](aws-telemetry/brief.md) · [source](aws-telemetry/diagram.html) · [PNG](aws-telemetry/diagram.png)
 
 #### Landing zone network
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="landing-zone/diagram-dark.svg"><img alt="All spoke egress passes through the hub firewall" src="landing-zone/diagram.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="landing-zone/diagram-dark.svg"><img alt="Every packet leaving a spoke passes the hub firewall" src="landing-zone/diagram.svg"></picture>
 
-The firewall at the centre of a cross: the Warsaw office and its VPN on one side, the
-private DNS zones on the other, the spokes below with peering up their outer sides and
-the default route up their inner sides. Egress is the only blue line.
-**Technique:** `vnet` and `subnet` groups carry their address ranges; peering and the
-routes are straight lines from the drawing script.
+Every packet leaving a spoke passes the hub firewall. Lines are coloured by where the
+traffic goes, and each route table is written in the subnet it applies to. Peering is a
+grey band with the traffic running through it; the gap between the spokes is marked as not
+peered, so spoke-to-spoke traffic climbs to the firewall and back. Rings mark where lines
+leave Azure.
+**Technique:** `vnet` and `subnet` groups with route-table badges; the spokes' lines
+through the peering bands are paths from the drawing script, the rest routed.
 [Brief](landing-zone/brief.md) · [source](landing-zone/diagram.html) · [PNG](landing-zone/diagram.png)
 
 #### Retail platform landing zone
