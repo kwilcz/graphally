@@ -77,9 +77,11 @@ note lists what the brief leaves open.
 <picture><source media="(prefers-color-scheme: dark)" srcset="terraform/diagram-dark.svg"><img alt="Diagram of a Terraform repository" src="terraform/diagram.svg"></picture>
 
 `tf2graphally` read the configuration in [`repo/`](terraform/repo) and wrote
-[`draft.html`](terraform/draft.html) ([rendered](terraform/draft.svg)), without the agent
-reading the HCL. The agent then added what Terraform cannot know, the users and the VPN
-from head office, and rearranged the services.
+[`draft.html`](terraform/draft.html) ([rendered](terraform/draft.svg)). The agent checked the
+draft against the code, added what Terraform cannot know (the dispatchers and the head
+office's VPN, styled as added), and redrew it: the two ways in are the only blue lines, each
+through a ring on the region's edge, and a note lists what the configuration lacks, such as
+the hub side of the peering.
 [Brief](terraform/brief.md) · [source](terraform/diagram.html) · [PNG](terraform/diagram.png)
 
 ### Process (BPMN)
