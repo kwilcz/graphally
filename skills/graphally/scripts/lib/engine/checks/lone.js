@@ -22,7 +22,7 @@ function badgeIcons(root) {
 export function checkLoneItems(figure) {
   const { edges, drawings, boxes } = figure;
   if (edges.length < 3) return;
-  const ends = edges.flatMap(edge => [edge.from, edge.to]), drawn = drawnEnds(drawings);
+  const ends = edges.flatMap(edge => [edge.from, edge.to]).filter(Boolean), drawn = drawnEnds(drawings);
   const badges = badgeIcons(figure.root);
   for (const { element, box } of boxes) {
     if (!element.classList.contains('figure') || element.closest('.key')) continue;

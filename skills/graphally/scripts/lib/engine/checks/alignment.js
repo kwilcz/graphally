@@ -104,7 +104,8 @@ const slipMessage = (edge, slip) => ({
 export function checkAlignment(figure, routes) {
   const items = itemsById(figure.boxes), sides = linesPerSide(routes);
   for (const { edge, points, tree, out, in: into, legs } of routes) {
-    if (tree) continue;
+    // A line joined to another line (a note's association) meets its item where the target allows.
+    if (tree || edge.join) continue;
     const way = points.length > 2 && !legs && items.has(edge.from) && items.has(edge.to)
       && straightWay(items.get(edge.from).box, items.get(edge.to).box);
     // Text of an item in the way (its name) means the item is in the way: not this warning.

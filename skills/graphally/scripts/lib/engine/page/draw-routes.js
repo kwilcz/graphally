@@ -17,10 +17,22 @@ const sidesOf = (route, fixed) => ({
   'data-in': fixed.in != null ? SIDES[fixed.in] : null,
 });
 
+// A line's colour: muted when disabled, else its own, else the accent's or the theme's wire.
+function lineTone(figure, edge) {
+  const plainTone = edge.accent ? 'var(--woad)' : 'var(--wire)';
+  return edge.off ? 'var(--muted)' : figure.colorOf(toneOf(edge.color)) || plainTone;
+}
+
+// A label's colour: labelColor true takes its line's, a colour name that colour; else the
+// figure's --line-label-color, else ink. A disabled line's label is muted like the line.
+export function labelTone(figure, labelColor, lineColor) {
+  if (labelColor === true) return lineColor;
+  return (labelColor && figure.colorOf(toneOf(labelColor))) || figure.lineLabel.color || 'var(--ink)';
+}
+
 function lineOf(figure, route, markers, steps, hops) {
   const { edge } = route;
-  const plainTone = edge.accent ? 'var(--woad)' : 'var(--wire)';
-  const tone = edge.off ? 'var(--muted)' : figure.colorOf(toneOf(edge.color)) || plainTone;
+  const tone = lineTone(figure, edge);
   const width = lineWidth(edge), geometry = lineEnds(edge.ends, width, routeRoom(route.points, S.edge.radius));
   const path = roundedPath(tuckedPoints(route.points, geometry), S.edge.radius, hops, S.edge.hop);
   const line = svgElement('path', {
@@ -41,7 +53,7 @@ function labelOf(figure, route) {
   const { edge, label } = route;
   const baseline = figure.measurer.baseline(label.y, label.h, T.edge);
   const halo = haloAt(figure.boxes, label.x + label.w / 2, label.y + label.h / 2);
-  const tone = edge.off ? 'var(--muted)' : figure.lineLabel.color || 'var(--ink)';
+  const tone = edge.off ? 'var(--muted)' : labelTone(figure, edge.labelColor, lineTone(figure, edge));
   return svgElement('text', {
     'data-step': edge.step || null,
     class: T.edge,

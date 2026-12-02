@@ -76,7 +76,7 @@ const shifted = (point, from, to) => ({ x: point.x + to.x - from.x, y: point.y +
 // the tucked end by a straight run, so the line meets its arrowhead straight. An arc's end stays.
 function tuckPathEnd(d, { size, tuck }, atStart) {
   const pairs = [...d.matchAll(PAIR)], commands = d.match(/[a-z]/gi) || [];
-  const command = (atStart ? commands[1] : commands.at(-1) || '').toUpperCase();
+  const command = ((atStart ? commands[1] : commands.at(-1)) || '').toUpperCase();
   if (!tuck || pairs.length < 2 || !/^[LCQS]$/.test(command)) return d;
   const [endIndex, nextIndex] = atStart ? [0, 1] : [pairs.length - 1, pairs.length - 2];
   const end = at(pairs[endIndex]), next = at(pairs[nextIndex]);

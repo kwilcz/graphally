@@ -82,7 +82,8 @@ export const GLYPH = {
 const shown = (kind, filled) => (kind === 'open' ? !filled : kind === 'shut' ? filled : true);
 
 // A glyph centred on cx,cy, size px across, in the ink colour; the stroke widths stay in px at any size.
-export function glyph(name, cx, cy, size, filled, ink) {
+// weight thickens the strokes, for a shape drawn larger than its BPMN size.
+export function glyph(name, cx, cy, size, filled, ink, weight = 1) {
   const scale = size / 16;
   const factor = +scale.toFixed(4);
   const transform = `matrix(${factor} 0 0 ${factor} ${fmt(cx - 8 * scale)} ${fmt(cy - 8 * scale)})`;
@@ -90,7 +91,7 @@ export function glyph(name, cx, cy, size, filled, ink) {
     d, transform,
     style: `fill: ${kind === 'ink' || (kind === 'line' && filled) ? ink : 'none'}; `
       + `stroke: ${kind === 'shut' ? 'var(--card)' : ink}`,
-    'stroke-width': +(width / scale).toFixed(2),
+    'stroke-width': +((width * weight) / scale).toFixed(2),
     'stroke-linecap': 'round',
     'stroke-linejoin': 'round',
   }));

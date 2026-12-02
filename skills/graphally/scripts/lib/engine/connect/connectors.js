@@ -4,6 +4,7 @@ import { routeEdges } from '../route/route.js';
 import { SIDES } from '../route/geometry.js';
 import { endsOf } from '../page/markers.js';
 import { pageModel } from './page-model.js';
+import { closestName } from '../shared/messages.js';
 
 // The sides a line leaves and enters by, where the author fixed them, as route.js's numbers.
 function sidesFixed(options, problems) {
@@ -26,14 +27,14 @@ function nearEnd(options, problems) {
 }
 
 // The step an element appears in: its own, or that of the stepped box it sits in.
-const stepIn = element => Number(element.closest('[data-step]')?.getAttribute('data-step')) || 0;
+const stepIn = element => Number(element?.closest('[data-step]')?.getAttribute('data-step')) || 0;
 
 // A connection as a route.js edge between the boxes named from and to.
 function edgeOf(call, index, from, to, key, problems) {
   const { options } = call;
   const override = sidesFixed(options, problems);
   // A line to or from a disabled part is disabled too: grey and dashed, like the part.
-  const off = !!options.disabled || [call.from, call.to].some(element => element.closest('.disabled'));
+  const off = !!options.disabled || [call.from, call.to].some(element => element?.closest('.disabled'));
   const ends = endsOf(options, true, problems);
   if (off && !ends.dash) ends.dash = '5 4';
   return {
@@ -41,6 +42,7 @@ function edgeOf(call, index, from, to, key, problems) {
     // A line appears with the later of its two ends.
     step: Math.max(stepIn(call.from), stepIn(call.to)),
     flow: !!options.flow, accent: !!options.accent, color: options.color, width: options.width,
+    labelColor: options.labelColor,
     stmt: call.statement,
     ...(Object.keys(override).length ? { override } : {}),
   };
@@ -234,14 +236,85 @@ function joinLegs(routes) {
   return joined;
 }
 
+// Where a line joins another line: on the target's straight run nearest the item, at the foot of
+// the item's centre on that run (so the joining line meets it square, straight when it can), kept
+// off the run's ends and off the target's label.
+const JOIN_CLEAR = 12;
+function joinPoint(route, centre) {
+  const runs = route.points.slice(1).map((point, index) => [route.points[index], point])
+    .filter(([p, q]) => Math.hypot(q.x - p.x, q.y - p.y) >= 2 * JOIN_CLEAR + 4);
+  if (!runs.length) return null;
+  const footOn = ([p, q]) => {
+    const level = Math.abs(p.y - q.y) < 0.5, [lo, hi] = level ? [Math.min(p.x, q.x), Math.max(p.x, q.x)] : [Math.min(p.y, q.y), Math.max(p.y, q.y)];
+    const along = Math.min(hi - JOIN_CLEAR, Math.max(lo + JOIN_CLEAR, level ? centre.x : centre.y));
+    const point = level ? { x: along, y: p.y } : { x: p.x, y: along };
+    return { point, level, lo, hi, distance: Math.hypot(point.x - centre.x, point.y - centre.y) };
+  };
+  const foot = runs.map(footOn).sort((a, b) => a.distance - b.distance)[0];
+  // Clear of the label by as much as a label must be from any other line, so it stays its line's.
+  const label = route.label, clear = 18;
+  const covered = point => label && point.x >= label.x - clear && point.x <= label.x + label.w + clear
+    && point.y >= label.y - clear && point.y <= label.y + label.h + clear;
+  if (covered(foot.point)) {
+    // Step past the label along the run, to whichever side has room.
+    const axis = foot.level ? 'x' : 'y', [start, size] = foot.level ? [label.x, label.w] : [label.y, label.h];
+    const before = start - clear, after = start + size + clear;
+    const fits = value => value >= foot.lo + JOIN_CLEAR && value <= foot.hi - JOIN_CLEAR;
+    const value = [before, after].filter(fits).sort((a, b) => Math.abs(a - foot.point[axis]) - Math.abs(b - foot.point[axis]))[0];
+    if (value != null) foot.point = { ...foot.point, [axis]: value };
+  }
+  return { ...foot.point, level: foot.level };
+}
+
+// The lines that end on another line, routed once the others are: each to a point on its target.
+function routeOntoLines(figure, page, routes, joins) {
+  const { boxes, problems } = figure, edges = [];
+  const keys = routes.map(route => route.edge.key);
+  for (const { call, index } of joins) {
+    const name = call.toLine || call.fromLine, target = routes.find(route => route.edge.key === name);
+    if (!target) {
+      const suggestion = closestName(name, keys);
+      problems.push({
+        rule: 'unknown-line', id: name, ...(suggestion ? { suggest: suggestion } : {}),
+        hint: 'give the line an "id" and join it as "line:<id>"',
+      });
+      continue;
+    }
+    const item = boxes.find(entry => entry.element === (call.toLine ? call.from : call.to));
+    if (!item) continue;
+    const centre = { x: item.box.x + item.box.w / 2, y: item.box.y + item.box.h / 2 };
+    const point = joinPoint(target, centre);
+    if (!point) {
+      problems.push({ rule: 'unknown-line', id: name, hint: 'the line has no straight run long enough to join' });
+      continue;
+    }
+    const id = `line:${name}~${index}`, node = { id, parent: page.rootGroup };
+    page.model.nodes.set(id, node);
+    page.geometry.nodes.set(id, { x: Math.round(point.x), y: Math.round(point.y), w: 0, h: 0, node, round: true, virtual: true });
+    const itemKey = page.keyOf.get(item);
+    const key = call.options.id || (call.toLine ? `${itemKey}->line:${name}` : `line:${name}->${itemKey}`);
+    const edge = { ...edgeOf(call, index, call.toLine ? itemKey : id, call.toLine ? id : itemKey, key, problems), join: true };
+    // It meets its target square, from the side the item is on.
+    const side = point.level ? (centre.y < point.y ? 'top' : 'bottom') : (centre.x < point.x ? 'left' : 'right');
+    const end = call.toLine ? 'in' : 'out';
+    if (edge.override?.[end] == null) edge.override = { ...(edge.override || {}), [end]: SIDES.indexOf(side) };
+    edges.push(edge);
+  }
+  return edges.length ? routeEdges({ ...page.model, edges }, page.geometry, figure.measurer) : [];
+}
+
 export function routeConnections(figure, size) {
-  const { boxes, texts, drawings, edges: calls, problems } = figure;
-  if (!calls.length) return [];
+  const { boxes, texts, drawings, edges: allCalls, problems } = figure;
+  if (!allCalls.length) return [];
   const { previous } = figure.options;
-  const page = pageModel({ boxes, texts, drawings, calls, problems, previous, size });
+  // The lines that end on another line wait for it to be routed.
+  const joins = [];
+  allCalls.forEach((call, index) => (call.toLine || call.fromLine) && joins.push({ call, index }));
+  const page = pageModel({ boxes, texts, drawings, calls: allCalls, problems, previous, size });
   const boxOf = element => boxes.find(entry => entry.element === element);
   const repeats = new Map();
-  calls.forEach((call, index) => {
+  allCalls.forEach((call, index) => {
+    if (call.toLine || call.fromLine) return;
     const fromBox = boxOf(call.from), toBox = boxOf(call.to);
     if (!fromBox || !toBox) {
       const missing = fromBox ? call.to : call.from;
@@ -256,7 +329,8 @@ export function routeConnections(figure, size) {
     if (call.via.length) addLegs(page, edge, call.via);
     else page.model.edges.push(edge);
   });
-  return joinLegs(routeEdges(page.model, page.geometry, figure.measurer));
+  const routes = joinLegs(routeEdges(page.model, page.geometry, figure.measurer));
+  return joins.length ? [...routes, ...routeOntoLines(figure, page, routes, joins)] : routes;
 }
 
 // For --debug: the routes and the router's log, on the page for the CLI to read.

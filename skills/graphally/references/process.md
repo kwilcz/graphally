@@ -1,9 +1,10 @@
 # Processes: BPMN and flowcharts
 
 BPMN is a notation with rules of its own. A reader who knows it reads the figure at once, so
-keep its rules exactly: the look comes from the layout, the lanes and the space, not from new
-shapes or colours. A process is a grid: one column per step, in the order the flow runs, and
-for BPMN one row per lane. A step's column says when it happens, its lane who does it.
+keep its shapes and line styles exactly; colour, size and emphasis are the design's, as the
+standard allows (Colour and size, below). A process is a grid: one column per
+step, in the order the flow runs, and for BPMN one row per lane. A step's column says when it
+happens, its lane who does it.
 
 A flowchart is designed like any figure ([Flowcharts](#flowcharts)); its standard symbols
 (ISO 5807) are drawn when the user asks for a standard or strict flowchart.
@@ -31,8 +32,15 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's *BPMN Method and S
   gateway splits or merges, not both (Silver): a path that skips a check (a claim under the
   limit) runs past the check's gateway to the step after it, never into the gateway, which
   would put the question to it too.
-- **Colour adds no BPMN meaning**: whatever a colour marks (the end states, the path most cases
-  take) is named in a key.
+- **Colour and size** carry the design's meaning, as BPMN 2.0.2 (7.5) allows: fills and lines
+  "MAY be extended to use other … colors to suit the purpose of the modeler", and flow objects
+  "MAY be of any size". What stays fixed: the shapes, the line styles of sequence flows, message
+  flows and associations ("MUST NOT be modified or duplicated"), and the dark fill of a
+  throwing event's marker. So colour a line by where it leads (to payment, to rejection) and
+  its label and end event with it (`"labelColor": true`), tint the reader's own lane, enlarge
+  the one gateway the figure is about; ring an end event in its outcome's colour and keep its
+  marker dark with `--marker` (`format.md`, Shapes; `marker-light` reports one too light). A key
+  names what each colour means.
 - **The flow reads in one direction**, left to right by convention.
 - **Long processes.** A process too long to read where it is shown keeps its main phases on one
   figure and folds the detail of a phase into a collapsed `subprocess` (its + marker), drawn in a
@@ -123,7 +131,8 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's *BPMN Method and S
 - **Notes and groupings** are artifacts. A text annotation is `<div shape=annotation id=n>…</div>`,
   joined to what it explains by a dotted line without a head:
   `{ "from": "n", "to": "review", "dotted": true, "arrow": false }` (with `out` and `in` when it
-  would run along a flow). A group,
+  would run along a flow). A note about a flow joins the flow itself: give the flow an `id` and
+  join `"to": "line:<id>"`. A group,
   `<div shape=group>`, wraps related items in a dash-dot box; it changes no flow.
 - **Data** a step reads or writes is `shape=data-object` (the folded page), joined by a dotted
   line with an open head: `{ "from": "form", "to": "review", "dotted": true, "head": "open" }`.

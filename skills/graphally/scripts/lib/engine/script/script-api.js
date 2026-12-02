@@ -40,8 +40,20 @@ function pointsApi({ find, point }) {
 // Connections routed round the boxes, and dependency lines on a time chart.
 function connectionsApi(figure, geometry) {
   return {
+    // One end may be another connection, named by its id as "line:<id>": the line ends on it, as
+    // a BPMN association joins a note to a flow.
     connect(a, b, options = {}) {
       const statement = figure.edges.length + 1, via = [].concat(options.via || []).map(geometry.point);
+      const onLine = end => (typeof end === 'string' && end.startsWith('line:') ? end.slice(5).trim() : null);
+      const toLine = onLine(b), fromLine = toLine ? null : onLine(a);
+      if (toLine || fromLine) {
+        for (const item of geometry.find(toLine ? a : b)) {
+          figure.edges.push({
+            from: toLine ? item.el : null, to: toLine ? null : item.el, toLine, fromLine, options, statement, via: [],
+          });
+        }
+        return;
+      }
       for (const from of geometry.find(a)) {
         for (const to of geometry.find(b)) figure.edges.push({ from: from.el, to: to.el, options, statement, via });
       }

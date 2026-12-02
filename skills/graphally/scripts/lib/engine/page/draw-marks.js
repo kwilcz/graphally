@@ -9,6 +9,7 @@ import { parseShape, drawShape } from '../shapes/shapes.js';
 import { haloAt } from './colors.js';
 import { endsOf } from './markers.js';
 import { lineEnds, tuckedPath } from './line-ends.js';
+import { labelTone } from './draw-routes.js';
 
 const FONT = "Inter, 'Segoe UI', system-ui, sans-serif";
 // BPMN events and gateways have sizes of their own.
@@ -17,12 +18,12 @@ const SHAPE_SIZE = { start: 36, event: 36, end: 36, gateway: 44, cycle: 28 };
 const colorOf = (figure, value, fallback) => figure.colorOf(toneOf(value)) || fallback;
 
 // arrow and curve labels: beside the middle of a vertical line, above a horizontal one.
-function pathLabel(figure, { ends: [from, to], via, options }) {
+function pathLabel(figure, { ends: [from, to], via, options }, lineColor) {
   const upright = Math.abs(to.x - from.x) < Math.abs(to.y - from.y);
   const x = via.x + (upright ? 7 : 0), y = via.y - (upright ? 0 : 9);
   return svgElement('text', {
     class: T.edge, x: fmt(x), y: fmt(y + 4), 'text-anchor': upright ? 'start' : 'middle',
-    style: `${figure.lineLabel.font}fill: ${figure.lineLabel.color || 'var(--ink)'}; ${haloAt(figure.boxes, x, y)}`,
+    style: `${figure.lineLabel.font}fill: ${labelTone(figure, options.labelColor, lineColor)}; ${haloAt(figure.boxes, x, y)}`,
   }, escapeXml(options.label));
 }
 
@@ -31,13 +32,21 @@ function pathMark(figure, drawing, markers, labels) {
   const { options } = drawing, color = colorOf(figure, options.color || options.tone, 'var(--ink)');
   const width = options.width === 0 ? 0 : options.width || S.edge.width, ends = endsOf(options, false, figure.problems);
   const geometry = lineEnds(ends, width);
+  // A path with no run after its start (two boxes overlapping trimmed it away) draws nothing: say so.
+  if ((drawing.path.match(/(-?[\d.]+),(-?[\d.]+)/g) || []).length < 2) {
+    figure.problems.push({
+      rule: 'path-empty', warn: true, item: options.label || 'a drawn path',
+      hint: 'the path has a start and nothing after it, so nothing is drawn: check the points it was given',
+    });
+    return [];
+  }
   const path = svgElement('path', {
     d: tuckedPath(drawing.path, geometry),
     style: `fill: ${colorOf(figure, options.fill, 'none')}; stroke: ${width ? color : 'none'}`,
     'stroke-width': width,
     ...markers.endAttributes(ends, color, geometry),
   });
-  if (options.label && drawing.via) labels.push(pathLabel(figure, drawing));
+  if (options.label && drawing.via) labels.push(pathLabel(figure, drawing, color));
   return [path];
 }
 
@@ -98,6 +107,7 @@ function shapeMark(figure, { shape, at, options }) {
     stroke: colorOf(figure, options.stroke || options.color, 'var(--ink)'),
     width: options.width || (spec.base === 'end' ? 3 : 1.5),
     dash: options.dashed ? '5 4' : '',
+    marker: options.marker ? colorOf(figure, options.marker, null) : null,
   });
 }
 

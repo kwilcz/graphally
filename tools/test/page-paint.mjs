@@ -148,19 +148,20 @@ const at = (svg, text) => {
 };
 
 // An item without an icon among siblings with one keeps the icon's room: a figure's name on its
-// neighbour's line, a node's name beside where the icon would be; a typed task's label stays centred.
+// neighbour's line, a node's name beside where the icon would be; a typed task keeps room for its
+// marker on the marker's side only, so its label sits half that room (6px) right of a plain one's.
 async function checkIconRoom(dir, out) {
   const svg = await renderedSvg(dir, out, pageDiagram(MIXED, '', 'width=600'));
   const [, appY] = at(svg, 'Web app'), [, erpY] = at(svg, 'Legacy ERP');
   const [shopX] = at(svg, 'Web shop'), [apiX] = at(svg, 'Partner API');
   check(Math.abs(appY - erpY) < 1 && Math.abs(shopX - apiX) < 1,
     `names off their neighbours': figures at y ${appY} and ${erpY}, nodes at x ${shopX} and ${apiX}`);
-  // The same label in a plain and a typed task of one width sits at the same place in each.
+  // The same label in a plain and a typed task of one width: the typed one's 6px to the right.
   const file = path.join(out, 'diagram.svg');
   const [plainX, typedX] = [...svg.matchAll(/<text [^>]*x="([\d.]+)"[^>]*>Review<\/text>/g)].map(m => Number(m[1]));
   const [plainBox, typedBox] = ['plain', 'typed'].map(id => nodeRect(file, id));
-  check(Math.abs((plainX - plainBox[0]) - (typedX - typedBox[0])) < 1,
-    `a typed task's label is off a plain one's: ${plainX - plainBox[0]} and ${typedX - typedBox[0]} from the left`);
+  check(Math.abs((typedX - typedBox[0]) - (plainX - plainBox[0]) - 6) < 1,
+    `a typed task's label is not 6px right of a plain one's: ${plainX - plainBox[0]} and ${typedX - typedBox[0]} from the left`);
 }
 
 // Paint the stylesheet gives an inline SVG's marks reaches the copy, a token as a token; a mark's

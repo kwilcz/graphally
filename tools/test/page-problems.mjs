@@ -133,6 +133,43 @@ const TITLED = '<style>.figure { width: 150px; align-self: center }</style>' +
   '<div class=figure id=gw><icon name="vpn gateway"></icon>Gateway</div></div></div>';
 
 // A title across the straight way between two lined-up items is named; below the items, it is not.
+// BPMN styling: a line's label in its colour; a note joined to a flow; markers in --marker's
+// colour, thicker in an enlarged gateway, and a throwing marker too light reported; a drawn
+// path with nothing after its start reported, not a crash.
+const STYLED = [
+  '<style>.p { display: grid; grid-template-columns: repeat(4, auto); gap: 50px 70px; align-items: center; ' +
+    'justify-items: center } .big { width: 66px; height: 66px } .amber { border-color: var(--amber) } ' +
+    '.inked { border-color: var(--rust); --marker: var(--ink) }</style>',
+  '<div class=p><div shape=task id=a>Review</div><i shape="gateway exclusive" class=big id=g></i>' +
+    '<div shape=task id=b>Pay</div><i shape="end message" class=inked id=e1></i>' +
+    '<div shape=annotation id=n style="grid-column: 2 / 4">Exactly £1,000 goes to payment</div>' +
+    '<i shape="end message" class=amber id=e2></i></div>',
+].join('\n');
+const STYLED_LINES = "connect('a', 'g'); " +
+  "connect('g', 'b', { label: 'up to £1,000', color: 'green', labelColor: true, id: 'cheap' }); " +
+  "connect('b', 'e1'); connect('n', 'line:cheap', { dotted: true, arrow: false }); " +
+  "connect('g', 'e2', { out: 'bottom', label: 'over', labelColor: 'rust' }); " +
+  "draw.moveTo(pt(5, 5)).style({ head: 'arrow' })";
+
+async function checkBpmnStyling(dir, out) {
+  const result = await render(write(dir, pageDiagram(STYLED, STYLED_LINES, 'width=760')), out);
+  check(result.code === 0, `the styled BPMN fragment did not render: ${tail(result.text)}`);
+  check(/warning: marker-light: item=e2 contrast=3\.\d:1/.test(result.text) && !/marker-light: item=e1/.test(result.text),
+    `expected marker-light for e2 only: ${tail(result.text)}`);
+  check(/warning: path-empty/.test(result.text), `expected path-empty: ${tail(result.text)}`);
+  check(!/unknown-line|unroutable|off-centre: line=n/.test(result.text), `the note's line to a flow failed: ${tail(result.text)}`);
+  const svg = svgOf(out);
+  check(/data-edge="n-&gt;line:cheap"/.test(svg), 'no line from the note to the flow');
+  check(/style="fill: var\(--green\)[^"]*">up to £1,000</.test(svg), 'the label does not take its line\'s colour');
+  check(/style="fill: var\(--rust\)[^"]*">over</.test(svg), 'labelColor rust was not applied');
+  // e1's envelope is filled with ink though its ring is rust; e2's takes its amber ring.
+  check(/d="M2,3\.5 H14[^"]*" transform="[^"]*" style="fill: var\(--ink\); stroke: var\(--ink\)"/.test(svg),
+    'the --marker colour did not reach the marker');
+  // The enlarged gateway's cross is drawn thicker than the 2.6px of a 44px gateway.
+  const cross = /d="M3\.5,3\.5 L12\.5,12\.5[^"]*" transform="matrix\(([\d.]+) [^"]*"[^>]*stroke-width="([\d.]+)"/.exec(svg);
+  check(cross && Number(cross[1]) * Number(cross[2]) > 3, `the enlarged gateway's cross is not thicker: ${cross?.[1]} x ${cross?.[2]}`);
+}
+
 async function checkDetour(dir, out) {
   const blocked = await render(write(dir, pageDiagram(TITLED.replace(' TITLE', ''), "connect('gw', 'fw')", 'width=420')), out);
   check(/warning: detour: line=gw->fw title="GatewaySubnet/.test(blocked.text), `expected a detour warning: ${tail(blocked.text)}`);
@@ -154,6 +191,7 @@ export async function pageProblems() {
   await checkSmallText(dir, out);
   await checkOffCentre(dir, out);
   await checkDetour(dir, out);
+  await checkBpmnStyling(dir, out);
   const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
   const wide = await render(write(dir, tooWide), out);
   checkReported(wide, /page-overflow: width=600 content=9\d\d/, 'page-overflow');

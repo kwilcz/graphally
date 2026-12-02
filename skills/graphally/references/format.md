@@ -135,7 +135,14 @@ after another, three flat bars), `subprocess loop`; `ad-hoc` (~) and `compensati
 `subprocess transaction` (a double border); a task's type in
 its top-left corner: `task user`, `service`, `send`, `receive`, `manual`, `script`,
 `business-rule`. Events are 36px
-(`end` has a 3px outline), gateways 44px; set `width` and `height` to change them.
+(`end` has a 3px outline), gateways 44px; set `width` and `height` to change them, and a
+larger gateway or event draws its marker's strokes heavier in proportion.
+
+Markers take the outline's colour unless `--marker` gives them one: `.rejected [shape^=end] {
+border-color: var(--rust); --marker: var(--ink) }` rings an end event in red around a black
+envelope. A throwing event's marker (every end event's, an intermediate event's with `throw`)
+must have a dark fill (BPMN 2.0.2, 7.5): `marker-light` reports one under 4.5:1 against the
+event's fill. In a task smaller than 52px (a symbol in a key) the type's marker shrinks with it.
 
 ## Classes and icons
 
@@ -273,9 +280,16 @@ With `"in": "left"` on children stacked in a column, the same entry draws a comb
 A connection is known by its key: its `"id"`, else `from->to`, with `#2` for a second line
 between the same boxes. Give an `id` to lines you want to refer to.
 
+A line can end on another line: `"to": "line:<id>"` joins it to the line with that `id`, where
+that line's straight run comes nearest, square to it and clear of its label. A BPMN annotation
+joins the flow it explains this way: `{ "from": "note", "to": "line:cheap", "dotted": true,
+"arrow": false }`.
+
 The lines' labels are set in the theme's small type unless the diagram says otherwise:
 `:root { --line-label-font: 600 15px 'IBM Plex Sans', sans-serif; --line-label-color: #31475e }`
-(a CSS `font`, a family the diagram loads). The router measures and places them in it.
+(a CSS `font`, a family the diagram loads). The router measures and places them in it. One
+line's label takes `"labelColor": true` for its line's colour, or a colour of its own
+(`"labelColor": "rust"`), so a branch's "no" is red with its line.
 
 ## Moving one thing
 
@@ -347,7 +361,8 @@ the figure's family when it has another.
 Options of lines (`connect`, `arrow`, `curve`): `color` (a CSS colour, a token name:
 `'teal'`, `'rust'`, or a custom property: `'var(--brand)'`), `width`, `dashed`, `dotted`, `head` and `tail` (`arrow`, `open`,
 `circle`, `dot`, `diamond`, `open-diamond`, `slash`, `none`; `head` defaults to `arrow`, `tail`
-to none), `both` (a head at each end), `arrow: false` (no head), and `message: true` for a BPMN
+to none), `both` (a head at each end), `arrow: false` (no head), `labelColor` (`true` for the
+line's colour, or a colour), and `message: true` for a BPMN
 message flow (dashed, an open circle at the source, an open arrowhead), `default: true` for a
 BPMN default flow (a slash at the source) and `conditional: true` for a conditional one (an
 open diamond at the source). `connect` also
@@ -438,6 +453,9 @@ else does.
 | `text-cut` | a line's label or a script's `text` reaches past the page's edge, where the SVG cuts it: move it in, or give the page room |
 | `warning: flow-missing` | a BPMN step with an id that no sequence flow reaches (`no flow reaches it`) or leaves (`no flow leaves it`): a flow left out of the list. A start event and a boundary event need only a flow out, an end event only one in; message flows do not count, and steps in a `key` are left alone |
 | `marker-overlap` | a task's label runs under its type's marker in the top-left corner: keep the task's default 26px `padding-left` (a `padding` rule of yours takes it back), or shorten the label |
+| `warning: marker-light` | a throwing event's marker (an end event's, an intermediate event's with `throw`) stands out from the event's fill by less than 4.5:1, so it does not read as BPMN's dark, filled marker: set `--marker` on the event (`var(--ink)`, or a darker shade of its colour) |
+| `unknown-line` | a line joins `"line:<id>"` and no line has that `id` (the suggestion is the nearest), or that line has no straight run long enough to join |
+| `warning: path-empty` | a drawn path has a start and nothing after it (its two ends met, or a point was missing), so nothing is drawn: check the points it was given |
 | `warning: box-overflow` | a box, an icon or a line of text sticks out of the drawn box that holds it (a node wider than its group, a word wider than its card): widen the holder or narrow what is inside. A warning: the render passes, and when the overflow is meant, leave it. What is placed with `position: absolute` (a badge on a corner, a timer on a task's edge) is not reported |
 | `label-ambiguous` | another line comes nearly as close to a label as its own line (nearer than three times its gap, and within 24px), with the label between them: a reader gives a label to the nearest line, so it may read as the other's. Give the line a level run with room above it (a label's best place), move the lines apart, or set `near` |
 | `mark-near-end` | a mark drawn on a line (a crossing on a zone's edge) leaves the arrowhead or start next to it less than 16px of line (8px without a head), so the line between them cannot be seen: move that item further from the mark |
