@@ -23,4 +23,21 @@ spaces, where traffic enters and leaves, and how the spokes reach shared service
 - Both spokes are **peered** with the hub. **Private DNS zones** are linked to the hub.
 - Customers reach the shop over HTTPS through the Application Gateway.
 
+The details:
+
+- **Region**: everything is in West Europe.
+- **The customer path**: customers in a web browser call the Application Gateway over HTTPS;
+  it forwards HTTPS to the App Service web app. The web app reaches Azure SQL (the orders
+  database) through its private endpoint.
+- **Private endpoints**: Storage holds blobs; Data Lake Storage is Gen2, and Databricks reads
+  it over ABFS through its private endpoint. Azure SQL, Storage, Data Lake Storage and the
+  private DNS zones sit outside the VNets, as Azure PaaS and shared DNS.
+- **The firewall** takes all spoke egress: the e-commerce spoke's default route sends it
+  there. Traffic from the datacenter arrives through the ExpressRoute gateway and passes the
+  firewall too.
+- **DNS**: the resolver provides hybrid DNS between Azure and the datacenter; the hub uses the
+  private DNS zones (the `privatelink` zones).
+- **Bastion** is for admin access.
+- The internet and the datacenter are outside our control.
+
 The deliverable is one SVG.
