@@ -82,10 +82,15 @@ from head office, and rearranged the services.
 
 ### Process (BPMN)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="process/diagram-dark.svg"><img alt="BPMN swimlanes" src="process/diagram.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="process/diagram-dark.svg"><img alt="Expense claim approval in BPMN: Finance reviews only approved claims over £1,000" src="process/diagram.svg"></picture>
 
-Four lanes, one column per step in the order the flow runs, gateways with labelled
-branches, a three-day timer on the review task, notices between lanes dashed.
+Real BPMN, designed within the notation: one pool, four lanes, typed tasks and a
+non-interrupting timer, with colour and size used as BPMN 2.0.2 section 7.5 allows. The
+£1,000 check is the one large gateway; green leads only to payment, red only to rejection,
+blue into Finance, the readers' own lane. Each notice is a message end event, since the
+four lanes share one pool.
+**Technique:** `shape=` events, gateways and typed tasks in a lane grid; connection colours
+by outcome; branch labels in their line's colour from the drawing script.
 [Brief](process/brief.md) · [source](process/diagram.html) · [PNG](process/diagram.png)
 
 ### Flowchart

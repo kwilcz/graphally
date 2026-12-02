@@ -2,60 +2,222 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=2200 title="Expense claim approval" subtitle="Northwind, finance operations">
+<!--
+Design
+- The point: Northwind's finance operations team should see at a glance that Finance reviews a
+  claim only after the line manager has approved it and only when it is over £1,000; every other
+  approved claim goes straight from the manager to the ERP payment run.
+- The hero: the claim's route through the four lanes as a valley: down from the Employee through the
+  ERP system to the Line manager, and back up to be paid. Only claims over £1,000 dip one lane
+  deeper, into Finance (the readers' own lane, tinted blue and tagged "your team"), through one
+  oversized blue gateway, the £1,000 check. The Finance lane stays empty until then: the empty run
+  says "not your step yet". Lanes are ordered Employee, ERP system, Line manager, Finance (not the
+  brief's order) so that every hand-off is to the next lane and the dip reads as depth.
+  Candidates weighed: (1) a valley of lanes, from the content's structure (the claim goes down to be
+  judged and comes back up to be paid); (2) a ledger page with a column per approver, from the
+  reader's world (too far from BPMN); (3) the £1,000 line drawn as a threshold bar, from the main
+  number (one number, nothing to draw to scale). The valley keeps BPMN intact and makes the dip felt.
+- The numbers: £1,000 and 3 days are written, not drawn: nothing in the brief compares to scale.
+- Colour carries where a line leads, in the line, its branch label and its end event: green only to
+  payment, red only to rejection, blue into the Finance review, amber loops back or waits (the
+  correction loop, the reminder); grey is shared by both outcomes. Lanes: blue is Finance (the
+  readers), grey is the ERP system (automated). Every colour is named in the key.
+- Size and weight carry importance: the £1,000 gateway is half as large again as the other gateways
+  and its question is set large in the title's serif; "Claim paid" is the largest end event and the
+  reminder's the smallest; lines to payment and into Finance are heavier.
+- Type: Source Serif 4 for the title and the hero's question, Inter for the notation's labels;
+  the pool band stays light so nothing outweighs the hero.
+- BPMN choices: one pool, Northwind, with four lanes (all four participants work inside Northwind),
+  so every hand-off is a sequence flow and no message flow is drawn. The messages show as BPMN
+  envelopes: message end events (each rejection notifies the employee; the reminder) and a receive
+  task (the payment notification). Lane names sit level, with an icon, in the lanes' header band.
+-->
+<diagram width=1530 fonts="Source Serif 4:600,700; Inter:400,500,600,700">
 <style>
-  /* A lane: its name, then its steps on the shared columns. */
-  .lane { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; row-gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--line); }
-  .lane > h4 { grid-column: 1; grid-row: 1 / span 2; align-self: stretch; display: flex; align-items: center; margin: -26px 0; padding: 0 14px; font-size: 12px; }
-  [shape=task] { width: 150px; min-height: 52px; font-weight: 500; position: relative; }
-  [shape=task] small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
-  .ev, .gw { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 110px; text-align: center; font-size: 11.5px; }
-  .gw { translate: 0 10px; } .ev.up { flex-direction: column-reverse; } .gw.up { flex-direction: column-reverse; translate: 0 -10px; }
+  :root { --text-size: 13px; }
+
+  /* Heading: the point as the title */
+  .head { display: grid; gap: 6px; margin-bottom: 26px; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .head h1 { font-family: 'Source Serif 4', serif; font-weight: 700; font-size: 32px; line-height: 38px; margin: 0; color: var(--ink); }
+  .head h1 em { font-style: normal; color: var(--woad); }
+  .head p { margin: 0; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+  /* Pool and lanes */
+  .pool { display: flex; border: 1.5px solid var(--ink); }
+  .poolname { writing-mode: sideways-lr; display: flex; align-items: center; justify-content: center; width: 34px; border-right: 1.5px solid var(--ink); color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; }
+  .lanes { flex: 1; display: grid; grid-template-columns: 100px 48px 150px 150px 64px 150px 64px 150px 150px 100px; justify-content: space-between; }
+  .lane { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; padding: 34px 24px 34px 0; border-bottom: 1px solid var(--ink); }
+  .lane:last-child { border-bottom: 0; }
+  .lane > h4 { grid-column: 1; grid-row: 1; align-self: stretch; margin: -34px 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; border-right: 1px solid var(--ink); font-size: 13px; font-weight: 600; text-align: center; line-height: 16px; }
+  .lane > h4 icon { width: 24px; height: 24px; color: var(--ink); }
+  .lane.mgr { row-gap: 44px; }
+  .lane.mgr > h4 { grid-row: span 2; }
+  .lane.erp { background: var(--wash); }
+  .lane.fin { background: var(--lane-a); }
+  .lane.fin > h4, .lane.fin > h4 icon { color: var(--woad); }
+  .yours { font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--card); background: var(--woad); border-radius: 3px; padding: 1px 6px; line-height: 14px; }
+
+  /* Activities */
+  [shape^=task] { width: 150px; min-height: 58px; position: relative; padding-right: 16px; font-size: 13px; font-weight: 600; line-height: 16px; background: var(--card); box-shadow: 0 2px 6px rgb(17 24 39 / 8%); }
+  [shape^=task] small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); line-height: 14px; margin-top: 3px; }
+  .lane.fin [shape^=task] { border-color: var(--woad); border-width: 2px; }
+
+  /* Events and gateways with their captions hung outside the layout */
+  .ev, .gw { position: relative; display: grid; justify-items: center; text-align: center; font-size: 12px; line-height: 15px; }
+  .ev > span, .gw > span { position: absolute; width: 124px; }
+  .ev > span { top: calc(100% + 6px); }
+  .gw > span.above { bottom: calc(100% + 6px); }
+  .gw > span.below { top: calc(100% + 6px); }
+  .ev b { font-weight: 600; display: block; font-size: 12.5px; }
+  [shape^=gateway] { width: 44px; height: 44px; background: var(--card); }
+  [shape^=start], [shape^=end] { width: 38px; height: 38px; background: var(--card); }
+
+  /* The hero: the £1,000 check */
+  .gw.hero { justify-self: center; }
+  .gw.hero [shape^=gateway] { width: 66px; height: 66px; border-color: var(--woad); border-width: 2.5px; background: var(--lane-a); }
+  .gw.hero > span { left: calc(100% + 10px); bottom: calc(50% + 10px); width: 160px; text-align: left; font-family: 'Source Serif 4', serif; font-size: 22px; line-height: 24px; font-weight: 700; color: var(--woad); }
+
+  /* Ends, by outcome */
+  .paid [shape^=end] { width: 48px; height: 48px; border-color: var(--green); border-width: 3.5px; background: var(--lane-b); }
+  .paid > span b { color: var(--green); font-size: 14px; }
+  .rejected [shape^=end] { border-color: var(--rust); }
+  .rejected > span b { color: var(--rust); }
+  .minor [shape^=end] { width: 32px; height: 32px; border-color: var(--amber); }
+  .minor > span b { color: var(--amber); }
+  .rule-note { width: 138px; font-size: 11.5px; line-height: 15px; color: var(--muted); justify-self: center; }
+
+  /* Foot: the key and what is left out */
+  .foot { display: grid; grid-template-columns: auto auto 1fr; column-gap: 48px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 16px; color: var(--ink); }
+  .foot h5 { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .rows { display: grid; grid-template-columns: auto auto; gap: 7px 22px; }
+  .row { display: flex; align-items: center; gap: 9px; }
+  .ln { position: relative; width: 30px; height: 0; border-top: 2px solid var(--wire); }
+  .ln::after { content: ""; position: absolute; right: -2px; top: -5px; width: 9px; height: 8px; background: inherit; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .ln.paidl { border-top: 3px solid var(--green); }
+  .ln.paidl::after { background: var(--green); top: -5.5px; }
+  .ln.rej { border-color: var(--rust); }
+  .ln.rej::after { background: var(--rust); }
+  .ln.fin { border-top: 3px solid var(--woad); }
+  .ln.fin::after { background: var(--woad); top: -5.5px; }
+  .ln.loop { border-color: var(--amber); }
+  .ln.loop::after { background: var(--amber); }
+  .ln.ink::after { background: var(--wire); }
+  .tint { width: 30px; height: 16px; border: 1px solid var(--ink); }
+  .sym { display: flex; justify-content: center; width: 30px; }
+  .sym [shape] { width: 22px; height: 22px; }
+  .sym [shape^=end] { border-width: 2.5px; }
+  .mini { width: 30px !important; height: 22px !important; min-height: 0 !important; padding: 0 !important; }
+  .note { max-width: 330px; color: var(--muted); }
+  .note p { margin: 0 0 8px; }
+  .note b { color: var(--ink); font-weight: 600; }
 </style>
-<div class="grid grid-cols-[120px_repeat(12,auto)] justify-between gap-x-6 border border-line">
-  <div class="lane"><h4 class="bg-lane-a">Employee</h4>
-    <div class="ev col-[2] row-[1]"><i shape=start id=s></i>Expense incurred</div>
-    <div shape=task class="col-[2] row-[2]" id=correct>Correct claim</div>
-    <div shape=task class="col-[3] row-[1]" id=submit>Submit claim<small>with receipts</small></div>
-    <div class="ev col-[12] row-[1] ml-14"><i shape="event message" id=notice></i>Rejection notice</div>
-    <div class="ev col-[13] row-[1]"><i shape=end id=rejected></i>Claim rejected</div>
-    <div class="ev up col-[12] row-[2] ml-14"><i shape="event message" id=paidnote></i>Payment notice</div>
-    <div class="ev up col-[13] row-[2]"><i shape=end id=paid></i>Claim paid</div>
-  </div>
-  <div class="lane"><h4 class="bg-lane-b">Line manager</h4>
-    <div shape=task class="col-[6]" id=review>Review claim<i shape="event timer" class="absolute -bottom-[18px] right-[14px]" id=late></i></div>
-    <div class="gw up col-[7]"><i shape="gateway exclusive" id=decide></i>Approved?</div>
-    <div shape=task class="col-[8]" id=reject>Reject claim</div>
-  </div>
-  <div class="lane"><h4 class="bg-lane-c">Finance</h4>
-    <div shape=task class="col-[9]" id=finrev>Finance review<small>over £1,000</small></div>
-    <div class="gw up col-[10]"><i shape="gateway exclusive" id=finok></i>Approved?</div>
-    <div shape=task class="col-[11]" id=finrej>Reject claim</div>
-  </div>
-  <div class="lane border-b-0"><h4 class="bg-lane-d">ERP system</h4>
-    <div shape=task class="col-[4]" id=validate>Validate claim<small>policy, receipts</small></div>
-    <div class="gw col-[5]"><i shape="gateway exclusive" id=valid></i>Valid?</div>
-    <div shape=task class="col-[7]" id=remind>Send reminder</div>
-    <div class="gw col-[8]"><i shape="gateway exclusive" id=over></i>Over £1,000?</div>
-    <div shape=task class="col-[11]" id=pay>Schedule payment<small>next payment run</small></div>
+
+<header class=head>
+  <div class=eyebrow>Northwind · Expense claim approval · BPMN 2.0</div>
+  <h1>Finance reviews only approved claims <em>over £1,000</em></h1>
+  <p>Every claim is validated by the ERP system and, once valid, reviewed by the line manager. It ends paid, or rejected with the employee notified.</p>
+</header>
+
+<div class=pool>
+  <b class=poolname>Northwind</b>
+  <div class=lanes>
+    <div class="lane emp"><h4><icon name="ph:user"></icon>Employee</h4>
+      <div class="ev col-[2]"><i shape=start id=start></i><span>Expense<br>incurred</span></div>
+      <div shape="task user" class="col-[3]" id=submit>Submit expense claim<small>with receipts</small></div>
+      <div shape="task user" class="col-[4]" id=correct>Correct claim<small>no limit on attempts</small></div>
+      <div shape="task receive" class="col-[9]" id=notified>Receive payment notification</div>
+      <div class="ev paid col-[10]"><i shape=end id=paid></i><span><b>Claim paid</b></span></div>
+    </div>
+    <div class="lane erp"><h4><icon name="ph:cpu"></icon>ERP system</h4>
+      <div shape="task service" class="col-[4]" id=validate>Validate claim<small>policy limits, receipts attached</small></div>
+      <div class="gw col-[5]"><i shape="gateway exclusive" id=valid></i><span class=below>Claim valid?</span></div>
+      <div shape="task service" class="col-[9]" id=schedule>Schedule payment<small>next payment run</small></div>
+    </div>
+    <div class="lane mgr"><h4><icon name="ph:user-check"></icon>Line manager</h4>
+      <div shape="task user" class="col-[6] row-[1]" id=review>Review claim<i shape="event timer non-interrupting" class="absolute -bottom-[18px] left-[57px]" id=late></i></div>
+      <div class="gw col-[7] row-[1]"><i shape="gateway exclusive" id=mgrok></i><span class=above>Approved?</span></div>
+      <div class="gw hero col-[8] row-[1]"><i shape="gateway exclusive" id=amount></i><span>Over<br>£1,000?</span></div>
+      <div class="ev minor col-[6] row-[2]"><i shape="end message" id=reminded></i><span><b>Reminder sent</b>to the line manager</span></div>
+      <div class="ev rejected col-[7] row-[2]"><i shape="end message" id=mgrno></i><span><b>Claim rejected</b>employee notified</span></div>
+      <div shape=annotation class="rule-note col-[8/10] row-[2]" id=exact>A claim of exactly £1,000 goes straight to payment</div>
+    </div>
+    <div class="lane fin"><h4><icon name="ph:currency-gbp"></icon>Finance<em class=yours>your team</em></h4>
+      <div shape="task user" class="col-[8]" id=finreview>Review claim</div>
+      <div class="gw col-[9]"><i shape="gateway exclusive" id=finok></i><span class=below>Approved?</span></div>
+      <div class="ev rejected col-[10]"><i shape="end message" id=finno></i><span><b>Claim rejected</b>employee notified</span></div>
+    </div>
   </div>
 </div>
+
+<footer class=foot>
+  <div>
+    <h5>Lines and lanes</h5>
+    <div class=rows>
+      <span class=row><i class="ln paidl"></i>leads only to payment</span>
+      <span class=row><i class="tint bg-lane-a"></i>Finance: your team</span>
+      <span class=row><i class="ln rej"></i>leads only to rejection</span>
+      <span class=row><i class="tint bg-wash"></i>automated by the ERP system</span>
+      <span class=row><i class="ln fin"></i>takes the claim to Finance</span>
+      <span></span>
+      <span class=row><i class="ln loop"></i>loops back or waits</span>
+      <span></span>
+      <span class=row><i class="ln ink"></i>either outcome still possible</span>
+    </div>
+  </div>
+  <div>
+    <h5>Symbols</h5>
+    <div class=rows>
+      <span class=row><span class=sym><i shape="task user" class=mini></i></span>a person does it</span>
+      <span class=row><span class=sym><i shape=start></i></span>process starts</span>
+      <span class=row><span class=sym><i shape="task service" class=mini></i></span>the ERP system does it</span>
+      <span class=row><span class=sym><i shape="end message"></i></span>ends and notifies</span>
+      <span class=row><span class=sym><i shape="task receive" class=mini></i></span>a notification arrives</span>
+      <span class=row><span class=sym><i shape="event timer non-interrupting"></i></span>timer; the review carries on</span>
+      <span class=row><span class=sym><i shape="gateway exclusive"></i></span>one branch is taken</span>
+    </div>
+  </div>
+  <div class=note>
+    <h5>Not part of this process</h5>
+    <p>A deadline on the Finance review, the payment run's timing, and the bank.</p>
+    <p><b>One pool.</b> All four participants work inside Northwind, so they are lanes of one pool and every hand-off is a sequence flow; the envelopes mark the messages.</p>
+  </div>
+</footer>
+
 <script type="application/json">
 [
-  ["s", "submit"], ["submit", "validate"], ["validate", "valid"],
-  { "from": "valid", "to": "correct", "label": "no", "out": "top" }, { "from": "correct", "to": "submit", "label": "resubmit" },
-  { "from": "valid", "to": "review", "label": "yes", "out": "right" },
-  { "from": "late", "to": "remind", "label": "3 days", "out": "bottom" },
-  { "from": "remind", "to": "review", "label": "reminder", "dashed": true, "in": "bottom" },
-  ["review", "decide"],
-  { "from": "decide", "to": "over", "label": "yes", "out": "bottom" }, ["decide", "reject", "no"],
-  { "from": "reject", "to": "notice", "label": "rejection", "dashed": true },
-  ["over", "pay", "≤ £1,000"], { "from": "over", "to": "finrev", "label": "> £1,000", "out": "top" },
-  ["finrev", "finok"], { "from": "finok", "to": "pay", "label": "yes", "out": "bottom" }, ["finok", "finrej", "no"],
-  { "from": "finrej", "to": "notice", "label": "rejection", "dashed": true },
-  ["notice", "rejected"],
-  { "from": "pay", "to": "paidnote", "label": "payment", "dashed": true, "in": "bottom" },
-  ["paidnote", "paid"]
+  { "from": "start", "to": "submit" },
+  { "from": "submit", "to": "validate", "out": "bottom", "in": "left" },
+  { "from": "validate", "to": "valid" },
+  { "from": "valid", "to": "correct", "out": "top", "in": "right", "color": "amber" },
+  { "from": "correct", "to": "submit", "out": "left", "in": "right", "color": "amber" },
+  { "from": "valid", "to": "review", "out": "right", "in": "top" },
+  { "from": "review", "to": "mgrok" },
+  { "from": "late", "to": "reminded", "out": "bottom", "in": "top", "color": "amber" },
+  { "from": "mgrok", "to": "mgrno", "out": "bottom", "in": "top", "color": "rust" },
+  { "from": "mgrok", "to": "amount" },
+  { "from": "amount", "to": "finreview", "out": "bottom", "in": "top", "color": "woad", "width": 2.5 },
+  { "from": "amount", "to": "schedule", "out": "top", "in": "left", "color": "green", "width": 2.5 },
+  { "from": "exact", "to": "amount", "dotted": true, "arrow": false, "out": "top", "in": "right" },
+  { "from": "finreview", "to": "finok" },
+  { "from": "finok", "to": "finno", "color": "rust" },
+  { "from": "finok", "to": "schedule", "out": "top", "in": "bottom", "color": "green", "width": 2.5 },
+  { "from": "schedule", "to": "notified", "out": "top", "in": "bottom", "color": "green", "width": 2.5 },
+  { "from": "notified", "to": "paid", "color": "green", "width": 2.5 }
 ]
+</script>
+<script type="graphally">
+// Branch labels set beside each gateway's exit, in the colour of the line they name.
+const lab = (p, words, color, anchor = 'start') => text(p, words, { size: 12, weight: 600, color, anchor });
+const g = id => el(id);
+lab(pt(g('valid').center.x - 8, g('valid').top.y - 12), 'no', 'amber', 'end');
+lab(pt(g('valid').right.x + 8, g('valid').center.y - 9), 'yes', 'wire');
+lab(pt(g('mgrok').center.x - 8, g('mgrok').bottom.y + 16), 'no', 'rust', 'end');
+lab(pt(g('mgrok').right.x + 8, g('mgrok').center.y - 9), 'yes', 'wire');
+lab(pt(g('amount').center.x + 10, g('schedule').center.y - 10), 'no, up to £1,000', 'green');
+lab(pt(g('amount').center.x + 9, g('amount').bottom.y + 14), 'yes', 'woad');
+lab(pt(g('finok').center.x - 9, g('finok').top.y - 12), 'yes', 'green', 'end');
+lab(pt(g('finok').right.x + 8, g('finok').center.y - 9), 'no', 'rust');
+lab(pt(g('late').center.x + 9, (g('late').bottom.y + g('reminded').top.y) / 2), '3 days', 'amber');
 </script>
 </diagram>
