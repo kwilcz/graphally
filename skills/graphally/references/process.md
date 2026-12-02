@@ -28,6 +28,9 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's *BPMN Method and S
   in ("Claim paid", "Claim closed").
 - **Waiting and time** are events: a timer on a task's border for a deadline, an event-based
   gateway when the process waits for the first of several events.
+- **No performer the brief does not name.** A step the brief gives to no one (a reminder that
+  "is sent", a request that "goes back") is an event (a throwing message event), not a task in
+  a lane you chose.
 - **Joins match splits**: paths that a parallel gateway split meet again at a parallel one. A
   gateway splits or merges, not both (Silver): a path that skips a check (a claim under the
   limit) runs past the check's gateway to the step after it, never into the gateway, which
@@ -210,8 +213,10 @@ holds in any flowchart:
   someone, a wait, how far a change has reached), and a `key` says what.
 - **A second axis when the content has one**: a dimension every step sits on, such as the
   environment a release has reached or who holds the work, laid out as rows or bands, turns
-  sequence into a picture of that dimension. Curves from the drawing script (`format.md`) are
-  fine where they read better than right angles.
+  sequence into a picture of that dimension. The flow can move along it as it goes: rise as a
+  change reaches further, fall back where it is undone, so the shape of the line tells the
+  story. Curves from the drawing script (`format.md`) read better than right angles for a flow
+  drawn across open space.
 
 ### ISO 5807, on request
 

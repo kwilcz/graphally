@@ -22,16 +22,31 @@ cut from grid cells, rings, a track with stations, isometric slabs, a map, a bui
 floors. No figure needs to be supported first. The references teach techniques to combine
 and stretch; none of them lists the figures allowed.
 
+## The standard to aim for
+
+Make the most beautiful, original figure you can for the brief: the one a leading information
+designer would be proud to put in front of its readers. Form, metaphor, layout, colour,
+typography, density and emphasis are yours to choose; be bold and inventive. Three things stay
+fixed:
+
+- **The content is accurate to the brief.** Invent no steps, numbers, people, owners or facts;
+  where the brief leaves something open, choose, and say what you chose in the figure's note.
+- **A notation keeps its shapes and line styles**: BPMN and UML always, ISO flowchart symbols
+  when the user asks for them. Inside them, everything is designed.
+- **The render finishes without errors.** A warning you choose to leave is fine when you can
+  say why.
+
+Everything else in this skill and its references is advice: break any of it when the figure is
+better for it. Look at the full-size PNG and iterate until you are proud of it. A plain figure in
+the theme's building blocks is drawn only when the user asks for one (plain, standard, strict,
+minimal).
+
 ## Design the figure first
 
 **Every figure is designed.** A topology for a design document, a BPMN process, a runbook's
 sequence, an org chart, a slide: each takes the method below in full and a look of its own, built
 for its content and its reader ([references/design.md](references/design.md), The look); a page
-of its own adds [references/infographics.md](references/infographics.md). A notation keeps its
-shapes and line styles (BPMN and UML always, ISO flowchart symbols when asked for), and inside
-them colour, size, emphasis, type and layout are the design's. Aim for the figure a leading
-information designer would put in front of these readers. A plain figure in the theme's building
-blocks is drawn when the user asks for one (plain, standard, strict, minimal).
+of its own adds [references/infographics.md](references/infographics.md).
 
 Design each figure for its reader before writing any HTML, by one method for every figure (a
 network for a README, a BPMN process, a slide). Write it in a few lines, in your reply or a
@@ -110,7 +125,8 @@ designs than those who plan longer (Dow et al., *Creativity & Cognition*, 2009).
    of a design-led showcase.
 7. **Check.** Iterate on the light half-size preview; render `--png1x --themes` once at the
    end, to see the full size and the dark copy.
-8. **Hand over.** The render adds a header to the `.html` (a doctype and a `<script>`
+8. **Hand over.** Say in a few lines the idea, the candidates you weighed, and what you
+   assumed where the brief was open. The render adds a header to the `.html` (a doctype and a `<script>`
    that loads graphally's viewer), so the file itself shows the diagram when opened in a
    browser, with nothing installed. Keep the header; anyone can edit the text and reload.
    Where a font's licence keeps it out of the SVG (`embed-fonts="no"`), readers outside get
