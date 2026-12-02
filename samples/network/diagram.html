@@ -2,70 +2,204 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1960 title="Fabrikam Retail network topology" subtitle="Hub and spoke, West Europe">
+<!--
+Design
+1. The point: for Fabrikam's platform team, the estate has three doors. Customers come in
+   through the Application Gateway, straight into vnet-ecommerce-prod; everything a spoke sends
+   out (internet or datacenter) leaves through the one Azure Firewall in the hub.
+2. The hero, three candidates:
+   - From the content (traffic is funnelled through one guard): the hub as an axle, every
+     spoke's outbound arrow converging on the firewall before it may leave.
+   - From the reader's world (a walled site with gates): the Azure region's border is the wall,
+     with exactly three numbered doors on it (customers in, internet out, ExpressRoute in and
+     out), and peering bridges from each spoke to the hub's shared services.
+   - From the main number (the address plan): a 10.0.0.0/8 ruler with each /16 at its place,
+     the VNets hung beneath their slots.
+   Chosen: the wall with three doors, on a hub-and-spoke map whose spine runs door 2 ->
+   firewall -> gateway -> door 3. What only this estate has: the customer door is the one
+   crossing that opens into a spoke and not the hub, so its line is the single blue one among
+   the red lines that all meet at the firewall.
+3. The numbers: the four /16 address spaces on one 10.0.0.0/8 ruler (no overlap); every
+   subnet's range written in its title.
+4. The rest: a callout by each door; a key for line colours, badges and doors; a note of what
+   the brief leaves open (GatewaySubnet route table, the Application Gateway subnet's route,
+   resolver endpoints, how the gateway reaches the web app).
+5. The build: the Internet zone and the region share columns through subgrid, so each door sits
+   over what it opens onto; the e-commerce spoke and the hub share rows through subgrid, so the
+   web app's way to the firewall runs level; peering bridges and doors from the drawing script;
+   the ruler is a strip with marks placed by calc().
+-->
+<diagram width=1200 title="Fabrikam Retail: Azure network" subtitle="Hub and spoke, West Europe. Three doors: customers come in at the Application Gateway; everything a spoke sends out leaves through the hub firewall">
 <style>
-  .map { grid-template-areas: "inet key onprem" "ecom hub analytics" "paas paas paas"; grid-template-columns: auto auto auto; }
-  .subnet > .node { width: 280px; max-width: none; }
+  :root { --text-size: 14.5px; }
+  .map { display: grid; grid-template-columns: auto auto auto; column-gap: 38px; }
+  .zone { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: 38px; padding: 16px 20px; }
+  #internet { padding-bottom: 40px; }
+  #azure { border: 2px solid var(--muted); grid-template-rows: auto auto auto auto auto auto; row-gap: 26px; }
+  .figure { width: 136px; align-self: center; }
+  #fwsub { border: 2px solid var(--rust); }
+  #onprem > h4 { order: 9; }
+  .shared { grid-row: 2 / span 4; display: grid; grid-template-rows: subgrid; align-self: start; }
+  .ecom { min-width: 404px; }
+  .narrow { width: 112px; }
+  .hubgrid { grid-template-columns: repeat(2, minmax(max-content, 1fr)); column-gap: 40px; }
+  .spoke2 { grid-row: 2 / span 4; display: flex; flex-direction: column; gap: 26px; align-self: start; min-width: 260px; }
+  .door-note { position: absolute; left: calc(100% + 16px); top: 10px; width: 250px; text-align: left; font-size: 0.92em; line-height: 1.3; color: var(--muted); font-weight: 400; }
+  .door-note b { display: block; color: var(--ink); font-size: 1.08em; font-weight: 600; }
+  .paas { display: flex; justify-content: center; gap: 16px; }
+  .fwname { color: var(--rust); }
+  .ttl { display: flex; flex-direction: column; align-items: flex-start; }
+  .door { display: inline-block; width: 18px; height: 18px; }
+  .foot { grid-template-columns: 520px 1fr; column-gap: 56px; }
+  .notes ul { margin: 6px 0 0; padding-left: 16px; font-size: 0.92em; line-height: 1.35; color: var(--muted); }
+  .notes li { margin-bottom: 3px; }
+  .ruler-wrap { width: 520px; }
+  .ruler { position: relative; height: 10px; background: var(--wash); border: 1px solid var(--rule); margin-top: 64px; }
+  .slot { position: absolute; top: -5px; height: 20px; width: calc(100% / 256); min-width: 3px; background: var(--woad); left: calc(var(--o) / 256 * 100%); }
+  .slot.dc { background: var(--muted); }
+  .slot-l { position: absolute; left: calc(var(--o) / 256 * 100%); bottom: 12px; padding-bottom: calc(var(--lv) * 16px); font-size: 0.85em; line-height: 13px; white-space: nowrap; color: var(--ink); padding-left: 6px; border-left: 1px solid var(--muted); }
+  .slot-l small { color: var(--muted); }
+  .ticks { display: flex; justify-content: space-between; font-size: 0.8em; color: var(--muted); margin-top: 6px; }
 </style>
-<div class="map grid justify-between items-start gap-x-28 gap-y-10">
-  <div class="group plain [grid-area:inet]" id=inet><h4>Internet</h4>
-    <div class="node external" id=shopper><icon name=browser></icon>Customers<small>web browser</small></div>
-  </div>
-  <div class="key flex-col items-start gap-[10px] [grid-area:key]"><h4>Key</h4>
-    <span><i class="swatch border-0 h-2" id=k1></i>synchronous call</span>
-    <span><i class="swatch box"></i>outside our control</span>
-    <span><span class=badge><icon name="private dns"></icon></span>uses the shared service with this icon</span>
-  </div>
-  <div class="group external [grid-area:onprem] justify-self-end" id=onprem><h4>On-premises <small>10.200.0.0/16</small></h4>
-    <div class="node external" id=dc><icon name=building></icon>Fabrikam datacenter<small>corporate network</small></div>
+<div class="map">
+  <div class="group plain zone" id=internet>
+    <h4 class=col-span-full>Internet</h4>
+    <div class="figure external justify-self-center relative" id=customers><icon name=users></icon>Customers<small>browse and buy</small>
+      <p class=door-note><b>Door 1: in from the internet</b>The only way in: HTTPS to the Application Gateway, inspected by its WAF. It lands in the spoke, not the hub.</p></div>
+    <div class="figure external justify-self-center relative" id=net><icon name=globe></icon>Internet<small>outbound destinations</small>
+      <p class=door-note><b>Door 2: out to the internet</b>The only way out: spoke subnets send 0.0.0.0/0 to the firewall, which passes or drops it.</p></div>
   </div>
 
-  <div class="group vnet [grid-area:ecom] gap-[60px]" id=ecom><h4><icon name=vnet></icon>vnet-ecommerce-prod <small>10.10.0.0/16</small></h4>
-    <div class="group subnet" id=agwsn><h4>snet-agw <small>10.10.0.0/24</small></h4>
-      <div class=node id=agw><icon name="app gateway"></icon>Application Gateway<small>WAF v2</small></div></div>
-    <div class="group subnet" id=appsn><h4>snet-app <small>10.10.1.0/24</small></h4>
-      <div class=node id=app><icon name="app service"></icon>App Service<small>VNet integration</small></div></div>
-    <div class="group subnet" id=pesn><h4>snet-pe <small>10.10.2.0/24</small></h4>
-      <div class=node id=pesql><icon name="private endpoint"></icon>Private endpoint<small>Azure SQL</small></div>
-      <div class=node id=pest><icon name="private endpoint"></icon>Private endpoint<small>Storage</small></div></div>
-  </div>
-  <div class="group vnet [grid-area:hub] grid grid-cols-2 gap-x-36 gap-y-11" id=hub><h4 class="col-span-full"><icon name=vnet></icon>vnet-hub-weu <small>10.0.0.0/16</small><span class=badges><span class=badge><icon name="private dns"></icon></span></span></h4>
-    <div class="group subnet" id=fwsn><h4>AzureFirewallSubnet <small>10.0.1.0/26</small></h4>
-      <div class="node accent" id=fw><icon name=firewall></icon>Azure Firewall<small>all spoke egress</small></div></div>
-    <div class="group subnet" id=gwsn><h4>GatewaySubnet <small>10.0.0.0/27</small></h4>
-      <div class=node id=ergw><icon name="vpn gateway"></icon>ExpressRoute gateway<small>on-prem link</small></div></div>
-    <div class="group subnet" id=dnssn><h4>snet-dns <small>10.0.3.0/28</small></h4>
-      <div class=node id=dnsr><icon name="dns resolver"></icon>DNS Private Resolver<small>hybrid DNS</small></div></div>
-    <div class="group subnet" id=bassn><h4>AzureBastionSubnet <small>10.0.2.0/26</small></h4>
-      <div class=node id=bas><icon name=bastion></icon>Azure Bastion<small>admin access</small></div></div>
-  </div>
-  <div class="group vnet [grid-area:analytics] self-end gap-[60px]" id=analytics><h4><icon name=vnet></icon>vnet-analytics-prod <small>10.20.0.0/16</small></h4>
-    <div class="group subnet" id=dbwsn><h4>snet-dbw-public, -private <small>10.20.0.0/24, 10.20.1.0/24</small></h4>
-      <div class=node id=dbw><icon name=databricks></icon>Azure Databricks<small>workspace</small></div></div>
-    <div class="group subnet" id=anpe><h4>snet-pe <small>10.20.2.0/24</small></h4>
-      <div class=node id=pedl><icon name="private endpoint"></icon>Private endpoint<small>Data Lake</small></div></div>
+  <div class="group region zone" id=azure>
+    <h4 class=col-span-full>Azure <small>West Europe</small></h4>
+
+    <div class="group vnet shared ecom" id=ecom>
+      <h4 class=items-start><span class=ttl><span><icon name=vnet></icon>vnet-ecommerce-prod</span><small>10.10.0.0/16</small></span><span class=badges><span class=badge><icon name="dns resolver"></icon></span></span></h4>
+      <div class="group subnet"><h4 class="flex-col items-start">snet-agw<small>10.10.0.0/24</small></h4>
+        <div class=figure id=agw><icon name="app gateway"></icon>Application Gateway<small>WAF v2</small></div></div>
+      <div class="group subnet"><h4 class=items-start><span class=ttl>snet-app<small>10.10.1.0/24</small></span><span class=badges><span class=badge><icon name="route table"></icon></span></span></h4>
+        <div class=figure id=app><icon name="app service"></icon>App Service<small>web app, VNet integration</small></div></div>
+      <div class="group subnet"><h4 class="flex-col items-start">snet-pe<small>10.10.2.0/24</small></h4>
+        <div class="paas">
+          <div class="figure narrow" id=pe-sql><icon name="private endpoint"></icon>Private endpoint<small>Azure SQL</small></div>
+          <div class="figure narrow" id=pe-st><icon name="private endpoint"></icon>Private endpoint<small>Storage</small></div>
+        </div></div>
+    </div>
+
+    <div class="group vnet shared hubgrid" id=hub>
+      <h4 class="col-span-full flex-col items-start"><span><icon name=vnet></icon>vnet-hub-weu</span><small>10.0.0.0/16</small></h4>
+      <div class="group subnet"><h4 class="flex-col items-start">AzureBastionSubnet<small>10.0.2.0/26</small></h4>
+        <div class=figure id=bastion><icon name=bastion></icon>Bastion<small>admin RDP/SSH over peering</small></div></div>
+      <div class="group subnet"><h4 class="flex-col items-start">snet-dns<small>10.0.3.0/28</small></h4>
+        <div class=figure id=resolver><icon name="dns resolver"></icon>DNS Private Resolver<small>inbound endpoint</small></div></div>
+      <div class="group subnet col-span-full" id=fwsub><h4 class="flex-col items-start">AzureFirewallSubnet<small>10.0.1.0/26</small></h4>
+        <div class=figure id=fw><icon name=firewall></icon><span class=fwname>Azure Firewall</span><small>every spoke's way out</small></div></div>
+      <div class="group subnet col-span-full"><h4 class="flex-col items-start">GatewaySubnet<small>10.0.0.0/27</small></h4>
+        <div class=figure id=ergw><icon name="expressroute gateway"></icon>ExpressRoute gateway<small>to the datacenter</small></div></div>
+    </div>
+
+    <div class="group vnet spoke2" id=ana>
+      <h4 class=items-start><span class=ttl><span><icon name=vnet></icon>vnet-analytics-prod</span><small>10.20.0.0/16</small></span><span class=badges><span class=badge><icon name="dns resolver"></icon></span></span></h4>
+      <div class="group subnet"><h4 class=items-start><span class=ttl><span>snet-dbw-public <small>10.20.0.0/24</small></span><span>snet-dbw-private <small>10.20.1.0/24</small></span></span><span class=badges><span class=badge><icon name="route table"></icon></span></span></h4>
+        <div class=figure id=dbw><icon name=databricks></icon>Azure Databricks<small>VNet-injected workspace</small></div></div>
+      <div class="group subnet"><h4 class="flex-col items-start">snet-pe<small>10.20.2.0/24</small></h4>
+        <div class=figure id=pe-dl><icon name="private endpoint"></icon>Private endpoint<small>Data Lake Storage</small></div></div>
+    </div>
+
+    <div class="paas row-[6]">
+      <div class="figure narrow" id=sql><icon name=sql></icon>Azure SQL<small>shop database</small></div>
+      <div class="figure narrow" id=st><icon name=storage></icon>Storage<small>shop files</small></div>
+    </div>
+    <div class="flex justify-start row-[6]">
+      <div class=figure id=pdns><icon name="private dns"></icon>Private DNS zones<small>privatelink.* for the endpoints</small></div>
+    </div>
+    <div class="paas row-[6]">
+      <div class=figure id=dl><icon name="data lake storage"></icon>Data Lake Storage<small>analytics data</small></div>
+    </div>
   </div>
 
-  <div class="band justify-between [grid-area:paas]" id=paas><h4>Azure PaaS and shared DNS</h4>
-    <div class=node id=sql><icon name=sql></icon>Azure SQL<small>orders DB</small></div>
-    <div class=node id=stor><icon name=storage></icon>Storage<small>blobs</small></div>
-    <div class=node id=pdns><icon name="private dns"></icon>Private DNS zones<small>privatelink</small></div>
-    <div class=node id=dls><icon name=storage></icon>Data Lake Storage<small>Gen2</small></div>
+  <div class="key flex-col items-start gap-2 col-start-1 row-start-3 mt-12 self-start">
+    <span><i class="swatch border-0 h-2" id=k-in></i>customer traffic, inspected by the WAF</span>
+    <span><i class="swatch border-0 h-2" id=k-out></i>leaves a spoke through the firewall (route 0.0.0.0/0)</span>
+    <span><i class="swatch border-0 h-2" id=k-pl></i>private endpoint traffic, stays in its spoke</span>
+    <span><i class="swatch border-0 h-2" id=k-er></i>ExpressRoute</span>
+    <span><span class=badge><icon name="route table"></icon></span>subnet route table: 0.0.0.0/0 to the firewall</span>
+    <span><span class=badge><icon name="dns resolver"></icon></span>VNet resolves names through the hub's DNS Private Resolver</span>
+    <span><i class=door id=k-door></i>a door in the wall: where traffic enters or leaves Azure</span>
+  </div>
+  <div class="group external col-start-2 row-start-3 justify-self-center self-start mt-12 relative" id=onprem><h4>On-premises <small>10.200.0.0/16</small></h4>
+    <div class="figure external" id=dc><icon name=building></icon>Fabrikam datacenter<small>corporate network</small></div>
+    <p class=door-note><b>Door 3: the datacenter, both ways</b>ExpressRoute into the hub gateway. Spoke traffic to 10.200.0.0/16 passes the firewall first.</p>
   </div>
 </div>
+
+<div class="foot grid items-start mt-12">
+  <div class=ruler-wrap>
+    <div class="text-base font-semibold">Address spaces in 10.0.0.0/8, to scale</div>
+    <div class=ruler>
+      <i class=slot style="--o: 0"></i><i class=slot style="--o: 10"></i><i class=slot style="--o: 20"></i><i class="slot dc" style="--o: 200"></i>
+      <span class=slot-l style="--o: 0; --lv: 2">hub <small>10.0.0.0/16</small></span>
+      <span class=slot-l style="--o: 10; --lv: 1">e-commerce <small>10.10.0.0/16</small></span>
+      <span class=slot-l style="--o: 20; --lv: 0">analytics <small>10.20.0.0/16</small></span>
+      <span class=slot-l style="--o: 200; --lv: 0">datacenter <small>10.200.0.0/16</small></span>
+    </div>
+    <div class=ticks><span>10.0</span><span>10.64</span><span>10.128</span><span>10.192</span><span>10.255</span></div>
+  </div>
+  <div class=notes>
+    <div class="text-base font-semibold">Assumed, or not in the brief</div>
+    <ul>
+      <li>Spoke route tables have gateway route propagation off, so traffic to 10.200.0.0/16 also follows 0.0.0.0/0 to the firewall.</li>
+      <li>Replies from the datacenter need a GatewaySubnet route table sending 10.10.0.0/16 and 10.20.0.0/16 to the firewall: not shown.</li>
+      <li>Badges mark the subnets that start outbound traffic (the web app routes all its outbound traffic into snet-app). snet-agw keeps its internet route, as the Application Gateway answers customers directly.</li>
+      <li>Spokes use the resolver's inbound endpoint as their DNS server; forwarding to the datacenter's DNS would need an outbound endpoint in a second subnet.</li>
+      <li>How the Application Gateway reaches the web app (access restrictions or a private endpoint) is not given. Spokes are taken to be in West Europe.</li>
+    </ul>
+  </div>
+</div>
+
 <script type="application/json">
 [
-  ["shopper", "agw", "HTTPS"], { "from": "agw", "to": "app", "label": "HTTPS", "out": "bottom", "in": "top" },
-  ["dc", "ergw", "ExpressRoute"], ["ergw", "fw", "UDR 0.0.0.0/0"],
-  ["ecom", "fw", "egress UDR"],
-  { "from": "hub", "to": "ecom", "label": "peering", "both": true },
-  { "from": "hub", "to": "analytics", "label": "peering", "both": true },
-  { "from": "app", "to": "pesql", "label": "SQL", "out": "bottom", "in": "top" },
-  ["pesql", "sql", "private link"], ["pest", "stor", "private link"],
-  { "from": "dbw", "to": "pedl", "label": "ABFS", "out": "bottom", "in": "top" }, ["pedl", "dls", "private link"]
+  { "id": "in", "from": "customers", "to": "agw", "label": "HTTPS", "color": "woad" },
+  { "from": "agw", "to": "app", "label": "HTTPS", "color": "woad" },
+  { "from": "app", "to": ["pe-sql", "pe-st"], "color": "teal" },
+  { "from": "pe-sql", "to": "sql", "color": "teal" },
+  { "from": "pe-st", "to": "st", "color": "teal" },
+  { "from": "dbw", "to": "pe-dl", "color": "teal" },
+  { "from": "pe-dl", "to": "dl", "color": "teal" },
+  { "from": "app", "to": "fw", "color": "rust" },
+  { "id": "out", "from": "fw", "to": "net", "color": "rust" },
+  { "from": "fw", "to": "ergw", "label": "to 10.200.0.0/16", "color": "rust", "out": "bottom", "in": "top" },
+  { "id": "er", "from": "ergw", "to": "dc", "label": "ExpressRoute", "both": true },
+  { "from": "pdns", "to": "hub", "label": "linked", "dashed": true, "arrow": false }
 ]
 </script>
 <script type="graphally">
-arrow(el('k1').left, el('k1').right);
+const az = el('#azure'), hub = el('#hub');
+// Peering bridges: a light bar from each spoke's edge to the hub's, at the firewall's height.
+const y = el('fw').center.y;
+for (const [a, b] of [[el('#ecom').right.x, hub.x], [hub.right.x, el('#ana').x]]) {
+  draw.moveTo(pt(a, y - 64)).lineTo(pt(b, y - 64)).lineTo(pt(b, y + 24)).lineTo(pt(a, y + 24)).closePath()
+    .style({ fill: 'color-mix(in srgb, var(--line) 26%, transparent)', width: 0 });
+  text(pt((a + b) / 2, y - 36), 'peering', { size: 11, color: 'muted', rotate: -90 });
+}
+// Databricks' way out drops down the right-hand bridge, not along the hub's edge.
+connect('dbw', 'fw', { via: [pt(mid(hub.right, el('#ana').left).x, y)], color: 'rust' });
+// Both spokes' routes named where they arrive, either side of the firewall.
+const fw = el('fw'), fs = el('#fwsub');
+for (const x of [mid(fs.left, fw.left).x, mid(fw.right, fs.right).x]) text(pt(x, y - 11), '0.0.0.0/0', { size: 12.5 });
+// The three doors in the wall, numbered as the callouts are.
+const door = (p, n, color) => {
+  shape('circle', p, { size: 22, fill: `var(--${color})`, stroke: 'var(--card)', width: 2 });
+  text(p.down(0.5), String(n), { size: 12, weight: 700, color: 'card' });
+};
+door(pt(el('agw').center.x, az.y), 1, 'woad');
+door(pt(el('fw').center.x, az.y), 2, 'rust');
+door(pt(el('ergw').center.x, az.bottom.y), 3, 'ink');
+// Key swatches.
+arrow(el('k-in').left, el('k-in').right, { color: 'woad' });
+arrow(el('k-out').left, el('k-out').right, { color: 'rust' });
+arrow(el('k-pl').left, el('k-pl').right, { color: 'teal' });
+arrow(el('k-er').left, el('k-er').right, { both: true });
+shape('circle', el('k-door').center, { size: 18, fill: 'var(--ink)', stroke: 'var(--card)', width: 2 });
 </script>
 </diagram>

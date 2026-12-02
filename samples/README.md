@@ -62,10 +62,12 @@ drawn dashed. CloudWatch and Secrets Manager are badges on the two function grou
 
 ### Network
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="network/diagram-dark.svg"><img alt="Hub-and-spoke network" src="network/diagram.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="network/diagram-dark.svg"><img alt="Hub-and-spoke network: three doors in and out of Azure" src="network/diagram.svg"></picture>
 
-VNets, subnets with their address ranges, resources inside their subnets, peering, a
-default route to the firewall, private endpoints to the PaaS services below.
+The hub between its two spokes, each peering a grey bar that the firewall-bound traffic
+runs through, and the three ways in and out of Azure numbered on its boundary. Route tables
+are badges on the subnets that carry them, the four address spaces sit on one scale, and a
+note lists what the brief leaves open.
 [Brief](network/brief.md) · [source](network/diagram.html) · [PNG](network/diagram.png)
 
 ### Terraform repository
@@ -278,12 +280,14 @@ The same skill on the everyday technical diagrams, from briefs an engineer would
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="azure-platform/diagram-dark.svg"><img alt="Order platform: production architecture" src="azure-platform/diagram.svg"></picture>
 
-Hub and spoke with every subnet named: AKS behind an internal Application Gateway,
-private endpoints to SQL and Cosmos DB, Functions in their own subnet sending the SAP sync
-through the hub firewall (the teal path). Shared services appear once, as a band and as
-badges on the groups that use them.
-**Technique:** `vnet` and `subnet` groups of borderless `figure`s, badges in the group
-titles, connections as data ([`network.md`](../skills/graphally/references/network.md)).
+The order's path in two colours: blue while the customer waits, purple once the order is
+an event on Service Bus. AKS sits behind an internal Application Gateway that Front Door
+reaches over Private Link, SQL and Cosmos DB behind private endpoints, and the SAP sync
+drops from the Functions through the peering bar and the hub firewall, out over
+ExpressRoute. Shared services appear once, as a band and as badges on what uses them.
+**Technique:** `vnet` and `subnet` groups of borderless `figure`s, a disc on each crossing of
+the region's edge, badges on the items that use the shared services, connections as data
+([`network.md`](../skills/graphally/references/network.md)).
 [Brief](azure-platform/brief.md) · [source](azure-platform/diagram.html) · [PNG](azure-platform/diagram.png)
 
 #### Telemetry ingestion on AWS
