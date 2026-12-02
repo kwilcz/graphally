@@ -46,20 +46,18 @@ technical ones are drawn in depth, from the brief an engineer would write.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="architecture/diagram-dark.svg"><img alt="Azure field-service platform" src="architecture/diagram.svg"></picture>
 
-The request runs top to bottom; the job events leave jobs-api sideways, dashed, through the
-topic to the two functions; and everything we don't run sits in one dashed column on the
-right, with a red ring where each call leaves for it. Key Vault, Application Insights and
-the registry are badges in the titles of the tiers that use them, instead of wires.
+Tiers as columns, a platform band, async traffic dashed, external systems dashed. Shared
+services (Key Vault, App Insights, the registry) appear as badges in the headers of the
+tiers that use them, instead of wires.
 [Brief](architecture/brief.md) · [source](architecture/diagram.html) · [PNG](architecture/diagram.png)
 
 ### AWS
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="aws/diagram-dark.svg"><img alt="Serverless photo sharing on AWS" src="aws/diagram.svg"></picture>
 
-A U with the AWS pack: the request path runs right in a blue lane on top, the
-asynchronous processing path runs back left below and ends in the push to the phone, and
-the S3 bucket is the one pillar that stands in both. WAF is a shield on the line into
-CloudFront; CloudWatch and Secrets Manager are badges on every function.
+The same kind of diagram with the AWS pack: CloudFront and WAF at the edge, Lambda
+functions behind API Gateway, and the asynchronous path from S3 through SQS and SNS
+drawn dashed. CloudWatch and Secrets Manager are badges on the two function groups.
 [Brief](aws/brief.md) · [source](aws/diagram.html) · [PNG](aws/diagram.png)
 
 ### Network
@@ -77,31 +75,25 @@ note lists what the brief leaves open.
 <picture><source media="(prefers-color-scheme: dark)" srcset="terraform/diagram-dark.svg"><img alt="Diagram of a Terraform repository" src="terraform/diagram.svg"></picture>
 
 `tf2graphally` read the configuration in [`repo/`](terraform/repo) and wrote
-[`draft.html`](terraform/draft.html) ([rendered](terraform/draft.svg)). The agent checked the
-draft against the code, added what Terraform cannot know (the dispatchers and the head
-office's VPN, styled as added), and redrew it: the two ways in are the only blue lines, each
-through a ring on the region's edge, and a note lists what the configuration lacks, such as
-the hub side of the peering.
+[`draft.html`](terraform/draft.html) ([rendered](terraform/draft.svg)), without the agent
+reading the HCL. The agent then added what Terraform cannot know, the users and the VPN
+from head office, and rearranged the services.
 [Brief](terraform/brief.md) · [source](terraform/diagram.html) · [PNG](terraform/diagram.png)
 
 ### Process (BPMN)
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="process/diagram-dark.svg"><img alt="BPMN swimlanes" src="process/diagram.svg"></picture>
 
-One pool, four lanes ordered by who acts first, so the flow steps down the page and only
-the claims over £1,000 drop into Finance. One column per step, gateways with labelled
-branches, a non-interrupting three-day timer on the review, and each notice a message end
-event explained in the key.
+Four lanes, one column per step in the order the flow runs, gateways with labelled
+branches, a three-day timer on the review task, notices between lanes dashed.
 [Brief](process/brief.md) · [source](process/diagram.html) · [PNG](process/diagram.png)
 
 ### Flowchart
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="flowchart/diagram-dark.svg"><img alt="Release pipeline flowchart" src="flowchart/diagram.svg"></picture>
 
-The happy path runs down a straight spine of ISO 5807 symbols; every stop branches right
-into three columns (what it undoes, who it tells, how it ends), and the two paths that page
-on-call are the only rust. A dashed rule at the swap parts "production untouched" from
-"production serves the new image".
+The happy path runs along the middle; every failure branches up, and the expired
+approval drops below.
 [Brief](flowchart/brief.md) · [source](flowchart/diagram.html) · [PNG](flowchart/diagram.png)
 
 ### Sequence
@@ -302,23 +294,22 @@ the region's edge, badges on the items that use the shared services, connections
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="aws-telemetry/diagram-dark.svg"><img alt="Telemetry is validated once, then split three ways" src="aws-telemetry/diagram.svg"></picture>
 
-One trunk from the devices down to the Lambda, which splits it three ways: live to the
-left, the lake below, and failed records to the right in the only red on the page. No
-availability zone is drawn: every service is regional, and a note says why.
-**Technique:** `icons=aws`, lanes as tinted boxes behind the items in one grid, and a ring
-on the region's edge where records enter AWS.
+Validated once, then split three ways: live dashboards, the data lake and the failure
+path, each in a tinted lane. The two availability zones are drawn around the one
+component that runs in each; a note says why the regional services are not.
+**Technique:** `icons=aws`, lanes as tinted groups in a grid, and a bundle of connections
+fanning out of the validation step.
 [Brief](aws-telemetry/brief.md) · [source](aws-telemetry/diagram.html) · [PNG](aws-telemetry/diagram.png)
 
 #### Landing zone network
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="landing-zone/diagram-dark.svg"><img alt="All spoke egress passes through the hub firewall" src="landing-zone/diagram.svg"></picture>
 
-An hourglass on its side: the four spoke subnets on the left, their egress joining inside
-the peering bars into the one firewall, then out to the Warsaw office and the internet. Red
-marks only egress, so the reader finds the firewall before reading a label, and a note
-beside the spokes says why production to non-production passes it too.
-**Technique:** the hub as a subgrid that shares the region's rows, so both exits run
-straight; the peering bars and the egress lines drawn by the script.
+The firewall at the centre of a cross: the Warsaw office and its VPN on one side, the
+private DNS zones on the other, the spokes below with peering up their outer sides and
+the default route up their inner sides. Egress is the only blue line.
+**Technique:** `vnet` and `subnet` groups carry their address ranges; peering and the
+routes are straight lines from the drawing script.
 [Brief](landing-zone/brief.md) · [source](landing-zone/diagram.html) · [PNG](landing-zone/diagram.png)
 
 #### Retail platform landing zone

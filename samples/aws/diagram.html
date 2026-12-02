@@ -2,147 +2,66 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1210 icons=aws title="Photo sharing on AWS" subtitle="Serverless in eu-west-1. An upload is answered once the photo and its metadata are stored; thumbnails and the push notification follow from the S3 event.">
-<!--
-  Design
-  The point: for the team that builds and runs the app, an upload is answered as soon as the
-  photo is in S3 and its metadata in DynamoDB; everything after that (thumbnail, "photo ready"
-  push) runs off the request path, started by the S3 event, and comes back to the phone.
-  Candidates:
-  1. Content's structure: two lanes, the request path left to right on top and the processing
-     path right to left below, with the S3 bucket drawn as the one pillar that stands in both.
-  2. Reader's world: a round trip, the phone at both ends: the photo leaves it on the top run and
-     the "photo ready" push returns to it on the bottom run, a loop that closes at the customer.
-  3. Reader's world (the AWS reference sheet): horizontal floors (edge, API, compute, data) under
-     a shared-services slab. Fits any serverless app unchanged: dropped.
-  Chosen: 1 and 2 together, a U. Top lane runs right, the S3 pillar is the turn, the bottom lane
-  runs left and leaves the region straight into the mobile app. The idea to remember: the bucket
-  is the only part that crosses the gap between the lanes, and the callout sits in that gap.
-  Shared services sit as a strip under both lanes; each function carries their badges instead
-  of six lines. AWS WAF sits as a shield where requests cross into the edge zone, so the reader
-  also sees that sign-in does not pass it.
-  Numbers: the brief compares none; nothing drawn to scale.
-  The rest: lane headings in their path's colour (blue: request, purple dashed: processing), a
-  key for line styles and badges, a note of what is assumed or left out.
-  Build: one grid for the whole page (zones and lanes are boxes painted behind the items, so the
-  items line up across them and lines run straight; the customers group is a subgrid so the
-  phone shares the processing lane's row); the S3 pillar spans the lane boundary; the drawing
-  script adds the WAF mark, the fork labels and the callout.
--->
+<diagram width=1700 icons=aws title="Serverless photo sharing" subtitle="AWS, eu-west-1: request path, async processing, shared services">
 <style>
-  :root { --text-size: 14px; }
-  .page {
-    display: grid;
-    grid-template-columns: 136px 0 176px 0 136px 116px 128px 132px 0;
-    grid-template-rows: 30px 20px auto auto auto 0 20px auto 20px auto 0;
-    column-gap: 48px; row-gap: 22px;
-  }
-  .page .figure { width: max-content; padding-inline: 10px; justify-self: center; align-self: center; }
-  .zone { grid-row: 1 / 12; }
-  .lane { margin: 0 -24px; border-radius: 8px; }
-  .lane-req { grid-column: 5 / 9; grid-row: 2 / 6; background: var(--lane-a); }
-  .lane-async { grid-column: 5 / 9; grid-row: 7 / 9; background: var(--lane-c); }
-  .strip { grid-column: 5 / 9; grid-row: 9 / 11; margin: 0 -24px; border-radius: 8px; background: var(--wash); }
-  .lane-head { grid-column: 5 / 9; font-size: 12.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; align-self: end; white-space: nowrap; }
-  .lane-head span { margin-left: 10px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
-  .hinge { grid-column: 8; grid-row: 4 / 9; justify-self: end; width: 104px; padding: 3px; border-radius: 12px;
-           background: linear-gradient(var(--woad), var(--purple)); display: flex; }
-  .hinge > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-                 border-radius: 10px; background: var(--card); text-align: center; font-weight: 500; }
-  .hinge icon { width: 48px; height: 48px; }
-  .hinge small { display: block; color: var(--muted); font-weight: 400; }
-  .shared { grid-column: 5 / 9; grid-row: 10; display: flex; justify-content: center; gap: 96px; }
-  .svc { display: flex; align-items: center; gap: 10px; font-weight: 500; }
-  .svc icon { width: 36px; height: 36px; }
-  .svc small { display: block; color: var(--muted); font-weight: 400; }
-  .page > .group h4 { white-space: nowrap; }
-  .foot { display: flex; flex-direction: column; gap: 8px; margin-top: 22px; }
-  .foot .key { flex-direction: row; gap: 28px; }
-  .foot .key icon { width: 16px; height: 16px; }
-  .note { font-size: 12px; line-height: 17px; color: var(--muted); }
+  .map { grid-template-areas: "clients edge api fns store" "identity key . async async" "band band band band band"; }
 </style>
-<div class=page>
-  <!-- zones and lanes, painted behind the items -->
-  <div class="group dashed col-[3] row-[4/6]" id=edge><h4>Edge <small>global</small></h4></div>
-  <div class="group region zone col-[4/10]" id=region><h4>AWS <small>eu-west-1 (Ireland)</small></h4></div>
-  <div class="lane lane-req" id=lreq></div>
-  <div class="lane lane-async" id=lasync></div>
-  <div class="strip"></div>
-
-  <div class="lane-head row-[2] text-woad">1 · Request path<span>synchronous: the customer waits for the answer</span></div>
-  <div class="lane-head row-[7] text-purple">2 · Processing path<span>asynchronous: started by the S3 event, nobody waits</span></div>
-  <div class="lane-head row-[9] text-muted">3 · Shared services<span>every function writes logs and metrics and reads its secrets here</span></div>
-
-  <!-- customers: a subgrid, so the mobile app shares the processing lane's row -->
-  <div class="group external col-[1] row-[3/9] grid [grid-template-rows:subgrid] justify-items-center" id=customers><h4 class="row-[1] justify-self-start">Customers</h4>
-    <div class="figure external row-[2]" id=web><icon name=browser></icon>Web app<small>browser</small></div>
-    <div class="figure external row-[6]" id=mobile><icon name=mobile></icon>Mobile app<small>customer's phone</small></div>
+<div class="map grid justify-between items-start gap-x-20 gap-y-10">
+  <div class="group plain [grid-area:clients]"><h4>Customers</h4>
+    <div class="node external" id=mobile><icon name=mobile></icon>Mobile app<small>customer phone</small></div>
+    <div class="node external" id=web><icon name=browser></icon>Web app<small>customer browser</small></div>
   </div>
-
-  <!-- edge -->
-  <div class="figure col-[3] row-[4/6]" id=cf><icon name=cloudfront></icon>CloudFront<small>static content<br>and the API</small></div>
-
-  <!-- request lane -->
-  <div class="figure col-[5] row-[3]" id=cognito><icon name=cognito></icon>Cognito<small>customer sign-in</small></div>
-  <div class="figure col-[5] row-[4/6]" id=apigw><icon name="api gateway"></icon>API Gateway<small>REST API</small></div>
-  <div class="figure col-[6] row-[4]" id=feed><icon name=lambda></icon><span class=badges><span class=badge><icon name=cloudwatch></icon></span><span class=badge><icon name="secrets manager"></icon></span></span>Feed<small>Lambda</small></div>
-  <div class="figure col-[6] row-[5]" id=upload><icon name=lambda></icon><span class=badges><span class=badge><icon name=cloudwatch></icon></span><span class=badge><icon name="secrets manager"></icon></span></span>Upload<small>Lambda</small></div>
-  <div class="figure col-[7] row-[4]" id=ddb><icon name=dynamodb></icon>DynamoDB<small>photo metadata</small></div>
-
-  <!-- the hinge: the one part both paths touch -->
-  <div class=hinge id=s3><div><icon name=s3></icon>S3 bucket<small>photos and<br>thumbnails</small></div></div>
-
-  <!-- processing lane -->
-  <div class="figure col-[7] row-[8]" id=sqs><icon name=sqs></icon>SQS queue<small>new photos</small></div>
-  <div class="figure col-[6] row-[8]" id=thumb><icon name=lambda></icon><span class=badges><span class=badge><icon name=cloudwatch></icon></span><span class=badge><icon name="secrets manager"></icon></span></span>Thumbnail<small>Lambda</small></div>
-  <div class="figure col-[5] row-[8]" id=sns><icon name=sns></icon>SNS<small>mobile push</small></div>
-
-  <!-- shared services -->
-  <div class=shared>
-    <div class=svc id=cw><icon name=cloudwatch></icon><span>CloudWatch<small>logs and metrics</small></span></div>
-    <div class=svc id=sm><icon name="secrets manager"></icon><span>Secrets Manager<small>secrets</small></span></div>
+  <div class="group [grid-area:edge]" id=edge><h4><icon name=cloudfront></icon>Edge</h4>
+    <div class=node id=cdn><icon name=cloudfront></icon>CloudFront<small>static content and API</small></div>
+    <div class=node id=waf><icon name=waf></icon>AWS WAF<small>attached to CloudFront</small></div>
   </div>
-</div>
-<div class=foot>
-  <div class=key>
-    <span><i class=swatch style="border-color: var(--woad)"></i>request path</span>
-    <span><i class="swatch dashed" style="border-color: var(--purple)"></i>processing path</span>
-    <span><icon name=cloudwatch></icon><icon name="secrets manager"></icon>on a function: it uses both shared services</span>
+  <div class="group [grid-area:api]" id=api><h4>API</h4>
+    <div class=node id=apigw><icon name="api gateway"></icon>API Gateway<small>REST API</small></div>
   </div>
-  <p class=note>Assumed: the S3 event fires for new photos only, not for thumbnails. Not shown: the origin of the static content, IAM roles, and the Apple and Google services that deliver the push.</p>
+  <div class="group [grid-area:fns]" id=fns><h4>Request functions<span class=badges><span class=badge><icon name=cloudwatch></icon></span><span class=badge><icon name="secrets manager"></icon></span></span></h4>
+    <div class=node id=upload><icon name=lambda></icon>Upload<small>Lambda</small></div>
+    <div class=node id=feed><icon name=lambda></icon>Feed<small>Lambda</small></div>
+  </div>
+  <div class="group [grid-area:store]" id=store><h4>Storage</h4>
+    <div class=node id=s3><icon name=s3></icon>Photo bucket<small>S3</small></div>
+    <div class=node id=ddb><icon name=dynamodb></icon>Photo metadata<small>DynamoDB</small></div>
+  </div>
+  <div class="group [grid-area:identity]" id=identity><h4>Identity</h4>
+    <div class=node id=cognito><icon name=cognito></icon>Amazon Cognito<small>customer sign-in</small></div>
+  </div>
+  <div class="key flex-col items-start gap-[10px] [grid-area:key]"><h4>Key</h4>
+    <span><i class="swatch border-0 h-2" id=k1></i>synchronous call</span>
+    <span><i class="swatch border-0 h-2" id=k2></i>asynchronous event</span>
+    <span><i class="swatch box"></i>outside our control</span>
+    <span><span class=badge><icon name=cloudwatch></icon></span>uses the shared service with this icon</span>
+  </div>
+  <div class="group [grid-area:async] grid grid-cols-2 gap-x-20 gap-y-12 justify-between" id=async><h4 class=col-span-full>Async processing<span class=badges><span class=badge><icon name=cloudwatch></icon></span><span class=badge><icon name="secrets manager"></icon></span></span></h4>
+    <div class=node id=queue><icon name=sqs></icon>Photo events<small>SQS</small></div>
+    <div class=node id=thumb><icon name=lambda></icon>Thumbnailer<small>Lambda</small></div>
+    <div class="node external" id=push><icon name=mobile></icon>Push<small>notifications</small></div>
+    <div class=node id=sns><icon name=sns></icon>Photo ready<small>SNS</small></div>
+  </div>
+  <div class="band justify-center gap-x-40 [grid-area:band]"><h4>Shared services</h4>
+    <div class=node id=cw><icon name=cloudwatch></icon>CloudWatch<small>logs and metrics</small></div>
+    <div class=node id=sm><icon name="secrets manager"></icon>Secrets Manager<small>secrets</small></div>
+  </div>
 </div>
 <script type="application/json">
 [
-  { "from": "customers", "to": "cognito", "label": "sign in", "color": "woad" },
-  { "from": "cf", "to": "apigw", "label": "API calls", "color": "woad" },
-  { "from": "apigw", "to": ["feed", "upload"], "color": "woad" },
-  { "from": "feed", "to": "ddb", "label": "reads", "color": "woad" },
-  { "from": "upload", "to": ["ddb", "s3"], "color": "woad" },
-  { "from": "s3", "to": "sqs", "label": "object created", "color": "purple", "dashed": true },
-  { "from": "sqs", "to": "thumb", "label": "reads", "color": "purple", "dashed": true },
-  { "from": "thumb", "to": "s3", "label": "thumbnails", "color": "purple", "dashed": true },
-  { "from": "thumb", "to": "sns", "label": "photo ready", "color": "purple", "dashed": true },
-  { "from": "sns", "to": "mobile", "label": "push notification", "color": "purple", "dashed": true }
+  { "from": ["mobile", "web"], "to": "cdn", "label": "HTTPS" },
+  { "from": ["mobile", "web"], "to": "cognito", "label": "sign in" },
+  { "from": "cdn", "to": "waf", "arrow": false },
+  ["cdn", "apigw", "API"],
+  ["apigw", "upload", "upload request"], { "from": "apigw", "to": "feed", "label": "feed request", "out": "bottom" },
+  { "from": "upload", "to": "s3", "label": "photo", "near": "to" }, { "from": "upload", "to": "ddb", "label": "metadata", "near": "to" }, ["feed", "ddb", "query"],
+  { "from": "s3", "to": "queue", "label": "photo lands", "dashed": true },
+  { "from": "queue", "to": "thumb", "label": "reads", "dashed": true },
+  ["thumb", "s3", "thumbnails"],
+  { "from": "thumb", "to": "sns", "label": "photo ready", "dashed": true },
+  { "from": "sns", "to": "push", "label": "notify", "dashed": true }
 ]
 </script>
 <script type="graphally">
-// Upload's two writes leave as one trunk that forks; each branch is named here.
-const d = el('ddb'), u = el('upload'), b = el('s3');
-const trunk = u.center.y;
-text(pt(d.center.x + 8, (d.bottom.y + trunk) / 2), 'metadata', { anchor: 'start', size: 12.4 });
-text(pt((d.center.x + b.x) / 2, trunk - 10), 'photo', { size: 12.4 });
-
-// The callout sits in the gap between the lanes, where the bucket crosses from one to the other.
-const gapY = (el('lreq').bottom.y + el('lasync').y) / 2;
-text(pt(b.x - 14, gapY), 'The hand-off: a new photo in S3 starts the processing path', { anchor: 'end', size: 12.5, weight: 600 });
-
-// Requests for content and the API enter the edge through AWS WAF, attached to CloudFront;
-// the shield sits where the line crosses into the edge zone. Sign-in does not pass it.
-const waf = pt(el('edge').x, el('cf').center.y);
-connect('customers', 'cf', { via: [waf], label: 'HTTPS', color: 'woad' });
-shape('circle', waf, { size: 36, fill: 'var(--bg)', stroke: 'var(--bg)' });
-icon(waf, 'aws:waf', { size: 28 });
-shape('rect', waf.down(30), { w: 60, h: 16, fill: 'var(--bg)', stroke: 'var(--bg)' });
-text(waf.down(30), 'AWS WAF', { size: 12 });
+arrow(el('k1').left, el('k1').right); arrow(el('k2').left, el('k2').right, { dashed: true });
 </script>
 </diagram>

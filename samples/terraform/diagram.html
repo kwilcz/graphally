@@ -2,121 +2,69 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<!--
-Design
-- The point: for engineers new to the team, the whole logistics workload sits in one spoke VNet around one
-  AKS cluster, with two ways in: dispatchers through the Application Gateway from the internet, head office
-  through the hub's VPN gateway; the cluster reaches its registry, secrets and queue by managed identity.
-- The hero, three candidates:
-  1. The content's structure (containment and crossings): a map of zones, internet | Azure North Europe |
-     head office, the hub VNet over the spoke inside their resource groups, each user's path marked where it
-     crosses into Azure at the gateway that guards it.
-  2. The reader's world (a service dependency graph, as kubectl and APM tools show it): AKS in the middle,
-     a spoke out to everything it uses. Loses where each thing runs, which the brief asks for.
-  3. The main number (address space): the spoke's 10.110.0.0/16 as one ruler with its four subnets to
-     scale, the /22 for AKS four times each /24 and most of the range free. Shows the plan, not the traffic.
-  Chosen: 1, with one idea of its own: the two ways in drawn as the only blue lines, each dropping straight
-  through a ring on the estate's edge into the gateway that guards it (head office over the hub, dispatchers
-  over the spoke's Application Gateway), and the cluster as the one accent item the other lines meet.
-- The numbers: address ranges written on every VNet and subnet; the brief compares none, so none is drawn to
-  scale (an address ruler, candidate 3, was dropped: the subnets' left-to-right order is not address order).
-  Counts written: node pools, gateway instances.
-- The rest: colour = kind of line (blue user traffic, purple identity and roles, grey network, dashed
-  diagnostics); muted dashed items are added from the brief; a note of what Terraform does not hold.
-- The build: users above the estate; two resource groups on one four-column grid (the hub over columns 1-3,
-  column 4 left open for the dispatchers' line); the spoke's subnets on a subgrid; the entry subnets' titles at
-  the bottom so the lines from above run straight in; crossings as via points on the region's edge with a ring
-  on each; the identity's two roles as nested loops set in the drawing script.
--->
-<diagram width=980 title="Fabrikam logistics platform" subtitle="Azure, North Europe, production">
+<diagram width=1700 title="Fabrikam logistics platform" subtitle="Azure, North Europe, production">
 <style>
-  .figure { width: 150px; align-self: center; justify-self: center; }
-  .top { display: grid; grid-template-columns: repeat(4, 196px); column-gap: 28px; padding: 0 32px; }
-  .cols, .hubcols { grid-auto-flow: row dense; }
-  .cols { display: grid; grid-template-columns: repeat(4, 196px); column-gap: 28px; row-gap: 32px; padding: 14px 16px 64px; }
-  .hubcols { display: grid; grid-template-columns: repeat(3, 196px); column-gap: 28px; padding: 14px 16px 18px; align-self: start; }
-  .sub { grid-template-columns: subgrid; grid-column: 1 / -1; }
-  .note { margin-top: 10px; max-width: 900px; font-size: 11.5px; line-height: 17px; color: var(--muted); }
+  .map { grid-template-areas: "users hub" "key workload"; grid-template-columns: auto 1fr; }
+  .node { width: 250px; max-width: none; }
 </style>
-<div class="top mb-10">
-  <div class="group external col-[4] mr-[18px]" id=internet><h4>Internet</h4>
-    <div class="figure external" id=dispatchers><icon name=users></icon>Dispatchers<small>web browser</small></div>
+<div class="map grid gap-x-24 gap-y-14 items-start">
+  <div class="group plain [grid-area:users] self-end gap-10"><h4>Users</h4>
+    <div class="node external" id=ho><icon name=building></icon>Head office<small>on-premises network</small></div>
+    <div class="node external" id=dispatch><icon name=users></icon>Dispatchers<small>from the internet</small></div>
   </div>
-  <div class="group external col-[1/3] row-[1] justify-self-center ml-[4px]" id=onprem><h4>On-premises</h4>
-    <div class="figure external" id=headoffice><icon name=building></icon>Head office<small>corporate network</small></div>
+  <div class="key flex-col items-start gap-[10px] [grid-area:key] self-end"><h4>Key</h4>
+    <span><i class="swatch border-0 h-2" id=k1></i>synchronous call</span>
+    <span><i class="swatch border-0 h-2" id=k2></i>asynchronous message or event</span>
+    <span><i class="swatch box"></i>outside our control</span>
   </div>
-</div>
 
-<div class="group region flex flex-col gap-8" id=azure><h4>Azure <small>North Europe</small></h4>
-  <div class="group hubcols" id=rg_hub><h4 class=col-span-full><icon name="rg"></icon>rg-fab-prod-hub</h4>
-    <div class="figure col-[3]" id=acr_acr><icon name="acr"></icon>acrfabprod<small>Container Registry<br>Premium</small></div>
-    <div class="group vnet col-[1/3] items-center" id=vnet_hub><h4 class="self-start flex-col items-start"><span><icon name="vnet"></icon>vnet-fab-prod-hub</span><small>10.100.0.0/16</small></h4>
-      <div class="group subnet" id=snet_gateway><h4 class=order-9>GatewaySubnet <small>10.100.0.0/27</small></h4>
-        <div class="figure" id=vgw_vpn><icon name="vpn gateway"></icon>vgw-fab-prod<small>VPN gateway · VpnGw2<br>static public IP</small></div>
-      </div>
+  <div class="group [grid-area:hub]" id=rg_hub><h4><icon name=rg></icon>rg-fab-prod-hub</h4>
+   <div class="flex items-center justify-between">
+    <div class="group vnet" id=vnet_hub><h4><icon name=vnet></icon>vnet-fab-prod-hub <small>10.100.0.0/16</small></h4>
+      <div class="group subnet" id=snet_gateway><h4>GatewaySubnet <small>10.100.0.0/27</small></h4>
+        <div class=node id=vgw_vpn><icon name="vpn gateway"></icon>vgw-fab-prod<small>VPN gateway · VpnGw2 · public IP</small></div></div>
     </div>
+    <div class="node mr-6" id=acr_acr><icon name=acr></icon>acrfabprod<small>Container Registry</small></div>
+   </div>
   </div>
 
-  <div class="group cols" id=rg_workload><h4 class=col-span-full><icon name="rg"></icon>rg-fab-prod-logistics</h4>
-    <div class="group vnet grid sub" id=vnet_spoke><h4 class=col-span-full><icon name="vnet"></icon>vnet-fab-prod-logistics <small>10.110.0.0/16</small></h4>
-      <div class="group subnet" id=snet_this_pe><h4>snet-pe <small>10.110.9.0/24</small></h4>
-        <div class="figure" id=pe_sb><icon name="private endpoint"></icon>pe-fab-prod-sb<small>Private endpoint<br>for sb-fab-prod</small></div>
-      </div>
-      <div class="group subnet" id=snet_this_db><h4>snet-db <small>10.110.8.0/24</small></h4>
-        <div class="figure" id=psql_db><icon name="postgres"></icon>psql-fab-prod<small>PostgreSQL 16 flexible<br>shipments database</small></div>
-      </div>
-      <div class="group subnet" id=snet_this_aks><h4>snet-aks <small>10.110.4.0/22</small></h4>
-        <div class="figure accent" id=aks_main><icon name="aks"></icon>aks-fab-prod<small>AKS · AGIC add-on<br>system pool 3 × D4s_v5<br>work pool 4 × D8s_v5</small></div>
-      </div>
-      <div class="group subnet" id=snet_this_agw><h4 class=order-9>snet-agw <small>10.110.0.0/24</small></h4>
-        <div class="figure" id=agw_ingress><icon name="app gateway"></icon>agw-fab-prod<small>Application Gateway<br>WAF_v2 · 2 instances</small></div>
-      </div>
+  <div class="group [grid-area:workload]" id=rg_workload><h4><icon name=rg></icon>rg-fab-prod-logistics</h4>
+   <div class="flex items-start justify-between">
+    <div class="group vnet grid grid-cols-2 gap-x-16 gap-y-10" id=vnet_spoke><h4 class=col-span-full><icon name=vnet></icon>vnet-fab-prod-logistics <small>10.110.0.0/16</small></h4>
+      <div class="group subnet" id=snet_agw><h4>snet-agw <small>10.110.0.0/24</small></h4>
+        <div class=node id=agw_ingress><icon name="app gateway"></icon>agw-fab-prod<small>Application Gateway · WAF_v2</small></div></div>
+      <div class="group subnet" id=snet_aks><h4>snet-aks <small>10.110.4.0/22</small></h4>
+        <div class=node id=aks_main><icon name=aks></icon>aks-fab-prod<small>AKS · work node pool</small></div></div>
+      <div class="group subnet" id=snet_db><h4>snet-db <small>10.110.8.0/24</small></h4>
+        <div class=node id=psql_db><icon name=postgres></icon>psql-fab-prod<small>PostgreSQL · shipments database</small></div></div>
+      <div class="group subnet" id=snet_pe><h4>snet-pe <small>10.110.9.0/24</small></h4>
+        <div class=node id=pe_sb><icon name="private endpoint"></icon>pe-fab-prod-sb<small>Private endpoint</small></div></div>
     </div>
-    <div class="figure col-[4] self-start" id=log_law><icon name="log analytics"></icon>log-fab-prod<small>Log Analytics</small></div>
-    <div class="figure col-[3] self-start" id=id_aks><icon name="managed identity"></icon>id-fab-prod-aks<small>Managed identity<br>of the AKS cluster</small></div>
-    <div class="figure col-[1] self-start ml-[22px]" id=sb_events><icon name="service bus"></icon>sb-fab-prod<small>Service Bus Premium<br>shipments queue<br>tracking topic</small></div>
-    <div class="figure col-[2] self-start" id=kv_kv><icon name="kv"></icon>kv-fab-prod<small>Key Vault<br>premium</small></div>
+    <div class="grid grid-cols-2 gap-x-24 gap-y-12 mt-12 mr-6">
+      <div class=node id=id_aks><icon name="managed identity"></icon>id-fab-prod-aks<small>Managed identity</small></div>
+      <div class=node id=kv_kv><icon name=kv></icon>kv-fab-prod<small>Key Vault</small></div>
+      <div class=node id=log_law><icon name="log analytics"></icon>log-fab-prod<small>Log Analytics</small></div>
+      <div class=node id=sb_events><icon name="service bus"></icon>sb-fab-prod<small>Service Bus · shipments queue · tracking topic</small></div>
+    </div>
+   </div>
   </div>
 </div>
-
-<div class="key flex-row gap-[24px] mt-6">
-  <span><i class=swatch style="border-color: var(--woad)"></i>users' traffic</span>
-  <span><i class=swatch style="border-color: var(--purple)"></i>identity and role</span>
-  <span><i class=swatch></i>network link</span>
-  <span><i class="swatch dashed"></i>diagnostics</span>
-  <span><i class="swatch box"></i>added from the brief: not in Terraform</span>
-</div>
-<p class="note">Not in this Terraform configuration, so not drawn: the hub side of the peering and gateway transit, the VPN connection and
-local network gateway, the Application Gateway's public IP and listeners, how the workloads reach PostgreSQL, private DNS zones,
-NSGs and route tables.
-AcrPull is granted to the cluster's kubelet identity, which AKS creates for itself.</p>
-
 <script type="application/json">
 [
-  {"from":"agw_ingress","to":"aks_main","label":"ingress","color":"woad"},
-  {"from":"aks_main","to":"acr_acr","label":"image pulls · AcrPull","color":"purple","out":"left","in":"left"},
-  {"from":"aks_main","to":"id_aks","label":"cluster identity","color":"purple"},
-  {"from":"pe_sb","to":"sb_events","label":"private link"},
-  {"from":"aks_main","to":"log_law","label":"diagnostics","dashed":true}
+  { "from": "ho", "to": "vgw_vpn", "label": "site-to-site VPN", "both": true },
+  ["dispatch", "agw_ingress", "HTTPS"],
+  { "from": "vnet_hub", "to": "vnet_spoke", "label": "peering", "both": true },
+  ["agw_ingress", "aks_main", "logistics API"],
+  { "from": "aks_main", "to": "id_aks", "label": "identity", "in": "bottom" },
+  { "from": "id_aks", "to": "kv_kv", "label": "Secrets User", "near": "to" }, ["id_aks", "sb_events", "Data Owner"],
+  ["pe_sb", "sb_events", "private link"],
+  { "from": "aks_main", "to": "log_law", "label": "diagnostics", "dashed": true, "out": "bottom" }
 ]
 </script>
 <script type="graphally">
-// Each way in: a waypoint on the estate's edge, and a ring on it.
-const az = el('#azure');
-const doors = [
-  ['dispatchers', 'agw_ingress', pt(el('agw_ingress').center.x, az.y), 'logistics API · HTTPS'],
-  ['headoffice', 'vgw_vpn', pt(el('vgw_vpn').center.x, az.y), 'site-to-site VPN'],
-];
-// Peering: straight down from under the VPN gateway; only the spoke's side is in this configuration.
-connect('vnet_spoke', 'vnet_hub', { via: [pt(el('vgw_vpn').center.x, mid(el('vnet_hub').bottom, el('vnet_spoke').top).y)], label: 'peering · spoke side only', arrow: false });
-// The identity's two roles: nested loops under the services row, the nearer target on the inner one.
-const id = el('id_aks'), kv = el('kv_kv'), sb = el('sb_events');
-const y1 = id.bottom.y + 18, y2 = Math.max(sb.bottom.y, id.bottom.y) + 22;
-connect('id_aks', 'kv_kv', { via: [pt(id.at('bottom', 0.35).x, y1)], out: 'bottom', in: 'bottom', label: 'Key Vault Secrets User', color: 'purple' });
-connect('id_aks', 'sb_events', { via: [pt(id.at('bottom', 0.65).x, y2)], out: 'bottom', in: 'bottom', label: 'Service Bus Data Owner', color: 'purple', near: 'to' });
-for (const [from, to, edge, label] of doors) {
-  connect(from, to, { via: [edge], label, color: 'woad' });
-  shape('circle', edge, { size: 12, fill: 'var(--card)', stroke: 'var(--woad)', width: 2 });
-}
+arrow(el('k1').left, el('k1').right); arrow(el('k2').left, el('k2').right, { dashed: true });
+// AcrPull rises beside the Key Vault and Service Bus column, clear of the identity's lines.
+const lane = el('kv_kv').right.x + 20;
+connect('aks_main', 'acr_acr', { label: 'AcrPull', via: [pt(lane, el('aks_main').center.y), pt(lane, el('acr_acr').center.y)] });
 </script>
 </diagram>

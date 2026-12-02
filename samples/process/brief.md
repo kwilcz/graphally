@@ -18,21 +18,4 @@ Participants (lanes): **Employee**, **Line manager**, **Finance**, and the **ERP
 8. The ERP system **schedules the payment** in the next payment run, and the employee
    **receives a payment notification**. The process ends (claim paid).
 
-The details:
-
-- **One pool**: Northwind, with the four participants as its lanes, ordered by who acts first
-  (Employee, ERP system, Line manager, Finance). BPMN draws message flows only between pools,
-  so show each notification as a message end event (the reminder, the rejections and the
-  payment notice) and say in the key who receives it. The request to correct a claim goes
-  straight back to the employee's task.
-- **The start**: the process starts when an expense is incurred.
-- **The reminder**: one reminder, 3 days after the review starts, sent while the review carries
-  on; draw it in the line manager's lane, beside the review.
-- **The amount check** comes after the manager's approval, in the line manager's lane. A claim
-  of exactly £1,000 goes straight to payment ("up to £1,000").
-- **The ends**: a manager's rejection and a Finance rejection each end at their own "Claim
-  rejected". A corrected claim is submitted and validated again, with no limit on attempts.
-- Both reviews are named "Review claim"; their lanes tell them apart.
-- **Leave out** a deadline on the Finance review, the payment run's timing, and the bank.
-
-The deliverable is one SVG.
+Show messages between participants as message flows. The deliverable is one SVG.
