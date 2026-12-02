@@ -47,7 +47,7 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's *BPMN Method and S
   figure of its own, when the reader needs both.
 
 ```html
-<diagram width=1200 title="Expense claim process">
+<diagram width=1200 title="Support ticket process">
 <style>
   .pool { display: flex; border: 1.5px solid var(--ink); }
   .pool > b, .lane > h4 { writing-mode: sideways-lr; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
@@ -63,34 +63,34 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's *BPMN Method and S
   .bank { margin-top: 56px; border: 1.5px solid var(--ink); padding: 12px; text-align: center; font-weight: 600; }
 </style>
 <div class=pool>
-  <b>Northwind</b>
+  <b>Contoso</b>
   <div class=lanes>
-    <div class=lane><h4>Employee</h4>
-      <div class="ev col-[2]"><i shape=start id=start></i><span>Expense incurred</span></div>
-      <div shape=task class="col-[3]" id=submit>Submit claim</div>
+    <div class=lane><h4>Customer</h4>
+      <div class="ev col-[2]"><i shape=start id=start></i><span>Problem noticed</span></div>
+      <div shape=task class="col-[3]" id=submit>Raise ticket</div>
     </div>
-    <div class=lane><h4>Manager</h4>
-      <div shape="task user" class="col-[4]" id=review>Review claim<i shape="event timer non-interrupting" class="absolute -bottom-[18px] right-[14px]" id=late></i></div>
-      <div class="gw col-[5]"><i shape="gateway exclusive" id=approved></i><span>Approved?</span></div>
-      <div class="ev col-[6]"><i shape=end id=rejected></i><span>Claim rejected</span></div>
+    <div class=lane><h4>Support</h4>
+      <div shape="task user" class="col-[4]" id=review>Triage ticket<i shape="event timer non-interrupting" class="absolute -bottom-[18px] right-[14px]" id=late></i></div>
+      <div class="gw col-[5]"><i shape="gateway exclusive" id=approved></i><span>Known issue?</span></div>
+      <div class="ev col-[6]"><i shape=end id=rejected></i><span>Workaround sent</span></div>
     </div>
-    <div class=lane><h4>Finance</h4>
-      <div shape="task send" class="col-[4]" id=remind>Send reminder</div>
-      <div class="ev col-[5]"><i shape=end id=reminded></i><span>Reminder sent</span></div>
-      <div shape="task service" class="col-[6]" id=pay>Schedule payment</div>
-      <div class="ev col-[7]"><i shape=end id=paid></i><span>Claim paid</span></div>
+    <div class=lane><h4>Engineering</h4>
+      <div shape="task send" class="col-[4]" id=remind>Notify duty lead</div>
+      <div class="ev col-[5]"><i shape=end id=reminded></i><span>Lead notified</span></div>
+      <div shape="task service" class="col-[6]" id=pay>Open bug</div>
+      <div class="ev col-[7]"><i shape=end id=paid></i><span>Bug opened</span></div>
     </div>
   </div>
 </div>
-<div class=bank id=bank>Bank</div>
+<div class=bank id=bank>Vendor</div>
 <script type="application/json">
 [
   ["start", "submit"], ["submit", "review"], ["review", "approved"],
-  { "from": "approved", "to": "rejected", "label": "no" },
-  { "from": "approved", "to": "pay", "label": "yes", "out": "bottom", "in": "top" },
-  { "from": "late", "to": "remind", "label": "3 days", "out": "bottom", "in": "top" },
+  { "from": "approved", "to": "rejected", "label": "yes" },
+  { "from": "approved", "to": "pay", "label": "no", "out": "bottom", "in": "top" },
+  { "from": "late", "to": "remind", "label": "4 hours", "out": "bottom", "in": "top" },
   ["remind", "reminded"], ["pay", "paid"],
-  { "from": "pay", "to": "bank", "label": "payment order", "message": true }
+  { "from": "pay", "to": "bank", "label": "bug report", "message": true }
 ]
 </script>
 </diagram>

@@ -3,8 +3,8 @@
 Every figure, a network for a README as much as a slide for a proposal, earns its place the same
 way: its form shows the point, and the reader sees what matters before reading a label. This page
 says what a figure must hold, how to find its form and how to give it a look of its own
-([The look](#the-look)); a notation (BPMN, UML, and a flowchart when the user asks for the
-standard one) keeps its standard too
+([The look](#the-look)). A notation (BPMN, UML, and a flowchart's ISO symbols when the user asks
+for them) keeps its shapes and line styles, and the look is designed inside them
 ([process.md](process.md), [sequence.md](sequence.md)). Slides, printed pages and posts add
 their sizes and techniques: [infographics.md](infographics.md).
 
@@ -24,8 +24,8 @@ features, even its flaws, when asked for something new (Jansson and Smith, *Desi
 
 1. **The point.** One sentence the reader should take away, in the reader's terms: "every
    spoke's traffic leaves through one firewall", not "network overview"; "payments and packing
-   hold up orders", not "order system". The figure's form carries it; a title, when the figure
-   has one, may state it.
+   hold up orders", not "order system". The figure's form carries it, and its title states it as
+   a sentence, the words that carry it in the hero's colour.
 2. **The hero.** One form, invented for this content, that shows the point before a label is
    read: abstract or simplified, never an illustrated scene. What the point is about is the
    first thing the reader finds (a single distinct item is seen at a glance: Ware, *Information
@@ -85,12 +85,25 @@ reader. The type stays the theme's Inter unless the user or the brand names anot
 colours and type are set as the theme's tokens and with `fonts=` ([format.md](format.md), a
 brand palette; [fonts.md](fonts.md)).
 
-- **Colour carries meaning and draws attention.** Give each path, kind or group a colour of its
-  own and carry it into that path's lines, labels and markers, so the reader follows it with no
-  key; give what the reader must notice first the strongest colour on the page. One distinct
-  hue is found at a glance, and a few hues sort items into groups before a label is read (Ware,
-  *Information Visualization: Perception for Design*, 2021). Three or four colours on the
-  neutral ground, each meaning one thing throughout.
+- **A header that sets the scene.** The title is the point as a sentence, set as a document's
+  heading rather than a poster's; a small letter-spaced line above it names the context (the
+  system, the document it serves); one or two sentences under it say how to read the figure.
+- **Colour carries meaning and draws attention.** Give each path, kind, outcome or owner a
+  colour of its own and carry it into that path's lines, labels (`labelColor`) and end marks, so
+  the reader follows it with no key; give what the reader must notice first the strongest colour
+  on the page. One distinct hue is found at a glance, and a few hues sort items into groups
+  before a label is read (Ware, *Information Visualization: Perception for Design*, 2021). Three
+  to five colours on the neutral ground, each meaning one thing throughout; what comes before an
+  outcome is known stays ink, and what merely waits is grey.
+- **One thing stands out.** The element the point is about is the largest of its kind or the
+  only one in the strongest colour (the one decision drawn twice the size, the one passage in
+  red); everything else steps back.
+- **A second dimension, when the content has one.** Something every item sits on (how far a
+  change has reached, who owns each part, which side of a trust boundary, how many items sit
+  under a node) laid out as bands, tinted columns or the thickness of a line turns a sequence or
+  a tree into a picture of it.
+- **Outcomes side by side.** The ends a reader compares (paid or rejected, paged or not) look
+  alike within a kind and sit where they can be compared, often in one column.
 - **Each element is built for this figure.** Headings set as type, often small and
   letter-spaced, over a thin light rule; sections parted by a light line or a pale tint; notes
   as text set beside what they explain; numbers large where they carry the point; items sized
@@ -102,6 +115,9 @@ brand palette; [fonts.md](fonts.md)).
   grid; a fork, streams into a store, a path across open space or a flow between free-standing
   marks reads better curved: `curve(a, b, { bend })`, or `draw` paths with
   `bezierCurveTo` ([format.md](format.md), The script).
+- **A key in groups.** Lines, symbols, owners: each group named in small letter-spaced type, the
+  swatches in a row; under it, one line for what the figure assumes and what the brief leaves
+  out.
 
 ## Building any form
 
@@ -122,6 +138,7 @@ brand palette; [fonts.md](fonts.md)).
 
 Render with `--png1x` and look at the image at full size, as the reader will:
 
+- [ ] The title states the point, and the element it is about is the first thing the eye finds
 - [ ] The hero belongs to this content: it would not fit another client unchanged
 - [ ] Numbers that compare are drawn to scale and labelled; counts are written, not drawn
 - [ ] Every colour, line style and shape that means something is explained once (a label in its

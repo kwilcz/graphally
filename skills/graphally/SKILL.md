@@ -24,14 +24,14 @@ and stretch; none of them lists the figures allowed.
 
 ## Design the figure first
 
-**Two kinds of figure; decide which one the job is.** A working diagram records a system for the
-people who build and run it: a topology in a design document, a process in its notation, a
-plan. It builds on the building blocks and the theme's look. A designed figure makes a point
-land with a reader: an explainer, a one-pager, a slide, a wiki page on how something works, a
-figure for readers outside the team or with numbers to show. It takes the method below in full,
-a look of its own ([references/design.md](references/design.md), The look) and, for a page of
-its own, [references/infographics.md](references/infographics.md). The job and the reader decide,
-not the wording of the request or the skill that sent you here.
+**Every figure is designed.** A topology for a design document, a BPMN process, a runbook's
+sequence, an org chart, a slide: each takes the method below in full and a look of its own, built
+for its content and its reader ([references/design.md](references/design.md), The look); a page
+of its own adds [references/infographics.md](references/infographics.md). A notation keeps its
+shapes and line styles (BPMN and UML always, ISO flowchart symbols when asked for), and inside
+them colour, size, emphasis, type and layout are the design's. Aim for the figure a leading
+information designer would put in front of these readers. A plain figure in the theme's building
+blocks is drawn when the user asks for one (plain, standard, strict, minimal).
 
 Design each figure for its reader before writing any HTML, by one method for every figure (a
 network for a README, a BPMN process, a slide). Write it in a few lines, in your reply or a
@@ -51,9 +51,8 @@ comment in the file:
 
 What a figure must hold, the research behind it and the checklist before handing over:
 [references/design.md](references/design.md). Read it before designing any figure. The look is
-the design's own choice. A notation keeps its standard as well: BPMN and UML always, a flowchart
-when the user asks for the standard one
-([references/process.md](references/process.md), [references/sequence.md](references/sequence.md));
+the design's own choice; a notation's rules, and what its figure is free to design, are at the
+top of [references/process.md](references/process.md) and [references/sequence.md](references/sequence.md);
 slides, printed pages and posts add [references/infographics.md](references/infographics.md).
 
 A request to make a figure better, clearer or more advanced asks for a new hero, built for this
@@ -92,8 +91,8 @@ designs than those who plan longer (Dow et al., *Creativity & Cognition*, 2009).
    references and the format in brief below: the engine's code in `scripts/` never needs
    reading.
 3. **Write.** Build each element the design needs for this content (`design.md`, The look).
-   The examples and the building blocks show techniques and suit working diagrams; a figure
-   meant to explain or persuade takes nothing from them unchanged. Ids name what the
+   The examples and the building blocks show techniques; a figure takes nothing from them
+   unchanged unless the user asked for a plain one. Ids name what the
    connections and the script refer to; text is what the reader sees.
 4. **Render.** The command writes `diagram.svg` (the deliverable) and `diagram.png` (a
    half-size preview: enough to read every label and judge the form, at a quarter of the
@@ -288,9 +287,9 @@ lookups for techniques, searched when the build needs one.
 | Fonts: choosing type, Google fonts, a company's licensed font files, licences and embedding | [references/fonts.md](references/fonts.md) |
 | Icons: choosing a set, cloud services, line icons, a company's own icon set | [references/icons.md](references/icons.md) |
 | Zones (internet, cloud estate, on-premises) and the crossings between them, containers in containers (VNets, subnets), peering and private links | [references/network.md](references/network.md) |
-| One column per leaf and one row per level; a bus from a parent to its children | [references/hierarchy.md](references/hierarchy.md) |
+| Hierarchies and org charts: levels named, how much sits under each node, branches by colour; the grid and buses underneath | [references/hierarchy.md](references/hierarchy.md) |
 | BPMN standard, lanes, events and gateways; flowcharts, and ISO 5807 on request | [references/process.md](references/process.md) |
-| UML sequence standard; participants, messages, fragments | [references/sequence.md](references/sequence.md) |
+| UML sequence standard and what is designed within it; participants, messages, fragments | [references/sequence.md](references/sequence.md) |
 | Dates as grid columns: bars, milestones, dependencies | [references/plan.md](references/plan.md) |
 | Rows lined up across stages (subgrid), phase chevrons, gates on boundaries, matrices | [references/charts.md](references/charts.md) |
 | Shapes cut with `clip-path`, placing by angle and distance, geometry drawn around the layout | [references/documents.md](references/documents.md) |
