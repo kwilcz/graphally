@@ -56,9 +56,10 @@ the registry are badges in the titles of the tiers that use them, instead of wir
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="aws/diagram-dark.svg"><img alt="Serverless photo sharing on AWS" src="aws/diagram.svg"></picture>
 
-The same kind of diagram with the AWS pack: CloudFront and WAF at the edge, Lambda
-functions behind API Gateway, and the asynchronous path from S3 through SQS and SNS
-drawn dashed. CloudWatch and Secrets Manager are badges on the two function groups.
+A U with the AWS pack: the request path runs right in a blue lane on top, the
+asynchronous processing path runs back left below and ends in the push to the phone, and
+the S3 bucket is the one pillar that stands in both. WAF is a shield on the line into
+CloudFront; CloudWatch and Secrets Manager are badges on every function.
 [Brief](aws/brief.md) · [source](aws/diagram.html) · [PNG](aws/diagram.png)
 
 ### Network
