@@ -2,51 +2,102 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=2600 title="Orders service release pipeline" subtitle="From merge to main to production: the happy path runs along the middle, failures branch up">
+<!--
+Design
+- Point: for the on-call engineer, the release can stop in four places; only two of them page
+  on-call, and by the time the page arrives the pipeline has already undone its change
+  (staging rolled back, or the slots swapped back). Production changes only at the swap.
+- Hero candidates:
+  1. Content's structure: a straight spine of the happy path, every stop branching right; the
+     exits line up as a table: what it undoes, who it tells, how it ends. Paging rows in rust.
+  2. Reader's world: the two App Service slots as two grounds the flow runs over, the swap the
+     one step that crosses from staging to production.
+  3. Main number: the 24 h approval window against the 15 min watch on one time axis.
+  Chosen: 1, with 2's idea kept as one dashed rule across the figure at the swap: above it
+  production is untouched, below it production serves the new image. 3 is dropped: the two
+  durations are limits, not a comparison the on-call reader needs.
+- Numbers: 24 h, 15 min and 2% are written in their steps; nothing to draw to scale.
+- Rest: rust = the path pages on-call (key at the foot); the rule is labelled where it is.
+- Build: one grid, four columns (spine, undo, tell, end); ISO 5807 symbols; delay + decision
+  for the approval window; the rule and its caption drawn by the script.
+-->
+<diagram width=960 title="Orders service: release pipeline" subtitle="Four ways a release stops early; two page on-call, after the pipeline has undone its change">
 <style>
-  [shape=task] { position: relative; width: 150px; min-height: 58px; font-weight: 500; }
-  [shape=task] small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
-  [shape=task]:has(> icon) { padding-left: 28px; }
-  [shape=task] > icon { position: absolute; top: 6px; left: 8px; width: 16px; height: 16px; }
-  .ev { width: 120px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; }
-  .gw { width: 120px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; translate: 0 10px; }
+  .flow { display: grid; grid-template-columns: 240px 170px 160px 236px; column-gap: 48px; row-gap: 32px; justify-items: center; align-items: center; font-size: 14px; }
+  .flow > [shape] { width: 100%; min-height: 46px; text-align: center; }
+  .flow > [shape=decision] { width: 220px; min-height: 96px; }
+  .flow > [shape=delay] { min-height: 54px; }
+  .flow > [shape] small { display: block; font-size: 11.5px; color: var(--muted); }
+  .head { align-self: end; justify-self: stretch; padding-bottom: 6px; border-bottom: 1px solid var(--rule); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .flow > .pages { border-color: var(--rust); }
+  .flow > .pager { position: relative; padding-left: 30px; color: var(--rust); font-weight: 600; }
+  .pager icon { position: absolute; left: 12px; top: 50%; margin-top: -9px; width: 18px; height: 18px; color: var(--rust); }
+  .prod { margin-top: 36px; }
+  .foot { margin-top: 28px; }
 </style>
-<div class="grid grid-cols-[repeat(14,auto)] grid-rows-[auto_auto_auto] justify-between items-center gap-x-12 gap-y-12">
-  <!-- The happy path -->
-  <div class="ev row-[2] col-[1]"><i shape=start id=merge></i>Merge to main</div>
-  <div shape=task class="row-[2] col-[2]" id=build>Build image<small>unit tests</small></div>
-  <div class="gw row-[2] col-[3]"><i shape="gateway exclusive" id=unit></i>Unit tests pass?</div>
-  <div shape=task class="row-[2] col-[4]" id=push><icon name=acr></icon>Push image<small>registry</small></div>
-  <div shape=task class="row-[2] col-[5]" id=deploy><icon name="app service"></icon>Deploy to staging<small>App Service slot</small></div>
-  <div shape=task class="row-[2] col-[6]" id=smoke>Run smoke tests<small>against staging</small></div>
-  <div class="gw row-[2] col-[7]"><i shape="gateway exclusive" id=smokeok></i>Smoke tests pass?</div>
-  <div shape=task class="row-[2] col-[8]" id=approve><icon name=user></icon>Manual approval<small>sign-off</small>
-    <i shape="event timer" class="absolute -bottom-[18px] right-[14px]" id=expire></i></div>
-  <div shape=task class="row-[2] col-[9] ml-12" id=swap><icon name="app service"></icon>Swap staging and production slots</div>
-  <div shape=task class="row-[2] col-[10]" id=watch>Watch error rate<small>15 minutes</small></div>
-  <div class="gw row-[2] col-[11]"><i shape="gateway exclusive" id=err></i>Error rate above 2%?</div>
-  <div class="ev row-[2] col-[12]"><i shape=end id=done></i>Release done</div>
-  <!-- Failures -->
-  <div shape=task class="row-[1] col-[4]" id=notify><icon name=user></icon>Notify author<small>pipeline stops</small></div>
-  <div class="ev row-[1] col-[5]"><i shape=end id=stopped></i>Stopped</div>
-  <div shape=task class="row-[1] col-[8]" id=rollback><icon name="app service"></icon>Roll back staging<small>previous image</small></div>
-  <div shape=task class="row-[1] col-[9] ml-12" id=page1><icon name=user></icon>Page on-call engineer</div>
-  <div class="ev row-[1] col-[10]"><i shape=end id=rolledback></i>Rolled back</div>
-  <div class="ev row-[3] col-[9]"><i shape=end id=expired></i>Expired, stopped</div>
-  <div shape=task class="row-[1] col-[12]" id=swapback><icon name="app service"></icon>Swap back to previous</div>
-  <div shape=task class="row-[1] col-[13]" id=page2><icon name=user></icon>Page on-call engineer</div>
-  <div class="ev row-[1] col-[14]"><i shape=end id=rolledprod></i>Rolled back in production</div>
+<div class=flow id=flow>
+  <div shape=terminator class="col-[1] row-[1]" id=start>Merge to main</div>
+  <div class="head col-[2] row-[1]">What it undoes</div>
+  <div class="head col-[3] row-[1]">Who it tells</div>
+  <div class="head col-[4] row-[1]">How it ends</div>
+
+  <div shape=rect class="col-[1] row-[2]" id=build>Build container image</div>
+  <div shape=rect class="col-[1] row-[3]" id=unit>Run unit tests</div>
+  <div shape=decision class="col-[1] row-[4]" id=unitok>Unit tests pass?</div>
+  <div shape=rect class="col-[3] row-[4]" id=author>Notify the author</div>
+  <div shape=terminator class="col-[4] row-[4]" id=end-unit>Stopped: unit tests failed</div>
+
+  <div shape=rect class="col-[1] row-[5]" id=push>Push image to registry</div>
+  <div shape=rect class="col-[1] row-[6]" id=deploy>Deploy to staging slot<small>App Service</small></div>
+  <div shape=rect class="col-[1] row-[7]" id=smoke>Run smoke tests on staging</div>
+  <div shape=decision class="col-[1] row-[8]" id=smokeok>Smoke tests pass?</div>
+  <div shape=rect class="pages col-[2] row-[8]" id=rollback>Roll staging back to the previous image</div>
+  <div shape=rect class="pages pager col-[3] row-[8]" id=page1><icon name="ph:bell-ringing-bold"></icon>Page on-call</div>
+  <div shape=terminator class="pages col-[4] row-[8]" id=end-smoke>Stopped: smoke tests failed</div>
+
+  <div shape=delay class="col-[1] row-[9]" id=wait>Wait up to 24 h for manual approval</div>
+  <div shape=decision class="col-[1] row-[10]" id=approved>Approved in time?</div>
+  <div shape=terminator class="col-[4] row-[10]" id=end-expired>Expired: not approved</div>
+
+  <div shape=rect class="prod col-[1] row-[11]" id=swap>Swap staging and production slots</div>
+  <div shape=rect class="col-[1] row-[12]" id=watch>Watch the error rate for 15 min</div>
+  <div shape=decision class="col-[1] row-[13]" id=errok>Error rate above 2%?</div>
+  <div shape=rect class="pages col-[2] row-[13]" id=swapback>Swap the slots back</div>
+  <div shape=rect class="pages pager col-[3] row-[13]" id=page2><icon name="ph:bell-ringing-bold"></icon>Page on-call</div>
+  <div shape=terminator class="pages col-[4] row-[13]" id=end-err>Rolled back: error rate</div>
+
+  <div shape=terminator class="col-[1] row-[14]" id=done>Release done</div>
+</div>
+<div class="key foot">
+  <span><i class=swatch style="border-color: var(--rust)"></i>this path pages on-call</span>
 </div>
 <script type="application/json">
 [
-  ["merge", "build"], ["build", "unit"],
-  ["unit", "push", "yes"], { "from": "unit", "to": "notify", "label": "no", "out": "top" }, ["notify", "stopped"],
+  ["start", "build"], ["build", "unit"], ["unit", "unitok"],
+  { "from": "unitok", "to": "push", "label": "yes" },
+  { "from": "unitok", "to": "author", "label": "no" },
+  ["author", "end-unit"],
   ["push", "deploy"], ["deploy", "smoke"], ["smoke", "smokeok"],
-  ["smokeok", "approve", "yes"], { "from": "smokeok", "to": "rollback", "label": "no", "out": "top" }, ["rollback", "page1"], ["page1", "rolledback"],
-  ["approve", "swap", "approved"], { "from": "expire", "to": "expired", "label": "24 h", "out": "bottom" },
-  ["swap", "watch"], ["watch", "err"],
-  { "from": "err", "to": "swapback", "label": "above 2%", "out": "top" }, ["swapback", "page2"], ["page2", "rolledprod"],
-  ["err", "done", "no"]
+  { "from": "smokeok", "to": "wait", "label": "yes" },
+  { "from": "smokeok", "to": "rollback", "label": "no", "color": "rust" },
+  { "from": "rollback", "to": "page1", "color": "rust" },
+  { "from": "page1", "to": "end-smoke", "color": "rust" },
+  ["wait", "approved"],
+  { "from": "approved", "to": "swap", "label": "yes" },
+  { "from": "approved", "to": "end-expired", "label": "no, 24 h passed" },
+  ["swap", "watch"], ["watch", "errok"],
+  { "from": "errok", "to": "done", "label": "no" },
+  { "from": "errok", "to": "swapback", "label": "yes", "color": "rust" },
+  { "from": "swapback", "to": "page2", "color": "rust" },
+  { "from": "page2", "to": "end-err", "color": "rust" }
 ]
+</script>
+<script type="graphally">
+// The one boundary in the flow: production changes only from the swap on.
+const flow = el('flow'), a = el('approved'), s = el('swap');
+const y = (a.bottom.y + s.top.y) / 2 + 6;
+draw.moveTo(pt(flow.x, y)).lineTo(pt(flow.x + flow.w, y)).style({ color: 'muted', dashed: true, width: 1 });
+text(pt(flow.x + flow.w, y - 10), 'above: production untouched', { size: 11, color: 'muted', anchor: 'end' });
+text(pt(flow.x + flow.w, y + 14), 'below: production serves the new image', { size: 11, color: 'muted', anchor: 'end' });
 </script>
 </diagram>

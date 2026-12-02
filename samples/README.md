@@ -98,8 +98,10 @@ event explained in the key.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="flowchart/diagram-dark.svg"><img alt="Release pipeline flowchart" src="flowchart/diagram.svg"></picture>
 
-The happy path runs along the middle; every failure branches up, and the expired
-approval drops below.
+The happy path runs down a straight spine of ISO 5807 symbols; every stop branches right
+into three columns (what it undoes, who it tells, how it ends), and the two paths that page
+on-call are the only rust. A dashed rule at the swap parts "production untouched" from
+"production serves the new image".
 [Brief](flowchart/brief.md) · [source](flowchart/diagram.html) · [PNG](flowchart/diagram.png)
 
 ### Sequence
