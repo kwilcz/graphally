@@ -3,7 +3,8 @@
 Every figure, a network for a README as much as a slide for a proposal, earns its place the same
 way: its form shows the point, and the reader sees what matters before reading a label. This page
 says what a figure must hold, how to find its form and how to give it a look of its own
-([The look](#the-look)); a notation (BPMN, a flowchart, UML) keeps its standard too
+([The look](#the-look)); a notation (BPMN, UML, and a flowchart when the user asks for the
+standard one) keeps its standard too
 ([process.md](process.md), [sequence.md](sequence.md)). Slides, printed pages and posts add
 their sizes and techniques: [infographics.md](infographics.md).
 

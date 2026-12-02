@@ -24,7 +24,7 @@ technical ones are drawn in depth, from the brief an engineer would write.
 | [Network](#network) | hub, spokes, private endpoints | [Governance pyramid](#governance-pyramid) | who meets whom, and how often |
 | [Terraform repository](#terraform-repository) | drafted from the code | [Scope target](#scope-target) | in scope, options, out of scope |
 | [Process (BPMN)](#process-bpmn) | expense approval in four lanes | [Solution stack](#solution-stack) | the platform as layers |
-| [Flowchart](#flowchart) | release pipeline with rollback | | |
+| [Flowchart](#flowchart) | release pipeline, height as exposure | | |
 | [Sequence](#sequence) | checkout with 3-D Secure | | |
 | [Hierarchy](#hierarchy) | management groups | | |
 | [Icon diagram](#icon-diagram) | Entra application proxy | | |
@@ -90,10 +90,15 @@ branches, a three-day timer on the review task, notices between lanes dashed.
 
 ### Flowchart
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="flowchart/diagram-dark.svg"><img alt="Release pipeline flowchart" src="flowchart/diagram.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="flowchart/diagram-dark.svg"><img alt="Release pipeline: when the pipeline pages you, it has already undone its change" src="flowchart/diagram.svg"></picture>
 
-The happy path runs along the middle; every failure branches up, and the expired
-approval drops below.
+Height is how far the new image has reached: not deployed, the staging slot, production.
+The release climbs at the deploy and at the swap; each failure that pages on-call drops
+back a level before it reaches the bell, so the undo visibly comes first. Stops that page
+nobody are short grey spurs, and production stays empty until the swap. A flowchart is
+designed like any figure; the ISO 5807 symbols are drawn when a brief asks for them.
+**Technique:** the levels as page rows, the line and its drops as curves from the drawing
+script, IBM Plex through `fonts=`.
 [Brief](flowchart/brief.md) · [source](flowchart/diagram.html) · [PNG](flowchart/diagram.png)
 
 ### Sequence

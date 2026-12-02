@@ -1,9 +1,12 @@
 # Processes: BPMN and flowcharts
 
-Two notations with rules of their own. A reader who knows them reads the figure at once, so keep
-their rules exactly: the look comes from the layout, the lanes and the space, not from new
+BPMN is a notation with rules of its own. A reader who knows it reads the figure at once, so
+keep its rules exactly: the look comes from the layout, the lanes and the space, not from new
 shapes or colours. A process is a grid: one column per step, in the order the flow runs, and
 for BPMN one row per lane. A step's column says when it happens, its lane who does it.
+
+A flowchart is designed like any figure ([Flowcharts](#flowcharts)); its standard symbols
+(ISO 5807) are drawn when the user asks for a standard or strict flowchart.
 
 ## BPMN: the rules
 
@@ -181,10 +184,31 @@ its row and the branches leave from any side.
 A 200 and a 400 are both a response: the same event, told apart by its data, so they
 branch at the exclusive gateway, not the event-based one.
 
-## Flowcharts: the rules
+## Flowcharts
 
-A flowchart uses the symbols of ISO 5807 (ANSI X3.5), without lanes unless the user asks for a
-cross-functional one, and without BPMN's events and gateways:
+A flowchart is a designed figure (`design.md`): its form answers the question its reader brings
+to it, such as which stops page the on-call engineer, or where an order can get stuck. What
+holds in any flowchart:
+
+- **The order reads at a glance**: one direction of travel, and a step is drawn where it
+  happens in the flow.
+- **Every way out of a check is clear**: the exits that leave the main line are labelled with
+  their condition ("fail", "above 2%"); the one that carries on can be named once in the key.
+- **Every path visibly ends**, and endings of one kind look alike: put them where the reader
+  compares them, often one column.
+- **Steps are imperatives, checks are questions**, as in the standard.
+- **Colour, shape and position each mean one thing** the reader needs (a path that pages
+  someone, a wait, how far a change has reached), and a `key` says what.
+- **A second axis when the content has one**: a dimension every step sits on, such as the
+  environment a release has reached or who holds the work, laid out as rows or bands, turns
+  sequence into a picture of that dimension. Curves from the drawing script (`format.md`) are
+  fine where they read better than right angles.
+
+### ISO 5807, on request
+
+When the user asks for a standard, strict or ISO flowchart, use the symbols of ISO 5807
+(ANSI X3.5), without lanes unless the user asks for a cross-functional one, and without BPMN's
+events and gateways:
 
 - **Symbols.** `terminator` (a stadium) starts and ends the flow; `rect` is a step; `decision`
   (a diamond) a question; `io` (a parallelogram) data read or written; `predefined` (a rectangle

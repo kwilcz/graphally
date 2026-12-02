@@ -51,7 +51,8 @@ comment in the file:
 
 What a figure must hold, the research behind it and the checklist before handing over:
 [references/design.md](references/design.md). Read it before designing any figure. The look is
-the design's own choice. A notation keeps its standard as well
+the design's own choice. A notation keeps its standard as well: BPMN and UML always, a flowchart
+when the user asks for the standard one
 ([references/process.md](references/process.md), [references/sequence.md](references/sequence.md));
 slides, printed pages and posts add [references/infographics.md](references/infographics.md).
 
@@ -288,7 +289,7 @@ lookups for techniques, searched when the build needs one.
 | Icons: choosing a set, cloud services, line icons, a company's own icon set | [references/icons.md](references/icons.md) |
 | Zones (internet, cloud estate, on-premises) and the crossings between them, containers in containers (VNets, subnets), peering and private links | [references/network.md](references/network.md) |
 | One column per leaf and one row per level; a bus from a parent to its children | [references/hierarchy.md](references/hierarchy.md) |
-| BPMN and flowchart standards; lanes, events and gateways | [references/process.md](references/process.md) |
+| BPMN standard, lanes, events and gateways; flowcharts, and ISO 5807 on request | [references/process.md](references/process.md) |
 | UML sequence standard; participants, messages, fragments | [references/sequence.md](references/sequence.md) |
 | Dates as grid columns: bars, milestones, dependencies | [references/plan.md](references/plan.md) |
 | Rows lined up across stages (subgrid), phase chevrons, gates on boundaries, matrices | [references/charts.md](references/charts.md) |
