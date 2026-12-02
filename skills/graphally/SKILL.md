@@ -250,10 +250,12 @@ all('.slow').forEach((s, i) => draw.moveTo(s.bottom).lineTo(pt(s.center.x, stall
   or objects with `dashed`, `out`/`in` (the sides), `both`, `via`, `color`. A list in `to`
   or `from` draws one bundle with a shared trunk.
 - **Drawing script**: `<script type="graphally">` runs after layout with every element's
-  box, for marks no box gives (tracks, rings, leaders, brackets, slabs): `line` and `track`
-  (one long line through points, each passed level, upright, at an angle or straight on,
-  turning in rounded right angles or smooth curves, marking and labelling itself), `arrow`,
-  `connect` (`radius` softens its corners), `curve`, `depend`, `draw.moveTo(…).lineTo(…)`,
+  box, for marks no box gives (tracks, rings, leaders, brackets, slabs): the drawn line, `line`,
+  `track` and `area` (one long line through points, each passed level, upright, at an angle or
+  straight on, turning in rounded right angles, smooth curves or straight, swelling with a width
+  per point, marking and labelling itself; `area` closes and fills it behind the page), `arrow`,
+  `connect` (`radius` softens its corners; `route: 'direct'` draws it as the drawn line through
+  its via points), `curve`, `depend`, `draw.moveTo(…).lineTo(…)`,
   `draw.arc`, `gate`, `text`, `icon`, `shape`. Drawn lines and text are checked like routed ones.
 - **Helpers**: `<script type="graphally" before>` calls `schedule()` and `timeline()`
   (plans) or `sequence()` (sequence diagrams) before layout.

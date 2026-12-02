@@ -1,14 +1,14 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // What a <script type="graphally"> sees: it runs after the page is laid out, with the geometry of
 // every element, and connects and draws by name: el('id').right, mid(a, b), connect(a, b), arrow,
-// curve, line, track, depend, draw.moveTo(…).lineTo(…), gate, text, icon, shape, animate.
+// curve, line, track, area, depend, draw.moveTo(…).lineTo(…), gate, text, icon, shape, animate.
 import { fmt } from '../svg.js';
 import { iconSymbol } from '../page/page-icons.js';
 import { pointAt } from './geometry.js';
 import { pathBuilder, arcPoint } from './path-builder.js';
 import { drawDependency } from './depend.js';
 import { runAuthorScript } from './run-script.js';
-import { linesThroughPoints } from './line.js';
+import { createLineTools, stopOf } from './line.js';
 
 const pathPoint = point => `${fmt(point.x)},${fmt(point.y)}`;
 const partWay = (a, b, fraction) => a + (b - a) * fraction;
@@ -38,13 +38,24 @@ function pointsApi({ find, point }) {
   };
 }
 
-// Connections routed round the boxes, and dependency lines on a time chart.
-function connectionsApi(figure, geometry) {
+// Connections routed round the boxes, and dependency lines on a time chart. A via point may carry
+// a marker ({ at, mark, icon }); "route": "direct" draws the connection exactly through its via
+// points, with the drawn line's turns, instead of routing it.
+function connectionsApi(figure, geometry, lines) {
   return {
     // One end may be another connection, named by its id as "line:<id>": the line ends on it, as
     // a BPMN association joins a note to a flow.
     connect(a, b, options = {}) {
-      const statement = figure.edges.length + 1, via = [].concat(options.via || []).map(geometry.point);
+      const statement = figure.edges.length + 1, items = [].concat(options.via || []);
+      if (options.route === 'direct') {
+        const { route, via, ...rest } = options;
+        for (const from of geometry.find(a)) {
+          for (const to of geometry.find(b)) lines.draw([from, ...items, to], { arrow: true, width: 1.5, attach: 'edge', ...rest });
+        }
+        return;
+      }
+      const via = items.map(item => geometry.point(stopOf(item).at));
+      for (const item of items) lines.markVia(item, options);
       const onLine = end => (typeof end === 'string' && end.startsWith('line:') ? end.slice(5).trim() : null);
       const toLine = onLine(b), fromLine = toLine ? null : onLine(a);
       if (toLine || fromLine) {
@@ -63,16 +74,21 @@ function connectionsApi(figure, geometry) {
   };
 }
 
-// Lines drawn where the script says: straight, curved, or a path of its own.
-function linesApi(figure, { facingEnds, point }) {
+// Lines drawn where the script says: straight, curved, or a path of its own. Given via points,
+// arrow and curve are the drawn line through them, straight or smooth.
+function linesApi(figure, { facingEnds, point }, lines) {
   const line = (from, to, path, via, options) =>
     addMark(figure, { kind: 'path', path, options: { arrow: true, ...options }, ends: [from, to], via });
+  const through = (a, b, options, turn) => lines.draw([a, ...[].concat(options.via), b],
+    { arrow: true, width: 1.5, attach: 'edge', turn, ...(turn === 'smooth' ? { dir: 'through' } : {}), ...options, via: undefined });
   return {
     arrow(a, b, options = {}) {
+      if (options.via) return through(a, b, options, 'straight');
       const [from, to] = facingEnds(a, b);
       return line(from, to, `M${pathPoint(from)} L${pathPoint(to)}`, middle(from, to), options);
     },
     curve(a, b, options = {}) {
+      if (options.via) return through(a, b, options, 'smooth');
       const [from, to] = facingEnds(a, b);
       const control = curveControl(from, to, options.bend === undefined ? 40 : options.bend);
       const via = pointAt((from.x + 2 * control.x + to.x) / 4, (from.y + 2 * control.y + to.y) / 4);
@@ -121,10 +137,10 @@ function animateApi(figure, { find, originOf, markBox }) {
 }
 
 export function createScriptApi(figure, geometry) {
+  const lines = createLineTools(figure, geometry, addMark, iconSymbol);
   return {
-    ...pointsApi(geometry), ...connectionsApi(figure, geometry), ...linesApi(figure, geometry),
-    ...marksApi(figure, geometry), animate: animateApi(figure, geometry),
-    ...linesThroughPoints(figure, geometry, addMark, iconSymbol),
+    ...pointsApi(geometry), ...connectionsApi(figure, geometry, lines), ...linesApi(figure, geometry, lines),
+    ...marksApi(figure, geometry), animate: animateApi(figure, geometry), ...lines.tools,
   };
 }
 

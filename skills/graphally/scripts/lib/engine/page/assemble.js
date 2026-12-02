@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
-// The figure's SVG: the defs and stylesheet, its background, then the page, the lines, the
-// script's drawings and, on top, every label.
+// The figure's SVG: the defs and stylesheet, its background, then the drawings set behind the
+// page, the page, the lines, the script's drawings and, on top, every label.
 import { openTag, svgElement, escapeXml } from '../svg.js';
 import { countCrossings } from '../checks/lines.js';
 import { motionCss } from './motion.js';
@@ -14,7 +14,8 @@ const greyFilter = figureId => svgElement('filter', {
 
 function stylesheetOf(figure, routes, steps) {
   const { options } = figure;
-  const moves = steps.order.length || routes.some(route => route.edge.flow) || figure.animations.length;
+  const moves = steps.order.length || routes.some(route => route.edge.flow) || figure.animations.length
+    || figure.drawings.some(drawing => drawing.kind === 'path' && drawing.options?.flow);
   const motion = moves ? motionCss(steps, animationCss(figure.animations, figure.id, figure.problems)) : null;
   const ownCss = options.standalone ? `<style>${options.css}</style>\n` : '';
   return ownCss + ownTokensCss(figure) + (motion ? `<style>${motion}</style>\n` : '');
@@ -50,9 +51,10 @@ function svgOpenTag({ diagram, options }, { width, height }) {
   });
 }
 
-// Bottom to top: the page, the lines, the script's drawings, and every label.
-const layersOf = (figure, lines, marks) =>
-  [figure.out, lines.lines, marks.marks, [...lines.labels, ...marks.labels]].map(layer => layer.join('\n')).join('\n');
+// Bottom to top: the drawings behind the page, the page, the lines, the script's drawings, and
+// every label.
+const layersOf = (figure, lines, marks) => [marks.back, figure.out, lines.lines, marks.marks, [...lines.labels, ...marks.labels]]
+  .filter(layer => layer.length).map(layer => layer.join('\n')).join('\n');
 
 const statsOf = (figure, routes) => ({
   nodes: figure.boxes.filter(entry => entry.element.id).length,

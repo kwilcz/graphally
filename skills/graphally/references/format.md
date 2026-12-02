@@ -201,7 +201,7 @@ them:
 These names are taken (`disabled` too), and so are the sequence helper's: `seq`, `msg`, `num`, `guard`,
 `lifeline`, `activation` and `frag-…`. A class of your own with one of them gets their look
 too, so name yours differently (`lane`, not `band`; `amount`, not `num`). Where a rule of yours
-styles one of the small ones (`num`, `card`, `pill`, `tag`, `badge`, `tile`, `box`, `banner`,
+styles one of these (`num`, `card`, `pill`, `tag`, `badge`, `tile`, `box`, `banner`, `band`,
 `swatch`) and leaves some of the block's look standing, the render warns `class-taken` and names
 what stays.
 
@@ -345,9 +345,9 @@ also run as a page script when the file is opened in a browser (reported as `pla
 | point `.x`, `.y`, `.up(d)`, `.down(d)`, `.left(d)`, `.right(d)`, `.move(dx, dy)` | its numbers; the point moved |
 | `pt(x, y)`, `mid(a, b)`, `lerp(a, b, t)` | a point; the midpoint; a point a fraction of the way |
 | `connect(a, b, { label, via, out, in, … })` | a line **routed** around the boxes |
-| `arrow(a, b, { label, … })` | a straight arrow; boxes connect at their facing sides; the label sits beside its middle |
-| `curve(a, b, { bend, label, … })` | a curved arrow; `bend` is how far its middle bows from the straight line, in px (default 40), to the left of the way it runs, negative to the right |
-| `line([points], { turn, radius, labels, color, width, … })`, `track([points], …)` | one long line through points, each passed level, upright, at an angle or straight on, turning in rounded right angles or smooth curves; `track` is the same line thick, with a marker at every point (Lines through points, below) |
+| `arrow(a, b, { label, via, … })` | a straight arrow; boxes connect at their facing sides; the label sits beside its middle; with `via`, straight through those points |
+| `curve(a, b, { bend, label, via, … })` | a curved arrow; `bend` is how far its middle bows from the straight line, in px (default 40), to the left of the way it runs, negative to the right; with `via`, smooth through those points |
+| `line([points], { turn, radius, labels, color, width, … })`, `track([points], …)`, `area([points], { fill, … })` | the drawn line: one long line through points, each passed level, upright, at an angle or straight on, turning in rounded right angles, smooth curves or straight; `track` is the same line thick, with a marker at every point; `area` closes it round and fills it, behind the page (The drawn line, below) |
 | `depend(a, b, { color, dashed })` | a dependency on a time chart: from the end of a to the start of b, clear of every other dated element and of other dependencies |
 | `draw.moveTo(p).lineTo(p).quadraticCurveTo(c, p).bezierCurveTo(c1, c2, p).closePath()` | any path, as on a canvas |
 | `draw.arc(centre, r, fromDeg, toDeg)` | an arc; degrees clockwise from the right |
@@ -358,7 +358,7 @@ also run as a page script when the file is opened in a browser (reported as `pla
 | `icon(p, 'name', { size, color })` | an icon centred on a point; `color` paints a line icon or a one-colour icon of your own |
 | `animate(target, keyframes, { duration, iterations, origin, … })` | moves an element or a drawn mark when the figure is shown, as `element.animate` does in a browser (see Motion) |
 
-`draw` paths, `line`, `track`, `text`, `shape`, `icon`, `gate`, `arrow` and `curve` return the mark they drew,
+`draw` paths, `line`, `track`, `area`, `text`, `shape`, `icon`, `gate`, `arrow` and `curve` return the mark they drew,
 for `animate`. Only a `draw` path takes `.style({…})`; `arrow`, `curve`, `connect`, `text` and
 the rest take their style as options. `text` without `font` is set in the theme's Inter: name
 the figure's family when it has another.
@@ -376,45 +376,70 @@ open diamond at the source). `connect` also
 takes `out` and `in` (`top`, `right`, `bottom`, `left`: the sides it leaves and enters),
 `near: 'from'` or `'to'` (its label as close to that end as the space allows, rather than at
 the line's middle),
-`via: [points]` (waypoints it passes through; the label goes on the longest leg between them; a waypoint in line with the stops before and after it is a corner the line turns on), `radius` (the corners' rounding in px, 6 by default: `"radius": 40` turns each jog into a soft S, routed and labelled as before) and `flow: true` (see Motion).
+`via: [points]` (waypoints it passes through; the label goes on the longest leg between them; a waypoint in line with the stops before and after it is a corner the line turns on; a waypoint may carry a mark, `{ "at": "gate.center", "mark": "ring" }`, as on a drawn line), `radius` (the corners' rounding in px, 6 by default: `"radius": 40` turns each jog into a soft S, routed and labelled as before), `"route": "direct"` (not routed: drawn exactly through its via points, as the drawn line is, its ends on the boxes' edges; below) and `flow: true` (see Motion).
 
-### Lines through points
+### The drawn line
 
 `line(points, options)` draws one long line through any number of points, in order (or, as
 `connect` takes them, `line('a', 'f', { via: ['b', 'c', 'd', 'e'] })`): a flow
 that climbs through stages, turns back, branches, loops round or runs beside another, with
-nothing drawn by hand. `track(points, options)` is the same line drawn thick and smooth, with a
-marker at every point, as on a transit map. The points are elements (often empty ones placed in
-the page's grid, a station's name beside them as page text) or points.
+nothing drawn by hand. The same line serves every drawn form:
+
+- `track(points, options)`: drawn thick and smooth, with a marker at every point, as on a
+  transit map.
+- `area(points, options)`: closed round and filled (`fill`, `wash` by default; an outline only
+  when given a `color`), behind the page (a box with a background covers it): a zone, a band, a
+  beam of light. Straight between
+  points by default, its corners rounded by `radius`; `turn: 'smooth'` makes a soft blob through
+  them.
+- `connect(a, b, { route: 'direct', via })`, in the script or as data: a connection drawn
+  exactly through its via points, its ends on the boxes' edges, instead of routed round boxes.
+- `arrow(a, b, { via })` and `curve(a, b, { via })`: straight, or smooth, through the points.
+
+The points are elements (often empty ones placed in the page's grid, a station's name beside
+them as page text) or points.
 
 - **How it passes each point**: a point is `'id'`, an element, a point, or `{ at, dir, … }`, where
   `dir` is `'h'` (level), `'v'` (upright), an angle in degrees clockwise from the right (`0` →,
   `90` ↓, `45` ↘, `-90` ↑) or `'through'` (straight on, at whatever angle the points before and
   after lie). By default the line passes each point level or upright, whichever is nearer the
-  way it runs there.
+  way it runs there; `dir` among the options sets that default for every point.
 - **How it turns between points**: `turn: 'round'` (right angles with rounded corners of
   `radius`: one corner where the two directions meet, out-across-on where they run side by
-  side; the default of `line`), `'smooth'` (curves that leave and arrive in each point's
-  direction; the default of `track`) or `'straight'`.
+  side; the default of `line` and `connect`), `'smooth'` (curves that leave and arrive in each
+  point's direction; the default of `track`) or `'straight'` (straight to each point, its
+  corners rounded by `radius`, none by default; the default of `arrow` and `area`).
+- **Width**: `width` for the whole line (`line` 1.5, `track` 6), or a width per point,
+  `{ at: 'b', width: 14 }` or `widths: [2, 14, 6]`: the line swells and narrows between them,
+  easing from one width to the next, and an arrow's point grows with it. A width is a quantity
+  (volume, people, traffic): say what it measures in the key or a label.
 - **Marks**: `{ at, mark, icon, color, size }` marks a point: `ring`, `dot`, `end` (a ring with a
-  dot), `diamond`, `none`, or `icon: 'ph:bell'` in a ring. A track marks every point (the first a
+  dot), `diamond`, `none`; `icon: 'ph:bell'` sits in a ring, or in the `diamond` or `dot` the
+  point names (`{ at: 'tests', mark: 'diamond', icon: 'ph:flask' }`, a check with its icon). A track marks every point (the first a
   dot, the last an end, the rest rings) unless `stations: false`; a line marks only the points
   that ask. Every line lies under every mark, so a branch leaves from beneath its point.
-- **Labels**: `labels: ['fail', null, { text: 'above 2%', side: 'below' }]`, one per leg (point to
-  point), on the leg's longest straight run: above a level run, beside an upright one; `side`
-  is `above`, `below`, `left` or `right`; `labelColor: true` sets them in the line's colour.
-- **The line**: `color`, `width` (`line` 1.5, `track` 6), `dashed`, `casing`, `head` and `tail`
-  (`line` ends in an arrow, `track` in none; `arrow: false` drops it).
+- **Labels**: `label` on the middle leg, or `labels: ['fail', null, { text: 'above 2%', side:
+  'below' }]`, one per leg (point to point), on the leg's longest straight run: above a level
+  run, beside an upright one, off a slanting one on its upper side; `side` is `above`, `below`,
+  `left` or `right`; `along: 0.2` puts it a fraction of the way along its leg instead, clear
+  of whatever the leg's middle passes; `labelColor: true` sets them in the line's colour.
+- **The line**: `color`, `dashed`, `casing` (a rim of the ground colour where it crosses
+  another line; it stops short of the line's ends and arrowhead), `head` and `tail` (`line`,
+  `arrow`, `curve` and `connect` end in an arrow, `track` in none; `arrow: false` drops it),
+  `attach: 'edge'` (ends on an element's edge rather than its middle, as a connection's do),
+  `flow: true` (gaps and a dot travel along it, as on a routed line; see Motion) and
+  `layer: 'back'` (behind the page, the default of `area`; `shape` and `text` take it too).
 
 ```js
-track(['depot', 'sorting', 'van', { at: 'door', mark: 'diamond' }, 'neighbour', 'delivered']);
+area([el('van').topLeft.move(-20, -20), el('door').topRight.move(20, -20), el('door').bottomRight.move(20, 20), el('van').bottomLeft.move(-20, 20)], { radius: 14 });
+track(['depot', 'sorting', 'van', { at: 'door', mark: 'diamond' }, 'neighbour', 'delivered'], { widths: [12, 10, 6, 6, 4, 4] });
 track(['door', { at: 'locker', icon: 'ph:package', color: 'amber' }], { color: 'amber', width: 4, turn: 'round', stations: false, labels: ['nobody home'] });
-line(['author', { at: 'gate', dir: 'v' }, { at: 'archive', dir: 90 }], { labels: ['submits', 'files'] });
+connect('author', 'archive', { route: 'direct', via: [{ at: 'gate', mark: 'diamond' }], labels: ['submits', 'files'] });
 ```
 
-Drawn lines and tracks are checked like routed ones: one through the page's text is reported
-(`warning: line-through-text`), and so is a drawn text or a leg label on another text
-(`warning: text-overlap`).
+Drawn lines are checked like routed ones: one through the page's text or through another
+line's label is reported (`warning: line-through-text`), and so is a drawn text or a leg label
+on another text (`warning: text-overlap`).
 
 ## Lines
 
@@ -442,9 +467,9 @@ Drawn lines and tracks are checked like routed ones: one through the page's text
   b.left)`) or `out`/`in` sides; do not fall back to `draw` with offsets.
 - `arrow` and `draw` go exactly where you say: use them when the way is obvious (straight
   down a column, along a band).
-- The script's drawings paint above the page. A line that must pass behind boxes (a spine
-  through a row of cards) belongs in the page: an absolutely positioned `div` placed before
-  the cards, which are `position: relative`.
+- The script's drawings paint above the page, except those given `layer: 'back'` (an area by
+  default), which lie behind it: a line that passes behind boxes (a spine through a row of
+  cards) is a drawn line with `layer: 'back'`.
 
 ## Motion
 

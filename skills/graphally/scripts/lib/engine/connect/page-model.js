@@ -45,8 +45,9 @@ function runsOfPath(path) {
 }
 
 // The script's straight lines (gate lines, arrows) are taken: connections avoid running on them.
+// An area's outline is not a line.
 const takenRuns = drawings => drawings
-  .filter(drawing => drawing.kind === 'path')
+  .filter(drawing => drawing.kind === 'path' && !drawing.area)
   .flatMap(drawing => runsOfPath(drawing.path));
 
 // A box turned a quarter about a point: its extent along x becomes its extent along y.

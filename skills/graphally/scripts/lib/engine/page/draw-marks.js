@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // The script's drawings as SVG: paths, gates, text, icons and shapes, each where the script put
-// it; a mark that animates in a group of its own.
+// it; a mark that animates in a group of its own. A drawing with layer: 'back' (an area, unless it
+// says otherwise) lies behind the page.
 import { S, T } from '../style.js';
 import { fmt, openTag, svgElement, escapeXml } from '../svg.js';
 import { toneOf } from '../shared/tokens.js';
@@ -9,6 +10,8 @@ import { parseShape, drawShape } from '../shapes/shapes.js';
 import { haloAt } from './colors.js';
 import { endsOf } from './markers.js';
 import { lineEnds, tuckedPath } from './line-ends.js';
+import { flowMarks } from './motion.js';
+import { samplesOf } from '../shared/path-samples.js';
 import { labelTone } from './draw-routes.js';
 
 const FONT = "Inter, 'Segoe UI', system-ui, sans-serif";
@@ -41,12 +44,16 @@ function pathMark(figure, drawing, markers, labels) {
     return [];
   }
   // cap and join: round, butt or square; casing: a rim of the ground colour (casingColor) either
-  // side of the line, so a line that crosses another, or a text, stays distinct.
+  // side of the line, so a line that crosses another, or a text, stays distinct. The rim stops
+  // where the line stops, and short of an arrowhead, so it cuts nothing the line ends on.
   const d = tuckedPath(drawing.path, geometry);
   const ends2 = { 'stroke-linecap': options.cap || null, 'stroke-linejoin': options.join || null };
-  const casing = options.casing && width ? [svgElement('path', {
-    d, style: `fill: none; stroke: ${colorOf(figure, options.casingColor, 'var(--bg)')}`,
-    'stroke-width': width + 2 * Number(options.casing), ...ends2,
+  const rim = Number(options.casing) || 0;
+  const shortOf = (kind, end) => ({ size: end.size, tuck: rim + (kind === 'none' ? 0 : end.size + width / 2) });
+  const casing = rim && width ? [svgElement('path', {
+    d: tuckedPath(drawing.path, { start: shortOf(ends.tail, geometry.start), end: shortOf(ends.head, geometry.end) }),
+    style: `fill: none; stroke: ${colorOf(figure, options.casingColor, 'var(--bg)')}`,
+    'stroke-width': width + 2 * rim, ...ends2,
   })] : [];
   const path = svgElement('path', {
     d,
@@ -57,7 +64,12 @@ function pathMark(figure, drawing, markers, labels) {
     ...(drawing.track && options.dashed ? { 'stroke-dasharray': `${fmt(width * 1.6)} ${fmt(width * 1.4)}` } : {}),
   });
   if (options.label && drawing.via) labels.push(pathLabel(figure, drawing, color));
-  return [...casing, path];
+  // flow: gaps that move along the line and a dot that travels it, as on a routed line; a line
+  // that swells flows along its middle.
+  const course = drawing.centre || d, along = samplesOf(course);
+  const flow = options.flow && along.length > 1
+    ? [flowMarks(figure, course, along, color, 0, drawing.ribbon ? 6 : width)] : [];
+  return [...casing, path, ...flow];
 }
 
 function gateMark(figure, { at: { x, y }, label, options }) {
@@ -140,7 +152,7 @@ function markOf(figure, drawing, markers, labels) {
 }
 
 export function drawMarks(figure, markers) {
-  const marks = [], labels = [];
+  const back = [], marks = [], labels = [];
   for (const drawing of figure.drawings) {
     if (drawing.kind === 'label') {
       labels.push(legLabel(figure, drawing));
@@ -148,8 +160,9 @@ export function drawMarks(figure, markers) {
     }
     const mark = markOf(figure, drawing, markers, labels);
     if (!mark) continue;
-    if (drawing.animation == null) marks.push(...mark);
-    else marks.push(openTag('g', { 'data-anim': drawing.animation }), ...mark, '</g>');
+    const layer = drawing.options?.layer === 'back' ? back : marks;
+    if (drawing.animation == null) layer.push(...mark);
+    else layer.push(openTag('g', { 'data-anim': drawing.animation }), ...mark, '</g>');
   }
-  return { marks, labels };
+  return { back, marks, labels };
 }

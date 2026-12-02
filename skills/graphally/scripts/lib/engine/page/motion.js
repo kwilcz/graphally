@@ -30,8 +30,9 @@ function lengthAndMiddle(points) {
 
 // The marks of a line with flow. The gaps take the colour under the line, as a label's halo
 // does; the dot, the line's colour (blue on a plain line), ringed so it reads on the line
-// itself. One speed for every dot.
-export function flowMarks(figure, path, points, tone, delay) {
+// itself. One speed for every dot. A thick drawn line gets wider gaps and a larger dot.
+export function flowMarks(figure, path, points, tone, delay, width = 1.5) {
+  const thick = Math.max(1, width / 3);
   const { length, middle } = lengthAndMiddle(points);
   const gap = colorUnder(figure.boxes, middle.x, middle.y) || 'var(--bg)';
   const dot = tone === 'var(--ink)' ? 'var(--woad)' : tone;
@@ -42,9 +43,9 @@ export function flowMarks(figure, path, points, tone, delay) {
     path,
   });
   return svgElement('path', {
-    class: 'g-flow', d: path, visibility: 'hidden', style: `fill: none; stroke: ${gap}`, 'stroke-width': 1.5,
+    class: 'g-flow', d: path, visibility: 'hidden', style: `fill: none; stroke: ${gap}`, 'stroke-width': fmt(1.5 * thick),
   }) + svgElement('circle', {
-    class: 'g-dot', r: 4, visibility: 'hidden',
+    class: 'g-dot', r: fmt(4 * thick), visibility: 'hidden',
     style: `fill: ${dot}; stroke: var(--card)`, 'stroke-width': 1.5,
   }, travel);
 }

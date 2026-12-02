@@ -114,8 +114,9 @@ brand palette; [fonts.md](fonts.md)).
   grid; `"radius": 40` softens their jogs into S-bends. A flow that climbs through stages,
   turns back or branches is one `line` (or a thick `track`) through points the layout placed,
   each passed level, upright, at an angle or straight on, turning in rounded right angles or
-  smooth curves, marking its stops and labelling its legs by itself
-  ([format.md](format.md), Lines through points).
+  smooth curves, marking its stops and labelling its legs by itself. Its width can carry a
+  quantity, swelling and narrowing from point to point; closed round, it is an `area` behind
+  the page: a zone, a band, a beam ([format.md](format.md), The drawn line).
 - **A key in groups.** Lines, symbols, owners: each group named in small letter-spaced type, the
   swatches in a row; under it, one line for what the figure assumes and what the brief leaves
   out.

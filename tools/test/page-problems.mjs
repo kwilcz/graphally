@@ -201,6 +201,54 @@ async function checkTracks(dir, out) {
   check(/data-edge="a-&gt;d"/.test(svg), 'the routed line with a radius is missing');
 }
 
+// The one drawn line: an area behind the page, a line that swells, connections drawn directly
+// through their via points (by script and as data), marked via points on a routed line, arrow and
+// curve through via points, and a line through another line's label.
+const UNIFIED = TRACKED.replace('Words in the way', 'Way') +
+  '<script type="application/json">[{ "from": "b", "to": "d", "route": "direct", ' +
+  '"via": [{ "at": "c.center", "mark": "diamond" }], "color": "green", "label": "data" }]</script>';
+const UNIFIED_LINES = "area([pt(0, 0), pt(120, 0), pt(120, 80), pt(0, 80)], { radius: 10, fill: 'note' }); " +
+  "line(['a', { at: 'b', width: 16 }, 'f'], { color: 'rust', widths: [2, 16, 4] }); " +
+  "connect('a', 'c', { route: 'direct', via: [{ at: mid(el('a'), el('c')), mark: 'dot' }], color: 'teal' }); " +
+  "connect('w', 'f', { via: [{ at: el('d').center.down(30), mark: 'ring' }] }); " +
+  "arrow('a', 'd', { via: [el('b').center.down(40)], color: 'purple' }); " +
+  "curve('c', 'f', { via: [el('d').center.left(30)], color: 'amber', label: 'bent' }); " +
+  "track([el('b').center.up(70), el('f').center.up(70)], { width: 3, stations: false, labels: ['far'] }); " +
+  "line([el('c').center.up(25), el('c').center.down(25)], { width: 1 }); " +
+  "track([el('a').center.down(60), { at: el('f').center.down(60), mark: 'diamond', icon: 'ph:flask' }], " +
+  "{ stations: false, labels: [{ text: 'early', along: 0.1 }], flow: true }); " +
+  "line([el('a').center.down(30), el('b').center.down(30)], { width: 3, casing: 4, color: 'woad' })";
+
+async function checkUnified(dir, out) {
+  const result = await render(write(dir, pageDiagram(UNIFIED, UNIFIED_LINES, 'width=700')), out);
+  check(result.code === 0, `the unified line figure did not render: ${tail(result.text)}`);
+  const svg = svgOf(out);
+  // The area lies behind the page: before the page's first text.
+  const area = svg.indexOf('fill: var(--note)'), page = svg.indexOf('>Way<');
+  check(area > 0 && area < page, 'the area is not behind the page');
+  // The swelling line is a filled ribbon ending in an arrow's point.
+  check(/<path d="M[^"]+ Z" style="fill: var\(--rust\); stroke: none"/.test(svg), 'the swelling line is not a filled ribbon');
+  // Drawn connections are no routed edges; their via marks are drawn.
+  check(!/data-edge="a-&gt;c"/.test(svg) && /stroke: var\(--teal\)/.test(svg), 'the direct connection was routed');
+  check(/stroke: var\(--green\)/.test(svg) && />data</.test(svg), 'the direct connection given as data is missing');
+  check(/data-edge="w-&gt;f"/.test(svg), 'the routed connection with a marked via point is missing');
+  check((svg.match(/A[\d.]+,[\d.]+ 0 1 1/g) || []).length >= 4, 'the via points carry no markers');
+  check(/stroke: var\(--purple\)/.test(svg) && />bent</.test(svg), 'arrow or curve through via points is missing');
+  check(/warning: line-through-text: line=a drawn line text="far"/.test(result.text),
+    `expected a drawn line through another line's label: ${tail(result.text)}`);
+  // A label a tenth of the way along its leg sits near the leg's start, not its middle.
+  const early = /<text[^>]* x="([\d.]+)"[^>]*>early</.exec(svg);
+  const a = /<path d="M([\d.]+),[\d.]+ [^"]* ([\d.]+),[\d.]+" style="fill: none; stroke: var\(--wire\)" stroke-width="6"/.exec(svg);
+  check(early && a && Number(early[1]) < Number(a[1]) + (Number(a[2]) - Number(a[1])) * 0.3, 'the label is not a tenth of the way along its leg');
+  // An icon in a diamond; a drawn line that flows.
+  check(/<use href="#[^"]*flask/.test(svg), 'the icon in the diamond is missing');
+  check(/class="g-flow"/.test(svg) && /\.g-flow/.test(svg), 'the drawn line does not flow');
+  // The casing stops short of the arrowhead: its end is left of the line's.
+  const ends = [...svg.matchAll(/<path d="M[\d.]+,([\d.]+) L([\d.]+),\1" style="fill: none; stroke: var\(--(bg|woad)\)"/g)];
+  const rim = ends.find(match => match[3] === 'bg'), line = ends.find(match => match[3] === 'woad' && match[1] === rim?.[1]);
+  check(rim && line && Number(rim[2]) < Number(line[2]) - 9, 'the casing runs under the arrowhead');
+}
+
 async function checkDetour(dir, out) {
   const blocked = await render(write(dir, pageDiagram(TITLED.replace(' TITLE', ''), "connect('gw', 'fw')", 'width=420')), out);
   check(/warning: detour: line=gw->fw title="GatewaySubnet/.test(blocked.text), `expected a detour warning: ${tail(blocked.text)}`);
@@ -224,6 +272,7 @@ export async function pageProblems() {
   await checkDetour(dir, out);
   await checkBpmnStyling(dir, out);
   await checkTracks(dir, out);
+  await checkUnified(dir, out);
   const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
   const wide = await render(write(dir, tooWide), out);
   checkReported(wide, /page-overflow: width=600 content=9\d\d/, 'page-overflow');

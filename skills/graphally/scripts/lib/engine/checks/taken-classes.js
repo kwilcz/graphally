@@ -5,7 +5,7 @@
 // leaves some of the block's visible properties standing, the render says which.
 import { PAGE_CSS } from '../page/page-css.js';
 
-const WATCHED = new Set(['num', 'pill', 'tag', 'badge', 'tile', 'card', 'box', 'banner', 'swatch']);
+const WATCHED = new Set(['num', 'pill', 'tag', 'badge', 'tile', 'card', 'box', 'banner', 'band', 'swatch']);
 const VISIBLE = /^(width|height|background|border|padding|margin-right|font-size|font-weight|color|box-shadow)/;
 const propsOf = body => body.split(';').map(declaration => declaration.split(':')[0].trim().toLowerCase())
   .filter(Boolean);
