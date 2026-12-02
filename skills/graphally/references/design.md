@@ -112,9 +112,10 @@ brand palette; [fonts.md](fonts.md)).
   form, everything one size and one colour.
 - **Lines follow the form.** Routed `connect` lines turn at right angles and suit boxes on a
   grid; `"radius": 40` softens their jogs into S-bends. A flow that climbs through stages,
-  falls back or branches is a `track` through stations, which bends, marks its stops and labels
-  its legs by itself; a single curved arrow is `curve(a, b, { bend })`; any other path is
-  `draw` with `bezierCurveTo` ([format.md](format.md), The script and Tracks).
+  falls back or branches is one `line` (or a thick `track`) through points the layout placed,
+  each passed level, upright, at an angle or straight on, turning in rounded right angles or
+  smooth curves, marking its stops and labelling its legs by itself
+  ([format.md](format.md), Lines through points).
 - **A key in groups.** Lines, symbols, owners: each group named in small letter-spaced type, the
   swatches in a row; under it, one line for what the figure assumes and what the brief leaves
   out.

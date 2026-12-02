@@ -347,7 +347,7 @@ also run as a page script when the file is opened in a browser (reported as `pla
 | `connect(a, b, { label, via, out, in, … })` | a line **routed** around the boxes |
 | `arrow(a, b, { label, … })` | a straight arrow; boxes connect at their facing sides; the label sits beside its middle |
 | `curve(a, b, { bend, label, … })` | a curved arrow; `bend` is how far its middle bows from the straight line, in px (default 40), to the left of the way it runs, negative to the right |
-| `track([stops], { color, width, turn, radius, labels, stations, … })` | a line through stations, as on a transit map (Tracks, below) |
+| `line([points], { turn, radius, labels, color, width, … })`, `track([points], …)` | one long line through points, each passed level, upright, at an angle or straight on, turning in rounded right angles or smooth curves; `track` is the same line thick, with a marker at every point (Lines through points, below) |
 | `depend(a, b, { color, dashed })` | a dependency on a time chart: from the end of a to the start of b, clear of every other dated element and of other dependencies |
 | `draw.moveTo(p).lineTo(p).quadraticCurveTo(c, p).bezierCurveTo(c1, c2, p).closePath()` | any path, as on a canvas |
 | `draw.arc(centre, r, fromDeg, toDeg)` | an arc; degrees clockwise from the right |
@@ -358,7 +358,7 @@ also run as a page script when the file is opened in a browser (reported as `pla
 | `icon(p, 'name', { size, color })` | an icon centred on a point; `color` paints a line icon or a one-colour icon of your own |
 | `animate(target, keyframes, { duration, iterations, origin, … })` | moves an element or a drawn mark when the figure is shown, as `element.animate` does in a browser (see Motion) |
 
-`draw` paths, `track`, `text`, `shape`, `icon`, `gate`, `arrow` and `curve` return the mark they drew,
+`draw` paths, `line`, `track`, `text`, `shape`, `icon`, `gate`, `arrow` and `curve` return the mark they drew,
 for `animate`. Only a `draw` path takes `.style({…})`; `arrow`, `curve`, `connect`, `text` and
 the rest take their style as options. `text` without `font` is set in the theme's Inter: name
 the figure's family when it has another.
@@ -378,30 +378,37 @@ takes `out` and `in` (`top`, `right`, `bottom`, `left`: the sides it leaves and 
 the line's middle),
 `via: [points]` (waypoints it passes through; the label goes on the longest leg between them; a waypoint in line with the stops before and after it is a corner the line turns on), `radius` (the corners' rounding in px, 6 by default: `"radius": 40` turns each jog into a soft S, routed and labelled as before) and `flow: true` (see Motion).
 
-### Tracks
+### Lines through points
 
-`track(stops, options)` draws a line through stations, as on a transit map: the form for a flow
-that climbs through stages, falls back, branches or runs beside another, with none of it drawn
-by hand. The stops are elements (often empty ones placed in the page's grid, the station's name
-beside them as page text) or points; between two stops on different levels the line bends by
-itself, and it carries a marker at each stop and a label on any leg.
+`line(points, options)` draws one long line through any number of points, in order: a flow
+that climbs through stages, falls back, branches, loops round or runs beside another, with
+nothing drawn by hand. `track(points, options)` is the same line drawn thick and smooth, with a
+marker at every point, as on a transit map. The points are elements (often empty ones placed in
+the page's grid, a station's name beside them as page text) or points.
 
-- **Stops**: `'id'`, an element, a point, or `{ at, mark, icon, color, size }`: `mark` is `ring`
-  (a stop), `dot` (the start), `end` (a ring with a dot: the last stop), `diamond` (a check) or
-  `none`; `icon: 'ph:bell'` draws the icon in a ring. By default the first stop is a dot, the last
-  an end, the rest rings; `stations: false` draws none.
-- **Bends**: `turn: 'curve'` (an S, the default), `'step'` (along, across at the middle with
-  rounded corners of `radius`, along again), `'elbow'` (one rounded turn) or `'straight'`. A
-  leg runs along the axis it covers more of; `axis: 'x'` or `'y'` fixes it.
-- **Labels**: `labels: ['fail', null, { text: 'above 2%', side: 'below' }]`, one per leg (stop to
-  stop): above a level run, beside an upright one or the middle of an S; `side` is `above`,
-  `below`, `left` or `right`; `labelColor: true` sets them in the track's colour.
-- **The line**: `color`, `width` (6 by default), `dashed`, `casing`, `head` (none by default).
-  Every track's line lies under every station marker, so a branch leaves from beneath its stop.
+- **How it passes each point**: a point is `'id'`, an element, a point, or `{ at, dir, … }`, where
+  `dir` is `'h'` (level), `'v'` (upright), an angle in degrees clockwise from the right (`0` →,
+  `90` ↓, `45` ↘, `-90` ↑) or `'through'` (straight on, at whatever angle the points before and
+  after lie). By default the line passes each point level or upright, whichever is nearer the
+  way it runs there.
+- **How it turns between points**: `turn: 'round'` (right angles with rounded corners of
+  `radius`: one corner where the two directions meet, out-across-on where they run side by
+  side; the default of `line`), `'smooth'` (curves that leave and arrive in each point's
+  direction; the default of `track`) or `'straight'`.
+- **Marks**: `{ at, mark, icon, color, size }` marks a point: `ring`, `dot`, `end` (a ring with a
+  dot), `diamond`, `none`, or `icon: 'ph:bell'` in a ring. A track marks every point (the first a
+  dot, the last an end, the rest rings) unless `stations: false`; a line marks only the points
+  that ask. Every line lies under every mark, so a branch leaves from beneath its point.
+- **Labels**: `labels: ['fail', null, { text: 'above 2%', side: 'below' }]`, one per leg (point to
+  point), on the leg's longest straight run: above a level run, beside an upright one; `side`
+  is `above`, `below`, `left` or `right`; `labelColor: true` sets them in the line's colour.
+- **The line**: `color`, `width` (`line` 1.5, `track` 6), `dashed`, `casing`, `head` and `tail`
+  (`line` ends in an arrow, `track` in none; `arrow: false` drops it).
 
 ```js
-track(['merge', 'build', 'deploy', { at: 'smoke', mark: 'diamond' }, 'swap', 'done'], { color: 'woad' });
-track(['smoke', { at: 'paged', icon: 'ph:bell', color: 'rust' }], { color: 'rust', width: 4, turn: 'step', labels: ['fail'], stations: false });
+track(['merge', 'build', 'deploy', { at: 'smoke', mark: 'diamond' }, 'swap', 'done']);
+track(['smoke', { at: 'paged', icon: 'ph:bell', color: 'rust' }], { color: 'rust', width: 4, turn: 'round', stations: false, labels: ['fail'] });
+line(['author', { at: 'gate', dir: 'v' }, { at: 'archive', dir: 90 }], { labels: ['submits', 'files'] });
 ```
 
 Drawn lines and tracks are checked like routed ones: one through the page's text is reported

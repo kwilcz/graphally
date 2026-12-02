@@ -170,14 +170,16 @@ async function checkBpmnStyling(dir, out) {
   check(cross && Number(cross[1]) * Number(cross[2]) > 3, `the enlarged gateway's cross is not thicker: ${cross?.[1]} x ${cross?.[2]}`);
 }
 
-// A track: a line through stations that bends between levels, with markers and leg labels; drawn
+// line and track: one line through points that turns by itself, with markers and leg labels; drawn
 // lines through text and drawn text on text are reported; a turned text is measured turned.
 const TRACKED = '<style>.m { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 90px 90px; ' +
   'justify-items: center; align-items: center } .m i { width: 0; height: 0 }</style>' +
   '<div class=m><i id=a class="row-[2] col-[1]"></i><i id=b class="row-[2] col-[2]"></i>' +
   '<i id=c class="row-[1] col-[3]"></i><i id=d class="row-[1] col-[4]"></i><i id=f class="row-[2] col-[4]"></i>' +
   '<div id=w class="row-[1] col-[1]">Words in the way</div></div>';
-const TRACK_LINES = "track(['a', 'b', { at: 'c', mark: 'diamond' }, 'd'], { labels: [null, 'climb', null] }); " +
+const TRACK_LINES = "const gate = 'mine'; " +
+  "line(['a', { at: 'f', dir: 90 }], { labels: ['down'] }); " +
+  "track(['a', 'b', { at: 'c', mark: 'diamond' }, 'd'], { labels: [null, 'climb', null] }); " +
   "track(['c', { at: 'f', icon: 'ph:bell', color: 'rust' }], { color: 'rust', width: 4, turn: 'step', stations: false, labels: ['fail'] }); " +
   "track([el('w').left.left(10), el('w').right.right(10)], { width: 2, stations: false }); " +
   "text(pt(8, 60), 'Turned near the edge', { rotate: -90 }); connect('a', 'd', { radius: 40, out: 'bottom', in: 'bottom' })";
@@ -190,7 +192,10 @@ async function checkTracks(dir, out) {
   check(!/text-cut/.test(result.text), `a turned text was measured unturned: ${tail(result.text)}`);
   const svg = svgOf(out);
   check(/ C[\d.]+,[\d.]+ [\d.]+,[\d.]+ [\d.]+,[\d.]+/.test(svg), 'the track did not bend between levels');
-  check(/>climb</.test(svg) && />fail</.test(svg), 'the leg labels were not drawn');
+  check(/>climb</.test(svg) && />fail</.test(svg) && />down</.test(svg), 'the leg labels were not drawn');
+  check(!/script-error/.test(result.text), `a script could not reuse a helper's name: ${tail(result.text)}`);
+  // line to a point it reaches upright: a rounded corner (a quadratic), then an arrowhead.
+  check(/ Q[\d.]+,[\d.]+ [\d.]+,[\d.]+ L[\d.]+,[\d.]+"[^>]*marker-end/.test(svg), 'the line did not turn a rounded corner into its arrow');
   check(/stroke-linecap="round"/.test(svg), 'the track has no round caps');
   // The routed line's corners are rounded by its radius (a quadratic over 40px, not 6).
   check(/data-edge="a-&gt;d"/.test(svg), 'the routed line with a radius is missing');
