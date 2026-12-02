@@ -46,9 +46,10 @@ technical ones are drawn in depth, from the brief an engineer would write.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="architecture/diagram-dark.svg"><img alt="Azure field-service platform" src="architecture/diagram.svg"></picture>
 
-Tiers as columns, a platform band, async traffic dashed, external systems dashed. Shared
-services (Key Vault, App Insights, the registry) appear as badges in the headers of the
-tiers that use them, instead of wires.
+The request runs top to bottom; the job events leave jobs-api sideways, dashed, through the
+topic to the two functions; and everything we don't run sits in one dashed column on the
+right, with a red ring where each call leaves for it. Key Vault, Application Insights and
+the registry are badges in the titles of the tiers that use them, instead of wires.
 [Brief](architecture/brief.md) · [source](architecture/diagram.html) · [PNG](architecture/diagram.png)
 
 ### AWS

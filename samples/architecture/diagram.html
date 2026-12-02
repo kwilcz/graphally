@@ -2,73 +2,134 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1880 title="Contoso Field Service on Azure" subtitle="Production architecture: request path, event path, external systems">
+<!--
+Design (working diagram: a topology for engineers joining the team)
+1. The point: an engineer new to the team should see in one look that a request comes down
+   from the users through Front Door to the web app or jobs-api and on to the data (one thick
+   blue path), that events leave jobs-api sideways through the job-events topic to two
+   functions (one purple dashed path), and that four services stand outside our control.
+2. The hero, candidates:
+   - content's structure (moves, splits): two speeds on two axes, the synchronous request
+     running top to bottom, the asynchronous events running left to right off jobs-api.
+   - reader's world (an engineer's request trace): spans nested under the request, async spans
+     detached after it. Loses the tiers and icons the brief asks for: dropped.
+   - reader's world (a fenced plot): our Azure estate as one fenced region, Front Door the gate
+     in, every call that leaves it marked where it crosses to a service outside.
+   Chosen: the two axes inside the fenced estate. Its own idea: everything we do not run lines
+   up in one dashed column on the right, and each of our calls into it is ringed where it
+   crosses, the points where on-call can no longer fix it themselves.
+3. The numbers: none to compare; counts are written (two slots, two containers, two functions).
+4. The rest: a key for the line styles, rings, dashed box and badges, in the room beside the
+   data tier; a note of what is assumed (jobs-api calls scheduling-engine) and left out
+   (which container uses which store, networking, the release pipeline).
+5. The build: one flat grid, tier frames painted behind the items in the same cells, so the
+   lines between tiers run straight; Key Vault and telemetry as badges on each tier rather
+   than a line from every app; the rings and the data trunk drawn by the script.
+-->
+<diagram width=1220 title="Contoso Field Service · production on Azure" subtitle="Requests enter through Front Door; job events fan out through Service Bus; four services are outside our control">
 <style>
-  .map { grid-template-areas: "users edge frontend apps msg fns" "key . . data ext ext" "band band band band band band" }
+  :root { --text-size: 15px; }
+  .map { display: grid; grid-template-columns: repeat(4, 156px) 232px; column-gap: 68px; row-gap: 48px; padding: 36px 44px 44px; }
+  .figure { width: 156px; align-self: center; justify-self: center; }
+  .figure.external { justify-self: end; }
+  .zone { position: relative; margin: -40px -20px -18px; border-radius: 10px; }
+  .zone > h5, .holder > h5 { position: absolute; top: 11px; left: 14px; right: 12px; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .estate { background: var(--wash); border: 1.5px solid var(--line); margin: -84px -40px -40px; }
+  .tier { background: var(--card); border: 1px solid var(--rule); }
+  .outside { border: 1.5px dashed var(--line); margin-left: 48px; }
+  .holder { position: relative; display: flex; justify-content: space-around; align-items: start; margin: 0 -20px; padding: 40px 18px 16px; border-radius: 10px; }
+  #data { padding-top: 64px; margin-top: 40px; }
+  #platform { margin-top: -24px; }
+  .ring { display: inline-block; width: 10px; height: 10px; border: 2px solid var(--rust); border-radius: 50%; background: var(--card); }
+  .legend { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 8px -24px 0 28px; align-self: start; }
+  .legend > span { display: flex; align-items: flex-start; gap: 8px; line-height: 18px; }
+  .legend .mk { flex: none; width: 44px; height: 18px; display: flex; align-items: center; }
+  .legend .badges { display: flex; gap: 3px; margin: 0; }
+  .note { margin: 6px 0 0; font-size: 12.5px; line-height: 17px; color: var(--muted); }
+  .users { display: flex; gap: 40px; justify-self: center; margin-bottom: 0; }
+  .lift { margin-bottom: 76px; }
 </style>
-<div class="map grid gap-x-20 gap-y-10 items-start justify-between">
-  <div class="group plain [grid-area:users]"><h4>Users</h4>
-    <div class="node external" id=dispatch><icon name=browser></icon>Dispatcher<small>web browser</small></div>
-    <div class="node external" id=tech><icon name=mobile></icon>Technician<small>mobile app</small></div>
+<div class=map>
+  <!-- frames, painted behind the items they surround -->
+  <div class="zone estate" id=estate style="grid-area: 3 / 1 / 8 / 5"><h5 class=justify-end>Azure · production</h5></div>
+  <div class="zone outside" id=outside style="grid-area: 1 / 5 / 6 / 6"><h5>Outside our control</h5></div>
+  <div class="zone tier" style="grid-area: 3 / 1 / 6 / 2"><h5>Web <span class=badges><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h5></div>
+  <div class="zone tier" id=apitier style="grid-area: 3 / 2 / 6 / 3"><h5>API and engine <span class=badges><span class=badge><icon name=acr></icon></span><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h5></div>
+  <div class="zone tier" style="grid-area: 3 / 3 / 4 / 4"><h5>Messaging</h5></div>
+  <div class="zone tier" style="grid-area: 3 / 4 / 5 / 5"><h5>Event handlers <span class=badges><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h5></div>
+
+  <!-- users and the edge, above the estate -->
+  <div class=users id=users style="grid-area: 1 / 1 / 2 / 3">
+    <div class=figure id=dispatchers><icon name=browser></icon>Dispatchers<small>web app in a browser</small></div>
+    <div class=figure id=technicians><icon name=mobile></icon>Technicians<small>mobile app</small></div>
   </div>
-  <div class="group [grid-area:edge]" id=edge><h4><icon name="front door"></icon>Edge</h4>
-    <div class=node id=fd><icon name="front door"></icon>Front Door<small>WAF</small></div>
+  <div class="figure lift" id=fd style="grid-area: 2 / 1 / 3 / 3"><icon name="front door"></icon>Azure Front Door<small>WAF · global edge</small></div>
+
+  <!-- the estate -->
+  <div class=figure id=prod style="grid-area: 3 / 1"><icon name="web slots"></icon>production slot<small>App Service · live</small></div>
+  <div class=figure id=staging style="grid-area: 5 / 1"><icon name="web slots"></icon>staging slot<small>App Service · releases deploy here</small></div>
+  <div class=figure id=jobsapi style="grid-area: 3 / 2"><icon name="container app"></icon>jobs-api<small>public API · checks Entra ID tokens</small></div>
+  <div class=figure id=engine style="grid-area: 5 / 2"><icon name="container app"></icon>scheduling-engine<small>internal</small></div>
+  <div class=figure id=topic style="grid-area: 3 / 3"><icon name="service bus"></icon>job-events<small>Service Bus topic</small></div>
+  <div class=figure id=notify style="grid-area: 3 / 4"><icon name=functions></icon>notify<small>function</small></div>
+  <div class=figure id=billing style="grid-area: 4 / 4"><icon name=functions></icon>billing-sync<small>function</small></div>
+
+  <div class="holder tier" id=data style="grid-area: 6 / 1 / 7 / 5"><h5>Data</h5>
+    <div class=figure id=sql><icon name=sql></icon>Azure SQL Database<small>jobs</small></div>
+    <div class=figure id=cosmos><icon name=cosmos></icon>Cosmos DB<small>technician locations</small></div>
+    <div class=figure id=storage><icon name=storage></icon>Storage account<small>job photos</small></div>
   </div>
-  <div class="group gap-[34px] [grid-area:frontend]" id=frontend><h4>Web front end <small>App Service</small><span class=badges><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h4>
-    <div class=node id=web><icon name="app service"></icon>Web app<small>production slot</small></div>
-    <div class=node id=stg><icon name="app service"></icon>Web app<small>staging slot</small></div>
+  <div class="holder tier" id=platform style="grid-area: 7 / 1 / 8 / 5"><h5>Platform</h5>
+    <div class=figure id=acr><icon name=acr></icon>Container Registry<small>images for Container Apps</small></div>
+    <div class=figure id=kv><icon name=kv></icon>Key Vault<small>secrets, read with managed identities</small></div>
+    <div class=figure id=ai><icon name="app insights"></icon>Application Insights<small>collects from every app</small></div>
+    <div class=figure id=la><icon name="log analytics"></icon>Log Analytics<small>workspace</small></div>
   </div>
-  <div class="group [grid-area:apps]" id=apps><h4>Container Apps environment<span class=badges><span class=badge><icon name=acr></icon></span><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h4>
-    <div class=node id=api><icon name="container app"></icon>jobs-api<small>public API</small></div>
-    <div class=node id=engine><icon name="container app"></icon>scheduling-engine<small>internal</small></div>
-  </div>
-  <div class="group [grid-area:msg]" id=msg><h4>Messaging</h4>
-    <div class="node accent" id=sb><icon name="service bus"></icon>Service Bus<small>job-events topic</small></div>
-  </div>
-  <div class="group [grid-area:fns]" id=fns><h4>Functions<span class=badges><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h4>
-    <div class=node id=notify><icon name=functions></icon>notify<small>SMS and push</small></div>
-    <div class=node id=billing><icon name=functions></icon>billing-sync<small>completed jobs</small></div>
-  </div>
-  <div class="group [grid-area:data]" id=data><h4>Data</h4>
-    <div class=node id=sql><icon name=sql></icon>Jobs<small>Azure SQL Database</small></div>
-    <div class=node id=cosmos><icon name=cosmos></icon>Locations<small>Cosmos DB</small></div>
-    <div class=node id=blob><icon name=storage></icon>Job photos<small>Storage account</small></div>
-  </div>
-  <div class="group external [grid-area:ext]" id=ext><h4>External services</h4>
-    <div class="node external" id=twilio><icon name=mobile></icon>Twilio<small>SMS and push</small></div>
-    <div class="node external" id=sap><icon name=building></icon>SAP ERP<small>customer ERP</small></div>
-    <div class="node external" id=maps><icon name=globe></icon>Google Maps<small>Routes API</small></div>
-  </div>
-  <div class="key flex-col items-start gap-[10px] [grid-area:key]"><h4>Key</h4>
-    <span><i class="swatch border-0 h-2" id=k1></i>synchronous call</span>
-    <span><i class="swatch border-0 h-2" id=k2></i>asynchronous message or event</span>
-    <span><i class="swatch box"></i>outside our control</span>
-    <span><span class=badge><icon name=acr></icon></span>uses the shared service with this icon</span>
-  </div>
-  <div class="band justify-between px-10 py-[14px] [grid-area:band]">
-    <div class=node id=entra><icon name=entra></icon>Entra ID<small>sign-in, tokens</small></div>
-    <div class=node id=acr><icon name=acr></icon>Container Registry<small>images</small></div>
-    <div class=node id=kv><icon name=kv></icon>Key Vault<small>secrets</small></div>
-    <div class=node id=appi><icon name="app insights"></icon>App Insights<small>telemetry</small></div>
-    <div class=node id=law><icon name="log analytics"></icon>Log Analytics<small>logs</small></div>
+
+  <!-- outside our control -->
+  <div class="figure external" id=entra style="grid-area: 1 / 5"><icon name=entra></icon>Microsoft Entra ID<small>each customer's own tenant · SSO</small></div>
+  <div class="figure external" id=twilio style="grid-area: 3 / 5"><icon name=message></icon>Twilio<small>SMS and push</small></div>
+  <div class="figure external" id=sap style="grid-area: 4 / 5"><icon name=building></icon>SAP ERP<small>the customer's</small></div>
+  <div class="figure external" id=gmaps style="grid-area: 5 / 5"><icon name=globe></icon>Google Maps<small>Routes API</small></div>
+  <!-- the key, in the room beside the data and platform tiers -->
+  <div class="key legend" style="grid-area: 6 / 5 / 8 / 6">
+    <span><b class=mk><i class=swatch style="border-color: var(--woad); border-top-width: 2.5px"></i></b>a user's request, synchronous</span>
+    <span><b class=mk><i class=swatch style="border-color: var(--wire)"></i></b>other synchronous call</span>
+    <span><b class=mk><i class="swatch dashed" style="border-color: var(--purple); border-top-width: 2px"></i></b>asynchronous message</span>
+    <span><b class=mk><i class="swatch box"></i></b>outside our control</span>
+    <span><b class=mk><i class=ring></i></b>where our call leaves for a service we do not run</span>
+    <span><b class=mk><span class=badges><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></b>the tier's apps use Key Vault with managed identities and send telemetry to Application Insights</span>
+    <span><b class=mk><span class=badges><span class=badge><icon name=acr></icon></span></span></b>pulls images from Container Registry</span>
+    <p class=note>Assumed: jobs-api calls scheduling-engine. Not in the brief, so not shown: which container uses which store, networking, the release pipeline.</p>
   </div>
 </div>
 <script type="application/json">
 [
-  { "from": ["dispatch", "tech"], "to": "entra", "label": "sign in (OIDC)" },
-  { "from": ["dispatch", "tech"], "to": "fd", "label": "HTTPS" },
-  ["fd", "web", "web app"], ["fd", "api", "API calls"],
-  { "from": "stg", "to": "web", "label": "swap", "arrow": false },
-  { "from": "api", "to": "entra", "label": "validates tokens", "in": "top" }, ["api", "sql", "jobs"], ["api", "blob", "photos"],
-  { "from": "api", "to": "sb", "label": "job-events", "dashed": true },
-  { "from": "sb", "to": ["notify", "billing"], "label": "events", "dashed": true },
-  { "from": "notify", "to": "twilio", "label": "SMS, push", "dashed": true },
-  { "from": "billing", "to": "sap", "label": "completed jobs", "dashed": true },
-  ["engine", "maps", "route plans"], ["engine", "cosmos", "locations"],
-  ["appi", "law", "stores logs"]
+  { "from": "dispatchers", "to": "fd", "label": "HTTPS", "color": "woad", "width": 2.5 },
+  { "from": "technicians", "to": "fd", "label": "HTTPS", "color": "woad", "width": 2.5 },
+  { "from": "fd", "to": "prod", "label": "web app", "color": "woad", "width": 2.5, "out": "left", "in": "top", "near": "from" },
+  { "from": "fd", "to": "jobsapi", "label": "API calls", "color": "woad", "width": 2.5, "out": "bottom", "in": "left", "near": "from" },
+  { "from": "jobsapi", "to": "topic", "label": "job events", "color": "purple", "width": 2, "dashed": true },
+  { "from": "topic", "to": ["notify", "billing"], "label": "job events", "color": "purple", "width": 2, "dashed": true },
+  { "from": "jobsapi", "to": "engine", "label": "schedule", "out": "bottom", "in": "top" },
+  { "from": "users", "to": "entra", "label": "sign in · OIDC" },
+  { "from": "ai", "to": "la", "label": "telemetry" },
+  { "from": "prod", "to": "staging", "label": "swap", "both": true, "out": "bottom", "in": "top" }
 ]
 </script>
 <script type="graphally">
-arrow(el('k1').left, el('k1').right); arrow(el('k2').left, el('k2').right, { dashed: true });
+// The containers read and write all three stores: a trunk from their tier into a bus over the stores.
+const api = el('apitier'), stores = all('#data .figure'), busY = el('data').y + 34;
+const tx = api.x + api.w * 0.3; // off the schedule line, so the trunk reads as the tier's, not scheduling-engine's
+draw.moveTo(pt(tx, api.bottom.y)).lineTo(pt(tx, busY)).style({ color: 'woad', width: 2.5 });
+draw.moveTo(pt(stores[0].center.x, busY)).lineTo(pt(stores.at(-1).center.x, busY)).style({ color: 'woad', width: 2.5 });
+for (const s of stores) arrow(pt(s.center.x, busY), s.top, { color: 'woad', width: 2.5 });
+text(pt(tx + 8, (api.bottom.y + el('data').y) / 2), 'reads and writes', { anchor: 'start', size: 13, color: 'woad' });
+const edge = el('outside').x;
+for (const [from, to, label] of [['notify', 'twilio', 'SMS, push'], ['billing', 'sap', 'completed jobs'], ['engine', 'gmaps', 'route requests']]) {
+  const p = pt(edge, el(from).center.y);
+  connect(from, to, { via: [p], label });
+  shape('circle', p, { size: 12, fill: 'var(--card)', stroke: 'var(--rust)', width: 2 });
+}
 </script>
 </diagram>

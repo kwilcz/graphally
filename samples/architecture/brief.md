@@ -28,6 +28,25 @@ Components:
 - **Platform.** **Key Vault** holds secrets; the apps reach it with managed identities.
   **Application Insights** and **Log Analytics** collect telemetry from every app.
 
+The details:
+
+- **Entra ID** is outside our control: users sign in through their own company's tenant.
+- **Front Door** sends the web app to the production slot only; the staging slot gets no user
+  traffic. The browser and the mobile app call jobs-api through Front Door; the web app does
+  not call jobs-api from the server and does not touch the data.
+- **jobs-api** calls scheduling-engine to schedule jobs.
+- **Data**: draw the data access from the API tier as a whole, reading and writing all three
+  stores; which container uses which store is not decided.
+- **Messaging**: only publishing and subscribing are asynchronous, one subscription per
+  function. The functions' calls to Twilio and SAP and the engine's calls to Google Maps are
+  synchronous. SAP ERP is the customer's own.
+- **Platform**: "every app" means the web app, both containers and both functions, so their
+  tiers use Key Vault and Application Insights; the API tier also pulls from Container
+  Registry. Application Insights stores its telemetry in Log Analytics.
+- **Tiers**: web, API and engine, messaging, event handlers, data and platform, inside
+  "Azure · production"; no region or resource-group names are decided.
+- **Leave out** the networking and the release pipeline.
+
 Requirements:
 
 - Group components so a reader sees the tiers or resource groups at a glance.
