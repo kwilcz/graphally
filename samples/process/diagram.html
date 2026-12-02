@@ -2,60 +2,102 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=2200 title="Expense claim approval" subtitle="Northwind, finance operations">
+<!--
+Design
+- The point: for the finance operations team, where a claim goes and who handles it at each step.
+  What it must make obvious: every claim passes the ERP check and the line manager; only approved
+  claims over £1,000 drop into the Finance lane, the rest go straight to payment; every path ends
+  paid or rejected (or loops back to the employee to correct).
+- Hero, three candidates:
+  1. Content's structure: the claim's route as one left-to-right run from submission to "Claim paid",
+     with the £1,000 gateway as the one fork where a detour dips into Finance and the bypass jumps
+     the Finance lane straight to payment.
+  2. Reader's world: the claim form as an in-tray routing slip passed desk to desk and stamped at
+     each - lanes as desks. Reduces to the same lanes, but a stamped slip is not BPMN.
+  3. Main number: the £1,000 threshold as a scale splitting claims by value into the share Finance
+     sees - the brief gives no volumes or shares, so nothing to draw to scale; dropped.
+  Chosen: 1, inside BPMN's own form (one Northwind pool, four lanes, one column per step), with
+  the lanes ordered by first involvement (Employee, ERP system, Line manager, Finance) rather than
+  the brief's list, so the flow steps down the lanes and nothing crosses the Finance lane: Finance
+  is a basin only the "over £1,000" branch drops into, while "up to £1,000" rises straight back to
+  payment. Layout, not colour, carries it (process.md: colour adds no BPMN meaning).
+- Numbers: £1,000 threshold and 3 days written on the branch and the timer; nothing to scale.
+- The rest: message end events (envelopes) stand for the notifications, since message flows cannot
+  join lanes of one pool; a key at the foot explains them and the non-interrupting timer.
+  Assumed: start trigger "Expense incurred"; one reminder after 3 days.
+- Build: flex pool + subgrid lanes (process.md), two-row lanes for the end events under the
+  reviews, absolute captions, a non-interrupting timer centred on the manager's task,
+  connections with out/in where the branch direction matters.
+-->
+<diagram width=1200 title="Expense claim approval" subtitle="Northwind · every claim is checked by the ERP system and the line manager; only claims over £1,000 also go to Finance">
 <style>
-  /* A lane: its name, then its steps on the shared columns. */
-  .lane { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; row-gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--line); }
-  .lane > h4 { grid-column: 1; grid-row: 1 / span 2; align-self: stretch; display: flex; align-items: center; margin: -26px 0; padding: 0 14px; font-size: 12px; }
-  [shape=task] { width: 150px; min-height: 52px; font-weight: 500; position: relative; }
-  [shape=task] small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
-  .ev, .gw { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 110px; text-align: center; font-size: 11.5px; }
-  .gw { translate: 0 10px; } .ev.up { flex-direction: column-reverse; } .gw.up { flex-direction: column-reverse; translate: 0 -10px; }
+  .pool { display: flex; border: 1.5px solid var(--ink); }
+  .pool > b, .lane > h4 { writing-mode: sideways-lr; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+  .pool > b { width: 30px; border-right: 1.5px solid var(--ink); }
+  .lanes { flex: 1; display: grid; grid-template-columns: 30px repeat(10, auto); justify-content: space-between; column-gap: 14px; }
+  .lane { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; justify-items: center; row-gap: 48px; padding: 36px 16px 36px 0; border-bottom: 1px solid var(--ink); }
+  .lane:last-child { border-bottom: 0; }
+  .lane > h4 { grid-column: 1; align-self: stretch; margin: -36px 0; border-right: 1px solid var(--ink); }
+  [shape^=task] { width: 124px; min-height: 56px; position: relative; padding: 8px 8px 8px 26px; }
+  .ev, .gw { position: relative; display: grid; justify-items: center; width: 70px; text-align: center; font-size: 12px; }
+  .ev span { position: absolute; top: calc(100% + 4px); width: 110px; }
+  .gw span { position: absolute; bottom: calc(100% + 4px); width: 110px; }
+  .ev.narrow span { width: 70px; }
+  .gw.cap-below span { bottom: auto; top: calc(100% + 4px); }
+  .gw.cap-right span { bottom: auto; top: 50%; translate: 0 -50%; left: calc(50% + 28px); width: auto; white-space: nowrap; text-align: left; }
+  .keymark { width: 22px; height: 22px; flex: none; }
+  [shape^=task] small { display: block; font-size: 11px; color: var(--muted); }
 </style>
-<div class="grid grid-cols-[120px_repeat(12,auto)] justify-between gap-x-6 border border-line">
-  <div class="lane"><h4 class="bg-lane-a">Employee</h4>
-    <div class="ev col-[2] row-[1]"><i shape=start id=s></i>Expense incurred</div>
-    <div shape=task class="col-[2] row-[2]" id=correct>Correct claim</div>
-    <div shape=task class="col-[3] row-[1]" id=submit>Submit claim<small>with receipts</small></div>
-    <div class="ev col-[12] row-[1] ml-14"><i shape="event message" id=notice></i>Rejection notice</div>
-    <div class="ev col-[13] row-[1]"><i shape=end id=rejected></i>Claim rejected</div>
-    <div class="ev up col-[12] row-[2] ml-14"><i shape="event message" id=paidnote></i>Payment notice</div>
-    <div class="ev up col-[13] row-[2]"><i shape=end id=paid></i>Claim paid</div>
+<div class=pool>
+  <b>Northwind</b>
+  <div class=lanes>
+    <div class=lane><h4>Employee</h4>
+      <div class="ev narrow col-[2]"><i shape=start id=start></i><span>Expense incurred</span></div>
+      <div shape="task user" class="col-[3]" id=submit>Submit expense claim<small>with receipts</small></div>
+      <div shape="task user" class="col-[4]" id=correct>Correct claim</div>
+    </div>
+    <div class=lane><h4>ERP system</h4>
+      <div shape="task service" class="col-[4]" id=validate>Validate claim<small>policy limits, receipts attached</small></div>
+      <div class="gw cap-below col-[5]"><i shape="gateway exclusive" id=valid></i><span>Claim valid?</span></div>
+      <div shape="task service" class="col-[10]" id=pay>Schedule payment<small>next payment run</small></div>
+      <div class="ev col-[11]"><i shape="end message" id=paid></i><span>Claim paid</span></div>
+    </div>
+    <div class=lane><h4 class="row-[1/3]">Line manager</h4>
+      <div shape="task user" class="col-[6] row-[1]" id=review>Review claim<i shape="event timer non-interrupting" class="absolute -bottom-[18px] left-[calc(50%_-_18px)]" id=late></i></div>
+      <div class="gw col-[7] row-[1]"><i shape="gateway exclusive" id=approved></i><span>Approved?</span></div>
+      <div class="gw cap-right col-[8] row-[1]"><i shape="gateway exclusive" id=amount></i><span>Claim amount?</span></div>
+      <div class="ev col-[6] row-[2]"><i shape="end message" id=reminded></i><span>Reminder sent</span></div>
+      <div class="ev col-[7] row-[2]"><i shape="end message" id=rejected1></i><span>Claim rejected</span></div>
+    </div>
+    <div class=lane><h4 class="row-[1/3]">Finance</h4>
+      <div shape="task user" class="col-[8] row-[1]" id=freview>Review claim</div>
+      <div class="gw col-[9] row-[1]"><i shape="gateway exclusive" id=fapproved></i><span>Approved?</span></div>
+      <div class="ev col-[9] row-[2]"><i shape="end message" id=rejected2></i><span>Claim rejected</span></div>
+    </div>
   </div>
-  <div class="lane"><h4 class="bg-lane-b">Line manager</h4>
-    <div shape=task class="col-[6]" id=review>Review claim<i shape="event timer" class="absolute -bottom-[18px] right-[14px]" id=late></i></div>
-    <div class="gw up col-[7]"><i shape="gateway exclusive" id=decide></i>Approved?</div>
-    <div shape=task class="col-[8]" id=reject>Reject claim</div>
-  </div>
-  <div class="lane"><h4 class="bg-lane-c">Finance</h4>
-    <div shape=task class="col-[9]" id=finrev>Finance review<small>over £1,000</small></div>
-    <div class="gw up col-[10]"><i shape="gateway exclusive" id=finok></i>Approved?</div>
-    <div shape=task class="col-[11]" id=finrej>Reject claim</div>
-  </div>
-  <div class="lane border-b-0"><h4 class="bg-lane-d">ERP system</h4>
-    <div shape=task class="col-[4]" id=validate>Validate claim<small>policy, receipts</small></div>
-    <div class="gw col-[5]"><i shape="gateway exclusive" id=valid></i>Valid?</div>
-    <div shape=task class="col-[7]" id=remind>Send reminder</div>
-    <div class="gw col-[8]"><i shape="gateway exclusive" id=over></i>Over £1,000?</div>
-    <div shape=task class="col-[11]" id=pay>Schedule payment<small>next payment run</small></div>
-  </div>
+</div>
+<div class="key mt-5">
+  <span><i shape="end message" class=keymark></i>End event with a notification: the outcome goes to the employee, the reminder to the line manager</span>
+  <span><i shape="event timer non-interrupting" class=keymark></i>Non-interrupting timer: after 3 days a reminder goes out and the review carries on</span>
 </div>
 <script type="application/json">
 [
-  ["s", "submit"], ["submit", "validate"], ["validate", "valid"],
-  { "from": "valid", "to": "correct", "label": "no", "out": "top" }, { "from": "correct", "to": "submit", "label": "resubmit" },
-  { "from": "valid", "to": "review", "label": "yes", "out": "right" },
-  { "from": "late", "to": "remind", "label": "3 days", "out": "bottom" },
-  { "from": "remind", "to": "review", "label": "reminder", "dashed": true, "in": "bottom" },
-  ["review", "decide"],
-  { "from": "decide", "to": "over", "label": "yes", "out": "bottom" }, ["decide", "reject", "no"],
-  { "from": "reject", "to": "notice", "label": "rejection", "dashed": true },
-  ["over", "pay", "≤ £1,000"], { "from": "over", "to": "finrev", "label": "> £1,000", "out": "top" },
-  ["finrev", "finok"], { "from": "finok", "to": "pay", "label": "yes", "out": "bottom" }, ["finok", "finrej", "no"],
-  { "from": "finrej", "to": "notice", "label": "rejection", "dashed": true },
-  ["notice", "rejected"],
-  { "from": "pay", "to": "paidnote", "label": "payment", "dashed": true, "in": "bottom" },
-  ["paidnote", "paid"]
+  ["start", "submit"],
+  { "from": "submit", "to": "validate", "out": "bottom", "in": "left" },
+  ["validate", "valid"],
+  { "from": "valid", "to": "correct", "label": "no", "out": "top", "in": "right" },
+  { "from": "correct", "to": "submit", "out": "left", "in": "right" },
+  { "from": "valid", "to": "review", "label": "yes", "out": "right", "in": "top" },
+  { "from": "late", "to": "reminded", "label": "3 days", "out": "bottom", "in": "top" },
+  ["review", "approved"],
+  { "from": "approved", "to": "rejected1", "label": "no", "out": "bottom", "in": "top" },
+  { "from": "approved", "to": "amount", "label": "yes" },
+  { "from": "amount", "to": "pay", "label": "up to £1,000", "out": "top", "in": "left" },
+  { "from": "amount", "to": "freview", "label": "over £1,000", "out": "bottom", "in": "top" },
+  ["freview", "fapproved"],
+  { "from": "fapproved", "to": "rejected2", "label": "no", "out": "bottom", "in": "top" },
+  { "from": "fapproved", "to": "pay", "label": "yes", "out": "right", "in": "bottom" },
+  ["pay", "paid"]
 ]
 </script>
 </diagram>

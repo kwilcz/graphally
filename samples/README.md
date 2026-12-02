@@ -86,8 +86,10 @@ from head office, and rearranged the services.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="process/diagram-dark.svg"><img alt="BPMN swimlanes" src="process/diagram.svg"></picture>
 
-Four lanes, one column per step in the order the flow runs, gateways with labelled
-branches, a three-day timer on the review task, notices between lanes dashed.
+One pool, four lanes ordered by who acts first, so the flow steps down the page and only
+the claims over £1,000 drop into Finance. One column per step, gateways with labelled
+branches, a non-interrupting three-day timer on the review, and each notice a message end
+event explained in the key.
 [Brief](process/brief.md) · [source](process/diagram.html) · [PNG](process/diagram.png)
 
 ### Flowchart

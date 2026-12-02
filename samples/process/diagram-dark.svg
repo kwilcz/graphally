@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-theme="dark" data-source="diagram.html" viewBox="0 0 2248 733" width="2248" height="733" role="img" aria-label="Expense claim approval. Northwind, finance operations">
+<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-theme="dark" data-source="diagram.html" viewBox="0 0 1248 890" width="1248" height="890" role="img" aria-label="Expense claim approval. Northwind · every claim is checked by the ERP system and the line manager; only claims over £1,000 also go to Finance">
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
-   files embed them. A brand theme redefines the tokens and nothing else. */
+   files embed them. The light theme is a document's: white ground, near-black text, for figures
+   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
-  --ink: #1b2440; --muted: #5d6680; --line: #c8cfdd; --woad: #1f63b6; --rust: #c4391d;
+  --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
-  --wash: #eef2f8; --card: #ffffff; --bg: #f6f7fb; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
+  --wash: #f3f4f6; --card: #ffffff; --bg: #ffffff; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #3a445c; --woad: #7cacf0; --rust: #ff7d61;
+  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
   --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
   --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
   --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
@@ -24,149 +26,159 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<defs><marker id="pg-m0" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--ink)"></path></marker></defs>
-<rect class="g-bg" width="2248" height="733" style="fill: var(--bg)"></rect>
+<defs><marker id="pg-m0" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--wire)"></path></marker></defs>
+<rect class="g-bg" width="1248" height="890" style="fill: var(--bg)"></rect>
 <g>
-<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">Expense claim approval</text>
-<text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Northwind, finance operations</text>
-<rect x="24.5" y="82.4" width="2199" height="625.6" rx="0" style="fill: none; stroke: var(--line)" stroke-width="1"></rect>
-<line x1="25" y1="274.4" x2="2222.9" y2="274.4" style="stroke: var(--line)" stroke-width="1"></line>
-<rect x="25" y="82.9" width="120" height="191" rx="0" style="fill: var(--lane-a)"></rect>
-<text x="39" y="182.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">Employee</text>
-<g data-id="s" data-box="214,109,36,36">
-<path d="M214.3,126.9 A17.5,17.5 0 1 1 249.3,126.9 A17.5,17.5 0 1 1 214.3,126.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">Expense claim approval</text>
+<text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Northwind · every claim is checked by the ERP system and the line manager; only claims over £1,000 also go to Finance</text>
+<rect x="24.5" y="82.4" width="1199" height="740.3" rx="0" style="fill: none; stroke: var(--ink)" stroke-width="1"></rect>
+<line x1="54.5" y1="82.9" x2="54.5" y2="822.1" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="38.7" y="457.5" text-anchor="middle" transform="rotate(-90 38.7 452.5)" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">Northwind</text>
+<line x1="55" y1="240.9" x2="1222.9" y2="240.9" style="stroke: var(--ink)" stroke-width="1"></line>
+<line x1="78.8" y1="82.9" x2="78.8" y2="240.4" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="68.7" y="166.6" text-anchor="middle" transform="rotate(-90 68.7 161.6)" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">Employee</text>
+<g data-id="start" data-box="117,143.5,36,36">
+<path d="M117.7,161.6 A17.5,17.5 0 1 1 152.7,161.6 A17.5,17.5 0 1 1 117.7,161.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
 </g>
-<text x="184.3" y="159.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">Expense incurred</text>
-<g data-id="correct" data-box="177,194,150,52">
-<path d="M187.3,194.6 H316.3 Q326.3,194.6 326.3,204.6 V235.6 Q326.3,245.6 316.3,245.6 H187.3 Q177.3,245.6 177.3,235.6 V204.6 Q177.3,194.6 187.3,194.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="210.1" y="224.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Correct claim</text>
+<text x="110.9" y="195.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">Expense</text>
+<text x="111.5" y="211.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">incurred</text>
+<g data-id="submit" data-box="185.5,119,124,85.5">
+<path d="M195.9,119.4 H298.9 Q308.9,119.4 308.9,129.4 V193.9 Q308.9,203.9 298.9,203.9 H195.9 Q185.9,203.9 185.9,193.9 V129.4 Q185.9,119.4 195.9,119.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M4.8,5 A3.2,3.2 0 1 1 11.2,5 A3.2,3.2 0 1 1 4.8,5 Z" transform="matrix(1 0 0 1 191.9 125.4)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2,15 C2,10.5 4.5,9.2 8,9.2 C11.5,9.2 14,10.5 14,15 Z" transform="matrix(1 0 0 1 191.9 125.4)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="235" y="140.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Submit</text>
+<text x="230.3" y="158.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">expense</text>
+<text x="240.2" y="176" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">claim</text>
+<text x="223" y="191.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">with receipts</text>
 </g>
-<g data-id="submit" data-box="358.5,109.5,150,54.5">
-<path d="M369.2,109.9 H498.2 Q508.2,109.9 508.2,119.9 V153.3 Q508.2,163.3 498.2,163.3 H369.2 Q359.2,163.3 359.2,153.3 V119.9 Q359.2,109.9 369.2,109.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="393.7" y="133.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Submit claim</text>
-<text x="400.3" y="149" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">with receipts</text>
+<g data-id="correct" data-box="324.5,133.5,124,56">
+<path d="M335.1,134.1 H438.1 Q448.1,134.1 448.1,144.1 V179.1 Q448.1,189.1 438.1,189.1 H335.1 Q325.1,189.1 325.1,179.1 V144.1 Q325.1,134.1 335.1,134.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M4.8,5 A3.2,3.2 0 1 1 11.2,5 A3.2,3.2 0 1 1 4.8,5 Z" transform="matrix(1 0 0 1 331.1 140.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2,15 C2,10.5 4.5,9.2 8,9.2 C11.5,9.2 14,10.5 14,15 Z" transform="matrix(1 0 0 1 331.1 140.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="354.4" y="165.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Correct claim</text>
 </g>
-<g data-id="notice" data-box="2008,109,36,36">
-<path d="M2008.6,126.9 A17.5,17.5 0 1 1 2043.6,126.9 A17.5,17.5 0 1 1 2008.6,126.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M2012.1,126.9 A14,14 0 1 1 2040.1,126.9 A14,14 0 1 1 2012.1,126.9 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 2016.7 117.4)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(1.1813 0 0 1.1813 2016.7 117.4)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="55" y1="396.6" x2="1222.9" y2="396.6" style="stroke: var(--ink)" stroke-width="1"></line>
+<line x1="78.8" y1="241.4" x2="78.8" y2="396.1" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="68.7" y="323.8" text-anchor="middle" transform="rotate(-90 68.7 318.8)" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">ERP system</text>
+<g data-id="validate" data-box="324.5,278.5,124,80">
+<path d="M335.1,279.2 H438.1 Q448.1,279.2 448.1,289.2 V348.3 Q448.1,358.3 438.1,358.3 H335.1 Q325.1,358.3 325.1,348.3 V289.2 Q325.1,279.2 335.1,279.2 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M6.81,2.84 L6.86,0.79 A7.3,7.3 0 0 1 9.14,0.79 L9.19,2.84 A5.3,5.3 0 0 1 10.81,3.51 L12.29,2.09 A7.3,7.3 0 0 1 13.91,3.71 L12.49,5.19 A5.3,5.3 0 0 1 13.16,6.81 L15.21,6.86 A7.3,7.3 0 0 1 15.21,9.14 L13.16,9.19 A5.3,5.3 0 0 1 12.49,10.81 L13.91,12.29 A7.3,7.3 0 0 1 12.29,13.91 L10.81,12.49 A5.3,5.3 0 0 1 9.19,13.16 L9.14,15.21 A7.3,7.3 0 0 1 6.86,15.21 L6.81,13.16 A5.3,5.3 0 0 1 5.19,12.49 L3.71,13.91 A7.3,7.3 0 0 1 2.09,12.29 L3.51,10.81 A5.3,5.3 0 0 1 2.84,9.19 L0.79,9.14 A7.3,7.3 0 0 1 0.79,6.86 L2.84,6.81 A5.3,5.3 0 0 1 3.51,5.19 L2.09,3.71 A7.3,7.3 0 0 1 3.71,2.09 L5.19,3.51 A5.3,5.3 0 0 1 6.81,2.84 Z" transform="matrix(1 0 0 1 331.1 285.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M5.8,8 A2.2,2.2 0 1 1 10.2,8 A2.2,2.2 0 1 1 5.8,8 Z" transform="matrix(1 0 0 1 331.1 285.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="353.1" y="300.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Validate claim</text>
+<text x="363.5" y="316.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">policy limits,</text>
+<text x="374.7" y="331.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">receipts</text>
+<text x="372.9" y="345.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">attached</text>
 </g>
-<text x="1982.6" y="159.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">Rejection notice</text>
-<g data-id="rejected" data-box="2150,109,36,36">
-<path d="M2151.4,126.9 A16.5,16.5 0 1 1 2184.4,126.9 A16.5,16.5 0 1 1 2151.4,126.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<g data-id="valid" data-box="477,297,44,44">
+<path d="M498.8,297.3 L520.3,318.8 L498.8,340.3 L477.3,318.8 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(1.4713 0 0 1.4713 487 307)" style="fill: none; stroke: var(--ink)" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"></path>
 </g>
-<text x="2128.9" y="159.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">Claim rejected</text>
-<g data-id="paidnote" data-box="2008,212,36,36">
-<path d="M2008.6,229.9 A17.5,17.5 0 1 1 2043.6,229.9 A17.5,17.5 0 1 1 2008.6,229.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M2012.1,229.9 A14,14 0 1 1 2040.1,229.9 A14,14 0 1 1 2012.1,229.9 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 2016.7 220.5)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(1.1813 0 0 1.1813 2016.7 220.5)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="464.8" y="356.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">Claim valid?</text>
+<g data-id="pay" data-box="997.5,277.5,124,83">
+<path d="M1008.2,277.9 H1111.2 Q1121.2,277.9 1121.2,287.9 V349.6 Q1121.2,359.6 1111.2,359.6 H1008.2 Q998.2,359.6 998.2,349.6 V287.9 Q998.2,277.9 1008.2,277.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M6.81,2.84 L6.86,0.79 A7.3,7.3 0 0 1 9.14,0.79 L9.19,2.84 A5.3,5.3 0 0 1 10.81,3.51 L12.29,2.09 A7.3,7.3 0 0 1 13.91,3.71 L12.49,5.19 A5.3,5.3 0 0 1 13.16,6.81 L15.21,6.86 A7.3,7.3 0 0 1 15.21,9.14 L13.16,9.19 A5.3,5.3 0 0 1 12.49,10.81 L13.91,12.29 A7.3,7.3 0 0 1 12.29,13.91 L10.81,12.49 A5.3,5.3 0 0 1 9.19,13.16 L9.14,15.21 A7.3,7.3 0 0 1 6.86,15.21 L6.81,13.16 A5.3,5.3 0 0 1 5.19,12.49 L3.71,13.91 A7.3,7.3 0 0 1 2.09,12.29 L3.51,10.81 A5.3,5.3 0 0 1 2.84,9.19 L0.79,9.14 A7.3,7.3 0 0 1 0.79,6.86 L2.84,6.81 A5.3,5.3 0 0 1 3.51,5.19 L2.09,3.71 A7.3,7.3 0 0 1 3.71,2.09 L5.19,3.51 A5.3,5.3 0 0 1 6.81,2.84 Z" transform="matrix(1 0 0 1 1004.2 283.9)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M5.8,8 A2.2,2.2 0 1 1 10.2,8 A2.2,2.2 0 1 1 5.8,8 Z" transform="matrix(1 0 0 1 1004.2 283.9)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="1040" y="299.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Schedule</text>
+<text x="1042" y="316.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">payment</text>
+<text x="1033.3" y="332.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">next payment</text>
+<text x="1060.1" y="347.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">run</text>
 </g>
-<text x="1984" y="203.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">Payment notice</text>
-<g data-id="paid" data-box="2150,212,36,36">
-<path d="M2151.4,229.9 A16.5,16.5 0 1 1 2184.4,229.9 A16.5,16.5 0 1 1 2151.4,229.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<g data-id="paid" data-box="1154,301,36,36">
+<path d="M1155.4,318.8 A16.5,16.5 0 1 1 1188.4,318.8 A16.5,16.5 0 1 1 1155.4,318.8 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 1162.4 309.3)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M3,5.3 L8,9 L13,5.3" transform="matrix(1.1813 0 0 1.1813 1162.4 309.3)" style="fill: none; stroke: var(--card)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
 </g>
-<text x="2139.3" y="203.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">Claim paid</text>
-<line x1="25" y1="418.9" x2="2222.9" y2="418.9" style="stroke: var(--line)" stroke-width="1"></line>
-<rect x="25" y="274.9" width="120" height="143.5" rx="0" style="fill: var(--lane-b)"></rect>
-<text x="39" y="350.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">Line manager</text>
-<g data-id="review" data-box="864,306.5,150,52">
-<path d="M874.6,307.2 H1003.6 Q1013.6,307.2 1013.6,317.2 V348.2 Q1013.6,358.2 1003.6,358.2 H874.6 Q864.6,358.2 864.6,348.2 V317.2 Q864.6,307.2 874.6,307.2 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="898.6" y="336.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Review claim</text>
-<g data-id="late" data-box="963,339.5,36,36">
-<path d="M963.6,357.7 A17.5,17.5 0 1 1 998.6,357.7 A17.5,17.5 0 1 1 963.6,357.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M967.1,357.7 A14,14 0 1 1 995.1,357.7 A14,14 0 1 1 967.1,357.7 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M0.38,8 A7.62,7.62 0 1 1 15.62,8 A7.62,7.62 0 1 1 0.38,8 Z" transform="matrix(1.1813 0 0 1.1813 971.7 348.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,2.67 V8 L11.81,9.9" transform="matrix(1.1813 0 0 1.1813 971.7 348.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="1142" y="352.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">Claim paid</text>
+<line x1="55" y1="609.6" x2="1222.9" y2="609.6" style="stroke: var(--ink)" stroke-width="1"></line>
+<line x1="78.8" y1="397.1" x2="78.8" y2="609.1" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="68.7" y="508.1" text-anchor="middle" transform="rotate(-90 68.7 503.1)" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">Line manager</text>
+<g data-id="review" data-box="549,433,124,56">
+<path d="M559.4,433.6 H662.4 Q672.4,433.6 672.4,443.6 V478.6 Q672.4,488.6 662.4,488.6 H559.4 Q549.4,488.6 549.4,478.6 V443.6 Q549.4,433.6 559.4,433.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M4.8,5 A3.2,3.2 0 1 1 11.2,5 A3.2,3.2 0 1 1 4.8,5 Z" transform="matrix(1 0 0 1 555.4 439.6)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2,15 C2,10.5 4.5,9.2 8,9.2 C11.5,9.2 14,10.5 14,15 Z" transform="matrix(1 0 0 1 555.4 439.6)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="579.9" y="465.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Review claim</text>
+<g data-id="late" data-box="593,470,36,36">
+<path d="M593.4,488.1 A17.5,17.5 0 1 1 628.4,488.1 A17.5,17.5 0 1 1 593.4,488.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="4 2.6"></path>
+<path d="M596.9,488.1 A14,14 0 1 1 624.9,488.1 A14,14 0 1 1 596.9,488.1 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.4 2.2"></path>
+<path d="M0.38,8 A7.62,7.62 0 1 1 15.62,8 A7.62,7.62 0 1 1 0.38,8 Z" transform="matrix(1.1813 0 0 1.1813 601.5 478.7)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,2.67 V8 L11.81,9.9" transform="matrix(1.1813 0 0 1.1813 601.5 478.7)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
 </g>
 </g>
-<g data-id="decide" data-box="1079,310.5,44,44">
-<path d="M1101,310.9 L1122.5,332.4 L1101,353.9 L1079.5,332.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(1.4713 0 0 1.4713 1089.2 320.7)" style="fill: none; stroke: var(--ink)" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"></path>
+<g data-id="approved" data-box="701,439,44,44">
+<path d="M723.1,439.6 L744.6,461.1 L723.1,482.6 L701.6,461.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(1.4713 0 0 1.4713 711.4 449.4)" style="fill: none; stroke: var(--ink)" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"></path>
 </g>
-<text x="1071.6" y="301.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">Approved?</text>
-<g data-id="reject" data-box="1228,306.5,150,52">
-<path d="M1238.3,307.2 H1367.3 Q1377.3,307.2 1377.3,317.2 V348.2 Q1377.3,358.2 1367.3,358.2 H1238.3 Q1228.3,358.2 1228.3,348.2 V317.2 Q1228.3,307.2 1238.3,307.2 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="1265.2" y="336.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Reject claim</text>
+<text x="692.5" y="431" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">Approved?</text>
+<g data-id="amount" data-box="813.5,439,44,44">
+<path d="M835.3,439.6 L856.8,461.1 L835.3,482.6 L813.8,461.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(1.4713 0 0 1.4713 823.5 449.4)" style="fill: none; stroke: var(--ink)" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"></path>
 </g>
-<line x1="25" y1="563.4" x2="2222.9" y2="563.4" style="stroke: var(--line)" stroke-width="1"></line>
-<rect x="25" y="419.4" width="120" height="143.5" rx="0" style="fill: var(--lane-c)"></rect>
-<text x="39" y="495.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">Finance</text>
-<g data-id="finrev" data-box="1409.5,450,150,54.5">
-<path d="M1420.1,450.5 H1549.1 Q1559.1,450.5 1559.1,460.5 V493.9 Q1559.1,503.9 1549.1,503.9 H1420.1 Q1410.1,503.9 1410.1,493.9 V460.5 Q1410.1,450.5 1420.1,450.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="1437.8" y="474" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Finance review</text>
-<text x="1454.2" y="489.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">over £1,000</text>
+<text x="863.3" y="465" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">Claim amount?</text>
+<g data-id="reminded" data-box="593,537,36,36">
+<path d="M594.4,555.1 A16.5,16.5 0 1 1 627.4,555.1 A16.5,16.5 0 1 1 594.4,555.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 601.5 545.7)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M3,5.3 L8,9 L13,5.3" transform="matrix(1.1813 0 0 1.1813 601.5 545.7)" style="fill: none; stroke: var(--card)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
 </g>
-<g data-id="finok" data-box="1624.5,455,44,44">
-<path d="M1646.5,455.4 L1668,476.9 L1646.5,498.4 L1625,476.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(1.4713 0 0 1.4713 1634.7 465.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="570.1" y="589.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">Reminder sent</text>
+<g data-id="rejected1" data-box="705,537,36,36">
+<path d="M706.6,555.1 A16.5,16.5 0 1 1 739.6,555.1 A16.5,16.5 0 1 1 706.6,555.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 713.7 545.7)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M3,5.3 L8,9 L13,5.3" transform="matrix(1.1813 0 0 1.1813 713.7 545.7)" style="fill: none; stroke: var(--card)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
 </g>
-<text x="1617.1" y="446.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">Approved?</text>
-<g data-id="finrej" data-box="1733.5,451,150,52">
-<path d="M1743.8,451.7 H1872.8 Q1882.8,451.7 1882.8,461.7 V492.7 Q1882.8,502.7 1872.8,502.7 H1743.8 Q1733.8,502.7 1733.8,492.7 V461.7 Q1733.8,451.7 1743.8,451.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="1770.7" y="481.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Reject claim</text>
+<text x="682.4" y="589.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">Claim rejected</text>
+<line x1="78.8" y1="610.1" x2="78.8" y2="822.1" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="68.7" y="721.1" text-anchor="middle" transform="rotate(-90 68.7 716.1)" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">Finance</text>
+<g data-id="freview" data-box="773.5,646,124,56">
+<path d="M783.8,646.6 H886.8 Q896.8,646.6 896.8,656.6 V691.6 Q896.8,701.6 886.8,701.6 H783.8 Q773.8,701.6 773.8,691.6 V656.6 Q773.8,646.6 783.8,646.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M4.8,5 A3.2,3.2 0 1 1 11.2,5 A3.2,3.2 0 1 1 4.8,5 Z" transform="matrix(1 0 0 1 779.8 652.6)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2,15 C2,10.5 4.5,9.2 8,9.2 C11.5,9.2 14,10.5 14,15 Z" transform="matrix(1 0 0 1 779.8 652.6)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="804.3" y="678.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Review claim</text>
 </g>
-<rect x="25" y="563.9" width="120" height="143.5" rx="0" style="fill: var(--lane-d)"></rect>
-<text x="39" y="639.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">ERP system</text>
-<g data-id="validate" data-box="540.5,594.5,150,54.5">
-<path d="M551,595 H680 Q690,595 690,605 V638.4 Q690,648.4 680,648.4 H551 Q541,648.4 541,638.4 V605 Q541,595 551,595 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="572.3" y="618.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Validate claim</text>
-<text x="576.3" y="634" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">policy, receipts</text>
+<g data-id="fapproved" data-box="925.5,652,44,44">
+<path d="M947.5,652.6 L969,674.1 L947.5,695.6 L926,674.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(1.4713 0 0 1.4713 935.7 662.4)" style="fill: none; stroke: var(--ink)" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"></path>
 </g>
-<g data-id="valid" data-box="755.5,600,44,44">
-<path d="M777.3,600.4 L798.8,621.9 L777.3,643.4 L755.8,621.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(1.4713 0 0 1.4713 765.5 610.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="916.9" y="644" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">Approved?</text>
+<g data-id="rejected2" data-box="929.5,750,36,36">
+<path d="M931,768.1 A16.5,16.5 0 1 1 964,768.1 A16.5,16.5 0 1 1 931,768.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 938.1 758.7)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M3,5.3 L8,9 L13,5.3" transform="matrix(1.1813 0 0 1.1813 938.1 758.7)" style="fill: none; stroke: var(--card)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
 </g>
-<text x="761.2" y="658.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">Valid?</text>
-<g data-id="remind" data-box="1046,595.5,150,52">
-<path d="M1056.5,596.2 H1185.5 Q1195.5,596.2 1195.5,606.2 V637.2 Q1195.5,647.2 1185.5,647.2 H1056.5 Q1046.5,647.2 1046.5,637.2 V606.2 Q1046.5,596.2 1056.5,596.2 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="1075.4" y="625.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Send reminder</text>
-</g>
-<g data-id="over" data-box="1261,600,44,44">
-<path d="M1282.8,600.4 L1304.3,621.9 L1282.8,643.4 L1261.3,621.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(1.4713 0 0 1.4713 1271 610.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"></path>
-</g>
-<text x="1247" y="658.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">Over £1,000?</text>
-<g data-id="pay" data-box="1733.5,594.5,150,54.5">
-<path d="M1743.8,595 H1872.8 Q1882.8,595 1882.8,605 V638.4 Q1882.8,648.4 1872.8,648.4 H1743.8 Q1733.8,648.4 1733.8,638.4 V605 Q1733.8,595 1743.8,595 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="1750.4" y="618.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Schedule payment</text>
-<text x="1762.8" y="634" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">next payment run</text>
-</g>
-<g data-edge="notice-&gt;rejected" data-sides="right,left"><path d="M2044,127 L2150,127" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="paidnote-&gt;paid" data-sides="right,left"><path d="M2044,230 L2150,230" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="finrev-&gt;finok" data-sides="right,left"><path d="M1560,477 L1624,477" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="validate-&gt;valid" data-sides="right,left"><path d="M690,622 L755,622" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="finok-&gt;finrej" data-sides="right,left"><path d="M1668,477 L1733,477" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="review-&gt;decide" data-sides="right,left"><path d="M1014,332 L1079,332" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="decide-&gt;reject" data-sides="right,left"><path d="M1123,332 L1228,332" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="s-&gt;submit" data-sides="right,left"><path d="M250,127 L359,127" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="correct-&gt;submit" data-sides="right,left"><path d="M327,211.5 L339,211.5 Q345,211.5 345,205.5 L345,151 Q345,145 351,145 L359,145" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="finok-&gt;pay" data-sides="bottom,left" data-out="bottom"><path d="M1646,499 L1646,607 Q1646,613 1652,613 L1733,613" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="over-&gt;finrev" data-sides="top,left" data-out="top"><path d="M1283,600 L1283,483 Q1283,477 1289,477 L1410,477" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="late-&gt;remind" data-sides="bottom,left" data-out="bottom"><path d="M981,376 L981,607.5 Q981,613.5 987,613.5 L1046,613.5" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="valid-&gt;review" data-sides="right,left" data-out="right"><path d="M799,622 L844,622 Q850,622 850,616 L850,339 Q850,333 856,333 L864,333" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="remind-&gt;review" data-sides="left,bottom" data-in="bottom"><path d="M1046,630.5 L945,630.5 Q939,630.5 939,624.5 L939,359" style="fill: none; stroke: var(--ink)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="decide-&gt;over" data-sides="bottom,left" data-out="bottom"><path d="M1101,354 L1101,584 Q1101,590 1107,590 L1241,590 Q1247,590 1247,596 L1247,616 Q1247,622 1253,622 L1261,622" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="over-&gt;pay" data-sides="right,left"><path d="M1305,622 L1714.5,622 Q1719,622 1719,626.5 L1719,626.5 Q1719,631 1723.5,631 L1733,631" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="finrej-&gt;notice" data-sides="right,left"><path d="M1883,477 L1891,477 Q1897,477 1897,471 L1897,133 Q1897,127 1903,127 L2008,127" style="fill: none; stroke: var(--ink)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="pay-&gt;paidnote" data-sides="right,bottom" data-in="bottom"><path d="M1883,622 L2020,622 Q2026,622 2026,616 L2026,248" style="fill: none; stroke: var(--ink)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="submit-&gt;validate" data-sides="right,left"><path d="M509,136 L520,136 Q526,136 526,142 L526,616 Q526,622 532,622 L540,622" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="valid-&gt;correct" data-sides="top,right" data-out="top"><path d="M777,600 L777,234.5 Q777,228.5 771,228.5 L530,228.5 A4,4 0 0 0 522,228.5 L327,228.5" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="reject-&gt;notice" data-sides="right,left"><path d="M1378,333 L1891,333 Q1897,333 1897,327 L1897,133 Q1897,127 1903,127 L2008,127" style="fill: none; stroke: var(--ink)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
+<text x="906.8" y="802.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">Claim rejected</text>
+<path d="M25.5,854.1 A9.5,9.5 0 1 1 44.5,854.1 A9.5,9.5 0 1 1 25.5,854.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(0.7219 0 0 0.7219 29.2 848.4)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M3,5.3 L8,9 L13,5.3" transform="matrix(0.7219 0 0 0.7219 29.2 848.4)" style="fill: none; stroke: var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="54" y="857.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">End event with a notification: the outcome goes to the employee, the reminder to the line manager</text>
+<path d="M608.4,854.1 A10.5,10.5 0 1 1 629.4,854.1 A10.5,10.5 0 1 1 608.4,854.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="4 2.6"></path>
+<path d="M611.9,854.1 A7,7 0 1 1 625.9,854.1 A7,7 0 1 1 611.9,854.1 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.4 2.2"></path>
+<path d="M0.38,8 A7.62,7.62 0 1 1 15.62,8 A7.62,7.62 0 1 1 0.38,8 Z" transform="matrix(0.7219 0 0 0.7219 613.1 848.4)" style="fill: none; stroke: var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,2.67 V8 L11.81,9.9" transform="matrix(0.7219 0 0 0.7219 613.1 848.4)" style="fill: none; stroke: var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="637.9" y="857.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">Non-interrupting timer: after 3 days a reminder goes out and the review carries on</text>
+<g data-edge="late-&gt;reminded" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M611,506 L611,537" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="approved-&gt;rejected1" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M723,483 L723,537" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="fapproved-&gt;rejected2" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M948,696 L948,750" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="validate-&gt;valid" data-sides="right,left"><path d="M449,319 L477,319" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="review-&gt;approved" data-sides="right,left"><path d="M673,461 L701,461" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="approved-&gt;amount" data-sides="right,left"><path d="M745,461 L813,461" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="start-&gt;submit" data-sides="right,left"><path d="M153,162 L185,162" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="pay-&gt;paid" data-sides="right,left"><path d="M1122,319 L1154,319" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="freview-&gt;fapproved" data-sides="right,left"><path d="M897,674 L926,674" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="correct-&gt;submit" data-sides="left,right" data-out="left" data-in="right"><path d="M325,161.5 L309,161.5" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="amount-&gt;freview" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M835,483 L835,646" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="valid-&gt;review" data-sides="right,top" data-out="right" data-in="top"><path d="M521,319 L605,319 Q611,319 611,325 L611,433" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="valid-&gt;correct" data-sides="top,right" data-out="top" data-in="right"><path d="M499,297 L499,168 Q499,162 493,162 L449,162" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="submit-&gt;validate" data-sides="bottom,left" data-out="bottom" data-in="left"><path d="M247,204 L247,313 Q247,319 253,319 L325,319" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="amount-&gt;pay" data-sides="top,left" data-out="top" data-in="left"><path d="M835,439 L835,324 Q835,318 841,318 L998,318" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<g data-edge="fapproved-&gt;pay" data-sides="right,bottom" data-out="right" data-in="bottom"><path d="M970,674 L1054,674 Q1060,674 1060,668 L1060,360" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 
-<text class="g-edge" x="1693.6" y="471" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">no</text>
-<text class="g-edge" x="1168.6" y="326" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">no</text>
-<text class="g-edge" x="352" y="182.3" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">resubmit</text>
-<text class="g-edge" x="1680" y="607" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">yes</text>
-<text class="g-edge" x="1322.8" y="471" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">&gt; £1,000</text>
-<text class="g-edge" x="988" y="498.8" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">3 days</text>
-<text class="g-edge" x="857" y="481.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">yes</text>
-<text class="g-edge" x="882.8" y="498.8" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">reminder</text>
-<text class="g-edge" x="1164.5" y="584" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">yes</text>
-<text class="g-edge" x="1488.3" y="616" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">≤ £1,000</text>
-<text class="g-edge" x="1904" y="306" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">rejection</text>
-<text class="g-edge" x="1930.8" y="616" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">payment</text>
-<text class="g-edge" x="545.1" y="222.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">no</text>
+<text class="g-edge" x="618" y="525.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">3 days</text>
+<text class="g-edge" x="730" y="514" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">no</text>
+<text class="g-edge" x="955" y="727" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">no</text>
+<text class="g-edge" x="769.5" y="455" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">yes</text>
+<text class="g-edge" x="842" y="568.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">over £1,000</text>
+<text class="g-edge" x="556.5" y="313" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">yes</text>
+<text class="g-edge" x="467.1" y="156" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">no</text>
+<text class="g-edge" x="882.8" y="312" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">up to £1,000</text>
+<text class="g-edge" x="1067" y="521" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">yes</text>
 </g>
 </svg>
