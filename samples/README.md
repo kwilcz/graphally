@@ -305,11 +305,12 @@ on the region's edge where records enter AWS.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="landing-zone/diagram-dark.svg"><img alt="All spoke egress passes through the hub firewall" src="landing-zone/diagram.svg"></picture>
 
-The firewall at the centre of a cross: the Warsaw office and its VPN on one side, the
-private DNS zones on the other, the spokes below with peering up their outer sides and
-the default route up their inner sides. Egress is the only blue line.
-**Technique:** `vnet` and `subnet` groups carry their address ranges; peering and the
-routes are straight lines from the drawing script.
+An hourglass on its side: the four spoke subnets on the left, their egress joining inside
+the peering bars into the one firewall, then out to the Warsaw office and the internet. Red
+marks only egress, so the reader finds the firewall before reading a label, and a note
+beside the spokes says why production to non-production passes it too.
+**Technique:** the hub as a subgrid that shares the region's rows, so both exits run
+straight; the peering bars and the egress lines drawn by the script.
 [Brief](landing-zone/brief.md) · [source](landing-zone/diagram.html) · [PNG](landing-zone/diagram.png)
 
 #### Retail platform landing zone
