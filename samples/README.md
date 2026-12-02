@@ -35,7 +35,7 @@ technical ones are drawn in depth, from the brief an engineer would write.
 | [Where customer data comes from](#where-customer-data-comes-from) | records tidied stage by stage | [Telemetry ingestion on AWS](#telemetry-ingestion-on-aws) | validated once, split three ways |
 | [The same brief, another design](#the-same-brief-another-design) | a lake that clears | [Landing zone network](#landing-zone-network) | all egress through the firewall |
 | [Three waves to Azure](#three-waves-to-azure) | width for months, height for risk | [Insurance claim process](#insurance-claim-process) | BPMN, four ways a claim ends |
-| [How a change reaches production](#how-a-change-reaches-production) | waits to scale, users as dots | | |
+| [How a change reaches production](#how-a-change-reaches-production) | waits to scale, users as dots | [Retail platform landing zone](#retail-platform-landing-zone) | every flow and boundary in one figure |
 | [Who is responsible for what](#who-is-responsible-for-what) | two territories that overlap | | |
 | [The orders diagram, for business](#the-orders-diagram-for-business) | a wall where the order is saved | | |
 | [A card that tilts as it's dragged](#a-card-that-tilts-as-its-dragged) | the motion, played over its trace | | |
@@ -307,6 +307,20 @@ the default route up their inner sides. Egress is the only blue line.
 **Technique:** `vnet` and `subnet` groups carry their address ranges; peering and the
 routes are straight lines from the drawing script.
 [Brief](landing-zone/brief.md) · [source](landing-zone/diagram.html) · [PNG](landing-zone/diagram.png)
+
+#### Retail platform landing zone
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="retail-landing-zone/diagram-dark.svg"><img alt="Retail order platform: online and corp landing zones, hub and spoke" src="retail-landing-zone/diagram.svg"></picture>
+
+The whole platform in one figure, as the brief asked. Both spokes sit above the hub, so each
+peering is a short bar that its traffic runs through: DNS into the resolver, egress into the
+firewall. Each crossing between zones is a disc on the edge it crosses, every subnet has its
+range, the subnets whose routes lead to the firewall carry a signpost, and a note says what
+the figure assumes.
+**Technique:** one grid that every zone shares through `subgrid`; network names as tabs on
+their borders; crossings as `via` points with a disc drawn on each; the peering bars and the
+Service Bus fan drawn by the script.
+[Brief](retail-landing-zone/brief.md) · [source](retail-landing-zone/diagram.html) · [PNG](retail-landing-zone/diagram.png)
 
 #### Insurance claim process
 

@@ -1,0 +1,259 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
+<!--
+  Point: every flow can be traced across every boundary it crosses: in at the global edge, over
+  Private Link into the online spoke, across each spoke's edge through private endpoints,
+  between the spokes and the hub over peering, and out through the firewall or over ExpressRoute.
+  Reader: the architect reviewing the solution design.
+  Form: the zones as sections named over thin rules, left to right (internet, global, Azure,
+  SaaS and on-premises); both spokes above the hub, so each peering is a short bar the traffic
+  runs through; each crossing a disc on the edge it crosses; shared services as badges on the
+  environments that use them; subnets whose routes lead to the firewall marked with a signpost.
+-->
+<diagram width=2100 title="Retail order platform" subtitle="Azure landing zone: online and corp workloads, hub and spoke, one region (West Europe)">
+<style>
+  :root { --text-size: 16px; }
+  /* One grid for the whole map. Each service has its own row, and the store or bus it uses sits
+     beside it, outside its VNet, so every private endpoint crossing is short and straight. Both
+     spokes sit above the hub, so each peering is a short bar straight down. */
+  .map { display: grid; grid-template-columns: repeat(8, auto);
+         grid-template-rows: repeat(8, auto) 56px repeat(3, auto);
+         column-gap: 76px; row-gap: 20px; justify-content: space-between; }
+  .rows { display: grid; grid-template-rows: subgrid; }
+  .cols { grid-template-columns: subgrid; }
+  /* Each zone is a section: its name in small spaced capitals over a thin rule. */
+  .zone { align-self: end; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+          font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .figure { width: 128px; align-self: start; justify-self: center; }
+  /* Network names are tabs on their boxes' top-left borders, so they take no row and stay clear
+     of lines: a VNet's outlined, a subnet's filled. A subnet's items sit 15px into it (padding
+     and border); items outside subnets sit 15px down too, so every item in a row starts on one
+     line and the lines between them run straight. */
+  .vnet, .subnet { position: relative; }
+  .vnet { padding-top: 22px; }
+  .vnet > h4 { position: absolute; top: -13px; left: 12px; margin: 0; padding: 2px 10px; border-radius: 999px;
+               background: var(--bg); border: 1.4px solid var(--woad); color: var(--woad); }
+  .subnet { padding-top: 14px; }
+  .subnet > h4 { position: absolute; top: -10px; left: 10px; margin: 0; padding: 1px 8px; border-radius: 999px;
+                 background: var(--woad); color: var(--card); font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .subnet > h4 small { color: var(--card); opacity: 0.85; font-size: 10px; }
+  /* A subnet whose route table sends its traffic to the firewall: the route table's icon on the
+     subnet's top-right corner. */
+  .udr { position: absolute; top: -11px; right: 10px; display: flex; padding: 1px 3px; border-radius: 999px; background: var(--bg); }
+  .udr icon { width: 18px; height: 18px; color: var(--amber); }
+  .subnet > .figure { align-self: center; }
+  .figure:not(.subnet > .figure) { margin-top: 15px; }
+  .env { background: var(--card); }
+  .stack { display: flex; flex-direction: column; gap: 24px; align-self: center; }
+  /* The hub's subnets hug their items, wide enough for their names; the head office sits at the
+     foot of its row. */
+  #hub > .subnet { align-self: center; min-width: 236px; }
+  /* The resolver's subnets are wide enough that the line down onto each endpoint clears its name. */
+  #hub .stack > .subnet { min-width: 330px; }
+  .foot { align-self: end; }
+  .foot > .figure { margin-bottom: 15px; }
+  /* The firewall sits right in its subnet, clear of the subnet's name: the egress comes straight
+     down onto it. */
+  #hub #fw { align-self: flex-end; margin-right: 24px; }
+  #shop { padding-bottom: 30px; }
+  /* The back office's subnet starts low in its first row, so its environment's name sits just
+     above the services it holds. */
+  #back-net { margin-top: 56px; }
+  /* Below a VNet, room for the mark on its edge and the line on to the item. */
+  #blob, #grid { margin-top: 44px; }
+  #zones { margin-top: 52px; }
+  .peer-key { display: inline-block; width: 30px; height: 14px; background: color-mix(in srgb, var(--line) 22%, transparent); }
+  .assumed { margin-top: 10px; font-size: 13px; color: var(--muted); }
+</style>
+<div class=map>
+  <div class="zone row-[1] col-[1]" id=z-internet>Internet</div>
+  <div class="zone row-[1] col-[2]" id=z-global>Global</div>
+  <div class="zone row-[1] col-[3/8]" id=z-azure>Azure · West Europe</div>
+  <div class="zone row-[10] col-[8]" id=z-saas>SaaS</div>
+  <div class="zone row-[2] col-[3/6]">Online landing zone</div>
+  <div class="zone row-[2] col-[6]">Data and messaging</div>
+  <div class="zone row-[2] col-[7]">Corp landing zone</div>
+  <div class="zone row-[10] col-[3]">Shared services</div>
+  <div class="zone row-[10] col-[4/8]">Connectivity</div>
+
+  <div class="figure external col-[1] row-[5]" id=customers><icon name=browser></icon>Customers<small>web, mobile</small></div>
+  <div class="figure external col-[1] row-[6]" id=partners><icon name="ph:storefront"></icon>Partners<small>marketplaces</small></div>
+  <div class="figure col-[2] row-[5]" id=fd><icon name="front door"></icon>Front Door<small>Premium, WAF</small></div>
+  <div class="figure col-[2] row-[11]" id=entra><icon name=entra></icon>Entra ID<small>sign-in, tokens</small></div>
+
+  <!-- Online landing zone: the internet-facing front end. Front Door reaches it over Private Link. -->
+  <div class="group vnet rows cols col-[3/6] row-[3/8]" id=shop><h4><icon name=vnet></icon>vnet-shop <small>10.10.0.0/16</small></h4>
+    <div class="group subnet col-[1] row-[4]"><h4>snet-apim <small>10.10.1.0/24</small></h4>
+      <div class=figure id=apim><icon name=apim></icon><span class=badges><span class=badge><icon name=entra></icon></span></span>API Management<small>partner API, OAuth</small></div></div>
+    <div class="group subnet rows cols col-[2/4] row-[1/5]"><h4>snet-front <small>10.10.4.0/24</small></h4><span class=udr><icon name="ph:signpost"></icon></span>
+      <div class="group env rows cols col-[1/3] row-[1/5]" id=front><h4 class=col-span-full><icon name="container apps environment"></icon>Front-end environment
+        <span class=badges><span class=badge><icon name=kv></icon></span><span class=badge><icon name=acr></icon></span><span class=badge><icon name=monitor></icon></span></span></h4>
+        <div class="figure col-[1] row-[3]" id=storefront><icon name="container app"></icon>storefront<small>web API</small></div>
+        <div class="figure col-[2] row-[2]" id=catalog><icon name="container app"></icon>catalog<small>products</small></div>
+        <div class="figure col-[2] row-[3]" id=cart><icon name="container app"></icon>cart<small>sessions</small></div>
+        <div class="figure col-[2] row-[4]" id=orders><icon name="container app"></icon>orders<small>orders API</small></div>
+      </div>
+    </div>
+    <div class="group subnet col-[2] row-[5]"><h4>snet-func <small>10.10.5.0/24</small></h4><span class=udr><icon name="ph:signpost"></icon></span>
+      <div class=figure id=func><icon name=functions></icon>Functions<small>image resize</small></div></div>
+  </div>
+  <div class="figure col-[3] row-[8]" id=blob><icon name=storage></icon>Storage<small>product images</small></div>
+  <div class="figure col-[4] row-[8]" id=grid><icon name="event grid"></icon>Event Grid<small>image uploaded</small></div>
+
+  <!-- Data and messaging: regional PaaS, beside the services that use them. -->
+  <div class="figure col-[6] row-[4]" id=cosmos><icon name=cosmos></icon>Cosmos DB<small>products</small></div>
+  <div class="figure col-[6] row-[5]" id=redis><icon name=redis></icon>Redis<small>carts</small></div>
+  <div class="figure col-[6] row-[6]" id=sql><icon name=sql></icon>Azure SQL<small>orders</small></div>
+  <div class="figure col-[6] row-[7]" id=bus><icon name="service bus"></icon>Service Bus<small>order events, dead-letter</small></div>
+
+  <!-- Corp landing zone: internal workloads, each environment in its own subnet. -->
+  <div class="group vnet rows col-[7] row-[3/9]" id=office><h4><icon name=vnet></icon>vnet-corp <small>10.20.0.0/16</small></h4>
+    <div class="group subnet rows row-[1/3]"><h4>snet-staff <small>10.20.2.0/24</small></h4><span class=udr><icon name="ph:signpost"></icon></span>
+      <div class="group env rows row-[1/3]" id=staff-env><h4><icon name="container apps environment"></icon>Staff environment
+        <span class=badges><span class=badge><icon name=entra></icon></span><span class=badge><icon name=kv></icon></span></span></h4>
+        <div class=figure id=staff><icon name="container app"></icon>staff portal<small>products, for staff</small></div>
+      </div>
+    </div>
+    <div class="group subnet rows row-[3/7]" id=back-net><h4>snet-back <small>10.20.4.0/24</small></h4><span class=udr><icon name="ph:signpost"></icon></span>
+      <div class="group env rows row-[1/5]" id=back><h4><icon name="container apps environment"></icon>Back-end environment
+        <span class=badges><span class=badge><icon name=kv></icon></span><span class=badge><icon name=monitor></icon></span></span></h4>
+        <div class=figure id=payments><icon name="container app"></icon>payments<small>card capture</small></div>
+        <div class=figure id=inventory><icon name="container app"></icon>inventory<small>stock sync</small></div>
+        <div class=figure id=notify><icon name="container app"></icon>notifications<small>emails</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared services every workload uses: the badges on each environment say which. -->
+  <div class="stack col-[3] row-[11/13] self-start">
+    <div class=figure id=monitor><icon name=monitor></icon>Azure Monitor<small>logs, App Insights</small></div>
+    <div class=figure id=kv><icon name=kv></icon>Key Vault<small>secrets, certificates</small></div>
+    <div class=figure id=acr><icon name=acr></icon>Registry<small>images</small></div>
+  </div>
+
+  <!-- Connectivity: the hub both spokes are peered with; all egress inspected. -->
+  <div class="group vnet rows cols col-[4/8] row-[11/12]" id=hub><h4><icon name=vnet></icon>vnet-hub <small>10.0.0.0/16</small></h4>
+    <div class="group subnet col-[1] row-[1]"><h4>AzureBastionSubnet <small>10.0.1.0/26</small></h4>
+      <div class=figure id=bastion><icon name=bastion></icon>Bastion<small>admin access</small></div></div>
+    <div class="stack col-[2] row-[1]">
+      <div class="group subnet"><h4>snet-dns-in <small>10.0.2.0/28</small></h4>
+        <div class=figure id=dns><icon name="dns resolver"></icon>DNS inbound<small>spokes, head office</small></div></div>
+      <div class="group subnet"><h4>snet-dns-out <small>10.0.2.16/28</small></h4>
+        <div class=figure id=dns-out><icon name="dns resolver"></icon>DNS outbound<small>to head-office DNS</small></div></div>
+    </div>
+    <div class="group subnet col-[3] row-[1]"><h4>GatewaySubnet <small>10.0.0.0/27</small></h4><span class=udr><icon name="ph:signpost"></icon></span>
+      <div class=figure id=ergw><icon name="expressroute gateway"></icon>ER gateway<small>to head office</small></div></div>
+    <div class="group subnet col-[4] row-[1]"><h4>AzureFirewallSubnet <small>10.0.0.64/26</small></h4>
+      <div class="figure accent" id=fw><icon name=firewall></icon>Firewall<small>all egress</small></div></div>
+  </div>
+  <div class="figure col-[5] row-[12]" id=zones><icon name="dns zones"></icon>Private DNS zones<small>privatelink.*</small></div>
+
+  <div class="stack col-[8] row-[11]">
+    <div class="figure external" id=pay><icon name="ph:credit-card"></icon>Card provider<small>payments</small></div>
+    <div class="figure external" id=mail><icon name=mail></icon>SendGrid<small>email</small></div>
+  </div>
+  <div class="foot stack col-[8] row-[12]"><div class=zone id=z-onprem>On-premises</div>
+    <div class="figure external" id=sap><icon name=building></icon>Head office<small>SAP ERP, staff</small></div></div>
+</div>
+<div class="key flex-row flex-wrap items-center gap-x-[28px] gap-y-3 mt-8">
+  <span><i class="swatch border-0 h-2" id=k1></i>requests</span>
+  <span><i class="swatch border-0 h-2" id=k2></i>events</span>
+  <span><i class="swatch border-0 h-2" id=k3></i>outbound, inspected</span>
+  <span><i class="swatch border-0 h-2" id=k4></i>corporate</span>
+  <span><i class=peer-key></i>VNet peering, gateway transit</span>
+  <span><icon name="ph:signpost" class="w-[20px] h-[20px] text-[var(--amber)]"></icon>route table: egress through the firewall</span>
+  <span><i class=mark id=m-lock style="width: 28px; height: 28px"></i>HTTPS</span>
+  <span><i class=mark id=m-link style="width: 28px; height: 28px"></i>Private Link</span>
+  <span><i class=mark id=m-pe style="width: 28px; height: 28px"></i>private endpoint</span>
+  <span><span class="badge inline-flex"><icon name=monitor></icon></span>uses this shared service</span>
+</div>
+<div class=assumed>Assumed: workloads authenticate with managed identities, secrets in Key Vault. Both spokes use the DNS inbound endpoint. Private-endpoint traffic is not routed through the firewall. Event Grid calls Functions on its public endpoint, open only to the Event Grid service tag.</div>
+<script type="application/json">
+[
+  { "from": "storefront", "to": "catalog", "color": "woad" }, { "from": "storefront", "to": "cart", "color": "woad" }, { "from": "storefront", "to": "orders", "color": "woad" },
+  { "from": "apim", "to": "orders", "color": "woad" },
+  { "from": "blob", "to": "grid", "color": "teal", "dashed": true },
+  { "from": "fw", "to": "ergw", "color": "purple", "both": true }
+]
+</script>
+<script type="graphally">
+arrow(el('k1').left, el('k1').right, { color: 'woad' });
+arrow(el('k2').left, el('k2').right, { color: 'teal', dashed: true });
+arrow(el('k3').left, el('k3').right, { color: 'amber' });
+arrow(el('k4').left, el('k4').right, { color: 'purple' });
+// Sections are parted by light lines, from under their names to the foot of the map.
+const top = el('z-azure').bottom.y, foot = el('sap').bottom.y;
+const between = (a, b) => mid(el(a).right, el(b).left).x;
+const edges = [between('z-internet', 'z-global'), between('z-global', 'z-azure'), between('z-azure', 'z-saas')];
+for (const x of edges) draw.moveTo(pt(x, top)).lineTo(pt(x, foot)).style({ color: 'rule', width: 1 });
+// A crossing: a disc with the edge's own border, the icon inside, a short name under it.
+const zoneEdge = { stroke: 'var(--rule)', width: 1 }, vnetEdge = { stroke: 'var(--woad)', width: 1.4 };
+const crossing = (p, symbol, edge, name, size = 40) => {
+  shape('circle', p, { size, fill: 'var(--bg)', ...edge });
+  icon(p, symbol, { size: size * 0.6 });
+  if (name) text(p.down(size / 2 + 13), name, { size: 12, color: 'muted', halo: true });
+};
+const pass = (from, to, via, at, symbol, edge, name, options) => { connect(from, to, { via, ...options }); crossing(at, symbol, edge, name); };
+const cross = (from, to, p, symbol, edge, name, options) => pass(from, to, [p], p, symbol, edge, name, options);
+const shopEdge = el('shop').right.x, shopFoot = el('shop').bottom.y, officeEdge = el('office').x;
+const gap = mid(el('office').bottom, el('hub').top).y;
+const requests = { color: 'woad' }, events = { color: 'teal', dashed: true };
+// In from the internet, through the global edge: Front Door reaches the storefront and the
+// partner API over Private Link.
+cross('customers', 'fd', pt(edges[0], el('fd').center.y), 'lock', zoneEdge, null, requests);
+cross('partners', 'fd', pt(edges[0], el('partners').center.y), 'lock', zoneEdge, null, { ...requests, in: 'bottom' });
+cross('fd', 'storefront', pt(edges[1], el('fd').center.y), 'private link', zoneEdge, null, requests);
+cross('fd', 'apim', pt(edges[1], el('apim').center.y), 'private link', zoneEdge, null, requests);
+pass('fd', 'blob', [pt(el('fd').center.x, el('blob').center.y), pt(edges[1], el('blob').center.y)],
+  pt(edges[1], el('blob').center.y), 'private link', zoneEdge, null, { ...requests, out: 'bottom' });
+// Each service's data, straight across through a private endpoint on the spoke's edge.
+for (const [svc, store] of [['catalog', 'cosmos'], ['cart', 'redis'], ['orders', 'sql']]) {
+  cross(svc, store, pt(shopEdge, el(svc).center.y), 'private endpoint', vnetEdge, null, requests);
+}
+// orders publishes along its own lane into Service Bus; the back office subscribes through one
+// private endpoint, which fans out to its three services.
+const lane = el('bus').center.y;
+pass('orders', 'bus', [pt(el('orders').center.x, lane), pt(shopEdge, lane)],
+  pt(shopEdge, lane), 'private endpoint', vnetEdge, null, events);
+const busEndpoint = pt(officeEdge, el('inventory').center.y), split = busEndpoint.right(44);
+connect('bus', 'inventory', { via: [busEndpoint], ...events, out: 'right' });
+for (const svc of ['payments', 'notify']) {
+  const end = pt(el('inventory').x - 6, el(svc).center.y);
+  draw.moveTo(split).lineTo(pt(split.x, end.y)).lineTo(end).style({ color: 'teal', dashed: true, head: 'arrow' });
+}
+shape('circle', split, { size: 7, fill: 'var(--teal)', width: 0 });
+crossing(busEndpoint, 'private endpoint', vnetEdge, null);
+// Images: an upload raises an event; Event Grid calls the function, which writes the resized images back.
+cross('grid', 'func', pt(el('grid').center.x, shopFoot), 'lock', vnetEdge, null, events);
+cross('func', 'blob', pt(el('blob').center.x, shopFoot), 'private endpoint', vnetEdge, null, requests);
+// Head-office staff keep the product catalogue, in Cosmos DB, through its private endpoint.
+cross('staff', 'cosmos', pt(officeEdge, el('staff').center.y), 'private endpoint', vnetEdge, null, requests);
+// Each spoke is peered with the hub: a light bar from VNet to VNet, named along its side, and
+// the traffic between them runs through it. The shop resolves names through the hub's DNS
+// inbound endpoint; the back office's egress goes down its bar to the firewall.
+const peering = (x, from, to) => {
+  const half = 14, y1 = el(from).bottom.y, y2 = el(to).y;
+  draw.moveTo(pt(x - half, y1)).lineTo(pt(x + half, y1)).lineTo(pt(x + half, y2)).lineTo(pt(x - half, y2)).closePath()
+    .style({ fill: 'color-mix(in srgb, var(--line) 22%, transparent)', width: 0 });
+  text(pt(x + half + 10, mid(pt(x, y1), pt(x, y2)).y), 'peering', { size: 12, color: 'muted', rotate: -90 });
+};
+const dnsLane = el('dns').center.x;
+peering(dnsLane, 'shop', 'hub');
+peering(el('fw').center.x, 'office', 'hub');
+const dns = { color: 'wire', dotted: true };
+connect('shop', 'dns', { via: [pt(dnsLane, gap)], ...dns, label: 'DNS' });
+connect('zones', 'hub', { via: [el('zones').top.up(24)], ...dns, arrow: false, label: 'VNet link' });
+connect('dns-out', 'ergw', { ...dns, label: 'DNS' });
+connect('back', 'fw', { via: [pt(el('fw').center.x, gap)], color: 'amber' });
+// Out through the firewall to the SaaS providers; over ExpressRoute to the head office.
+cross('fw', 'pay', pt(edges[2], el('pay').center.y), 'lock', zoneEdge, null, { color: 'amber', out: 'right' });
+cross('fw', 'mail', pt(edges[2], el('mail').center.y), 'lock', zoneEdge, null, { color: 'amber', out: 'right' });
+pass('ergw', 'sap', [pt(el('ergw').center.x, el('sap').center.y), pt(edges[2], el('sap').center.y)],
+  pt(edges[2], el('sap').center.y), 'expressroute', zoneEdge, 'ExpressRoute', { color: 'purple', both: true, out: 'bottom' });
+crossing(el('m-lock').center, 'lock', zoneEdge, null, 28);
+crossing(el('m-link').center, 'private link', zoneEdge, null, 28);
+crossing(el('m-pe').center, 'private endpoint', vnetEdge, null, 28);
+</script>
+</diagram>
