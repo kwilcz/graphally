@@ -380,7 +380,8 @@ the line's middle),
 
 ### Lines through points
 
-`line(points, options)` draws one long line through any number of points, in order: a flow
+`line(points, options)` draws one long line through any number of points, in order (or, as
+`connect` takes them, `line('a', 'f', { via: ['b', 'c', 'd', 'e'] })`): a flow
 that climbs through stages, falls back, branches, loops round or runs beside another, with
 nothing drawn by hand. `track(points, options)` is the same line drawn thick and smooth, with a
 marker at every point, as on a transit map. The points are elements (often empty ones placed in

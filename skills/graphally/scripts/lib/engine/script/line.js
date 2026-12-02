@@ -173,13 +173,26 @@ function drawLine(figure, geometry, addMark, iconSymbol, points, options) {
   return { mark: lineMark };
 }
 
+// The points as either form gives them: a list, or from, to and via points between them, as
+// connect takes them: line('a', 'f', { via: ['b', 'c', 'd', 'e'] }).
+function pointsAndOptions(first, second, third) {
+  if (Array.isArray(first)) return [first, second || {}];
+  const options = third || {};
+  return [[first, ...[].concat(options.via || []), second], options];
+}
+
 export function linesThroughPoints(figure, geometry, addMark, iconSymbol) {
   return {
     // A line through the points, an arrowhead at its end: any flow drawn freely.
-    line: (points, options = {}) => drawLine(figure, geometry, addMark, iconSymbol, points,
-      { arrow: true, width: 1.5, ...options }),
+    line: (first, second, third) => {
+      const [points, options] = pointsAndOptions(first, second, third);
+      return drawLine(figure, geometry, addMark, iconSymbol, points, { arrow: true, width: 1.5, ...options });
+    },
     // The same line drawn thick and smooth, with a marker at every stop: a transit map.
-    track: (points, options = {}) => drawLine(figure, geometry, addMark, iconSymbol, points,
-      { arrow: false, width: 6, turn: 'smooth', stations: true, ...options }),
+    track: (first, second, third) => {
+      const [points, options] = pointsAndOptions(first, second, third);
+      return drawLine(figure, geometry, addMark, iconSymbol, points,
+        { arrow: false, width: 6, turn: 'smooth', stations: true, ...options });
+    },
   };
 }
