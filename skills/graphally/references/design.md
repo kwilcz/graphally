@@ -96,13 +96,12 @@ brand palette; [fonts.md](fonts.md)).
   to five colours on the neutral ground, each meaning one thing throughout; what comes before an
   outcome is known stays ink, and what merely waits is grey.
 - **One thing stands out.** The element the point is about is the largest of its kind or the
-  only one in the strongest colour (the one decision drawn twice the size, the one passage in
-  red); everything else steps back.
-- **A second dimension, when the content has one.** Something every item sits on (how far a
-  change has reached, who owns each part, which side of a trust boundary, how many items sit
-  under a node) laid out as bands, tinted columns or the thickness of a line turns a sequence or
+  only one in the strongest colour (the one bottleneck drawn larger than its neighbours, the one
+  path in the strongest colour); everything else steps back.
+- **A second dimension, when the content has one.** Something every item sits on (the stage it
+  has reached, who owns it, which side of a boundary it sits on, how many items sit under it) laid out as bands, tinted columns or the thickness of a line turns a sequence or
   a tree into a picture of it.
-- **Outcomes side by side.** The ends a reader compares (paid or rejected, paged or not) look
+- **Outcomes side by side.** The ends a reader compares (approved or declined, shipped or held) look
   alike within a kind and sit where they can be compared, often in one column.
 - **Each element is built for this figure.** Headings set as type, often small and
   letter-spaced, over a thin light rule; sections parted by a light line or a pale tint; notes

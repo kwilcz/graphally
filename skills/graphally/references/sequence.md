@@ -33,8 +33,8 @@ reader:
 - **The passage that makes the point** (the call that changes the state, the one that fails,
   the retry) in the strongest colour: its arrows, its labels and its activation bar; what waits
   or polls steps back to grey.
-- **Chapters.** A long flow or a runbook names its step ranges in a column at the side ("1–6
-  Create the payment"), so a reader finds the step a page refers to.
+- **Chapters.** A long flow or a runbook names its step ranges in a column at the side ("1–4
+  Sign in"), so a reader finds the step a page refers to.
 - **A note by the point**: one sentence beside the passage, saying why it matters.
 
 ```html

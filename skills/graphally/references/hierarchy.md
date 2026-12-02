@@ -1,14 +1,14 @@
 # Hierarchies
 
 Management groups, org charts, module trees. A hierarchy figure shows what sits under what, and
-it is designed like any figure (`design.md`): its title states the point ("ten subscriptions,
-one root"; "every team reports through one of three heads"), and its form shows what a reader
+it is designed like any figure (`design.md`): its title states the point ("every team reports
+through one of three heads"; "two modules hold most of the code"), and its form shows what a reader
 asks of this tree.
 
 ## What a hierarchy shows
 
 - **The levels, named.** Each level the brief asks for is a band or a column with its name and
-  a written count ("Management groups · 9"), so a reader knows where an item belongs.
+  a written count ("Departments · 4"), so a reader knows where an item belongs.
 - **How much sits under each node**, when that is part of the point: the links into a node as
   thick as the items below it, or one strand per leaf gathered at each node, so the branching
   is seen before it is counted.
@@ -73,7 +73,7 @@ draws one bus. The example shows the technique, not a look: the figure above is 
 - **Buses**: one connection with a list of children,
   `{ "from": "lead", "to": ["a", "b", "c"], "out": "bottom", "in": "top" }`, draws one trunk
   down and a branch to each.
-- **A column of children** (several subscriptions under one group) is a flex column in one
+- **A column of children** (several teams under one department) is a flex column in one
   cell (`.subs`), and the connection `"in": "left"` draws a comb into their left sides.
 - **`figure`** is an icon over its name: the usual box for a tree. `node` works for org
   charts with a role line in `<small>`.

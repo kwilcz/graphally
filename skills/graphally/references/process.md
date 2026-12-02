@@ -25,14 +25,14 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's *BPMN Method and S
 - **Labels.** A task is a verb and an object, in sentence case ("Check completeness"). A
   gateway that splits asks a question ("Complete?"), and each flow out of it carries an answer
   ("yes", "no", "over 10,000 EUR"). Every path ends in an end event named for the state it ends
-  in ("Claim paid", "Claim closed").
+  in ("Order shipped", "Ticket closed").
 - **Waiting and time** are events: a timer on a task's border for a deadline, an event-based
   gateway when the process waits for the first of several events.
-- **No performer the brief does not name.** A step the brief gives to no one (a reminder that
-  "is sent", a request that "goes back") is an event (a throwing message event), not a task in
+- **No performer the brief does not name.** A step the brief gives to no one (a notice that
+  "is sent", a file that "is archived") is an event (a throwing message event), not a task in
   a lane you chose.
 - **Joins match splits**: paths that a parallel gateway split meet again at a parallel one. A
-  gateway splits or merges, not both (Silver): a path that skips a check (a claim under the
+  gateway splits or merges, not both (Silver): a path that skips a check (an order under the
   limit) runs past the check's gateway to the step after it, never into the gateway, which
   would put the question to it too.
 - **Colour and size** carry the design's meaning, as BPMN 2.0.2 (7.5) allows: fills and lines
@@ -199,23 +199,22 @@ branch at the exclusive gateway, not the event-based one.
 ## Flowcharts
 
 A flowchart is a designed figure (`design.md`): its form answers the question its reader brings
-to it, such as which stops page the on-call engineer, or where an order can get stuck. What
+to it, such as which failures need a person, or where an order can get stuck. What
 holds in any flowchart:
 
 - **The order reads at a glance**: one direction of travel, and a step is drawn where it
   happens in the flow.
 - **Every way out of a check is clear**: the exits that leave the main line are labelled with
-  their condition ("fail", "above 2%"); the one that carries on can be named once in the key.
+  their condition ("fail", "over the limit"); the one that carries on can be named once in the key.
 - **Every path visibly ends**, and endings of one kind look alike: put them where the reader
   compares them, often one column.
 - **Steps are imperatives, checks are questions**, as in the standard.
-- **Colour, shape and position each mean one thing** the reader needs (a path that pages
-  someone, a wait, how far a change has reached), and a `key` says what.
+- **Colour, shape and position each mean one thing** the reader needs (a path that needs
+  a person, a wait, the stage an item has reached), and a `key` says what.
 - **A second axis when the content has one**: a dimension every step sits on, such as the
-  environment a release has reached or who holds the work, laid out as rows or bands, turns
-  sequence into a picture of that dimension. The flow can move along it as it goes: rise as a
-  change reaches further, fall back where it is undone, so the shape of the line tells the
-  story. Curves from the drawing script (`format.md`) read better than right angles for a flow
+  stage an item has reached or who holds the work, laid out as rows or bands, turns sequence
+  into a picture of that dimension. The flow can travel along it as it goes, up as it moves on
+  and back down where it returns, so the shape of the line tells the story. Curves from the drawing script (`format.md`) read better than right angles for a flow
   drawn across open space.
 
 ### ISO 5807, on request
@@ -233,7 +232,7 @@ events and gateways:
 - **Flowlines** carry an arrowhead and run top to bottom or left to right; they join a symbol at
   one entry and avoid crossing.
 - **A decision** has one entry and two or more exits, each labelled with its answer ("yes",
-  "no", "above 2%").
+  "no", "over the limit").
 - **Every path ends** at a terminator; a step is an imperative ("Read order lines"), a decision
   a question ("In stock?").
 - **Colour**, when it is used, means one thing (a failure path) and a `key` says what
