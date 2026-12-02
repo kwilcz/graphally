@@ -250,9 +250,10 @@ all('.slow').forEach((s, i) => draw.moveTo(s.bottom).lineTo(pt(s.center.x, stall
   or objects with `dashed`, `out`/`in` (the sides), `both`, `via`, `color`. A list in `to`
   or `from` draws one bundle with a shared trunk.
 - **Drawing script**: `<script type="graphally">` runs after layout with every element's
-  box, for marks no box gives (tracks, rings, leaders, brackets, slabs): `arrow`,
-  `connect`, `depend`, `draw.moveTo(…).lineTo(…)`, `draw.arc`, `gate`, `text`, `icon`,
-  `shape`.
+  box, for marks no box gives (tracks, rings, leaders, brackets, slabs): `track` (a line
+  through stations that bends, marks its stops and labels its legs by itself), `arrow`,
+  `connect` (`radius` softens its corners), `curve`, `depend`, `draw.moveTo(…).lineTo(…)`,
+  `draw.arc`, `gate`, `text`, `icon`, `shape`. Drawn lines and text are checked like routed ones.
 - **Helpers**: `<script type="graphally" before>` calls `schedule()` and `timeline()`
   (plans) or `sequence()` (sequence diagrams) before layout.
 - **Colour tokens**: `--ink`, `--muted`, `--line`, `--rule` (light separators), `--wire` (lines), `--woad` (blue), `--rust`

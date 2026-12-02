@@ -40,14 +40,24 @@ function pathMark(figure, drawing, markers, labels) {
     });
     return [];
   }
+  // cap and join: round, butt or square; casing: a rim of the ground colour (casingColor) either
+  // side of the line, so a line that crosses another, or a text, stays distinct.
+  const d = tuckedPath(drawing.path, geometry);
+  const ends2 = { 'stroke-linecap': options.cap || null, 'stroke-linejoin': options.join || null };
+  const casing = options.casing && width ? [svgElement('path', {
+    d, style: `fill: none; stroke: ${colorOf(figure, options.casingColor, 'var(--bg)')}`,
+    'stroke-width': width + 2 * Number(options.casing), ...ends2,
+  })] : [];
   const path = svgElement('path', {
-    d: tuckedPath(drawing.path, geometry),
+    d,
     style: `fill: ${colorOf(figure, options.fill, 'none')}; stroke: ${width ? color : 'none'}`,
-    'stroke-width': width,
+    'stroke-width': width, ...ends2,
     ...markers.endAttributes(ends, color, geometry),
+    // A thick track's dashes grow with it.
+    ...(drawing.track && options.dashed ? { 'stroke-dasharray': `${fmt(width * 1.6)} ${fmt(width * 1.4)}` } : {}),
   });
   if (options.label && drawing.via) labels.push(pathLabel(figure, drawing, color));
-  return [path];
+  return [...casing, path];
 }
 
 function gateMark(figure, { at: { x, y }, label, options }) {
@@ -111,6 +121,15 @@ function shapeMark(figure, { shape, at, options }) {
   });
 }
 
+// A track's leg label: in the lines' label type, its colour as labelColor says, on a halo.
+function legLabel(figure, { at, text, anchor, options }) {
+  const lineColor = colorOf(figure, options.lineColor, 'var(--ink)');
+  return svgElement('text', {
+    class: T.edge, x: fmt(at.x), y: fmt(at.y + 4), 'text-anchor': anchor,
+    style: `${figure.lineLabel.font}fill: ${labelTone(figure, options.labelColor, lineColor)}; ${haloAt(figure.boxes, at.x, at.y)}`,
+  }, escapeXml(text));
+}
+
 function markOf(figure, drawing, markers, labels) {
   if (drawing.kind === 'path') return pathMark(figure, drawing, markers, labels);
   if (drawing.kind === 'gate') return gateMark(figure, drawing);
@@ -123,6 +142,10 @@ function markOf(figure, drawing, markers, labels) {
 export function drawMarks(figure, markers) {
   const marks = [], labels = [];
   for (const drawing of figure.drawings) {
+    if (drawing.kind === 'label') {
+      labels.push(legLabel(figure, drawing));
+      continue;
+    }
     const mark = markOf(figure, drawing, markers, labels);
     if (!mark) continue;
     if (drawing.animation == null) marks.push(...mark);

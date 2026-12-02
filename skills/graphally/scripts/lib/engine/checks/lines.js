@@ -74,7 +74,8 @@ function ambiguousLabels(routes, problems) {
 // leaves the arrowhead next to it too little line to be seen as one: 16px from the mark's edge
 // to the end with a head, 8px without.
 function marksNearEnds(routes, drawings, problems) {
-  const marks = markRects(drawings).filter(m => m.w > 0 && m.h > 0)
+  // A track's station marker is where a line may end, not a mark drawn on it.
+  const marks = markRects(drawings.filter(drawing => !drawing.station)).filter(m => m.w > 0 && m.h > 0)
     .map(m => ({ ...m, centre: { x: m.x + m.w / 2, y: m.y + m.h / 2 } }));
   const along = (points, point) => {
     let travelled = 0;
@@ -209,11 +210,21 @@ export function checkLines(figure, routes) {
 }
 
 // A drawn text's box, its width judged leniently (half the size a character), so only text that
-// is plainly cut is reported; at is its middle, across its height.
+// is plainly cut is reported; at is its middle, across its height. Turned (rotate), the box is
+// the one its turned corners span: the text turns about at.
 function drawnTextBox({ at, text, options = {} }) {
   const size = options.size || 12, width = text.length * size * 0.5;
   const left = { start: 0, middle: width / 2, end: width }[options.anchor || 'middle'] ?? width / 2;
-  return { x: at.x - left, y: at.y - size / 2, w: width, h: size };
+  const box = { x: at.x - left, y: at.y - size / 2, w: width, h: size };
+  const turn = (Number(options.rotate) || 0) * Math.PI / 180;
+  if (!turn) return box;
+  const corners = [[box.x, box.y], [box.x + box.w, box.y], [box.x, box.y + box.h], [box.x + box.w, box.y + box.h]]
+    .map(([x, y]) => ({
+      x: at.x + (x - at.x) * Math.cos(turn) - (y - at.y) * Math.sin(turn),
+      y: at.y + (x - at.x) * Math.sin(turn) + (y - at.y) * Math.cos(turn),
+    }));
+  const xs = corners.map(c => c.x), ys = corners.map(c => c.y);
+  return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
 }
 const outside = (box, { width, height }) => box.x < -1 || box.y < -1
   || box.x + box.w > width + 1 || box.y + box.h > height + 1;
@@ -221,8 +232,8 @@ const outside = (box, { width, height }) => box.x < -1 || box.y < -1
 // A line's label or a drawn text the page's edge cuts: the SVG shows the page and nothing past it.
 export function checkCutText(figure, routes, size) {
   const labels = routes.filter(route => route.label).map(({ label }) => ({ box: label, text: label.text }));
-  const drawn = figure.drawings.filter(drawing => drawing.kind === 'text')
-    .map(drawing => ({ box: drawnTextBox(drawing), text: drawing.text }));
+  const drawn = figure.drawings.filter(drawing => drawing.kind === 'text' || drawing.kind === 'label')
+    .map(drawing => ({ box: drawnTextBox(drawing.kind === 'label' ? { ...drawing, options: { anchor: drawing.anchor } } : drawing), text: drawing.text }));
   for (const { box, text } of [...labels, ...drawn]) {
     if (!outside(box, size)) continue;
     figure.problems.push({

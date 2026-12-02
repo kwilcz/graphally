@@ -1,13 +1,14 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // What a <script type="graphally"> sees: it runs after the page is laid out, with the geometry of
 // every element, and connects and draws by name: el('id').right, mid(a, b), connect(a, b), arrow,
-// curve, depend, draw.moveTo(…).lineTo(…), gate, text, icon, shape, animate.
+// curve, depend, track, draw.moveTo(…).lineTo(…), gate, text, icon, shape, animate.
 import { fmt } from '../svg.js';
 import { iconSymbol } from '../page/page-icons.js';
 import { pointAt } from './geometry.js';
 import { pathBuilder, arcPoint } from './path-builder.js';
 import { drawDependency } from './depend.js';
 import { runAuthorScript } from './run-script.js';
+import { trackApi } from './track.js';
 
 const pathPoint = point => `${fmt(point.x)},${fmt(point.y)}`;
 const partWay = (a, b, fraction) => a + (b - a) * fraction;
@@ -123,6 +124,7 @@ export function createScriptApi(figure, geometry) {
   return {
     ...pointsApi(geometry), ...connectionsApi(figure, geometry), ...linesApi(figure, geometry),
     ...marksApi(figure, geometry), animate: animateApi(figure, geometry),
+    track: trackApi(figure, geometry, addMark, iconSymbol),
   };
 }
 

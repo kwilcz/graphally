@@ -61,8 +61,9 @@ function turnedBox(box, at, degrees) {
 // text's width is estimated from its size and length: close enough to keep a label clear of it.
 export function markRects(drawings) {
   return drawings.filter(drawing => drawing.at).map(drawing => {
-    if (drawing.kind !== 'text') return markBox(drawing);
-    const { at, options = {} } = drawing, size = options.size || 12;
+    if (drawing.kind !== 'text' && drawing.kind !== 'label') return markBox(drawing);
+    const { at } = drawing, options = drawing.kind === 'label' ? { anchor: drawing.anchor } : drawing.options || {};
+    const size = options.size || 12;
     const w = drawing.text.length * size * 0.56, h = size * 1.3;
     const x = options.anchor === 'start' ? at.x : options.anchor === 'end' ? at.x - w : at.x - w / 2;
     const box = { x, y: at.y - h / 2, w, h };

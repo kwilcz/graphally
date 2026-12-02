@@ -33,8 +33,10 @@ export function labelTone(figure, labelColor, lineColor) {
 function lineOf(figure, route, markers, steps, hops) {
   const { edge } = route;
   const tone = lineTone(figure, edge);
-  const width = lineWidth(edge), geometry = lineEnds(edge.ends, width, routeRoom(route.points, S.edge.radius));
-  const path = roundedPath(tuckedPoints(route.points, geometry), S.edge.radius, hops, S.edge.hop);
+  // radius: the corners' rounding; a large one turns a jog into a soft S, as on a transit map.
+  const radius = Number(edge.radius) > 0 ? Number(edge.radius) : S.edge.radius;
+  const width = lineWidth(edge), geometry = lineEnds(edge.ends, width, routeRoom(route.points, radius));
+  const path = roundedPath(tuckedPoints(route.points, geometry), radius, hops, S.edge.hop);
   const line = svgElement('path', {
     d: path,
     style: `fill: none; stroke: ${tone}`,

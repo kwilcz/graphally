@@ -111,9 +111,10 @@ brand palette; [fonts.md](fonts.md)).
   rules between sections, a stock shape (a chevron, a pill) where the content asks for its own
   form, everything one size and one colour.
 - **Lines follow the form.** Routed `connect` lines turn at right angles and suit boxes on a
-  grid; a fork, streams into a store, a path across open space or a flow between free-standing
-  marks reads better curved: `curve(a, b, { bend })`, or `draw` paths with
-  `bezierCurveTo` ([format.md](format.md), The script).
+  grid; `"radius": 40` softens their jogs into S-bends. A flow that climbs through stages,
+  falls back or branches is a `track` through stations, which bends, marks its stops and labels
+  its legs by itself; a single curved arrow is `curve(a, b, { bend })`; any other path is
+  `draw` with `bezierCurveTo` ([format.md](format.md), The script and Tracks).
 - **A key in groups.** Lines, symbols, owners: each group named in small letter-spaced type, the
   swatches in a row; under it, one line for what the figure assumes and what the brief leaves
   out.

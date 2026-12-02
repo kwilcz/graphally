@@ -346,18 +346,19 @@ also run as a page script when the file is opened in a browser (reported as `pla
 | `pt(x, y)`, `mid(a, b)`, `lerp(a, b, t)` | a point; the midpoint; a point a fraction of the way |
 | `connect(a, b, { label, via, out, in, … })` | a line **routed** around the boxes |
 | `arrow(a, b, { label, … })` | a straight arrow; boxes connect at their facing sides; the label sits beside its middle |
-| `curve(a, b, { bend, label, … })` | a curved arrow |
+| `curve(a, b, { bend, label, … })` | a curved arrow; `bend` is how far its middle bows from the straight line, in px (default 40), to the left of the way it runs, negative to the right |
+| `track([stops], { color, width, turn, radius, labels, stations, … })` | a line through stations, as on a transit map (Tracks, below) |
 | `depend(a, b, { color, dashed })` | a dependency on a time chart: from the end of a to the start of b, clear of every other dated element and of other dependencies |
 | `draw.moveTo(p).lineTo(p).quadraticCurveTo(c, p).bezierCurveTo(c1, c2, p).closePath()` | any path, as on a canvas |
 | `draw.arc(centre, r, fromDeg, toDeg)` | an arc; degrees clockwise from the right |
-| `.style({ color, width, dashed, fill, head, tail })` | styles a `draw` path, which has no ends unless `head` or `tail` gives one; `fill` takes a token or any CSS colour, `color-mix()` of tokens included; `width: 0` fills it with no outline |
+| `.style({ color, width, dashed, fill, head, tail, cap, join, casing })` | styles a `draw` path, which has no ends unless `head` or `tail` gives one; `fill` takes a token or any CSS colour, `color-mix()` of tokens included; `width: 0` fills it with no outline; `cap` and `join`: `round`, `butt`, `square`; `casing: 3` rims the line in the ground colour (`casingColor`) so it stays distinct where it crosses another |
 | `shape('gateway parallel', p, { size, w, h, fill, stroke, width, dashed })` | a shape centred on a point, from the list above |
 | `gate(p, 'G1', { fill, size })` | a red decision diamond with a label, for phase charts |
 | `text(p, 'str', { size, weight, italic, color, anchor, halo, font, rotate })` | text centred on a point; `anchor`: `start`, `middle`, `end`; `halo: true` rims it in the colour under it, so a line through it does not cross the words; `font` a family named in `fonts`; `rotate` turns it by degrees about the point (`-90` runs it up an upright bar) |
 | `icon(p, 'name', { size, color })` | an icon centred on a point; `color` paints a line icon or a one-colour icon of your own |
 | `animate(target, keyframes, { duration, iterations, origin, … })` | moves an element or a drawn mark when the figure is shown, as `element.animate` does in a browser (see Motion) |
 
-`draw` paths, `text`, `shape`, `icon`, `gate`, `arrow` and `curve` return the mark they drew,
+`draw` paths, `track`, `text`, `shape`, `icon`, `gate`, `arrow` and `curve` return the mark they drew,
 for `animate`. Only a `draw` path takes `.style({…})`; `arrow`, `curve`, `connect`, `text` and
 the rest take their style as options. `text` without `font` is set in the theme's Inter: name
 the figure's family when it has another.
@@ -375,7 +376,37 @@ open diamond at the source). `connect` also
 takes `out` and `in` (`top`, `right`, `bottom`, `left`: the sides it leaves and enters),
 `near: 'from'` or `'to'` (its label as close to that end as the space allows, rather than at
 the line's middle),
-`via: [points]` (waypoints it passes through; the label goes on the longest leg between them; a waypoint in line with the stops before and after it is a corner the line turns on) and `flow: true` (see Motion).
+`via: [points]` (waypoints it passes through; the label goes on the longest leg between them; a waypoint in line with the stops before and after it is a corner the line turns on), `radius` (the corners' rounding in px, 6 by default: `"radius": 40` turns each jog into a soft S, routed and labelled as before) and `flow: true` (see Motion).
+
+### Tracks
+
+`track(stops, options)` draws a line through stations, as on a transit map: the form for a flow
+that climbs through stages, falls back, branches or runs beside another, with none of it drawn
+by hand. The stops are elements (often empty ones placed in the page's grid, the station's name
+beside them as page text) or points; between two stops on different levels the line bends by
+itself, and it carries a marker at each stop and a label on any leg.
+
+- **Stops**: `'id'`, an element, a point, or `{ at, mark, icon, color, size }`: `mark` is `ring`
+  (a stop), `dot` (the start), `end` (a ring with a dot: the last stop), `diamond` (a check) or
+  `none`; `icon: 'ph:bell'` draws the icon in a ring. By default the first stop is a dot, the last
+  an end, the rest rings; `stations: false` draws none.
+- **Bends**: `turn: 'curve'` (an S, the default), `'step'` (along, across at the middle with
+  rounded corners of `radius`, along again), `'elbow'` (one rounded turn) or `'straight'`. A
+  leg runs along the axis it covers more of; `axis: 'x'` or `'y'` fixes it.
+- **Labels**: `labels: ['fail', null, { text: 'above 2%', side: 'below' }]`, one per leg (stop to
+  stop): above a level run, beside an upright one or the middle of an S; `side` is `above`,
+  `below`, `left` or `right`; `labelColor: true` sets them in the track's colour.
+- **The line**: `color`, `width` (6 by default), `dashed`, `casing`, `head` (none by default).
+  Every track's line lies under every station marker, so a branch leaves from beneath its stop.
+
+```js
+track(['merge', 'build', 'deploy', { at: 'smoke', mark: 'diamond' }, 'swap', 'done'], { color: 'woad' });
+track(['smoke', { at: 'paged', icon: 'ph:bell', color: 'rust' }], { color: 'rust', width: 4, turn: 'step', labels: ['fail'], stations: false });
+```
+
+Drawn lines and tracks are checked like routed ones: one through the page's text is reported
+(`warning: line-through-text`), and so is a drawn text or a leg label on another text
+(`warning: text-overlap`).
 
 ## Lines
 
@@ -454,8 +485,8 @@ else does.
 | `short-end` | an arrowhead sits on a bend right before its box: give the line room there (a wider gap, other sides, `via`) |
 | `lines-overlap` | two lines share a stretch and read as one: give one `via` points or other sides |
 | `page-overflow` | the content is wider than `width`: widen `width`, or narrow the columns |
-| `text-overlap` | two texts of the page collide, quoted in `texts`: give one more room, or move one |
-| `line-through-text` | a line runs through a text it does not belong to (a VNet's title, a heading): widen the gap, move the title, or give the line `out`, `in` or `via` |
+| `text-overlap` | two texts of the page collide, quoted in `texts`: give one more room, or move one. A drawn text or a track's leg label on another text is a warning: move it, or give the label another `side` |
+| `line-through-text` | a line runs through a text it does not belong to (a VNet's title, a heading): widen the gap, move the title, or give the line `out`, `in` or `via`. A drawn line or track through text is a warning: move the text, or a stop or point further out |
 | `text-cut` | a line's label or a script's `text` reaches past the page's edge, where the SVG cuts it: move it in, or give the page room |
 | `warning: flow-missing` | a BPMN step with an id that no sequence flow reaches (`no flow reaches it`) or leaves (`no flow leaves it`): a flow left out of the list. A start event and a boundary event need only a flow out, an end event only one in; message flows do not count, and steps in a `key` are left alone |
 | `marker-overlap` | a task's label runs under its type's marker in the top-left corner: keep the task's default 26px `padding-left` (a `padding` rule of yours takes it back), or shorten the label |
@@ -475,8 +506,7 @@ else does.
 | `unknown-utility` | a class that reads like a utility and means nothing: use a theme colour (`bg-wash`) or a bracket value (`bg-[#eef]`) |
 | `plain-script` | a `<script>` without a type would run in the browser: write `<script type="graphally">` |
 
-The script's `text`, `gate` and arrow labels are not checked for overlap with each other: look
-at the PNG.
+The script's gates and icons are not checked for overlap with each other: look at the PNG.
 The render's summary counts crossings: lines crossing lines. A crossing is not a problem,
 but fewer read better; rearranging the grid or giving a line `out`/`in` or `via` removes one.
 

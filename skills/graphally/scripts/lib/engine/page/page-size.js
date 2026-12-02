@@ -39,7 +39,8 @@ function shapeReach({ at }, options) {
 }
 
 // How far right and down each kind of drawing reaches.
-const REACH = { path: pathReach, text: textReach, gate: squareReach(30), icon: squareReach(24), shape: shapeReach };
+const labelReach = (drawing) => textReach(drawing, { size: 12, anchor: drawing.anchor });
+const REACH = { path: pathReach, text: textReach, label: labelReach, gate: squareReach(30), icon: squareReach(24), shape: shapeReach };
 function reachOf(drawing) {
   if (!Object.hasOwn(REACH, drawing.kind)) return [];
   return REACH[drawing.kind](drawing, drawing.options || {});

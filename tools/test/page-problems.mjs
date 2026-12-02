@@ -170,6 +170,32 @@ async function checkBpmnStyling(dir, out) {
   check(cross && Number(cross[1]) * Number(cross[2]) > 3, `the enlarged gateway's cross is not thicker: ${cross?.[1]} x ${cross?.[2]}`);
 }
 
+// A track: a line through stations that bends between levels, with markers and leg labels; drawn
+// lines through text and drawn text on text are reported; a turned text is measured turned.
+const TRACKED = '<style>.m { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 90px 90px; ' +
+  'justify-items: center; align-items: center } .m i { width: 0; height: 0 }</style>' +
+  '<div class=m><i id=a class="row-[2] col-[1]"></i><i id=b class="row-[2] col-[2]"></i>' +
+  '<i id=c class="row-[1] col-[3]"></i><i id=d class="row-[1] col-[4]"></i><i id=f class="row-[2] col-[4]"></i>' +
+  '<div id=w class="row-[1] col-[1]">Words in the way</div></div>';
+const TRACK_LINES = "track(['a', 'b', { at: 'c', mark: 'diamond' }, 'd'], { labels: [null, 'climb', null] }); " +
+  "track(['c', { at: 'f', icon: 'ph:bell', color: 'rust' }], { color: 'rust', width: 4, turn: 'step', stations: false, labels: ['fail'] }); " +
+  "track([el('w').left.left(10), el('w').right.right(10)], { width: 2, stations: false }); " +
+  "text(pt(8, 60), 'Turned near the edge', { rotate: -90 }); connect('a', 'd', { radius: 40, out: 'bottom', in: 'bottom' })";
+
+async function checkTracks(dir, out) {
+  const result = await render(write(dir, pageDiagram(TRACKED, TRACK_LINES, 'width=700')), out);
+  check(result.code === 0, `the track figure did not render: ${tail(result.text)}`);
+  check(/warning: line-through-text: line=a track text="Words in the way"/.test(result.text),
+    `expected a drawn line through text: ${tail(result.text)}`);
+  check(!/text-cut/.test(result.text), `a turned text was measured unturned: ${tail(result.text)}`);
+  const svg = svgOf(out);
+  check(/ C[\d.]+,[\d.]+ [\d.]+,[\d.]+ [\d.]+,[\d.]+/.test(svg), 'the track did not bend between levels');
+  check(/>climb</.test(svg) && />fail</.test(svg), 'the leg labels were not drawn');
+  check(/stroke-linecap="round"/.test(svg), 'the track has no round caps');
+  // The routed line's corners are rounded by its radius (a quadratic over 40px, not 6).
+  check(/data-edge="a-&gt;d"/.test(svg), 'the routed line with a radius is missing');
+}
+
 async function checkDetour(dir, out) {
   const blocked = await render(write(dir, pageDiagram(TITLED.replace(' TITLE', ''), "connect('gw', 'fw')", 'width=420')), out);
   check(/warning: detour: line=gw->fw title="GatewaySubnet/.test(blocked.text), `expected a detour warning: ${tail(blocked.text)}`);
@@ -192,6 +218,7 @@ export async function pageProblems() {
   await checkOffCentre(dir, out);
   await checkDetour(dir, out);
   await checkBpmnStyling(dir, out);
+  await checkTracks(dir, out);
   const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
   const wide = await render(write(dir, tooWide), out);
   checkReported(wide, /page-overflow: width=600 content=9\d\d/, 'page-overflow');

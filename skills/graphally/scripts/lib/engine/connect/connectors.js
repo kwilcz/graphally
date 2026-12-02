@@ -42,7 +42,7 @@ function edgeOf(call, index, from, to, key, problems) {
     // A line appears with the later of its two ends.
     step: Math.max(stepIn(call.from), stepIn(call.to)),
     flow: !!options.flow, accent: !!options.accent, color: options.color, width: options.width,
-    labelColor: options.labelColor,
+    labelColor: options.labelColor, radius: options.radius,
     stmt: call.statement,
     ...(Object.keys(override).length ? { override } : {}),
   };
