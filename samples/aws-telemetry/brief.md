@@ -10,19 +10,20 @@ dead-letter queue with a CloudWatch alarm.
 
 The details:
 
-- **The point** for wiki readers: telemetry is validated once, then split three ways, into
-  live dashboards, the data lake and analytics, and the failure path. Show the three as
-  lanes of their own.
-- **Devices** are in the field, outside AWS; they are the telemetry sources.
-- **IoT Core** is the MQTT broker, and its rule forwards the records to Kinesis Data Streams.
-- **Lambda** validates and enriches the records from the stream. Valid records go to
-  Timestream and to both S3 buckets (raw and curated); records that fail go to the SQS
-  dead-letter queue, whose metric raises the CloudWatch alarm.
-- **Timestream** feeds the live dashboards in Amazon Managed Grafana.
-- **Glue's crawler** registers the curated bucket's tables; Athena queries them in place, and
-  QuickSight reports on Athena.
-- **Availability zones**: Lambda runs in both eu-west-1a and eu-west-1b. Every other service
-  here is regional and managed, so AWS spreads it across the zones and there is nothing
-  per-zone to deploy: draw the two zones around Lambda only, and say why in a note.
+- **Readers**: the engineers who build and run the platform.
+- **Devices** publish telemetry over MQTT; their type, number and authentication are not part
+  of this figure. IoT Core is the MQTT broker, and its IoT rule forwards to Kinesis; the
+  Lambda reads the stream.
+- **The buckets**: the raw bucket keeps the records as received, the curated bucket the
+  validated, enriched ones; the Lambda writes both. Only the curated bucket is crawled and
+  queried.
+- **Glue** is the crawler and the Data Catalog: the crawler reads the curated bucket, and
+  Athena queries the curated data with the catalog's tables.
+- **Grafana** is Amazon Managed Grafana in eu-west-1.
+- **Failed records**: the Lambda sends them to the SQS dead-letter queue, and the CloudWatch
+  alarm watches a queue metric. Who the alarm notifies is not part of this figure.
+- **Availability zones**: nothing is attached to a VPC. Every service here is regional and
+  managed, and AWS spreads it over the region's zones itself, so draw no zone; say so in a
+  note.
 
 Deliverable: diagram.svg.

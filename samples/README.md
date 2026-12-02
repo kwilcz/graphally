@@ -294,11 +294,11 @@ the region's edge, badges on the items that use the shared services, connections
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="aws-telemetry/diagram-dark.svg"><img alt="Telemetry is validated once, then split three ways" src="aws-telemetry/diagram.svg"></picture>
 
-Validated once, then split three ways: live dashboards, the data lake and the failure
-path, each in a tinted lane. The two availability zones are drawn around the one
-component that runs in each; a note says why the regional services are not.
-**Technique:** `icons=aws`, lanes as tinted groups in a grid, and a bundle of connections
-fanning out of the validation step.
+One trunk from the devices down to the Lambda, which splits it three ways: live to the
+left, the lake below, and failed records to the right in the only red on the page. No
+availability zone is drawn: every service is regional, and a note says why.
+**Technique:** `icons=aws`, lanes as tinted boxes behind the items in one grid, and a ring
+on the region's edge where records enter AWS.
 [Brief](aws-telemetry/brief.md) · [source](aws-telemetry/diagram.html) · [PNG](aws-telemetry/diagram.png)
 
 #### Landing zone network
