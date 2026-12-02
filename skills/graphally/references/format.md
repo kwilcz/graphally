@@ -123,6 +123,12 @@ its width and height.
 | `data-object input`, `data-object output`, `data-object collection` | BPMN data: an open or a filled arrow in the corner, three bars below |
 | `cycle` (`repeat`, `loop`) | a repeat badge: a ring with two chasing arrows, 28px |
 
+A standard flowchart (ISO 5807), when the user asks for one: `terminator` starts and ends every
+path, `rect` is a step (an imperative), `decision` a question whose exits each carry their
+answer, `io` data read or written, `predefined` a process defined elsewhere, `document`,
+`cylinder` stored data, `manual-input`, `delay` a wait; flowlines with arrowheads run top to
+bottom or left to right, without lanes unless asked for, and without BPMN's events.
+
 Markers follow the shape name: `gateway exclusive` (×), `gateway parallel` (+),
 `gateway inclusive` (○), `gateway complex` (✱), `gateway event-based` (a pentagon in a
 double circle; `gateway event-based start` when it starts the process, `gateway event-based

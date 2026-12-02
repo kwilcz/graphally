@@ -3,8 +3,8 @@
 Every figure, a network for a README as much as a slide for a proposal, earns its place the same
 way: its form shows the point, and the reader sees what matters before reading a label. This page
 says what a figure must hold, how to find its form and how to give it a look of its own
-([The look](#the-look)). A notation (BPMN, UML, and a flowchart's ISO symbols when the user asks
-for them) keeps its shapes and line styles, and the look is designed inside them
+([The look](#the-look)). A notation the user asks for (BPMN, UML) keeps its shapes and line styles,
+and the look is designed inside them; a flow, a path or a workflow to explain needs none
 ([process.md](process.md), [sequence.md](sequence.md)). Slides, printed pages and posts add
 their sizes and techniques: [infographics.md](infographics.md).
 

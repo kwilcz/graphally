@@ -31,8 +31,10 @@ fixed:
 
 - **The content is accurate to the brief.** Invent no steps, numbers, people, owners or facts;
   where the brief leaves something open, choose, and say what you chose in the figure's note.
-- **A notation keeps its shapes and line styles**: BPMN and UML always, ISO flowchart symbols
-  when the user asks for them. Inside them, everything is designed.
+- **A notation the user asks for keeps its shapes and line styles**: BPMN for a BPMN process,
+  UML for a sequence diagram. Inside them, everything is designed. A flow, a path or a workflow
+  to explain needs no notation: design it freely, with flowchart symbols (ISO 5807) only when
+  the user asks for a standard flowchart.
 - **The render finishes without errors.** A warning you choose to leave is fine when you can
   say why.
 
@@ -304,7 +306,7 @@ lookups for techniques, searched when the build needs one.
 | Icons: choosing a set, cloud services, line icons, a company's own icon set | [references/icons.md](references/icons.md) |
 | Zones (internet, cloud estate, on-premises) and the crossings between them, containers in containers (VNets, subnets), peering and private links | [references/network.md](references/network.md) |
 | Hierarchies and org charts: levels named, how much sits under each node, branches by colour; the grid and buses underneath | [references/hierarchy.md](references/hierarchy.md) |
-| BPMN standard, lanes, events and gateways; flowcharts, and ISO 5807 on request | [references/process.md](references/process.md) |
+| BPMN: the standard, lanes, events and gateways, and what is designed within it | [references/process.md](references/process.md) |
 | UML sequence standard and what is designed within it; participants, messages, fragments | [references/sequence.md](references/sequence.md) |
 | Dates as grid columns: bars, milestones, dependencies | [references/plan.md](references/plan.md) |
 | Rows lined up across stages (subgrid), phase chevrons, gates on boundaries, matrices | [references/charts.md](references/charts.md) |

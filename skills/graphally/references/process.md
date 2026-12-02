@@ -1,4 +1,4 @@
-# Processes: BPMN and flowcharts
+# Processes in BPMN
 
 BPMN is a notation with rules of its own. A reader who knows it reads the figure at once, so
 keep its shapes and line styles exactly; colour, size and emphasis are the design's, as the
@@ -6,8 +6,9 @@ standard allows (Colour and size, below). A process is a grid: one column per
 step, in the order the flow runs, and for BPMN one row per lane. A step's column says when it
 happens, its lane who does it.
 
-A flowchart is designed like any figure ([Flowcharts](#flowcharts)); its standard symbols
-(ISO 5807) are drawn when the user asks for a standard or strict flowchart.
+This page is for a process the user asks to see in BPMN. A flow, a path or a workflow to
+explain, a flowchart included, is designed like any figure (`design.md`); flowchart symbols
+(ISO 5807) are drawn only when the user asks for a standard one (`format.md`, Shapes).
 
 ## BPMN: the rules
 
@@ -195,85 +196,6 @@ its row and the branches leave from any side.
 
 A 200 and a 400 are both a response: the same event, told apart by its data, so they
 branch at the exclusive gateway, not the event-based one.
-
-## Flowcharts
-
-A flowchart is a designed figure (`design.md`): its form answers the question its reader brings
-to it, such as which failures need a person, or where an order can get stuck. What
-holds in any flowchart:
-
-- **The order reads at a glance**: one direction of travel, and a step is drawn where it
-  happens in the flow.
-- **Every way out of a check is clear**: the exits that leave the main line are labelled with
-  their condition ("fail", "over the limit"); the one that carries on can be named once in the key.
-- **Every path visibly ends**, and endings of one kind look alike: put them where the reader
-  compares them, often one column.
-- **Steps are imperatives, checks are questions**, as in the standard.
-- **Colour, shape and position each mean one thing** the reader needs (a path that needs
-  a person, a wait, the stage an item has reached), and a `key` says what.
-- **A second axis when the content has one**: a dimension every step sits on, such as the
-  stage an item has reached or who holds the work, laid out as rows or bands, turns sequence
-  into a picture of that dimension. The flow can travel along it as it goes, up as it moves on
-  and back down where it returns, so the shape of the line tells the story. Curves from the drawing script (`format.md`) read better than right angles for a flow
-  drawn across open space.
-
-### ISO 5807, on request
-
-When the user asks for a standard, strict or ISO flowchart, use the symbols of ISO 5807
-(ANSI X3.5), without lanes unless the user asks for a cross-functional one, and without BPMN's
-events and gateways:
-
-- **Symbols.** `terminator` (a stadium) starts and ends the flow; `rect` is a step; `decision`
-  (a diamond) a question; `io` (a parallelogram) data read or written; `predefined` (a rectangle
-  with double sides) a process defined elsewhere; `document` a printed or generated document;
-  `cylinder` stored data; `manual-input` as it says; `off-page` and a small `circle` connect
-  to another page or another part. `delay` (a D shape) is not in ISO 5807 but is widely read
-  as a wait: a time limit is a `delay` ("Wait up to 24 h for approval") and then a decision.
-- **Flowlines** carry an arrowhead and run top to bottom or left to right; they join a symbol at
-  one entry and avoid crossing.
-- **A decision** has one entry and two or more exits, each labelled with its answer ("yes",
-  "no", "over the limit").
-- **Every path ends** at a terminator; a step is an imperative ("Read order lines"), a decision
-  a question ("In stock?").
-- **Colour**, when it is used, means one thing (a failure path) and a `key` says what
-  (`format.md`).
-
-```html
-<diagram width=850 title="Order handling">
-<style>
-  .flow { display: grid; grid-template-columns: repeat(3, 240px); column-gap: 64px; row-gap: 36px; justify-items: center; align-items: center; font-size: 15px; }
-  .flow > [shape] { width: 220px; min-height: 52px; text-align: center; }
-  .flow > [shape=decision] { width: 200px; min-height: 96px; }
-</style>
-<div class=flow>
-  <div shape=terminator class="col-[2]" id=start>Order received</div>
-  <div shape=io class="col-[2]" id=read>Read order lines</div>
-  <div shape=decision class="col-[2]" id=stock>In stock?</div>
-  <div shape=rect class="col-[3] row-[3]" id=backorder>Back-order the items</div>
-  <div shape=terminator class="col-[3] row-[4]" id=held>Order on hold</div>
-  <div shape=predefined class="col-[2] row-[4]" id=pay>Take payment</div>
-  <div shape=decision class="col-[2]" id=paid>Payment accepted?</div>
-  <div shape=rect class="col-[1] row-[5]" id=cancel>Cancel the order</div>
-  <div shape=document class="col-[2]" id=slip>Print packing slip</div>
-  <div shape=terminator class="col-[2]" id=done>Order shipped</div>
-  <div shape=terminator class="col-[1] row-[7]" id=cancelled>Order cancelled</div>
-</div>
-<script type="application/json">
-[
-  ["start", "read"], ["read", "stock"],
-  { "from": "stock", "to": "pay", "label": "yes" },
-  { "from": "stock", "to": "backorder", "label": "no" },
-  ["pay", "paid"],
-  { "from": "paid", "to": "slip", "label": "yes" },
-  { "from": "paid", "to": "cancel", "label": "no" },
-  ["slip", "done"], ["cancel", "cancelled"], ["backorder", "held"]
-]
-</script>
-</diagram>
-```
-
-A step with an icon: `<div shape=rect><icon name=user></icon>Approve</div>`, the icon placed
-absolutely in the corner and `padding-left` on the step.
 
 ## Pitfalls
 
