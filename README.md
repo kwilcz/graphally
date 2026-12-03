@@ -243,7 +243,7 @@ the next version from the last tag, commits it to `main`, tags it and publishes 
 with the skill attached; on the pull request, its summary says which version the merge will
 make. The version lives in `SKILL.md`, the three plugin manifests and the skill folder's
 `package.json`: `node tools/version.mjs` prints it, and `--check` checks that they agree.
-Diagrams load the viewer of their major version (`…/graphally@2/…`), which follows its
+Diagrams load the viewer of their major version (`…/graphally@3/…`), which follows its
 latest release.
 
 The skill folder is also the npm package `graphally`, with nothing copied: the `graphally`
