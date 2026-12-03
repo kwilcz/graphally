@@ -24,7 +24,7 @@ parties, a `plain` group of `figure external` items for the internet, and `group
 not a layout to copy.
 
 ```html
-<diagram width=1240 title="Retail network" subtitle="Hub and spoke, West Europe">
+<diagram width=1240 title="Ferry booking network" subtitle="Hub and spoke, North Europe">
 <style>
   .map { grid-template-columns: auto 1fr auto; }
   .estate { grid-template-areas: "title title" "spoke hub" "paas ."; }
@@ -33,25 +33,25 @@ not a layout to copy.
 </style>
 <div class="map grid items-start gap-x-12">
   <div class="group plain"><h4>Internet</h4>
-    <div class="figure external" id=shopper><icon name=browser></icon>Customers<small>web browser</small></div>
+    <div class="figure external" id=passengers><icon name=browser></icon>Passengers<small>web browser</small></div>
   </div>
-  <div id=azure class="group region estate grid justify-between gap-x-16 gap-y-20"><h4 class="[grid-area:title]">Azure <small>West Europe</small></h4>
-    <div class="group vnet gap-[40px] [grid-area:spoke]" id=spoke><h4><icon name=vnet></icon>vnet-shop <small>10.10.0.0/16</small></h4>
-      <div class="group subnet"><h4>snet-agw <small>10.10.0.0/24</small></h4>
+  <div id=azure class="group region estate grid justify-between gap-x-16 gap-y-20"><h4 class="[grid-area:title]">Azure <small>North Europe</small></h4>
+    <div class="group vnet gap-[40px] [grid-area:spoke]" id=spoke><h4><icon name=vnet></icon>vnet-booking <small>10.30.0.0/16</small></h4>
+      <div class="group subnet"><h4>snet-agw <small>10.30.0.0/24</small></h4>
         <div class=figure id=agw><icon name="app gateway"></icon>Application Gateway<small>WAF v2</small></div></div>
-      <div class="group subnet"><h4>snet-pe <small>10.10.2.0/24</small></h4>
+      <div class="group subnet"><h4>snet-pe <small>10.30.2.0/24</small></h4>
         <div class=figure id=pe><icon name="private endpoint"></icon>Private endpoint<small>Azure SQL</small></div></div>
     </div>
-    <div class="group vnet grid grid-cols-[repeat(2,auto)] gap-x-10 gap-y-[18px] self-start [grid-area:hub]" id=hub><h4 class=col-span-full><icon name=vnet></icon>vnet-hub <small>10.0.0.0/16</small></h4>
-      <div class="group subnet"><h4>AzureFirewallSubnet <small>10.0.1.0/26</small></h4>
+    <div class="group vnet grid grid-cols-[repeat(2,auto)] gap-x-10 gap-y-[18px] self-start [grid-area:hub]" id=hub><h4 class=col-span-full><icon name=vnet></icon>vnet-hub <small>10.1.0.0/16</small></h4>
+      <div class="group subnet"><h4>AzureFirewallSubnet <small>10.1.1.0/26</small></h4>
         <div class="figure accent" id=fw><icon name=firewall></icon>Azure Firewall<small>all egress</small></div></div>
-      <div class="group subnet"><h4>GatewaySubnet <small>10.0.0.0/27</small></h4>
+      <div class="group subnet"><h4>GatewaySubnet <small>10.1.0.0/27</small></h4>
         <div class=figure id=gw><icon name="vpn gateway"></icon>VPN gateway<small>site-to-site</small></div></div>
     </div>
-    <div class="figure justify-self-center [grid-area:paas]" id=sql><icon name=sql></icon>Azure SQL<small>orders</small></div>
+    <div class="figure justify-self-center [grid-area:paas]" id=sql><icon name=sql></icon>Azure SQL<small>sailings and bookings</small></div>
   </div>
-  <div class="group external"><h4>On-premises <small>10.200.0.0/16</small></h4>
-    <div class="figure external" id=dc><icon name=building></icon>Datacenter<small>corporate network</small></div>
+  <div class="group external"><h4>Port office <small>10.210.0.0/16</small></h4>
+    <div class="figure external" id=dc><icon name=building></icon>Check-in systems<small>harbour terminal</small></div>
   </div>
 </div>
 <div class="key flex-row gap-[24px] mt-6">
@@ -70,9 +70,9 @@ not a layout to copy.
 arrow(el('k1').left, el('k1').right);
 // Each crossing: a waypoint on the zone's edge, and a mark on it.
 const crossings = [
-  ['shopper', 'agw', pt(el('#azure').x, el('agw').center.y), 'HTTPS · orders'],
-  ['dc', 'gw', pt(el('#azure').right.x, el('gw').center.y), 'IPsec VPN · corporate traffic'],
-  ['pe', 'sql', pt(el('pe').center.x, el('#spoke').bottom.y), 'private link · order data'],
+  ['passengers', 'agw', pt(el('#azure').x, el('agw').center.y), 'HTTPS · bookings'],
+  ['dc', 'gw', pt(el('#azure').right.x, el('gw').center.y), 'IPsec VPN · check-in data'],
+  ['pe', 'sql', pt(el('pe').center.x, el('#spoke').bottom.y), 'private link · booking data'],
 ];
 for (const [from, to, edge, label] of crossings) {
   connect(from, to, { via: [edge], label });
@@ -86,7 +86,7 @@ for (const [from, to, edge, label] of crossings) {
 
 - **Placing the VNets**: `grid-template-areas` in a `<style>` names the cells, and each group
   takes one with `[grid-area:hub]`; where each goes is the design's choice.
-- **Address ranges** go in the group title's `<small>`: `<h4>snet-pe <small>10.10.2.0/24</small></h4>`.
+- **Address ranges** go in the group title's `<small>`: `<h4>snet-pe <small>10.30.2.0/24</small></h4>`.
   A title is a flex row, where `<br>` does nothing: two names in one title (a pair of subnets
   drawn as one) are two lines in `<h4 class="flex-col items-start">`, each
   `<span>snet-dbw-public <small>10.20.0.0/24</small></span>`.

@@ -3,7 +3,7 @@
 import { fmt, openTag, svgElement, escapeXml } from '../svg.js';
 import { drawText } from './text.js';
 import { isPicture, drawPicture } from './picture.js';
-import { clipsContent, openClip, outlineOf } from './paints.js';
+import { clipsContent, openClip, openPolygonClip, holdsContent, outlineOf } from './paints.js';
 import { startTurn } from './turn.js';
 import { drawFrame } from './frame.js';
 
@@ -96,6 +96,8 @@ function drawElement(figure, element, style, box, parentBox) {
   const { frame, ownBox } = drawFrame(figure, element, style, box, parentBox);
   const bullet = bulletOf(figure, element, style);
   if (bullet) figure.out.push(bullet);
+  const cut = Boolean(frame.polygon) && holdsContent(element);
+  if (cut) openPolygonClip(figure, frame.polygon);
   const clipped = clipsContent(element, style);
   if (clipped) openClip(figure, box, frame.border, frame.cornerRadius);
   for (const child of paintOrder(element)) {
@@ -103,6 +105,7 @@ function drawElement(figure, element, style, box, parentBox) {
     else if (isDrawnElement(child)) visit(figure, child, ownBox || parentBox);
   }
   if (clipped) figure.out.push('</g>');
+  if (cut) figure.out.push('</g>');
   const outline = outlineOf(figure, style, box, frame.cornerRadius);
   if (outline) figure.out.push(outline);
   if (element.id) figure.out.push('</g>');

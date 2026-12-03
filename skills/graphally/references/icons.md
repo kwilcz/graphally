@@ -40,6 +40,10 @@ packs (`elasticache`, `glue`, `purview`); a few of the many:
   `eks`, `fargate`, `rds`, `aurora`, `sqs`, `sns`, `eventbridge`, `step functions`, `vpc`,
   `alb`, `nat gateway`, `route 53`, `cloudwatch`, `iam`, `kms`, `secrets manager`, `waf`.
 
+Some services have no icon in the vendor's set (Entra application proxy is one): draw the
+icon of the product the service belongs to, or the nearest one (`entra private access`,
+`enterprise applications`), and label it with the service's own name.
+
 A name both clouds have (`load balancer`, `waf`) means Azure's; `icons=aws` on `<diagram>`
 makes AWS win, and a prefix picks one icon's pack: `aws:waf`, `azure:firewall`. The first render
 downloads both packs into the skill (once, a few seconds).

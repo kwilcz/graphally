@@ -71,7 +71,19 @@ export function shadowOf(figure, shadow, box, cornerRadius) {
 // element with nothing inside (an empty Gantt bar) needs no clip.
 export function clipsContent(element, style) {
   if (style.overflowX === 'visible' && style.overflowY === 'visible') return false;
-  return [...element.childNodes].some(child => child.nodeType === 1 || child.textContent.trim());
+  return holdsContent(element);
+}
+
+// Whether an element holds anything to draw: an element or text.
+export const holdsContent = element =>
+  [...element.childNodes].some(child => child.nodeType === 1 || child.textContent.trim());
+
+// clip-path: polygon(…) cuts the element and everything inside it, as in a browser.
+export function openPolygonClip(figure, polygon) {
+  const clipId = nextPaintId(figure, 'clip');
+  const points = polygon.map(point => `${fmt(point.x)},${fmt(point.y)}`).join(' ');
+  figure.paints.push(svgElement('clipPath', { id: clipId }, svgElement('polygon', { points })));
+  figure.out.push(openTag('g', { 'clip-path': `url(#${clipId})` }));
 }
 
 export function openClip(figure, box, border, cornerRadius) {

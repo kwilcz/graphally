@@ -5,8 +5,13 @@ Tasks carry dates; `schedule()` works out the dates that follow from others, and
 its start date. Nothing about a date is computed by hand. Dependencies are drawn by
 `depend()`, which keeps the lines off the bars.
 
+A plan is a working document: people read it row by row and come back to it. Its title is
+small and plain, the size of a document's figure heading, and the chart takes the space; the
+point (the critical path, a blocker, the date at risk) is carried by the bars and their colour,
+with a short line under the title if it needs words.
+
 ```html
-<diagram width=1300 title="Move to AKS" subtitle="First half of 2026">
+<diagram width=1300 title="Open the north warehouse" subtitle="Spring 2027">
 <style>
   .row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; height: 40px; border-bottom: 1px solid var(--line); }
   .cells { grid-column: lead; display: grid; grid-template-columns: 1fr 90px; padding: 0 14px; font-size: 12.5px; }
@@ -20,18 +25,18 @@ its start date. Nothing about a date is computed by hand. Dependencies are drawn
 </style>
 <div id=plan class="relative grid border border-line">
   <div class="row-[1] col-[lead] px-[14px] py-1 text-sm font-semibold text-muted">Task</div>
-  <div class=row><div class=cells><b>Hub network</b><span>Network</span></div>
-    <i class=bar id=hub data-start=2026-01-05 data-end=2026-01-30><i class="w-full"></i></i></div>
-  <div class=row><div class=cells><b>Firewall approval</b><span>Security</span></div>
-    <i class="bar blocked" id=fw data-start=2026-01-19 data-end=2026-02-27></i></div>
-  <div class=row><div class=cells><b>AKS cluster</b><span>Platform</span></div>
-    <i class="bar critical" id=aks data-after=hub data-duration=3w></i></div>
-  <div class=row><div class=cells><b>Database</b><span>Platform</span></div>
-    <i class=bar id=db data-start=2026-02-02 data-duration=4w><i class="w-[60%]"></i></i></div>
-  <div class=row><div class=cells><b>Pilot</b><span>App team</span></div>
-    <i class="bar critical" id=pilot data-after="aks fw" data-duration=3w></i></div>
-  <div class="row border-b-0"><div class=cells><b>Go-live</b><span>Steering</span></div>
-    <b shape=diamond class=ms id=live data-after=pilot data-duration=0d></b></div>
+  <div class=row><div class=cells><b>Lease and survey</b><span>Property</span></div>
+    <i class=bar id=lease data-start=2027-03-01 data-end=2027-03-26><i class="w-full"></i></i></div>
+  <div class=row><div class=cells><b>Fire certificate</b><span>Council</span></div>
+    <i class="bar blocked" id=permit data-start=2027-03-15 data-end=2027-04-23></i></div>
+  <div class=row><div class=cells><b>Racking</b><span>Fit-out</span></div>
+    <i class="bar critical" id=racking data-after=lease data-duration=3w></i></div>
+  <div class=row><div class=cells><b>Hiring</b><span>People</span></div>
+    <i class=bar id=hiring data-start=2027-03-29 data-duration=4w><i class="w-[60%]"></i></i></div>
+  <div class=row><div class=cells><b>Trial shifts</b><span>Operations</span></div>
+    <i class="bar critical" id=trial data-after="racking permit" data-duration=3w></i></div>
+  <div class="row border-b-0"><div class=cells><b>Opening</b><span>Board</span></div>
+    <b shape=diamond class=ms id=open data-after=trial data-duration=0d></b></div>
 </div>
 <script type="graphally" before>
 schedule();
@@ -42,17 +47,17 @@ plan.prepend(...t.months.slice(1).map(m => make('i', { class: 'month', style: `g
 </script>
 <script type="graphally">
 for (const b of all('[data-after]')) for (const d of b.el.dataset.after.split(' '))
-  depend(d, b, d === 'fw' ? { color: 'rust', dashed: true } : {});
+  depend(d, b, d === 'permit' ? { color: 'rust', dashed: true } : {});
 </script>
 </diagram>
 ```
 
 ## How to
 
-- **Dates** on any element: `data-start=2026-03-02`, `data-end=2026-04-30` (a boundary:
+- **Dates** on any element: `data-start=2027-03-01`, `data-end=2027-04-30` (a boundary:
   the bar stops at the start of that day), `data-duration=5d` or `2w`, `data-after="a b"`
   (starts when the last of them ends), `data-at` for a single day. An end with a duration
-  counts back: `data-end=2026-05-25 data-duration=2w` starts on 11 May.
+  counts back: `data-end=2027-06-14 data-duration=2w` starts on 31 May.
 - **`schedule()`** resolves them; **`timeline('#plan', { lead: '280px' })`** makes `#plan` a
   grid: a `lead` column for the task table, then one column per day from the start of the
   first month to after the last date (`from`, `to` set it; `unit: 'week'` for long plans).
@@ -68,7 +73,7 @@ for (const b of all('[data-after]')) for (const d of b.el.dataset.after.split(' 
   path**, **blocked**, **external** and **done** are classes of yours, in theme colours.
 - **Milestones**: a small diamond (`shape=diamond`) with `data-at` or `data-after` and
   `data-duration=0d`.
-- **A today line**: `<i class=today data-at=2026-03-02>` placed absolutely
+- **A today line**: `<i class=today data-at=2027-04-05>` placed absolutely
   (`top: 0; bottom: 0; width: 0`), drawn by the script:
   `draw.moveTo(el('.today').top).lineTo(el('.today').bottom).style({ color: 'rust', width: 2 })`.
 

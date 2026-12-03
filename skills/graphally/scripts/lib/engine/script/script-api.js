@@ -44,8 +44,9 @@ function pointsApi({ find, point }) {
 function connectionsApi(figure, geometry, lines) {
   return {
     // One end may be another connection, named by its id as "line:<id>": the line ends on it, as
-    // a BPMN association joins a note to a flow.
-    connect(a, b, options = {}) {
+    // a BPMN association joins a note to a flow. A text in place of the options is the label.
+    connect(a, b, given = {}) {
+      const options = typeof given === 'string' || typeof given === 'number' ? { label: String(given) } : given || {};
       const statement = figure.edges.length + 1, items = [].concat(options.via || []);
       if (options.route === 'direct') {
         const { route, via, ...rest } = options;

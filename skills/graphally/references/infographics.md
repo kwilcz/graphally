@@ -2,16 +2,46 @@
 
 An infographic makes a few facts land with one reader: a proposal slide, a one-pager, a report
 page, a poster, a post. Business readers judge it the way they judge a printed brochure. The
-method and the standard are the same as for every figure, in [design.md](design.md): read it
-first. This page adds what a page of its own needs: its size, its type sizes, and the
-techniques for numbers drawn to scale.
+method is the same as for every figure, in [design.md](design.md): read it first. This page
+adds what a page of its own needs: its standard, its size and type sizes, and the techniques
+for numbers drawn to scale.
 
 ## Contents
 
+- [The standard](#the-standard): what a professional page keeps
 - [Formats and sizes](#formats-and-sizes): a slide, a printed page, a post
 - [Techniques](#techniques): the canvas, a printer, marks and lengths to scale, arcs
 - [Pitfalls](#pitfalls)
 - [Before you hand it over](#before-you-hand-it-over)
+
+## The standard
+
+A page of its own has to look designed and professional: one strong form on a disciplined grid,
+few colours, real typography. A few hues, each meaning one thing, sort a page at a glance (Ware,
+*Information Visualization: Perception for Design*, 2021); a display face and a text face with
+distinct roles keep type orderly (Bringhurst, *The Elements of Typographic Style*, 2012); the
+title and the pictograms are what readers recall of an infographic (Borkin et al., *IEEE TVCG*,
+2013 and 2016).
+
+- **One hero**, larger than anything else on the page, carrying the point.
+- **A headline in a display face**: a display face for the headline, the big numbers and the
+  labels, a text face for the sentences, two at most; the client's own when it has one
+  ([fonts.md](fonts.md)). On a 1600px slide the headline is 56 to 72px, the point as a sentence.
+- **A ground of its own and two or three colours**: the client's brand colours when it has them;
+  otherwise a dark or a light ground, one main colour and one accent for what matters most, each
+  meaning one thing throughout.
+- **One icon style**: the client's own set, line icons in one weight, or cloud service icons
+  where the page is about those services ([icons.md](icons.md)).
+- **A grid and air**: equal outer margins (64px on a slide), aligned edges, white space between
+  groups; nothing touches, nothing floats.
+- **Numbers drawn, not only written**, each numeral beside its drawing.
+- **A guided eye**: one reading path, or steps numbered in reading order; thin leaders from
+  callouts to what they name.
+- **A finish**: a source note for every figure quoted, the owner or brand at the foot.
+
+What makes a page look generated rather than designed: rows of white cards with shadows, a tile
+per number, a gradient hero, emoji, everything centred, more than three colours, clip-art scenes,
+text in boxes where a drawn number would do.
 
 ## Formats and sizes
 
@@ -97,6 +127,9 @@ overflow: hidden`); a box takes one radius for all four corners.
 
 Besides [design.md](design.md)'s list:
 
+- [ ] The point reads from the headline and the hero alone, in a few seconds
+- [ ] A display face and a text face at most, two or three colours on the page's ground, one
+  icon style
 - [ ] Every number that matters is written large and drawn to scale beside it
 - [ ] The format's sizes hold: nothing under the smallest size its format allows
 - [ ] For print: 300 dpi with `--png2x`, bleed when the printer trims, text 35px inside the cut

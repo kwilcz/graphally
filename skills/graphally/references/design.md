@@ -23,9 +23,10 @@ features, even its flaws, when asked for something new (Jansson and Smith, *Desi
 ## The method
 
 1. **The point.** One sentence the reader should take away, in the reader's terms: "every
-   spoke's traffic leaves through one firewall", not "network overview"; "payments and packing
-   hold up orders", not "order system". The figure's form carries it, and its title states it as
-   a sentence, the words that carry it in the hero's colour.
+   branch's lending runs on one server nobody owns", not "library systems"; "the night shift
+   covers half the wards with a third of the nurses", not "staffing overview". The figure's
+   form carries it, and its title states it as a sentence, the words that carry it in the
+   hero's colour.
 2. **The hero.** One form, invented for this content, that shows the point before a label is
    read: abstract or simplified, never an illustrated scene. What the point is about is the
    first thing the reader finds (a single distinct item is seen at a glance: Ware, *Information
@@ -72,22 +73,32 @@ more varied designs than those who refine their first (Dow et al., *ACM TOCHI*, 
 - **From the main number.** A form that makes the number felt: a length against the length it
   replaces, a count of marks against the whole, an area filled to the share, a gap left empty.
 
-Then keep the candidate only this content could have. One that would fit another client or
-another subject unchanged is generic; drop it, however polished it would look. Give the chosen
-form one idea of its own that a reader remembers: a single element that breaks the pattern, a
-boundary that one item crosses, an empty space where something is missing.
+Then keep the candidate that shows this content's point best. A form the reader's genre already
+knows (a governance pyramid in a proposal, a scope target, a solution as stacked layers, a Gantt
+for a plan, a lane per role) is a strong candidate: readers bring what they know of a familiar
+form and find their way in it at once (the principle of appropriate knowledge: Kosslyn, *Graph
+Design for the Eye and Mind*, 2006). A figure is generic when its content could be swapped for
+another client's and nothing would change, not because its form is familiar: a known form filled
+with what only this content has (its rhythm, its numbers, its one exception) is this content's
+own. Give the chosen form one idea of its own that a reader remembers: a single element that
+breaks the pattern, a boundary that one item crosses, an empty space where something is missing.
 
 ## The look
 
-The theme's defaults (a white ground, near-black text, Inter, regions filled in grey with a
-visible border) suit a document; the figure's look is designed on them, for its content and its
-reader. The type stays the theme's Inter unless the user or the brand names another; their
-colours and type are set as the theme's tokens and with `fonts=` ([format.md](format.md), a
-brand palette; [fonts.md](fonts.md)).
+Where the figure is used sets its look. A figure placed in a document (a design, a plan, a wiki
+page, a contract) is designed on the theme's defaults (a white ground, near-black text, Inter,
+regions filled in grey with a visible border) and keeps Inter unless the user or the brand names
+another. A page of its own (a slide, a poster, a one-pager) is judged like a printed brochure and
+takes the page's look: a ground of its own, dark or light, a display face for the headline and
+the big numbers, the hero filling the page ([infographics.md](infographics.md), The standard).
+A brand's colours and type are set as the theme's tokens and with `fonts=` ([format.md](format.md),
+a brand palette; [fonts.md](fonts.md)).
 
-- **A header that sets the scene.** The title is the point as a sentence, set as a document's
-  heading rather than a poster's; a small letter-spaced line above it names the context (the
-  system, the document it serves); one or two sentences under it say how to read the figure.
+- **A header that sets the scene.** The title is the point as a sentence. In a document it is
+  set as a document's heading, and a figure people work from (a plan, a topology, a runbook's
+  process) takes a small plain title, since the chart is the figure; on a page of its own it is
+  the page's headline. A small letter-spaced line above it names the context (the system, the
+  document it serves); one or two sentences under it say how to read the figure.
 - **Colour carries meaning and draws attention.** Give each path, kind, outcome or owner a
   colour of its own and carry it into that path's lines, labels (`labelColor`) and end marks, so
   the reader follows it with no key; give what the reader must notice first the strongest colour
@@ -141,7 +152,8 @@ brand palette; [fonts.md](fonts.md)).
 Render with `--png1x` and look at the image at full size, as the reader will:
 
 - [ ] The title states the point, and the element it is about is the first thing the eye finds
-- [ ] The hero belongs to this content: it would not fit another client unchanged
+- [ ] The hero belongs to this content: a familiar form is filled with what only this content
+  has, so another client's facts would not fit it unchanged
 - [ ] Numbers that compare are drawn to scale and labelled; counts are written, not drawn
 - [ ] Every colour, line style and shape that means something is explained once (a label in its
   colour, or the key); callouts sit by their marks as text

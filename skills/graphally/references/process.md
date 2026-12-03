@@ -40,7 +40,7 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's *BPMN Method and S
   "MAY be extended to use other … colors to suit the purpose of the modeler", and flow objects
   "MAY be of any size". What stays fixed: the shapes, the line styles of sequence flows, message
   flows and associations ("MUST NOT be modified or duplicated"), and the dark fill of a
-  throwing event's marker. So colour a line by where it leads (to payment, to rejection) and
+  throwing event's marker. So colour a line by where it leads (to approval, to rejection) and
   its label and end event with it (`"labelColor": true`), tint the reader's own lane, enlarge
   the one gateway the figure is about; ring an end event in its outcome's colour and keep its
   marker dark with `--marker` (`format.md`, Shapes; `marker-light` reports one too light). A key
@@ -165,7 +165,7 @@ status. Captions sit outside the layout (`position: absolute`), so every shape c
 its row and the branches leave from any side.
 
 ```html
-<diagram width=1000 title="Call the payment API" subtitle="Wait for the first event, then decide on the data">
+<diagram width=1000 title="Book the courier" subtitle="Wait for the first event, then decide on the data">
 <style>
   [shape=task] { width: 130px; min-height: 52px; font-weight: 500; }
   .ev, .gw { position: relative; display: grid; justify-items: center; width: 96px; text-align: center; font-size: 11.5px; }
@@ -173,12 +173,12 @@ its row and the branches leave from any side.
   .gw span { position: absolute; bottom: calc(100% + 4px); }
 </style>
 <div class="grid grid-cols-[repeat(6,auto)] grid-rows-[auto_auto] items-center justify-between gap-y-10">
-  <div shape=task class="col-[1] row-[1]" id=call>Call payment API</div>
+  <div shape=task class="col-[1] row-[1]" id=call>Request pickup</div>
   <div class="gw col-[2] row-[1]"><i shape="gateway event-based" id=wait></i><span>first to happen</span></div>
   <div class="ev col-[3] row-[1]"><i shape="event message" id=resp></i><span>response received</span></div>
   <div class="gw col-[4] row-[1]"><i shape="gateway exclusive" id=status></i><span>status?</span></div>
-  <div shape=task class="col-[5] row-[1]" id=ok>Confirm order</div>
-  <div shape=task class="col-[5] row-[2]" id=bad>Reject payment</div>
+  <div shape=task class="col-[5] row-[1]" id=ok>Print label</div>
+  <div shape=task class="col-[5] row-[2]" id=bad>Try another courier</div>
   <div class="ev col-[3] row-[2]"><i shape="event timer" id=timeout></i><span>30 s, no response</span></div>
   <div shape=task class="col-[4] row-[2]" id=retry>Retry later</div>
 </div>

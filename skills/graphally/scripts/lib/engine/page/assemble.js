@@ -6,6 +6,7 @@ import { countCrossings } from '../checks/lines.js';
 import { motionCss } from './motion.js';
 import { animationCss } from './animation.js';
 import { ownTokensCss } from './own-tokens.js';
+import { themedCss } from './colors.js';
 
 // What disabled parts are drawn through: their colours made grey.
 const greyFilter = figureId => svgElement('filter', {
@@ -18,7 +19,7 @@ function stylesheetOf(figure, routes, steps) {
     || figure.drawings.some(drawing => drawing.kind === 'path' && drawing.options?.flow);
   const motion = moves ? motionCss(steps, animationCss(figure.animations, figure.id, figure.problems)) : null;
   const ownCss = options.standalone ? `<style>${options.css}</style>\n` : '';
-  return ownCss + ownTokensCss(figure) + (motion ? `<style>${motion}</style>\n` : '');
+  return ownCss + ownTokensCss(figure) + themedCss(figure.themed) + (motion ? `<style>${motion}</style>\n` : '');
 }
 
 // The figure paints its own background, so it reads on a dark page as on a light one: the

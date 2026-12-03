@@ -15,7 +15,7 @@ inside it (Designed within UML, below):
 - **Messages**: a synchronous call is a solid line with a filled head; an asynchronous message a
   solid line with an open head (`async`); a reply a dashed line with an open or a filled head
   (`reply`; UML 2.5.1, 17.4.4.1), one of the two throughout. A message is named by what it asks
-  or carries ("create payment", "client secret").
+  or carries ("reserve seat", "booking reference").
 - **Activation bars** show while a participant is busy with a call.
 - **Combined fragments** are frames with their operator in the corner tab (`alt`, `opt`,
   `loop`, `par`, `break`, `critical`) and each operand's guard in square brackets; `alt`'s

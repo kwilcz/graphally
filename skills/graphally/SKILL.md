@@ -90,7 +90,7 @@ designs than those who plan longer (Dow et al., *Creativity & Cognition*, 2009).
 
 ```
 - [ ] 1. Design: the point, three candidate heroes and the one chosen, the numbers, the rest, the build
-- [ ] 2. Read design.md (and a notation's standard); look up techniques in the others as needed
+- [ ] 2. Read design.md (and a notation's standard, infographics.md for a page of its own, documents.md for a proposal); look up techniques in the others as needed
 - [ ] 3. Write diagram.html
 - [ ] 4. Render: node ${CLAUDE_SKILL_DIR}/scripts/graphally.mjs render diagram.html --png
 - [ ] 5. Fix every reported problem; render again until it prints ok
@@ -103,7 +103,9 @@ designs than those who plan longer (Dow et al., *Creativity & Cognition*, 2009).
    decides the figure; the references only build it. Decide the broad form here and the
    details on the page.
 2. **The references.** Read `design.md` and, for a notation, its standard (the rules at the
-   top of `process.md` or `sequence.md`). Every other reference is a lookup: search it for the
+   top of `process.md` or `sequence.md`); for a page of its own (a slide, a poster, a
+   one-pager), `infographics.md`; for a figure in a proposal or a solution design,
+   `documents.md`. Every other reference is a lookup: search it for the
    technique, class, shape or call you need rather than reading it whole. Everything the format offers is in these
    references and the format in brief below: the engine's code in `scripts/` never needs
    reading.
@@ -146,36 +148,36 @@ Two examples of the format at work, not looks to copy. A topology: the system's 
 groups, as `figure` items (an icon over a name), joined by labelled lines.
 
 ```html
-<diagram width=1200 title="Orders platform" subtitle="Production, West Europe">
+<diagram width=1200 title="Library catalogue" subtitle="Production, North Europe">
 <div class="grid grid-cols-4 items-center justify-between gap-x-24">
-  <div class=figure id=shopper><icon name=browser></icon>Shopper<small>web browser</small></div>
-  <div class=figure id=fd><icon name="front door"></icon>Front Door<small>WAF</small></div>
+  <div class=figure id=reader><icon name=browser></icon>Reader<small>web browser</small></div>
+  <div class=figure id=fd><icon name="front door"></icon>Front Door<small>CDN</small></div>
   <div class="group items-center gap-12"><h4>Application</h4>
-    <div class=figure id=api><icon name="app service"></icon>Orders API<small>App Service</small></div>
-    <div class=figure id=worker><icon name=functions></icon>Worker<small>Functions</small></div>
+    <div class=figure id=api><icon name="app service"></icon>Catalogue API<small>App Service</small></div>
+    <div class=figure id=indexer><icon name=functions></icon>Indexer<small>Functions</small></div>
   </div>
   <div class="group items-center gap-12"><h4>Data</h4>
-    <div class=figure id=db><icon name=sql></icon>Orders DB<small>Azure SQL</small></div>
-    <div class=figure id=sb><icon name="service bus"></icon>Service Bus<small>orders topic</small></div>
+    <div class=figure id=db><icon name=sql></icon>Catalogue DB<small>Azure SQL</small></div>
+    <div class=figure id=covers><icon name=storage></icon>Cover images<small>Storage</small></div>
   </div>
 </div>
 <script type="application/json">
 [
-  ["shopper", "fd", "HTTPS"],
+  ["reader", "fd", "HTTPS"],
   ["fd", "api"],
-  ["api", "db", "writes"],
-  { "from": "api", "to": "sb", "label": "order placed", "dashed": true },
-  { "from": "sb", "to": "worker", "label": "events", "dashed": true }
+  ["api", "db", "reads"],
+  ["api", "covers", "links"],
+  { "from": "covers", "to": "indexer", "label": "new upload", "dashed": true }
 ]
 </script>
 </diagram>
 ```
 
 A figure designed for its point, "two stations hold most of the delay". The track is the
-order's path, so no lines join the stations; the red stops and their notes carry the point.
+application's path, so no lines join the stations; the red stops and their notes carry the point.
 
 ```html
-<diagram width=1200 title="Order fulfilment: where orders wait">
+<diagram width=1200 title="Passport renewal: where applications wait">
 <style>
   .line { display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; row-gap: 16px; }
   .figure { width: 150px; }
@@ -186,15 +188,15 @@ order's path, so no lines join the stations; the red stops and their notes carry
   .stall b { display: block; font-size: 15px; color: var(--rust); }
 </style>
 <div class=line>
-  <div class=figure><icon name=browser></icon>Order placed<small>web shop</small></div>
-  <div class=figure><icon name=shield></icon>Payment checked<small>fraud rules</small></div>
-  <div class=figure><icon name=database></icon>Stock reserved<small>ERP</small></div>
-  <div class=figure><icon name=building></icon>Packed<small>warehouse</small></div>
-  <div class=figure><icon name=mail></icon>Delivered<small>carrier</small></div>
+  <div class=figure><icon name=browser></icon>Applied<small>online form</small></div>
+  <div class=figure><icon name=shield></icon>Photo checked<small>by an officer</small></div>
+  <div class=figure><icon name=database></icon>Identity confirmed<small>records office</small></div>
+  <div class=figure><icon name=building></icon>Printed<small>print centre</small></div>
+  <div class=figure><icon name=mail></icon>Delivered<small>post</small></div>
   <i class=track></i>
   <b class="stop col-[1]">1</b><b class="stop slow col-[2]">2</b><b class="stop col-[3]">3</b><b class="stop slow col-[4]">4</b><b class="stop col-[5]">5</b>
-  <div class="stall col-[2]"><b>4 hours</b>payments wait for the nightly fraud check</div>
-  <div class="stall col-[4]"><b>2 days</b>packing waits for a manual stock count</div>
+  <div class="stall col-[2]"><b>3 days</b>photos wait for an officer to look at them</div>
+  <div class="stall col-[4]"><b>1 week</b>printing waits for the weekly batch</div>
 </div>
 <script type="graphally">
 // A dashed leader from each slow station down to what holds it up.
@@ -262,11 +264,11 @@ all('.slow').forEach((s, i) => draw.moveTo(s.bottom).lineTo(pt(s.center.x, stall
 - **Colour tokens**: `--ink`, `--muted`, `--line`, `--rule` (light separators), `--wire` (lines), `--woad` (blue), `--rust`
   (red), `--teal`, `--green`, `--purple`, `--amber`; grounds `--bg`, `--card`, `--wash`,
   `--icon-soft`, `--vnet`, `--note`, and lane tints `--lane-a` to `--lane-d`. Each has a dark
-  value, so a figure built from them follows the dark theme. A CSS `color-mix()` of tokens is
-  worked out once, in the light theme: for a tint that follows the dark one, use a lane or
-  ground token (`--lane-a`, `--wash`, `--icon-soft`). A colour with opacity (`rgb(31 99 182 /
-  12%)`) follows too, but darkens on the dark ground, so a light-to-strong run of tints flattens
-  there.
+  value, so a figure built from them follows the dark theme. A colour worked out from tokens
+  (`color-mix(in srgb, var(--woad) 30%, var(--card))`, in page CSS or in the script) follows it
+  too: the render reads it in both themes. A colour with opacity (`rgb(31 99 182 / 12%)`)
+  follows, but darkens on the dark ground, so a light-to-strong run of tints flattens there; a
+  mix of two tokens keeps its contrast. Hex colours stay as written.
 - **Themes**: `--themes` writes `diagram-dark.svg` beside the light one; `--dark` draws
   dark only.
 
@@ -299,13 +301,14 @@ The whole format, with every class, shape, option and call: [references/format.m
 
 ## References
 
-`design.md` is read before designing, and a notation's standard with it; the rest are
-lookups for techniques, searched when the build needs one.
+`design.md` is read before designing, and with it a notation's standard, `infographics.md`
+for a page of its own and `documents.md` for a proposal; the rest are lookups for techniques,
+searched when the build needs one.
 
 | Techniques | Reference |
 |---|---|
 | Designing any figure: what it holds (point, hero, numbers, the rest), what the reader needs, the hand-over list | [references/design.md](references/design.md) |
-| Slides, printed pages and posts: formats, sizes, numbers drawn to scale | [references/infographics.md](references/infographics.md) |
+| Slides, printed pages and posts: the page's standard (headline, ground, type), formats, sizes, numbers drawn to scale | [references/infographics.md](references/infographics.md) |
 | Fonts: choosing type, Google fonts, a company's licensed font files, licences and embedding | [references/fonts.md](references/fonts.md) |
 | Icons: choosing a set, cloud services, line icons, a company's own icon set | [references/icons.md](references/icons.md) |
 | Zones (internet, cloud estate, on-premises) and the crossings between them, containers in containers (VNets, subnets), peering and private links | [references/network.md](references/network.md) |
@@ -313,7 +316,7 @@ lookups for techniques, searched when the build needs one.
 | BPMN: the standard, lanes, events and gateways, and what is designed within it | [references/process.md](references/process.md) |
 | UML sequence standard and what is designed within it; participants, messages, fragments | [references/sequence.md](references/sequence.md) |
 | Dates as grid columns: bars, milestones, dependencies | [references/plan.md](references/plan.md) |
-| Rows lined up across stages (subgrid), phase chevrons, gates on boundaries, matrices | [references/charts.md](references/charts.md) |
+| Rows lined up across stages (subgrid), phases, gates on boundaries, matrices | [references/charts.md](references/charts.md) |
 | Shapes cut with `clip-path`, placing by angle and distance, geometry drawn around the layout | [references/documents.md](references/documents.md) |
 | Drafting a diagram of a Terraform repository from the code | [references/terraform.md](references/terraform.md) |
 | The whole format: every class, shape, option and call | [references/format.md](references/format.md) |
@@ -321,9 +324,10 @@ lookups for techniques, searched when the build needs one.
 ## Scripts
 
 - `scripts/graphally.mjs render <file.html>... [--png | --png1x | --png2x] [--themes |
-  --dark] [--out dir] [--recompute]`: compiles every `<diagram>` in the file to SVG;
+  --dark] [--frames ms,ms] [--out dir] [--recompute]`: compiles every `<diagram>` in the file to SVG;
   `--png` adds a half-size preview, `--png1x` a full-size one, `--png2x` a sharp PNG to
-  publish (each written as `<name>.png`, in place of the last one), `--themes` a dark copy, `--recompute` ignores the previous layout. Several
+  publish (each written as `<name>.png`, in place of the last one), `--themes` a dark copy,
+  `--frames` a PNG of a moving figure at each time (`<name>-600ms.png`), `--recompute` ignores the previous layout. Several
   files render in one call, in parallel; render them together rather than one by one.
 - `scripts/edit.mjs <file.html> --move id dx,dy | --connect from to [label] | --line 'a->b' json | --unline 'a->b' | --edits json | --lines`:
   patches moves, connections, text, structure and CSS and keeps the rest of the file as written.

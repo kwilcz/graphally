@@ -256,6 +256,33 @@ async function checkDetour(dir, out) {
   check(clear.code === 0 && !/warning/.test(clear.text), `a title below the items still warns: ${tail(clear.text)}`);
 }
 
+// A ring drawn as two arcs round a label is tested along its curve, not its chords; a ring
+// through the label still warns. A text in place of connect's options is its label.
+async function checkArcsAndLabels(dir, out) {
+  const ring = radius => `const c = el('c').center;
+draw.moveTo(pt(c.x + ${radius}, c.y)).arc(c, ${radius}, 0, 180);
+draw.moveTo(pt(c.x - ${radius}, c.y)).arc(c, ${radius}, 180, 360);
+connect('a', 'b', 'reads');`;
+  const body = '<div class="flex gap-40 items-center"><div class=card id=a>A</div>'
+    + '<div id=c class="w-24 text-center my-16">Shared core</div><div class=card id=b>B</div></div>';
+  const clear = await render(write(dir, pageDiagram(body, ring(72), 'width=500')), out);
+  check(!/line-through-text/.test(clear.text), `a ring clear of its label warns: ${tail(clear.text)}`);
+  check(/>reads</.test(svgOf(out)), 'a text label given in place of the options is missing');
+  const through = await render(write(dir, pageDiagram(body, ring(28), 'width=500')), out);
+  check(/line-through-text: line=a drawn line text="Shared core"/.test(through.text),
+    `a ring through its label does not warn: ${tail(through.text)}`);
+}
+
+// --frames writes the moving figure at each time asked; a still figure gets a note instead.
+async function checkFrames(dir, out) {
+  const moving = await render(write(dir, pageDiagram(CARD_A, "animate('a', [{ rotate: 0 }, { rotate: 10 }], { duration: 1000 })")),
+    out, ['--frames', '0,500']);
+  check(moving.code === 0 && ['0', '500'].every(ms => fs.existsSync(path.join(out, `diagram-${ms}ms.png`))),
+    `--frames wrote no frame of the moving figure: ${tail(moving.text)}`);
+  const still = await render(write(dir, pageDiagram(CARD_A)), out, ['--frames', '0']);
+  check(/note: --frames: diagram has no motion/.test(still.text), `a still figure gets no note for --frames: ${tail(still.text)}`);
+}
+
 export async function pageProblems() {
   const dir = folder('page-problems');
   const out = path.join(dir, 'out');
@@ -273,6 +300,8 @@ export async function pageProblems() {
   await checkBpmnStyling(dir, out);
   await checkTracks(dir, out);
   await checkUnified(dir, out);
+  await checkArcsAndLabels(dir, out);
+  await checkFrames(dir, out);
   const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
   const wide = await render(write(dir, tooWide), out);
   checkReported(wide, /page-overflow: width=600 content=9\d\d/, 'page-overflow');

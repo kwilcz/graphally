@@ -206,6 +206,11 @@ export async function pageInfographicMarks() {
     `a taken class is not reported: ${tail(result.text)}`);
   const svg = svgOf(out);
   check(/d="M[^"]*A[^"]*A[^"]*"/.test(svg), 'a full circle from draw.arc is not drawn');
+  // A rule that only sizes a building block uses it on purpose: no warning.
+  const sized = '<style>.figure { width: 150px; align-self: center }</style>'
+    + '<div class=figure id=f><icon name=user></icon>Sized</div>';
+  const placed = await render(write(dir, pageDiagram(sized, '', 'width=400')), out);
+  check(!/class-taken/.test(placed.text), `a block sized on purpose is reported as taken: ${tail(placed.text)}`);
   check(/<stop offset="0" stop-color="rgb\(255, 0, 0\)" stop-opacity="0">/.test(svg),
     'a transparent stop is not given its neighbour\'s colour');
 }

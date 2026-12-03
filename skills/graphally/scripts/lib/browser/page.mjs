@@ -47,7 +47,13 @@ class Page {
     await this.viewport(width, height);
     // A capture is the still figure: a diagram's motion (flow, steps) plays only where the reader
     // allows motion, so the page asks for none.
-    await this.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await this.motion(false);
+  }
+
+  // Whether the page lets the figure move: off for the still, on for a frame of the motion.
+  motion(allowed) {
+    const value = allowed ? 'no-preference' : 'reduce';
+    return this.call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value }] });
   }
 
   // The window holds the whole page it shows. Headless windows open at 780×580, of which the

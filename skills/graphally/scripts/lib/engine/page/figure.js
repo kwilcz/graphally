@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // The figure as it is built: the laid-out page, and what each stage adds to it. The stages
 // (build-figure.js) take it in turn; each reads what the ones before it left.
-import { tokenColors, painter, writtenColors } from './colors.js';
+import { tokenColors, painter, writtenColors, themePairs } from './colors.js';
 import { T, TEXT_SIZE } from '../style.js';
 
 export function createFigure({ root, diagram, options, measurer, problems }) {
@@ -19,6 +19,8 @@ export function createFigure({ root, diagram, options, measurer, problems }) {
     out: [], boxes: [], texts: [], paints: [], turnedOutlines: [], steps: new Set(), greyed: false,
     // Set when the page is measured.
     pageRect: null, paintOf: null, colorOf: null, lineLabel: { font: '', color: null },
+    // Colours worked out from the tokens, with a value per theme: property name -> [light, dark].
+    themed: new Map(),
     // An element's box on the page.
     boxOf: element => {
       const rect = element.getBoundingClientRect(), page = figure.pageRect;
@@ -31,7 +33,7 @@ export function createFigure({ root, diagram, options, measurer, problems }) {
 // Reads where the laid-out page is, and the colours of the theme's tokens.
 export function measurePage(figure) {
   figure.pageRect = figure.root.getBoundingClientRect();
-  figure.paintOf = painter(tokenColors(figure.root));
+  figure.paintOf = painter(tokenColors(figure.root), themePairs(figure.root), figure.themed);
   figure.colorOf = writtenColors(figure.root, figure.paintOf);
   readLineLabel(figure);
 }

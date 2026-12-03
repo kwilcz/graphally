@@ -9,17 +9,14 @@ text in boxes; three techniques give them their shape. Reach for them in this or
 3. **The drawing script** draws geometry around empty cells the layout placed: 3D slabs,
    spokes, arrows along a slope.
 
-Complete versions of all three, with briefs: the `governance`, `scope` and `stack` samples
-at https://github.com/kwilcz/graphally/tree/main/samples.
-
 ## A shape cut in CSS: the governance pyramid
 
-The client's levels on the left, the partner's on the right, the forum where each level
-meets its counterpart in the middle. Every tier is a full-width box in its grid cell, cut
+One organisation's levels on the left, the other's on the right, the meeting where each
+level meets its counterpart in the middle. Every tier is a full-width box in its grid cell, cut
 by `clip-path`; together the tiers make one pyramid split down the middle.
 
 ```html
-<diagram width=1000 title="How we work together" subtitle="Client and partner, level by level">
+<diagram width=1000 title="Building the new wing" subtitle="Hospital and contractor, level by level">
 <style>
   .gov { display: grid; grid-template-columns: 1fr 200px 1fr; grid-template-rows: repeat(3, 76px); }
   .tier { display: flex; flex-direction: column; justify-content: center; padding: 0 18px; font-size: 12px; }
@@ -39,15 +36,15 @@ by `clip-path`; together the tiers make one pyramid split down the middle.
   .forum b { display: block; }
 </style>
 <div class=gov>
-  <div class="tier client t1" id=c1><b>Sponsor</b>CIO</div>
-  <div class=forum id=f1><b>Steering committee</b>quarterly</div>
-  <div class="tier partner t1" id=p1><b>Account lead</b>partner</div>
-  <div class="tier client t2" id=c2><b>Programme director</b>Head of Claims</div>
-  <div class=forum id=f2><b>Programme board</b>monthly</div>
-  <div class="tier partner t2" id=p2><b>Engagement manager</b>plan, budget, risks</div>
-  <div class="tier client t3" id=c3><b>Product owners</b>Claims, Finance</div>
-  <div class=forum id=f3><b>Sprint review</b>every two weeks</div>
-  <div class="tier partner t3" id=p3><b>Delivery team</b>architects and engineers</div>
+  <div class="tier client t1" id=c1><b>Sponsor</b>chief executive</div>
+  <div class=forum id=f1><b>Project board</b>every six weeks</div>
+  <div class="tier partner t1" id=p1><b>Contract director</b>commercial terms</div>
+  <div class="tier client t2" id=c2><b>Estates director</b>budget, sign-off</div>
+  <div class=forum id=f2><b>Progress meeting</b>fortnightly</div>
+  <div class="tier partner t2" id=p2><b>Project manager</b>programme, risks</div>
+  <div class="tier client t3" id=c3><b>Ward leads</b>theatres, wards</div>
+  <div class=forum id=f3><b>Site walk</b>weekly</div>
+  <div class="tier partner t3" id=p3><b>Site team</b>foremen and trades</div>
 </div>
 <script type="graphally">
 for (const n of [1, 2, 3]) {
@@ -68,20 +65,20 @@ for (const n of [1, 2, 3]) {
   on the left half) and keep it short enough for the narrowest tier.
 - **Colour by level**, the same on both sides (`--ink`, `--woad`, `--lane-a`): the halves
   read as one pyramid, and the dark apex marks seniority.
-- **Arrows along the outer slopes** (escalation up one side, decisions down the other)
-  come from the script, between points on the tiers' corners:
+- **Arrows along the outer slopes** (one flow up a side, another down the other) come
+  from the script, between points on the tiers' corners:
   `const lo = el('c3').bottomLeft.left(28), hi = el('c1').topLeft.move(el('c1').w * 0.6 - 28, 0);
   arrow(lerp(lo, hi, 0.1), lerp(lo, hi, 0.8), { color: 'rust' })`. Leave the page a
   margin on that side, or the arrow runs past it (`page-overflow`).
 
 ## A radial layout: the scope target
 
-Rings for certainty (in scope at the centre, options around it, out of scope outside) and
+Rings for certainty (committed at the centre, options around it, excluded outside) and
 spokes for areas. The rings are `shape=semicircle` boxes stacked in one corner of the
 container; the items are placed by angle and distance.
 
 ```html
-<diagram width=900 title="What this proposal covers" subtitle="In scope at the centre, options around it, the rest outside">
+<diagram width=900 title="What the relaunch includes" subtitle="Committed at the centre, options around it, the rest outside">
 <style>
   .fan { position: relative; height: 430px; }
   .fan > [shape=semicircle] { position: absolute; bottom: 0; left: 50%; translate: -50% 0; border: 0; }
@@ -99,13 +96,13 @@ container; the items are placed by angle and distance.
   <div class=outer shape=semicircle></div>
   <div class=option shape=semicircle></div>
   <div class=scope shape=semicircle></div>
-  <div class=core shape=semicircle id=core>Platform</div>
-  <span class=chip data-r=125 data-a=135>Customer portal</span>
-  <span class=chip data-r=125 data-a=45>Claims intake</span>
-  <span class="chip later" data-r=235 data-a=135>Chat assistant</span>
-  <span class="chip later" data-r=235 data-a=45>Fraud scoring</span>
-  <span class="chip out" data-r=345 data-a=135>Broker portal</span>
-  <span class="chip out" data-r=345 data-a=45>Data warehouse</span>
+  <div class=core shape=semicircle id=core>Website</div>
+  <span class=chip data-r=125 data-a=135>Ticketing</span>
+  <span class=chip data-r=125 data-a=45>Collection search</span>
+  <span class="chip later" data-r=235 data-a=135>Members' app</span>
+  <span class="chip later" data-r=235 data-a=45>Audio guide</span>
+  <span class="chip out" data-r=345 data-a=135>Shop tills</span>
+  <span class="chip out" data-r=345 data-a=45>Staff intranet</span>
 </div>
 <script type="graphally" before>
 for (const e of all('.fan [data-r]')) {
@@ -147,16 +144,16 @@ and beside it the layer's name, in its colour, over what it holds. The layout de
 is; the script only draws around those points.
 
 ```html
-<diagram width=620 title="The solution, layer by layer" subtitle="Each layer and what it is built from">
+<diagram width=620 title="The lending service, in layers" subtitle="Each layer and what it is built from">
 <style>
   .stack { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: repeat(3, 96px); column-gap: 24px; }
   .layer { align-self: center; font-size: 12px; color: var(--muted); }
   .layer b { display: block; font-size: 14px; }
 </style>
 <div class=stack>
-  <i class=slab></i><div class=layer><b class=text-woad>Experience</b>mobile app, customer portal</div>
-  <i class=slab></i><div class=layer><b class=text-purple>Applications</b>claims service, rules engine</div>
-  <i class=slab></i><div class=layer><b class=text-muted>Landing zone</b>network, identity, policy</div>
+  <i class=slab></i><div class=layer><b class=text-woad>Members</b>library app, catalogue site</div>
+  <i class=slab></i><div class=layer><b class=text-purple>Services</b>loans, holds, fines</div>
+  <i class=slab></i><div class=layer><b class=text-muted>Foundation</b>servers, identity, backups</div>
 </div>
 <script type="graphally">
 // An isometric slab around each empty .slab cell, drawn from the bottom up so each one sits
@@ -186,7 +183,7 @@ for (let i = slabs.length - 1; i >= 0; i--) {
   bottom layer first and each slab covers the one below.
 - **Shades that follow the theme**: the top face in the pale token (`--lane-a`), one side
   in the strong token, the other in `color-mix(in srgb, var(--woad) 65%, var(--ink))`. In
-  the dark theme the tokens change and the mix follows.
+  the dark theme the tokens change and the mix follows, in the script and in page CSS alike.
 - **An icon on each slab**: `icon(c.down(16), 'app service', { size: 28 })` sits on the
   visible front of the top face.
 - **Leaders** from each slab's right corner to its card are straight `draw` lines with a
@@ -199,7 +196,7 @@ for (let i = slabs.length - 1; i >= 0; i--) {
   part is invisible but still collides with its neighbours.
 - The script's drawings paint above the page. Draw them where no text is, or draw every
   overlapping piece in the script, in order.
-- Hex colours stay the same in the dark theme: use the tokens, and `color-mix()` of tokens
-  for extra shades.
+- Hex colours stay the same in the dark theme: use the tokens, and for extra shades a
+  `color-mix()` of tokens, which follows the theme.
 - A `semicircle`'s border runs along its flat base too. Set the rings on a ruler or a
   baseline that covers it, or leave the border off (`border: 0`).

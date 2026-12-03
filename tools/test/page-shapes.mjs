@@ -37,13 +37,17 @@ async function checkFigureTints(dir, out) {
     'an external or accented figure got a frame, or kept its colour');
 }
 
-// color-mix() and the newer colour spaces reach the SVG as rgb(), which every reader knows.
+// color-mix() and the newer colour spaces reach the SVG as rgb(), which every reader knows. A mix
+// of theme tokens is a variable of the figure's own with an rgb() per theme, so it follows the
+// dark theme; a literal colour is written as rgb().
 async function checkComputedColours(dir, out) {
   const style = 'background: color-mix(in srgb, var(--woad) 15%, transparent); ' +
     'border: 2px solid color-mix(in oklab, var(--woad), var(--rust)); color: oklch(0.5 0.1 30)';
   const svg = await renderedSvg(dir, out, pageDiagram(`<div id=m style="${style}">mixed</div>`));
-  check(!/color\(|oklab\(|oklch\(|\blab\(/.test(svg) && /fill: rgba\(\d+, \d+, \d+, 0\.15\)/.test(svg),
-    'a computed colour reached the SVG in a form SVG readers do not know');
+  const themed = svg.match(/--gt-[a-z0-9]+: rgba\(\d+, \d+, \d+, 0\.15\);/g) || [];
+  check(!/color\(|oklab\(|oklch\(|\blab\(/.test(svg), 'a computed colour reached the SVG in a form SVG readers do not know');
+  check(themed.length === 2 && /fill: var\(--gt-[a-z0-9]+\)/.test(svg) && /fill: rgb\(\d+, \d+, \d+\)/.test(svg),
+    'a mix of theme tokens did not get a value per theme, or a literal colour was not written as rgb()');
 }
 
 // A script's mix of theme tokens stays as written (it follows the dark theme); it is never black.

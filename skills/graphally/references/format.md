@@ -58,7 +58,8 @@ is about choosing one.
   `overflow: hidden` (with `text-overflow: ellipsis`), `transform` and `rotate`/`scale`,
   `::before` and `::after` (with `content: attr(data-n)`), shapes, text with its font,
   size, weight, style, colour, `text-transform`, `letter-spacing`, underline and
-  line-through, list bullets, `<icon>`, and images: `<img src="logo.svg">` (a path
+  line-through, text turned on its side (`writing-mode: sideways-lr` reads upward, for a
+  lane's or a band's name; `vertical-rl` and `sideways-rl` read downward), list bullets, `<icon>`, and images: `<img src="logo.svg">` (a path
   relative to the diagram file; the SVG holds the image, so it travels with it) and inline
   `<svg>`, sized with CSS (`height: 28px`) like any element. A logo goes in a header this
   way.
@@ -66,7 +67,8 @@ is about choosing one.
   positive `z-index` paints in front of its siblings and a negative one behind them (on a
   positioned element, or an item of a flex or grid container).
 - What is not drawn: inset shadows, radial and conic gradients, background images,
-  `filter` other than `grayscale()`, vertical text, a different radius per corner (every corner
+  `filter` other than `grayscale()`, letters stacked upright (`text-orientation: upright`
+  is drawn turned), a different radius per corner (every corner
   takes the top-left radius: round and clip a container instead, `overflow: hidden`). Draw such
   marks in the script instead.
 - So a component's own CSS carries over: a card's shadow, a badge's dot made with
@@ -105,8 +107,11 @@ layout, sized by its content and your CSS; its background is the shape's fill an
 border the outline (`border-style: dashed` dashes it). By default a shape has a white fill,
 a 1.5px ink outline and centred content. For a filled bar, set `border: 0` and a background;
 `border: 0` draws any shape without its outline. A shape's padding and minimum height fit a
-label, so a small mark without text (a 14px triangle) takes `padding: 0; min-height: 0` with
-its width and height.
+label: a slanted shape keeps its text off its slanted sides with wide side padding (28px each
+side for `hexagon`, `parallelogram` and `trapezoid`, 30px for `chevron`), taken from the
+width you set, so a narrow one wraps its label or grows. A small shape or one of a set size (a
+honeycomb's cells) sets its own padding (`padding: 4px 12px`); a mark without text (a 14px
+triangle) takes `padding: 0; min-height: 0` with its width and height.
 
 | Shapes | |
 |---|---|
@@ -256,7 +261,7 @@ script; the names live in the lead column, not beside the bars, so the lines hav
 (a dashed return) or `async` (an open head). Fragments are `<div class=frag data-kind=alt
 data-guard="…">` holding messages, with `<div class=else data-guard="…">` between their
 parts. They nest. A group behind some participants is `<div class="group external"
-data-who-group="stripe bank"><h4>Third parties</h4></div>`.
+data-who-group="carrier insurer"><h4>Third parties</h4></div>`.
 
 Each participant gets a column and each message a row, in source order. The helper adds
 lifelines, activation bars (from a call to its reply), numbers and fragment boxes. The
@@ -344,7 +349,7 @@ also run as a page script when the file is opened in a browser (reported as `pla
 | box `.topLeft`, `.topRight`, `.bottomLeft`, `.bottomRight`, `.at('top', 0.25)` | corners; a point a fraction along a side |
 | point `.x`, `.y`, `.up(d)`, `.down(d)`, `.left(d)`, `.right(d)`, `.move(dx, dy)` | its numbers; the point moved |
 | `pt(x, y)`, `mid(a, b)`, `lerp(a, b, t)` | a point; the midpoint; a point a fraction of the way |
-| `connect(a, b, { label, via, out, in, … })` | a line **routed** around the boxes |
+| `connect(a, b, { label, via, out, in, … })` | a line **routed** around the boxes; `connect(a, b, 'reads')` is the label alone |
 | `arrow(a, b, { label, via, … })` | a straight arrow; boxes connect at their facing sides; the label sits beside its middle; with `via`, straight through those points |
 | `curve(a, b, { bend, label, via, … })` | a curved arrow; `bend` is how far its middle bows from the straight line, in px (default 40), to the left of the way it runs, negative to the right; with `via`, smooth through those points |
 | `line([points], { turn, radius, labels, color, width, … })`, `track([points], …)`, `area([points], { fill, … })` | the drawn line: one long line through points, each passed level, upright, at an angle or straight on, turning in rounded right angles, smooth curves or straight; `track` is the same line thick, with a marker at every point; `area` closes it round and fills it, behind the page (The drawn line, below) |
@@ -445,7 +450,8 @@ on another text (`warning: text-overlap`).
 
 - `connect` finds its own way. Every box with a background, a border or a shape blocks it,
   and so does text outside boxes (a heading in the way makes it detour: move or align the
-  heading clear of the line). A box that holds other boxes in the HTML lets it in to reach
+  heading clear of the line), a group's title among them: in a narrow group a centred title
+  stands where lines drop in from above, so set it to the left or below the items. A box that holds other boxes in the HTML lets it in to reach
   them, and so does a container it connects to: the line ends on the container's border.
   These do not block: a box painted behind boxes it does not hold (a lane's background in
   the same grid cells), a full-width header strip without an id, up to 48px tall, and a
@@ -490,12 +496,15 @@ own, and in a page that embeds it. Motion needs no script.
   `translate` (a number, or `[dx, dy]`, in px) and `scale`, with `offset` (0 to 1, spread
   evenly when left out) and `easing`. The options: `duration` and `delay` in ms,
   `iterations` (`Infinity` for ever), `easing` (`linear` unless told), `direction`, `fill`,
-  and `origin`, the point it turns and scales about (`'50% 20%'` of its box, `'left top'`,
-  or a point). Keyframes can come from a model the script runs: animations with one
-  duration stay in step, so a card can turn on a spring while a playhead crosses its trace.
+  and `origin`, the point it turns and scales about (`'50% 0%'` of its box, `'left top'`,
+  or a point). An animated `rotate`, `translate` or `scale` adds to the element's own CSS
+  transform, so keyframes that start at `rotate: 0` move an element tilted with
+  `transform: rotate(-6deg)` from where it rests. Keyframes can come from a model the script
+  runs: animations with one duration stay in step, so a pendulum can swing while a playhead
+  crosses its trace.
 
   ```js
-  animate('card', angles.map((a, i) => ({ offset: i / (angles.length - 1), rotate: a })), { duration: 2600, iterations: Infinity, origin: '50% 20%' });
+  animate('bob', angles.map((a, i) => ({ offset: i / (angles.length - 1), rotate: a })), { duration: 2600, iterations: Infinity, origin: '50% 0%' });
   ```
 
 The still figure is complete without the motion, and is what a PNG, a print, PowerPoint
@@ -504,6 +513,10 @@ reveal ends where the still is, and an animated element rests where the layout p
 reader who asks for reduced motion sees the still. Move
 one thing per figure, the one that carries its point: motion draws the eye before anything
 else does.
+
+To check the motion, render with `--frames 0,600,1800`: one PNG of the moving figure as it
+stands at each time after it is shown (`<name>-600ms.png`), every animation paused there. Look
+at a frame early in each movement and one at its end.
 
 ## Problems
 
