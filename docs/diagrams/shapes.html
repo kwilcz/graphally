@@ -2,26 +2,308 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1040 title="Shapes" subtitle="shape=&quot;…&quot; on any element; markers follow the name">
+<!--
+Design
+1. The point. Readers: authors looking up a shape's exact name, engineers checking how much of
+   flowcharts and BPMN 2.0 is covered. Make obvious: every name, drawn, findable by family; and
+   that most of the 100 names (71) are BPMN 2.0, whose events cover the standard's event table.
+2. The hero. Candidates: (a) an icon-library page (a grid of drawings, each name under it) that
+   authors already use to look up icons; (b) the BPMN poster's event table, triggers by
+   position, which engineers check coverage against; (c) a strip of 100 marks, 29 grey and 71
+   blue, that makes the share felt. Chosen: the icon-library sheet for the general shapes,
+   activities, gateways and data, with the BPMN events set as the poster's table, so a name is
+   the row's pattern with the column's trigger word: the grammar "words after the name add
+   markers" becomes the layout.
+3. The numbers. 29 general and 71 BPMN names of 100: written large at each field, and a strip
+   of 100 marks, one per name, to scale. Family counts written in each heading.
+4. The rest. Blue = marker words (the subtitle says so), grey = CSS on a named shape (call
+   activity, event subprocess). A note: aliases; a blank table cell is a combination not listed.
+5. The build. One 11-column grid shared by both fields; families as subgrids; the event table a
+   grid of 13 trigger columns with angled headings; shapes drawn bare with shape=.
+-->
+<diagram width=832>
 <style>
-  .g { display: grid; grid-template-columns: repeat(8, 1fr); gap: 18px 14px; align-items: start; margin-bottom: 22px }
-  h3 { margin-bottom: 10px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em }
-  figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px }
-  figcaption { font-size: 11px; color: var(--muted); text-align: center }
-  .big { width: 96px; height: 54px; min-height: 0; padding: 0 }
+  :root { --name-font: 'Inter', sans-serif; }
+  .head { padding: 0 11px 18px; }
+  .kicker { font: 600 10px Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .kicker code { font: 700 12.5px var(--name-font); letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .title { margin-top: 6px; font: 700 21px/26px Inter; color: var(--ink); letter-spacing: -.01em; }
+  .title span { color: var(--woad); }
+  .lede { margin-top: 6px; max-width: 700px; font: 400 12.5px/18px Inter; color: var(--muted); }
+  .lede code { font: 700 12.5px var(--name-font); color: var(--ink); }
+  .lede em { font: 700 12.5px var(--name-font); font-style: normal; color: var(--woad); }
+
+  .field { padding: 14px 11px 18px; border-radius: 10px; background: var(--wash); }
+  .field.bpmn { background: var(--lane-a); margin-top: 12px; }
+  .fhead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .fhead b { font: 700 30px/30px Inter; color: var(--ink); letter-spacing: -.02em; }
+  .bpmn .fhead b { color: var(--woad); }
+  .fhead span { font: 600 13px Inter; color: var(--ink); }
+  .fhead small { font: 400 11.5px Inter; color: var(--muted); }
+
+  .sheet { display: grid; grid-template-columns: repeat(11, 70px); column-gap: 4px; row-gap: 14px; }
+  .fam { display: grid; grid-template-columns: subgrid; align-content: start; }
+  .fam > h3 { grid-column: 1 / -1; display: flex; gap: 7px; align-items: baseline;
+    margin: 0 10px 6px 0; padding-bottom: 4px; border-bottom: 1px solid var(--rule);
+    font: 600 9.5px Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .bpmn .fam > h3 { border-bottom-color: color-mix(in srgb, var(--woad) 30%, var(--lane-a)); }
+  .fam > h3 b { font: 700 11px Inter; letter-spacing: 0; color: var(--ink); }
+  .s1 { grid-column: span 1; } .s2 { grid-column: span 2; } .s4 { grid-column: span 4; }
+  .s6 { grid-column: span 6; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s11 { grid-column: span 11; }
+
+  .c { display: flex; flex-direction: column; align-items: center; }
+  .c > b { height: 52px; display: flex; align-items: center; justify-content: center; }
+  .c code { display: block; margin-top: 4px; font: 500 10.5px/12px var(--name-font); color: var(--ink); text-align: center; }
+  .c code em { display: block; font-style: normal; color: var(--woad); }
+  .c code small { display: block; font: 400 9.5px/12px Inter; color: var(--muted); white-space: nowrap; }
+  .c code small i { font-style: italic; }
+
+  .c [shape] { padding: 0; min-height: 0; width: 56px; height: 36px; }
+  [shape=circle] { width: 38px !important; height: 38px !important; }
+  [shape=ellipse] { width: 58px !important; }
+  [shape=semicircle] { height: 28px !important; }
+  [shape=triangle] { width: 44px !important; height: 38px !important; }
+  [shape=diamond] { width: 58px !important; height: 40px !important; }
+  [shape=hexagon], [shape=parallelogram], [shape=trapezoid] { width: 60px !important; height: 34px !important; }
+  [shape=stadium] { width: 60px !important; height: 30px !important; }
+  [shape^=chevron], [shape=arrow-right], [shape=arrow-left] { width: 62px !important; height: 30px !important; }
+  [shape=arrow-up], [shape=arrow-down] { width: 30px !important; height: 44px !important; }
+  [shape=cylinder] { width: 42px !important; height: 46px !important; }
+  [shape=cylinder-h] { width: 60px !important; height: 32px !important; }
+  [shape=document], [shape=documents] { width: 54px !important; height: 42px !important; }
+  [shape=note] { width: 40px !important; height: 46px !important; }
+  [shape=callout] { width: 58px !important; height: 40px !important; }
+  [shape=cloud] { width: 64px !important; height: 42px !important; }
+  [shape=manual-input] { width: 58px !important; height: 38px !important; }
+  [shape=predefined] { width: 62px !important; height: 36px !important; }
+  [shape=off-page] { width: 40px !important; height: 44px !important; }
+  [shape=cycle] { width: 28px !important; height: 28px !important; }
+  [shape^=task], [shape^=subprocess] { width: 64px !important; height: 46px !important; }
+  [shape^=gateway] { width: 40px !important; height: 40px !important; }
+  [shape^=data-object] { width: 34px !important; height: 42px !important; }
+  [shape=annotation] { width: 56px !important; height: 40px !important; }
+  [shape=group] { width: 62px !important; height: 44px !important; }
+  .call { border-width: 3px !important; }
+  .evsub { border-style: dotted !important; }
+
+  .aliases { grid-column: span 4; align-self: center; padding: 0 4px 0 10px; font: 400 11px/16px Inter; color: var(--muted); }
+  .aliases code { font: 700 11px var(--name-font); color: var(--ink); }
+
+  /* the event table: 13 trigger columns */
+  .events { grid-column: 1 / -1; margin-top: 4px; }
+  .evt { display: grid; grid-template-columns: 170px repeat(13, 49px); align-items: center; }
+  .evt .th { height: 74px; position: relative; border-bottom: 1px solid color-mix(in srgb, var(--woad) 30%, var(--lane-a)); }
+  .evt .th span { position: absolute; left: 24px; bottom: 8px; transform-origin: 0 100%; transform: rotate(-40deg);
+    white-space: nowrap; font: 700 11px var(--name-font); color: var(--woad); }
+  .evt .th span.none { font: italic 400 11px Inter; color: var(--muted); }
+  .evt .rl { height: 46px; display: flex; flex-direction: column; justify-content: center; padding-right: 2px; }
+  .evt .rl code { font: 500 11px/13px var(--name-font); color: var(--ink); white-space: nowrap; }
+  .evt .rl code i { font: italic 400 11px Inter; color: var(--woad); }
+  .evt .rl code em { font-style: normal; color: var(--woad); }
+  .evt .rl small { font: 400 9.5px/12px Inter; color: var(--muted); }
+  .evt .ev { height: 46px; display: flex; align-items: center; justify-content: center; }
+  .evt .ev [shape] { width: 32px; height: 32px; padding: 0; min-height: 0; }
+  .evt .rl, .evt .ev { border-bottom: 1px solid color-mix(in srgb, var(--woad) 13%, var(--lane-a)); }
+
+  .how { grid-column: 1 / -1; margin: 0 0 0; font: 400 11.5px/16px Inter; color: var(--muted); }
+  .how code { font: 700 12px var(--name-font); color: var(--ink); }
+  .how em { font: 700 12px var(--name-font); font-style: normal; color: var(--woad); }
+  .ring { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--woad); display: flex; align-items: center; justify-content: center; }
 </style>
-<h3>Basic and geometric</h3><div class=g><figure><div shape="rect" class=big></div><figcaption>rect</figcaption></figure><figure><div shape="rounded" class=big></div><figcaption>rounded</figcaption></figure><figure><div shape="stadium" class=big></div><figcaption>stadium</figcaption></figure><figure><div shape="ellipse" class=big></div><figcaption>ellipse</figcaption></figure><figure><div shape="circle" class=big></div><figcaption>circle</figcaption></figure><figure><div shape="diamond" class=big></div><figcaption>diamond</figcaption></figure><figure><div shape="hexagon" class=big></div><figcaption>hexagon</figcaption></figure><figure><div shape="triangle" class=big></div><figcaption>triangle</figcaption></figure><figure><div shape="parallelogram" class=big></div><figcaption>parallelogram</figcaption></figure><figure><div shape="trapezoid" class=big></div><figcaption>trapezoid</figcaption></figure><figure><div shape="semicircle" class=big></div><figcaption>semicircle</figcaption></figure></div>
-<h3>Phases and block arrows</h3><div class=g><figure><div shape="chevron-start" class=big></div><figcaption>chevron-start</figcaption></figure><figure><div shape="chevron" class=big></div><figcaption>chevron</figcaption></figure><figure><div shape="arrow-right" class=big></div><figcaption>arrow-right</figcaption></figure><figure><div shape="arrow-left" class=big></div><figcaption>arrow-left</figcaption></figure><figure><div shape="arrow-up" class=big></div><figcaption>arrow-up</figcaption></figure><figure><div shape="arrow-down" class=big></div><figcaption>arrow-down</figcaption></figure></div>
-<h3>Stores, documents and notes</h3><div class=g><figure><div shape="cylinder" class=big></div><figcaption>cylinder</figcaption></figure><figure><div shape="cylinder-h" class=big></div><figcaption>cylinder-h</figcaption></figure><figure><div shape="document" class=big></div><figcaption>document</figcaption></figure><figure><div shape="documents" class=big></div><figcaption>documents</figcaption></figure><figure><div shape="note" class=big></div><figcaption>note</figcaption></figure><figure><div shape="callout" class=big></div><figcaption>callout</figcaption></figure><figure><div shape="cloud" class=big></div><figcaption>cloud</figcaption></figure></div>
-<h3>Flowchart</h3><div class=g><figure><div shape="manual-input" class=big></div><figcaption>manual-input</figcaption></figure><figure><div shape="predefined" class=big></div><figcaption>predefined</figcaption></figure><figure><div shape="delay" class=big></div><figcaption>delay</figcaption></figure><figure><div shape="off-page" class=big></div><figcaption>off-page</figcaption></figure></div>
-<h3>BPMN activities</h3><div class=g><figure><div shape="task" class=big></div><figcaption>task</figcaption></figure><figure><div shape="subprocess" class=big></div><figcaption>subprocess</figcaption></figure><figure><div shape="task loop" class=big></div><figcaption>task loop</figcaption></figure><figure><div shape="task multi" class=big></div><figcaption>task multi</figcaption></figure><figure><div shape="task sequential" class=big></div><figcaption>task sequential</figcaption></figure><figure><div shape="subprocess loop" class=big></div><figcaption>subprocess loop</figcaption></figure><figure><div shape="subprocess transaction" class=big></div><figcaption>subprocess transaction</figcaption></figure><figure><div shape="subprocess ad-hoc" class=big></div><figcaption>subprocess ad-hoc</figcaption></figure><figure><div shape="task compensation" class=big></div><figcaption>task compensation</figcaption></figure><figure><div shape="task" class=big style="border-width: 3px"></div><figcaption>call activity</figcaption></figure><figure><div shape="subprocess" class=big style="border-style: dotted"></div><figcaption>event subprocess</figcaption></figure></div>
-<h3>BPMN task types</h3><div class=g><figure><div shape="task user" class=big></div><figcaption>task user</figcaption></figure><figure><div shape="task service" class=big></div><figcaption>task service</figcaption></figure><figure><div shape="task send" class=big></div><figcaption>task send</figcaption></figure><figure><div shape="task receive" class=big></div><figcaption>task receive</figcaption></figure><figure><div shape="task manual" class=big></div><figcaption>task manual</figcaption></figure><figure><div shape="task script" class=big></div><figcaption>task script</figcaption></figure><figure><div shape="task business-rule" class=big></div><figcaption>task business-rule</figcaption></figure></div>
-<h3>BPMN start events</h3><div class=g><figure><div shape="start"></div><figcaption>start</figcaption></figure><figure><div shape="start message"></div><figcaption>start message</figcaption></figure><figure><div shape="start timer"></div><figcaption>start timer</figcaption></figure><figure><div shape="start signal"></div><figcaption>start signal</figcaption></figure><figure><div shape="start conditional"></div><figcaption>start conditional</figcaption></figure><figure><div shape="start escalation"></div><figcaption>start escalation</figcaption></figure><figure><div shape="start error"></div><figcaption>start error</figcaption></figure><figure><div shape="start compensation"></div><figcaption>start compensation</figcaption></figure><figure><div shape="start multiple"></div><figcaption>start multiple</figcaption></figure><figure><div shape="start parallel-multiple"></div><figcaption>start parallel-multiple</figcaption></figure></div>
-<h3>BPMN intermediate events, catching</h3><div class=g><figure><div shape="event"></div><figcaption>event</figcaption></figure><figure><div shape="event message"></div><figcaption>event message</figcaption></figure><figure><div shape="event timer"></div><figcaption>event timer</figcaption></figure><figure><div shape="event signal"></div><figcaption>event signal</figcaption></figure><figure><div shape="event conditional"></div><figcaption>event conditional</figcaption></figure><figure><div shape="event link"></div><figcaption>event link</figcaption></figure><figure><div shape="event error"></div><figcaption>event error</figcaption></figure><figure><div shape="event escalation"></div><figcaption>event escalation</figcaption></figure><figure><div shape="event compensation"></div><figcaption>event compensation</figcaption></figure><figure><div shape="event cancel"></div><figcaption>event cancel</figcaption></figure><figure><div shape="event multiple"></div><figcaption>event multiple</figcaption></figure><figure><div shape="event parallel-multiple"></div><figcaption>event parallel-multiple</figcaption></figure></div>
-<h3>BPMN throwing and non-interrupting events</h3><div class=g><figure><div shape="event message throw"></div><figcaption>event message throw</figcaption></figure><figure><div shape="event signal throw"></div><figcaption>event signal throw</figcaption></figure><figure><div shape="event escalation throw"></div><figcaption>event escalation throw</figcaption></figure><figure><div shape="event link throw"></div><figcaption>event link throw</figcaption></figure><figure><div shape="event compensation throw"></div><figcaption>event compensation throw</figcaption></figure><figure><div shape="event multiple throw"></div><figcaption>event multiple throw</figcaption></figure><figure><div shape="event timer non-interrupting"></div><figcaption>event timer non-interrupting</figcaption></figure><figure><div shape="event message non-interrupting"></div><figcaption>event message non-interrupting</figcaption></figure><figure><div shape="start timer non-interrupting"></div><figcaption>start timer non-interrupting</figcaption></figure><figure><div shape="start message non-interrupting"></div><figcaption>start message non-interrupting</figcaption></figure></div>
-<h3>BPMN end events</h3><div class=g><figure><div shape="end"></div><figcaption>end</figcaption></figure><figure><div shape="end message"></div><figcaption>end message</figcaption></figure><figure><div shape="end error"></div><figcaption>end error</figcaption></figure><figure><div shape="end escalation"></div><figcaption>end escalation</figcaption></figure><figure><div shape="end signal"></div><figcaption>end signal</figcaption></figure><figure><div shape="end compensation"></div><figcaption>end compensation</figcaption></figure><figure><div shape="end cancel"></div><figcaption>end cancel</figcaption></figure><figure><div shape="end multiple"></div><figcaption>end multiple</figcaption></figure><figure><div shape="end terminate"></div><figcaption>end terminate</figcaption></figure></div>
-<h3>BPMN gateways</h3><div class=g><figure><div shape="gateway"></div><figcaption>gateway</figcaption></figure><figure><div shape="gateway exclusive"></div><figcaption>gateway exclusive</figcaption></figure><figure><div shape="gateway parallel"></div><figcaption>gateway parallel</figcaption></figure><figure><div shape="gateway inclusive"></div><figcaption>gateway inclusive</figcaption></figure><figure><div shape="gateway complex"></div><figcaption>gateway complex</figcaption></figure><figure><div shape="gateway event-based"></div><figcaption>gateway event-based</figcaption></figure><figure><div shape="gateway event-based start"></div><figcaption>gateway event-based start</figcaption></figure><figure><div shape="gateway event-based parallel"></div><figcaption>gateway event-based parallel</figcaption></figure></div>
-<h3>BPMN artifacts</h3><div class=g><figure><div shape="annotation" class=big>A note</div><figcaption>annotation</figcaption></figure><figure><div shape="group" class=big></div><figcaption>group</figcaption></figure></div>
-<h3>BPMN data</h3><div class=g><figure><div shape="data-object" class=big></div><figcaption>data-object</figcaption></figure><figure><div shape="data-object input" class=big></div><figcaption>data-object input</figcaption></figure><figure><div shape="data-object output" class=big></div><figcaption>data-object output</figcaption></figure><figure><div shape="data-object collection" class=big></div><figcaption>data-object collection</figcaption></figure></div>
-<h3>Badges</h3><div class=g><figure><div shape="cycle"></div><figcaption>cycle</figcaption></figure></div>
+
+<div class=head>
+  <div class=kicker>graphally design · <code>shape="…"</code></div>
+  <div class=title>100 shape names: 29 general shapes, <span>71 for BPMN 2.0</span></div>
+  <div class=lede>The first word of a name draws the shape over the element's box, filled with its background and outlined with its border; <em>blue words</em> after it add markers. Each drawing is the name on its own, at its default fill and outline.</div>
+</div>
+
+<div class=field>
+  <div class=fhead><b>29</b><span>general shapes</span><small>for any figure, flowcharts included</small></div>
+  <div class=sheet>
+    <div class="fam s11"><h3>Basic and geometric<b>11</b></h3>
+      <div class=c><b><i shape=rect></i></b><code>rect</code></div>
+      <div class=c><b><i shape=rounded></i></b><code>rounded</code></div>
+      <div class=c><b><i shape=stadium></i></b><code>stadium</code></div>
+      <div class=c><b><i shape=ellipse></i></b><code>ellipse</code></div>
+      <div class=c><b><i shape=circle></i></b><code>circle</code></div>
+      <div class=c><b><i shape=diamond></i></b><code>diamond</code></div>
+      <div class=c><b><i shape=hexagon></i></b><code>hexagon</code></div>
+      <div class=c><b><i shape=triangle></i></b><code>triangle</code></div>
+      <div class=c><b><i shape=parallelogram></i></b><code>parallelogram</code></div>
+      <div class=c><b><i shape=trapezoid></i></b><code>trapezoid</code></div>
+      <div class=c><b><i shape=semicircle></i></b><code>semicircle</code></div>
+    </div>
+    <div class="fam s7"><h3>Stores, documents and notes<b>7</b></h3>
+      <div class=c><b><i shape=cylinder></i></b><code>cylinder</code></div>
+      <div class=c><b><i shape=cylinder-h></i></b><code>cylinder-h</code></div>
+      <div class=c><b><i shape=document></i></b><code>document</code></div>
+      <div class=c><b><i shape=documents></i></b><code>documents</code></div>
+      <div class=c><b><i shape=note></i></b><code>note</code></div>
+      <div class=c><b><i shape=callout></i></b><code>callout</code></div>
+      <div class=c><b><i shape=cloud></i></b><code>cloud</code></div>
+    </div>
+    <div class="fam s4"><h3>Flowchart<b>4</b></h3>
+      <div class=c><b><i shape=manual-input></i></b><code>manual-input</code></div>
+      <div class=c><b><i shape=predefined></i></b><code>predefined</code></div>
+      <div class=c><b><i shape=delay></i></b><code>delay</code></div>
+      <div class=c><b><i shape=off-page></i></b><code>off-page</code></div>
+    </div>
+    <div class="fam s6"><h3>Phases and block arrows<b>6</b></h3>
+      <div class=c><b><i shape=chevron-start></i></b><code>chevron-start</code></div>
+      <div class=c><b><i shape=chevron></i></b><code>chevron</code></div>
+      <div class=c><b><i shape=arrow-right></i></b><code>arrow-right</code></div>
+      <div class=c><b><i shape=arrow-left></i></b><code>arrow-left</code></div>
+      <div class=c><b><i shape=arrow-up></i></b><code>arrow-up</code></div>
+      <div class=c><b><i shape=arrow-down></i></b><code>arrow-down</code></div>
+    </div>
+    <div class="fam s1"><h3>Badges<b>1</b></h3>
+      <div class=c><b><i shape=cycle></i></b><code>cycle</code></div>
+    </div>
+    <div class=aliases>Aliases also work, such as <code>decision</code> for diamond, <code>database</code> for cylinder and <code>terminator</code> for stadium; the sheet lists the names.</div>
+  </div>
+</div>
+
+<div class="field bpmn">
+  <div class=fhead><b>71</b><span>BPMN 2.0 names</span><small>and two activities drawn with CSS on a named shape, in grey</small></div>
+  <div class=sheet>
+    <div class="fam s11"><h3>Activities<b>11</b></h3>
+      <div class=c><b><i shape=task></i></b><code>task</code></div>
+      <div class=c><b><i shape="task loop"></i></b><code>task<em>loop</em></code></div>
+      <div class=c><b><i shape="task multi"></i></b><code>task<em>multi</em></code></div>
+      <div class=c><b><i shape="task sequential"></i></b><code>task<em>sequential</em></code></div>
+      <div class=c><b><i shape="task compensation"></i></b><code>task<em>compensation</em></code></div>
+      <div class=c><b><i shape=task class=call></i></b><code>task<small>3px border</small><small><i>call activity</i></small></code></div>
+      <div class=c><b><i shape=subprocess></i></b><code>subprocess</code></div>
+      <div class=c><b><i shape="subprocess loop"></i></b><code>subprocess<em>loop</em></code></div>
+      <div class=c><b><i shape="subprocess transaction"></i></b><code>subprocess<em>transaction</em></code></div>
+      <div class=c><b><i shape="subprocess ad-hoc"></i></b><code>subprocess<em>ad-hoc</em></code></div>
+      <div class=c><b><i shape=subprocess class=evsub></i></b><code>subprocess<small>dotted border</small><small><i>event subprocess</i></small></code></div>
+    </div>
+    <div class="fam s7"><h3>Task types<b>7</b></h3>
+      <div class=c><b><i shape="task user"></i></b><code>task<em>user</em></code></div>
+      <div class=c><b><i shape="task service"></i></b><code>task<em>service</em></code></div>
+      <div class=c><b><i shape="task send"></i></b><code>task<em>send</em></code></div>
+      <div class=c><b><i shape="task receive"></i></b><code>task<em>receive</em></code></div>
+      <div class=c><b><i shape="task manual"></i></b><code>task<em>manual</em></code></div>
+      <div class=c><b><i shape="task script"></i></b><code>task<em>script</em></code></div>
+      <div class=c><b><i shape="task business-rule"></i></b><code>task<em>business-rule</em></code></div>
+    </div>
+    <div class="fam s4"><h3>Data<b>4</b></h3>
+      <div class=c><b><i shape=data-object></i></b><code>data-object</code></div>
+      <div class=c><b><i shape="data-object input"></i></b><code>data-object<em>input</em></code></div>
+      <div class=c><b><i shape="data-object output"></i></b><code>data-object<em>output</em></code></div>
+      <div class=c><b><i shape="data-object collection"></i></b><code>data-object<em>collection</em></code></div>
+    </div>
+
+    <div class="fam events"><h3>Events<b>41</b></h3>
+      <p class=how>A name is its row's pattern with its column's trigger word: the ringed cell is <code>event</code> <em>message throw</em>, written <code>shape="event message throw"</code>. A blank cell is a combination this sheet does not list.</p>
+      <div class=evt>
+        <div class=th></div>
+        <div class=th><span class=none>none</span></div>
+        <div class=th><span>message</span></div>
+        <div class=th><span>timer</span></div>
+        <div class=th><span>escalation</span></div>
+        <div class=th><span>conditional</span></div>
+        <div class=th><span>link</span></div>
+        <div class=th><span>error</span></div>
+        <div class=th><span>cancel</span></div>
+        <div class=th><span>compensation</span></div>
+        <div class=th><span>signal</span></div>
+        <div class=th><span>multiple</span></div>
+        <div class=th><span>parallel-multiple</span></div>
+        <div class=th><span>terminate</span></div>
+
+        <div class=rl><code>start <i>trigger</i></code><small>start · 10</small></div>
+        <div class=ev><i shape=start></i></div>
+        <div class=ev><i shape="start message"></i></div>
+        <div class=ev><i shape="start timer"></i></div>
+        <div class=ev><i shape="start escalation"></i></div>
+        <div class=ev><i shape="start conditional"></i></div>
+        <div class=ev></div>
+        <div class=ev><i shape="start error"></i></div>
+        <div class=ev></div>
+        <div class=ev><i shape="start compensation"></i></div>
+        <div class=ev><i shape="start signal"></i></div>
+        <div class=ev><i shape="start multiple"></i></div>
+        <div class=ev><i shape="start parallel-multiple"></i></div>
+        <div class=ev></div>
+
+        <div class=rl><code>start <i>trigger</i> <em>non-interrupting</em></code><small>start, non-interrupting · 2</small></div>
+        <div class=ev></div>
+        <div class=ev><i shape="start message non-interrupting"></i></div>
+        <div class=ev><i shape="start timer non-interrupting"></i></div>
+        <div class=ev></div><div class=ev></div><div class=ev></div><div class=ev></div><div class=ev></div>
+        <div class=ev></div><div class=ev></div><div class=ev></div><div class=ev></div><div class=ev></div>
+
+        <div class=rl><code>event <i>trigger</i></code><small>intermediate, catching · 12</small></div>
+        <div class=ev><i shape=event></i></div>
+        <div class=ev><i shape="event message"></i></div>
+        <div class=ev><i shape="event timer"></i></div>
+        <div class=ev><i shape="event escalation"></i></div>
+        <div class=ev><i shape="event conditional"></i></div>
+        <div class=ev><i shape="event link"></i></div>
+        <div class=ev><i shape="event error"></i></div>
+        <div class=ev><i shape="event cancel"></i></div>
+        <div class=ev><i shape="event compensation"></i></div>
+        <div class=ev><i shape="event signal"></i></div>
+        <div class=ev><i shape="event multiple"></i></div>
+        <div class=ev><i shape="event parallel-multiple"></i></div>
+        <div class=ev></div>
+
+        <div class=rl><code>event <i>trigger</i> <em>non-interrupting</em></code><small>intermediate, non-interrupting · 2</small></div>
+        <div class=ev></div>
+        <div class=ev><i shape="event message non-interrupting"></i></div>
+        <div class=ev><i shape="event timer non-interrupting"></i></div>
+        <div class=ev></div><div class=ev></div><div class=ev></div><div class=ev></div><div class=ev></div>
+        <div class=ev></div><div class=ev></div><div class=ev></div><div class=ev></div><div class=ev></div>
+
+        <div class=rl><code>event <i>trigger</i> <em>throw</em></code><small>intermediate, throwing · 6</small></div>
+        <div class=ev></div>
+        <div class="ev eg"><span class=ring><i shape="event message throw"></i></span></div>
+        <div class=ev></div>
+        <div class=ev><i shape="event escalation throw"></i></div>
+        <div class=ev></div>
+        <div class=ev><i shape="event link throw"></i></div>
+        <div class=ev></div>
+        <div class=ev></div>
+        <div class=ev><i shape="event compensation throw"></i></div>
+        <div class=ev><i shape="event signal throw"></i></div>
+        <div class=ev><i shape="event multiple throw"></i></div>
+        <div class=ev></div>
+        <div class=ev></div>
+
+        <div class=rl><code>end <i>trigger</i></code><small>end · 9</small></div>
+        <div class=ev><i shape=end></i></div>
+        <div class=ev><i shape="end message"></i></div>
+        <div class=ev></div>
+        <div class=ev><i shape="end escalation"></i></div>
+        <div class=ev></div>
+        <div class=ev></div>
+        <div class=ev><i shape="end error"></i></div>
+        <div class=ev><i shape="end cancel"></i></div>
+        <div class=ev><i shape="end compensation"></i></div>
+        <div class=ev><i shape="end signal"></i></div>
+        <div class=ev><i shape="end multiple"></i></div>
+        <div class=ev></div>
+        <div class=ev><i shape="end terminate"></i></div>
+      </div>
+    </div>
+
+    <div class="fam s8"><h3>Gateways<b>8</b></h3>
+      <div class=c><b><i shape=gateway></i></b><code>gateway</code></div>
+      <div class=c><b><i shape="gateway exclusive"></i></b><code>gateway<em>exclusive</em></code></div>
+      <div class=c><b><i shape="gateway parallel"></i></b><code>gateway<em>parallel</em></code></div>
+      <div class=c><b><i shape="gateway inclusive"></i></b><code>gateway<em>inclusive</em></code></div>
+      <div class=c><b><i shape="gateway complex"></i></b><code>gateway<em>complex</em></code></div>
+      <div class=c><b><i shape="gateway event-based"></i></b><code>gateway<em>event-based</em></code></div>
+      <div class=c><b><i shape="gateway event-based start"></i></b><code>gateway<em>event-based start</em></code></div>
+      <div class=c><b><i shape="gateway event-based parallel"></i></b><code>gateway<em>event-based parallel</em></code></div>
+    </div>
+    <div class="fam s2"><h3>Artifacts<b>2</b></h3>
+      <div class=c><b><i shape=annotation></i></b><code>annotation</code></div>
+      <div class=c><b><i shape=group></i></b><code>group</code></div>
+    </div>
+  </div>
+</div>
+
 </diagram>

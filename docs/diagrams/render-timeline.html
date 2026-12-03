@@ -2,31 +2,108 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1300 title="Where a render's time goes" subtitle="Median of five renders of a 21-node architecture diagram, icon packs already downloaded">
+<!--
+Design
+- The point: engineers deciding whether rendering fits their pipeline or CI. One render takes
+  about 0.7 s, and two stages, starting the browser (269 ms) and compiling the diagram (259 ms),
+  are nearly four-fifths of the 673 ms measured.
+- Hero, three candidates: (1) the render as one strip cut into its stages, to scale; (2) a
+  profiler's trace in two lanes on one millisecond axis: what the command pays once and what each
+  file pays, so the two long spans and the part a batch shares show together; (3) a stopwatch
+  dial with the stages as arcs. Chosen: (2), the trace, the form engineers read daily, with the
+  two long spans the only strong fills.
+- Numbers: every stage to scale on one ms axis, its duration written; the lane sums written.
+- The rest: lane names say what is shared; the note gives the measurement.
+- Build: two lanes in a grid; spans placed by --t (start) and --d (duration) in ms.
+-->
+<diagram width=832>
 <style>
-  /* One column per millisecond: a bar's grid-column is its start and end, as measured. */
-  .chart { grid-template-columns: 130px repeat(1282, minmax(0, 1fr)); }
-  .lane { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .lane > b { grid-column: 1; grid-row: 1 / span 4; align-self: center; padding: 0 14px; font-size: 12.5px; }
-  .lane > p { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
-  .bar { position: relative; height: 24px; border: 1.3px solid var(--woad); border-radius: 5px; background: var(--lane-a); font-style: normal; }
-  .bar > span { position: absolute; left: calc(100% + 10px); top: 2px; white-space: nowrap; }
-  .bar.left > span { left: auto; right: calc(100% + 10px); }
-  .bar.accent { background: var(--woad); }
-  .tick { grid-row: 1; font-size: 11.5px; color: var(--muted); translate: -50% 0; white-space: nowrap; }
+  :root { --ms: 720; --cmd: var(--amber); --file: var(--woad); }
+  .head { margin-bottom: 26px; }
+  .kicker { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .head h1 { margin: 6px 0 6px; font-size: 20px; line-height: 26px; font-weight: 700; }
+  .head p { font-size: 13px; line-height: 19px; color: var(--muted); max-width: 700px; }
+  .on-cmd { color: var(--cmd); } .on-file { color: var(--file); }
+
+  .trace { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 16px; row-gap: 8px; }
+  .who { align-self: center; padding-right: 4px; }
+  .who b { display: block; font-size: 14px; line-height: 18px; }
+  .who .sum { display: block; margin-top: 4px; font-size: 20px; line-height: 24px; font-weight: 700; }
+  .who small { display: block; margin-top: 3px; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .lane { position: relative; height: 112px; border-radius: 6px; background: var(--wash); }
+  .gl { position: absolute; top: 0; bottom: 0; width: 1px; left: calc(var(--t) / var(--ms) * 100%); background: var(--rule); }
+
+  .span { position: absolute; top: 34px; height: 44px; left: calc(var(--t) / var(--ms) * 100%); width: calc(var(--d) / var(--ms) * 100%); }
+  .cmd .span { background: color-mix(in srgb, var(--cmd) 30%, var(--card)); }
+  .file .span { background: color-mix(in srgb, var(--file) 26%, var(--card)); }
+  .cmd .span.big { background: var(--cmd); }
+  .file .span.big { background: var(--file); }
+  .big .ms { position: absolute; left: 12px; top: 50%; translate: 0 -50%; font-size: 22px; line-height: 26px; font-weight: 700; color: var(--card); white-space: nowrap; }
+  .lbl { position: absolute; white-space: nowrap; font-size: 12.5px; line-height: 16px; font-weight: 600; }
+  .lbl em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .lbl.up { bottom: calc(100% + 7px); left: 0; }
+  .lbl.down { top: calc(100% + 7px); left: 0; }
+  .lbl.mid { left: 50%; translate: -50% 0; text-align: center; }
+  .lbl.end { left: auto; right: 0; text-align: right; }
+
+  .open { position: absolute; top: 55px; height: 0; left: calc(var(--t) / var(--ms) * 100%); width: calc(var(--d) / var(--ms) * 100%); border-top: 2px dashed color-mix(in srgb, var(--cmd) 55%, var(--card)); }
+  .open .lbl { top: 8px; left: 50%; translate: -50% 0; font-weight: 400; color: var(--muted); }
+  .who .sum .about { display: inline; margin: 0 4px 0 0; font-size: 13px; font-weight: 600; color: inherit; }
+  .axis { position: relative; height: 30px; }
+  .tick { position: absolute; top: 8px; left: calc(var(--t) / var(--ms) * 100%); translate: -50% 0; font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .tick::before { content: ''; position: absolute; left: 50%; top: -8px; width: 1px; height: 5px; background: var(--line); }
+  .unit { position: absolute; top: 8px; right: 0; font-size: 11px; color: var(--muted); }
+
+  .note { grid-column: 2; margin-top: 10px; font-size: 11.5px; line-height: 16px; color: var(--muted); }
 </style>
-<div class="chart grid">
-  <span class="tick col-[2]" id=t0>0 ms</span><span class="tick col-[502]">500 ms</span><span class="tick col-[1002]">1000 ms</span>
-  <div class=lane><b>Browser</b>
-    <p><i class="bar col-[1/393]" id=launch><span>Start server and browser · 392 ms</span></i></p>
-    <p><i class="bar col-[393/510]" id=page><span>Open a page · 117 ms</span></i></p>
-  </div>
-  <div class=lane><b>Engine</b>
-    <p><i class="bar accent col-[510/920]" id=compile><span>Load, lay out, route, render · 410 ms</span></i></p>
-  </div>
-  <div class="lane border-b-0"><b>Output</b>
-    <p><i class="bar col-[920/1089]" id=shot><span>PNG preview · 169 ms</span></i></p>
-    <p><i class="bar left col-[1089/1283]" id=close><span>Close the browser · 194 ms</span></i></p>
-  </div>
+
+<div class=head>
+  <div class=kicker>Render time · one file, stage by stage</div>
+  <h1><span class=on-cmd>Starting the browser</span> and <span class=on-file>compiling the diagram</span> take nearly four-fifths of a render</h1>
+  <p>One file takes about 0.7 s from start to finish. Each bar is a stage, drawn to scale on one time axis; the stages run one after another, left to right.</p>
 </div>
+
+<div class=trace>
+  <div class=who>
+    <b class=on-cmd>Once per command</b>
+    <span class="sum on-cmd"><small class=about>about</small>360 ms</span>
+    <small>shared by every file the command renders</small>
+  </div>
+  <div class="lane cmd">
+    <div class=span style="--t: 0; --d: 45"><span class="lbl down">Node.js starts <em>about 45 ms</em></span></div>
+    <div class="span big" style="--t: 45; --d: 269"><b class=ms>269 ms</b><span class="lbl up">start the local server and the browser</span></div>
+    <div class=open style="--t: 314; --d: 358"><span class=lbl>the browser stays open while the files render</span></div>
+    <div class=span style="--t: 672; --d: 46"><span class="lbl up end">close the browser <em>46 ms</em></span></div>
+  </div>
+
+  <div class=who>
+    <b class=on-file>For each file</b>
+    <span class="sum on-file">358 ms</span>
+    <small>in a page of its own; several files' pages run in parallel</small>
+  </div>
+  <div class="lane file">
+    <div class=span style="--t: 314; --d: 39"><span class="lbl down mid">open a page<br><em>39 ms</em></span></div>
+    <div class="span big" style="--t: 353; --d: 259"><b class=ms>259 ms</b><span class="lbl up">load the engine, lay out, route and render the diagram</span></div>
+    <div class=span style="--t: 612; --d: 60"><span class="lbl down mid">write the PNG preview<br><em>60 ms</em></span></div>
+  </div>
+
+  <div class="axis col-start-2">
+    <span class=tick style="--t: 0">0 ms</span>
+    <span class=tick style="--t: 100">100</span>
+    <span class=tick style="--t: 200">200</span>
+    <span class=tick style="--t: 300">300</span>
+    <span class=tick style="--t: 400">400</span>
+    <span class=tick style="--t: 500">500</span>
+    <span class=tick style="--t: 600">600</span>
+    <span class=tick style="--t: 700">700</span>
+  </div>
+  <div class=note>Median of five renders of the repository's 21-node Azure architecture sample with <b>render --png</b>, 3 December 2026: icon packs already downloaded, headless Chromium on Linux. The five stages total 673 ms; Node.js adds about 45 ms before them.</div>
+</div>
+
+<script type="graphally" before>
+// A light rule every 100 ms in each lane, behind the bars.
+for (const lane of all('.lane')) {
+  lane.insertAdjacentHTML('afterbegin', [100, 200, 300, 400, 500, 600, 700].map(t => `<i class=gl style="--t: ${t}"></i>`).join(''));
+}
+</script>
 </diagram>

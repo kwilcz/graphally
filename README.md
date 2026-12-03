@@ -48,7 +48,7 @@ agent runs. There is no `npm install` and nothing to clone. The first render dow
 the icon packs (Azure, AWS and Phosphor's line icons) into the skill, which takes a few
 seconds once, and a diagram that names a Google font downloads it on first use.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/install-dark.svg"><img alt="Five install routes copy the same skills/graphally folder; the agent draws with it, and readers open the diagram in any browser with nothing installed" src="docs/diagrams/install.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/install-dark.svg"><img alt="Only the agent's machine needs anything installed: five routes copy the same skills/graphally folder onto it, and readers install nothing" src="docs/diagrams/install.svg"></picture>
 
 **Claude Code**
 

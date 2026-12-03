@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-source="pipeline.html" viewBox="0 0 2048 290" width="2048" height="290" role="img" aria-label="From source to SVG. One render, and the agent's fix loop">
+<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-source="diagram.html" viewBox="0 0 880 898" width="880" height="898" role="img" aria-label="Diagram">
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
-   files embed them. A brand theme redefines the tokens and nothing else. */
+   files embed them. The light theme is a document's: white ground, near-black text, for figures
+   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
-  --ink: #1b2440; --muted: #5d6680; --line: #c8cfdd; --woad: #1f63b6; --rust: #c4391d;
+  --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
-  --wash: #eef2f8; --card: #ffffff; --bg: #f6f7fb; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
+  --wash: #f3f4f6; --card: #ffffff; --bg: #ffffff; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #3a445c; --woad: #7cacf0; --rust: #ff7d61;
+  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
   --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
   --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
   --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
@@ -24,90 +26,125 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<defs><marker id="pg-m0" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--ink)"></path></marker>
-<symbol id="pg-g-code" viewBox="0 0 24 24"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-browser" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="2.5" y="4" width="19" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 8.5h19M5.5 6.3h.01M8 6.3h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-file" viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M6 2.5h8l4.5 4.5v14.5H6zM14 2.5V7h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" style="fill: var(--icon-soft, #dbe6f6)"/><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs>
-<rect class="g-bg" width="2048" height="290" style="fill: var(--bg)"></rect>
+<defs><marker id="pg-m0" viewBox="0 0 10 10" refX="6.19" refY="5" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="10.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--green)"></path></marker>
+<marker id="pg-m1" viewBox="0 0 10 10" refX="5.65" refY="5" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="11.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--rust)"></path></marker>
+<marker id="pg-m2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--rust)"></path></marker>
+<symbol id="pg-ph-robot" viewBox="0 0 256 256"><g fill="currentColor"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></g></symbol>
+<symbol id="pg-ph-file-html" viewBox="0 0 256 256"><g fill="currentColor"><path d="M216,120V88a8,8,0,0,0-2.34-5.66l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40v80a8,8,0,0,0,16,0V40h88V88a8,8,0,0,0,8,8h48v24a8,8,0,0,0,16,0ZM160,51.31,188.69,80H160ZM68,160v48a8,8,0,0,1-16,0V192H32v16a8,8,0,0,1-16,0V160a8,8,0,0,1,16,0v16H52V160a8,8,0,0,1,16,0Zm56,0a8,8,0,0,1-8,8h-8v40a8,8,0,0,1-16,0V168H84a8,8,0,0,1,0-16h32A8,8,0,0,1,124,160Zm72,0v48a8,8,0,0,1-16,0V184l-9.6,12.8a8,8,0,0,1-12.8,0L148,184v24a8,8,0,0,1-16,0V160a8,8,0,0,1,14.4-4.8L164,178.67l17.6-23.47A8,8,0,0,1,196,160Zm56,48a8,8,0,0,1-8,8H216a8,8,0,0,1-8-8V160a8,8,0,0,1,16,0v40h20A8,8,0,0,1,252,208Z"/></g></symbol>
+<symbol id="pg-ph-file-svg" viewBox="0 0 256 256"><g fill="currentColor"><path d="M87.82,196.31a20.82,20.82,0,0,1-9.19,15.23C73.44,215,67,216,61.14,216A61.23,61.23,0,0,1,46,214a8,8,0,0,1,4.3-15.41c4.38,1.2,14.95,2.7,19.55-.36.88-.59,1.83-1.52,2.14-3.93.35-2.67-.71-4.1-12.78-7.59-9.35-2.7-25-7.23-23-23.11a20.55,20.55,0,0,1,9-14.95c11.84-8,30.72-3.31,32.83-2.76a8,8,0,0,1-4.07,15.48c-4.48-1.17-15.23-2.56-19.83.56a4.54,4.54,0,0,0-2,3.67c-.11.9-.14,1.09,1.12,1.9,2.31,1.49,6.44,2.68,10.45,3.84C73.5,174.17,90.06,179,87.82,196.31ZM216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,1,1-16,0V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.65,2.34l56,56A8,8,0,0,1,216,88Zm-56-8h28.69L160,51.31Zm-13.3,64.47a8,8,0,0,0-10.23,4.84L124,184.21l-12.47-34.9a8,8,0,1,0-15.06,5.38l20,56a8,8,0,0,0,15.07,0l20-56A8,8,0,0,0,146.7,144.47ZM208,176h-8a8,8,0,0,0,0,16v5.29a13.38,13.38,0,0,1-8,2.71c-8.82,0-16-9-16-20s7.18-20,16-20a13.27,13.27,0,0,1,7.53,2.38,8,8,0,0,0,8.95-13.26A29.38,29.38,0,0,0,192,144c-17.64,0-32,16.15-32,36s14.36,36,32,36a30.06,30.06,0,0,0,21.78-9.6,8,8,0,0,0,2.22-5.53V184A8,8,0,0,0,208,176Z"/></g></symbol></defs>
+<rect class="g-bg" width="880" height="898" style="fill: var(--bg)"></rect>
 <g>
-<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">From source to SVG</text>
-<text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">One render, and the agent's fix loop</text>
-<g data-id="s" data-box="56,98.5,36,36">
-<path d="M56.5,116.3 A17.5,17.5 0 1 1 91.5,116.3 A17.5,17.5 0 1 1 56.5,116.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="24" y="35" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.54px; fill: var(--muted)">GRAPHALLY · THE PIPELINE</text>
+<text x="24" y="65.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 700; fill: var(--ink)">Eight stages in one browser, and</text>
+<text x="360.9" y="65.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 700; fill: var(--rust)">problems go back to the agent</text>
+<text x="24" y="92.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">A render turns diagram.html into diagram.svg inside a headless browser, so text is measured with the font</text>
+<text x="24" y="111.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">that draws it. The browser lays the page out by itself; graphally's engine does every other stage.</text>
+<rect x="156.5" y="230.9" width="699" height="528.9" rx="11.5" style="fill: var(--wash); stroke: var(--line)" stroke-width="1"></rect>
+<rect x="157.5" y="387.3" width="697" height="58" rx="0" style="fill: var(--lane-a)"></rect>
+<g data-id="agent" data-box="24,139,44,65.5">
+<g data-id="bot" data-box="24,139,44,44">
+<rect x="24" y="138.8" width="44" height="44" rx="22" style="fill: var(--rust)"></rect>
+<use href="#pg-ph-robot" x="33" y="147.8" width="26" height="26" style="color: var(--card)"></use>
 </g>
-<text x="38.5" y="89.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">diagram.html</text>
-<g data-id="before" data-box="196,87.5,150,58">
-<path d="M206.7,88 H335.7 Q345.7,88 345.7,98 V135 Q345.7,145 335.7,145 H206.7 Q196.7,145 196.7,135 V98 Q196.7,88 206.7,88 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<use href="#pg-g-code" x="205.2" y="94.5" width="16" height="16" style="color: var(--ink)"></use>
-<text x="238.3" y="112.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Before script</text>
-<text x="232.3" y="129.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">dates, sequences</text>
+<text x="26.9" y="199.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: var(--rust)">Agent</text>
 </g>
-<g data-id="layout" data-box="418.5,82,150,69">
-<path d="M428.9,82.4 H557.9 Q567.9,82.4 567.9,92.4 V140.6 Q567.9,150.6 557.9,150.6 H428.9 Q418.9,150.6 418.9,140.6 V92.4 Q418.9,82.4 428.9,82.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<use href="#pg-g-browser" x="427.4" y="88.9" width="16" height="16" style="color: var(--ink)"></use>
-<text x="477.6" y="105.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Lay out</text>
-<text x="450.9" y="121.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">the browser, HTML</text>
-<text x="478.1" y="136.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">and CSS</text>
+<g data-id="src" data-box="179,146,30,30">
+<use href="#pg-ph-file-html" x="179" y="145.8" width="30" height="30" style="color: var(--ink)"></use>
 </g>
-<g data-id="read" data-box="640.5,82,150,69">
-<path d="M651.2,82.4 H780.2 Q790.2,82.4 790.2,92.4 V140.6 Q790.2,150.6 780.2,150.6 H651.2 Q641.2,150.6 641.2,140.6 V92.4 Q641.2,82.4 651.2,82.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="668.3" y="105.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Read geometry</text>
-<text x="661.7" y="121.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">every box, every line</text>
-<text x="699" y="136.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">of text</text>
+<text x="216" y="164.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">diagram.html</text>
+<text x="311.5" y="164.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">the source</text>
+<rect x="216" y="247.3" width="9" height="9" rx="4.5" style="fill: var(--line)"></rect>
+<rect x="230" y="247.3" width="9" height="9" rx="4.5" style="fill: var(--line)"></rect>
+<rect x="244" y="247.3" width="9" height="9" rx="4.5" style="fill: var(--line)"></rect>
+<text x="267" y="255.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: var(--ink)">Headless Chrome, Chromium or Edge</text>
+<text x="501.1" y="255.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">driven over the DevTools protocol</text>
+<g data-id="s1" data-box="183,289.5,22,22">
+<rect x="184" y="290.3" width="20" height="20" rx="10" style="fill: var(--wash); stroke: var(--purple)" stroke-width="2" stroke-dasharray="5 4"></rect>
+<text x="191.4" y="304.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: var(--purple)">1</text>
 </g>
-<g data-id="route" data-box="863,82,150,69">
-<path d="M873.4,82.4 H1002.4 Q1012.4,82.4 1012.4,92.4 V140.6 Q1012.4,150.6 1002.4,150.6 H873.4 Q863.4,150.6 863.4,140.6 V92.4 Q863.4,82.4 873.4,82.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="919.9" y="105.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Route</text>
-<text x="886.2" y="121.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">connections around</text>
-<text x="922.3" y="136.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">boxes</text>
+<text x="216" y="297.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">Before script</text>
+<text x="216" y="313.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 500; fill: var(--purple)">only when the diagram has one</text>
+<text x="396" y="296.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">Makes or places elements before layout, with the helpers schedule(),</text>
+<text x="396" y="313.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">timeline() and sequence().</text>
+<g data-id="s2" data-box="181,345.5,26,26">
+<rect x="181" y="345.3" width="26" height="26" rx="13" style="fill: var(--ink)"></rect>
+<text x="190.2" y="362.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: var(--card)">2</text>
 </g>
-<g data-id="draw" data-box="1085,87.5,150,58">
-<path d="M1095.6,88 H1224.6 Q1234.6,88 1234.6,98 V135 Q1234.6,145 1224.6,145 H1095.6 Q1085.6,145 1085.6,135 V98 Q1085.6,88 1095.6,88 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<use href="#pg-g-code" x="1094.1" y="94.5" width="16" height="16" style="color: var(--ink)"></use>
-<text x="1121.8" y="112.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Drawing script</text>
-<text x="1119.5" y="129.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">marks with no box</text>
+<text x="216" y="363.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">Utility classes</text>
+<text x="396" y="354.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">The classes the page uses become CSS; a class that reads like a utility</text>
+<text x="396" y="371.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">but means nothing is reported.</text>
+<g data-id="s3" data-box="181,403.5,26,26">
+<rect x="181" y="403.3" width="26" height="26" rx="13" style="fill: var(--woad)"></rect>
+<text x="190.1" y="420.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: var(--card)">3</text>
 </g>
-<g data-id="render" data-box="1307.5,87.5,150,58">
-<path d="M1317.8,88 H1446.8 Q1456.8,88 1456.8,98 V135 Q1456.8,145 1446.8,145 H1317.8 Q1307.8,145 1307.8,135 V98 Q1307.8,88 1317.8,88 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<use href="#pg-g-file" x="1316.3" y="94.5" width="16" height="16" style="color: var(--ink)"></use>
-<text x="1367.1" y="112.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Render</text>
-<text x="1346.8" y="129.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">SVG with tokens</text>
+<text x="216" y="413.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">Lay out</text>
+<text x="216" y="429.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 500; fill: var(--woad)">the browser, by itself</text>
+<text x="396" y="412.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">Building blocks and shapes are defaults with zero specificity, so any rule</text>
+<text x="396" y="429.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">of the author wins.</text>
+<g data-id="s4" data-box="181,461.5,26,26">
+<rect x="181" y="461.3" width="26" height="26" rx="13" style="fill: var(--ink)"></rect>
+<text x="189.9" y="478.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: var(--card)">4</text>
 </g>
-<g data-id="check" data-box="1529.5,87.5,150,58">
-<path d="M1540,88 H1669 Q1679,88 1679,98 V135 Q1679,145 1669,145 H1540 Q1530,145 1530,135 V98 Q1530,88 1540,88 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="1584.6" y="112.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Check</text>
-<text x="1554.5" y="129.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">overlaps, ids, icons</text>
+<text x="216" y="479.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">Read geometry</text>
+<text x="396" y="470.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">Every element's box, and every line of text with its own position and</text>
+<text x="396" y="487.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">baseline.</text>
+<g data-id="s5" data-box="181,517.5,26,26">
+<rect x="181" y="517.3" width="26" height="26" rx="13" style="fill: var(--ink)"></rect>
+<text x="190.2" y="534.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: var(--card)">5</text>
 </g>
-<g data-id="ok" data-box="1780,94.5,44,44">
-<path d="M1801.8,94.8 L1823.3,116.3 L1801.8,137.8 L1780.3,116.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(1.4713 0 0 1.4713 1790 104.5)" style="fill: none; stroke: var(--ink)" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="216" y="535.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">Route</text>
+<text x="396" y="534.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">The JSON connections, at right angles, around the boxes.</text>
+<g data-id="s6" data-box="183,575.5,22,22">
+<rect x="184" y="576.3" width="20" height="20" rx="10" style="fill: var(--wash); stroke: var(--purple)" stroke-width="2" stroke-dasharray="5 4"></rect>
+<text x="190.1" y="590.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: var(--purple)">6</text>
 </g>
-<text x="1773.3" y="85.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">Problems?</text>
-<g data-id="done" data-box="1956,88.5,36,36">
-<path d="M1957.5,106.7 A16.5,16.5 0 1 1 1990.5,106.7 A16.5,16.5 0 1 1 1957.5,106.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<text x="216" y="583.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">Drawing script</text>
+<text x="216" y="599.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 500; fill: var(--purple)">only when the diagram has one</text>
+<text x="396" y="582.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">Runs with the geometry of every element and draws what has no box:</text>
+<text x="396" y="599.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">arrows, gates, drawn lines and tracks, dependency lines, text, shapes.</text>
+<g data-id="s7" data-box="181,631.5,26,26">
+<rect x="181" y="631.3" width="26" height="26" rx="13" style="fill: var(--ink)"></rect>
+<text x="190.5" y="648.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: var(--card)">7</text>
 </g>
-<text x="1940.5" y="139.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">diagram.svg</text>
-<g data-id="fix" data-box="863,207,150,58">
-<path d="M873.4,207.6 H1002.4 Q1012.4,207.6 1012.4,217.6 V254.6 Q1012.4,264.6 1002.4,264.6 H873.4 Q863.4,264.6 863.4,254.6 V217.6 Q863.4,207.6 873.4,207.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<use href="#pg-g-user" x="871.9" y="214.1" width="16" height="16" style="color: var(--ink)"></use>
-<text x="909.5" y="232" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Agent edits</text>
-<text x="917.3" y="249.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">the source</text>
+<text x="216" y="649.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">Render</text>
+<text x="396" y="640.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">SVG with colours as theme tokens, icons as reusable symbols, shapes</text>
+<text x="396" y="657.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">drawn from path templates over the boxes the browser gave them.</text>
+<g data-id="s8" data-box="175,692,38,38">
+<path d="M194,691.8 L213,710.8 L194,729.8 L175,710.8 Z" style="fill: var(--ink); stroke: none" stroke-width="0"></path>
+<text x="190.1" y="714.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: var(--card)">8</text>
 </g>
-<g data-edge="ok-&gt;done" data-sides="right,left"><path d="M1824,116 L1937.5,116 Q1942,116 1942,111.5 L1942,111.5 Q1942,107 1946.5,107 L1956,107" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="s-&gt;before" data-sides="right,left"><path d="M92,116 L196,116" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="check-&gt;ok" data-sides="right,left"><path d="M1680,116 L1780,116" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="read-&gt;route" data-sides="right,left"><path d="M791,116 L863,116" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="draw-&gt;render" data-sides="right,left"><path d="M1235,116 L1307,116" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="before-&gt;layout" data-sides="right,left"><path d="M346,116 L418,116" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="route-&gt;draw" data-sides="right,left"><path d="M1013,116 L1085,116" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="layout-&gt;read" data-sides="right,left"><path d="M568,116 L641,116" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="render-&gt;check" data-sides="right,left"><path d="M1457,116 L1530,116" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="ok-&gt;fix" data-sides="bottom,right" data-out="bottom"><path d="M1802,138 L1802,230 Q1802,236 1796,236 L1013,236" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="fix-&gt;s" data-sides="left,bottom" data-in="bottom"><path d="M863,236 L80,236 Q74,236 74,230 L74,134" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-
-<text class="g-edge" x="1869.3" y="110" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">none</text>
-<text class="g-edge" x="1392.5" y="230" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">some</text>
-<text class="g-edge" x="434.3" y="230" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">render again</text>
+<text x="216" y="715.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">Check</text>
+<text x="396" y="698.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">Unknown ids, icons, shapes and classes; crowded labels; overlapping</text>
+<text x="396" y="715.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">lines and text; content wider than the page.</text>
+<text x="655.1" y="715.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: var(--ink)">Each problem is one line that</text>
+<text x="396" y="732.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: var(--ink)">names its fix.</text>
+<g data-id="svg" data-box="176,786.5,36,36">
+<rect x="176" y="786.3" width="36" height="36" rx="18" style="fill: var(--green)"></rect>
+<use href="#pg-ph-file-svg" x="183" y="793.3" width="22" height="22" style="color: var(--card)"></use>
+</g>
+<text x="216" y="808.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--green)">diagram.svg</text>
+<text x="306.1" y="808.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">done</text>
+<line x1="24" y1="844.8" x2="856" y2="844.8" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="24" y="868.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 1.26px; fill: var(--muted)">STAGES</text>
+<rect x="94.7" y="858.4" width="14" height="14" rx="7" style="fill: var(--ink)"></rect>
+<text x="115.7" y="869.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">graphally's engine</text>
+<rect x="241.8" y="858.4" width="14" height="14" rx="7" style="fill: var(--woad)"></rect>
+<text x="262.8" y="869.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">the browser, by itself</text>
+<rect x="404.3" y="860.4" width="10" height="10" rx="5" style="fill: var(--card); stroke: var(--purple)" stroke-width="2" stroke-dasharray="5 4"></rect>
+<text x="422.3" y="869.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">the diagram's own script, only when it has one</text>
+<path d="M194,179.8 L194,289.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
+<path d="M194,311.3 L194,345.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
+<path d="M194,371.3 L194,403.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
+<path d="M194,429.3 L194,461.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
+<path d="M194,487.3 L194,517.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
+<path d="M194,543.3 L194,575.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
+<path d="M194,597.3 L194,631.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
+<path d="M194,657.3 L194,691.8" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
+<path d="M194,729.8 L194,782.3" style="fill: none; stroke: var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pg-m0)"></path>
+<path d="M175,710.8 L64,710.8 Q46,710.8 46,692.8 L46,209.4" style="fill: none; stroke: var(--rust)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pg-m1)"></path>
+<text x="110.5" y="703.8" text-anchor="middle" style="font: 600 11.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--rust)">problems</text>
+<path d="M68,160.8 L179,160.8" style="fill: none; stroke: var(--rust)" stroke-width="2.5" marker-end="url(#pg-m2)"></path>
+<text class="g-edge" x="201.5" y="777.9" text-anchor="start" style="fill: var(--green); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">none</text>
+<text class="g-edge" x="123.5" y="155.8" text-anchor="middle" style="fill: var(--rust); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">edits</text>
 </g>
 </svg>

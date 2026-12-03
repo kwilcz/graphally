@@ -2,35 +2,207 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1200 title="What one render does" subtitle="node scripts/graphally.mjs render diagram.html --png">
-<div class="seq pr-40" id=seq>
-  <div class=node id=agent data-who><icon name=user></icon>Agent</div>
-  <div class=node id=cli data-who><icon name=code></icon>graphally.mjs</div>
-  <div class=node id=srv data-who><icon name=server></icon>Local server<small>127.0.0.1 only</small></div>
-  <div class=node id=chrome data-who><icon name=browser></icon>Browser<small>headless</small></div>
-  <p class=msg data-from=agent data-to=cli>render diagram.html</p>
-  <div class=frag data-kind=opt data-guard="icon packs missing">
-    <p class=msg data-from=cli data-to=cli>download Azure and AWS icons</p>
+<diagram width=840 fonts="JetBrains Mono:400,500">
+<!--
+Design
+1. Point: contributors debugging a render see four processes talk in ten steps on one machine,
+   and that the only things that ever cross the machine's edge are the one-time downloads of the
+   icon packs and of any Google font the diagram names.
+2. Hero, three candidates:
+   - content's structure (contained, one crossing): a UML sequence inside a field that is the
+     machine; the one-time download is the one exchange that pierces its edge, and the strip
+     outside stays empty for the rest of the render;
+   - reader's world: the terminal running the command, its log lines tied to the processes;
+   - main number: ten step marks, one of them breaking out of the box.
+   Chosen: the first. Contributors read sequence diagrams already, and the empty strip outside
+   the machine is the point. The server and the browser are drawn from the step that starts
+   them (UML create messages), so a reader sees nothing exists there before steps 3 and 4.
+3. Numbers: none to compare; ten steps and four participants are written, not drawn.
+4. Rest: colour by where traffic goes (red leaves the machine, blue is HTTP on 127.0.0.1,
+   ink is the command line and the DevTools pipe); a key; a note on what is assumed.
+5. Build: sequence() for rows, columns re-set in px so each label centres between its two
+   lifelines; heads moved to their create rows; drawn arrows, rings on the edge.
+-->
+<style>
+  code { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; }
+  .intro { margin-bottom: 18px; }
+  .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .intro h1 { margin: 6px 0 6px; font-size: 19px; line-height: 25px; font-weight: 650; color: var(--ink); }
+  .intro h1 em { font-style: normal; color: var(--rust); }
+  .intro p { margin: 0; font-size: 12.5px; line-height: 18px; color: var(--muted); max-width: 640px; }
+
+  .seq { padding: 34px 0 14px; }
+  .machine { background: var(--wash); border: 1px solid var(--rule); border-right: 2px solid var(--ink); border-radius: 10px 0 0 10px; position: relative; }
+  .zone { position: absolute; top: 10px; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .machine .zone { left: 14px; }
+  .outside { position: relative; }
+  .outside .zone { left: 14px; color: var(--rust); }
+
+  .who { justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 7px; background: var(--card); border: 1px solid var(--ink); border-radius: 6px; text-align: center; font-size: 13px; font-weight: 600; line-height: 16px; color: var(--ink); }
+  .who icon { width: 22px; height: 22px; margin-bottom: 3px; }
+  .who small { font-size: 11px; line-height: 14px; font-weight: 400; color: var(--muted); }
+  .who code { font-size: 12.5px; font-weight: 500; }
+  .who small code { font-size: 10.5px; }
+  .net { justify-self: center; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--rust); }
+  .net icon { width: 30px; height: 30px; color: var(--rust); }
+
+  .seq .msg { text-align: center; line-height: 16px; }
+  .seq .msg > .label { background: var(--wash); }
+  .seq .msg.self { justify-self: stretch; margin-left: 0; white-space: normal; text-align: left; }
+  .seq .msg.create { align-self: start; padding-bottom: 20px; text-align: left; white-space: nowrap; }
+  .seq .created { align-self: start; margin-top: 26px; }
+  .msg.out { color: var(--rust); }
+  .msg.out .num { background: var(--rust); }
+  .msg.http { color: var(--woad); }
+  .msg.http .num { background: var(--woad); }
+  .msg.reply { color: var(--muted); }
+  .msg.reply.out { color: var(--rust); }
+  .msg.reply.http { color: var(--woad); }
+  .seq .frag-box, .seq .frag-tab, .seq .frag-end { margin-inline: 20px 10px; }
+  .seq .frag-tab { position: relative; }
+  .seq .frag-tab .guard { position: absolute; left: var(--guard-x); top: 4px; }
+
+  .nothing { align-self: start; margin: 4px 0 0 -12px; font-size: 12px; line-height: 17px; color: var(--muted); }
+  .nothing b { display: block; color: var(--rust); font-weight: 600; }
+
+  .foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
+  .foot .key { gap: 22px; }
+  .foot .note { font-size: 11.5px; line-height: 16px; color: var(--muted); }
+</style>
+
+<header class=intro>
+  <div class=eyebrow>graphally · one render</div>
+  <h1>A render stays on this machine, <em>apart from one-time downloads</em></h1>
+  <p>One call of <code>node scripts/graphally.mjs render diagram.html --png</code>, read from top to bottom. The local server and the browser exist only from the step that starts them.</p>
+</header>
+
+<div class=seq id=seq>
+  <div class=who id=agent data-who><icon name="ph:robot"></icon>Agent<small>runs the command</small></div>
+  <div class=who id=gm data-who><icon name="ph:terminal-window"></icon><code>graphally.mjs</code><small>the command, in Node.js</small></div>
+  <div class="who created" id=browser data-who><icon name=browser></icon>Headless browser<small>Chrome, Chromium<br>or Edge</small></div>
+  <div class="who created" id=server data-who><icon name=server></icon>Local web server<small>listens on<br><code>127.0.0.1</code> only</small></div>
+  <div class=net id=net data-who><icon name="ph:globe-hemisphere-west"></icon></div>
+
+  <p class=msg id=m1 data-from=agent data-to=gm><span class=num>1</span><code>render diagram.html</code></p>
+  <div class=frag data-kind=opt data-guard="icon packs or a named font missing">
+    <p class="msg out" id=m2a data-from=gm data-to=net><span class=num>2</span>download the icon packs and the font</p>
+    <p class="msg reply out" id=m2b data-from=net data-to=gm>icons and font files</p>
   </div>
-  <p class=msg data-from=cli data-to=srv>serve the skill and the diagram folder</p>
-  <p class=msg data-from=cli data-to=chrome>launch over a DevTools pipe</p>
-  <p class=msg data-from=cli data-to=chrome>open the harness page</p>
-  <p class=msg data-from=chrome data-to=srv>GET engine, theme, icons, diagram</p>
-  <p class="msg reply" data-from=srv data-to=chrome>files</p>
-  <p class=msg data-from=chrome data-to=chrome>lay out the page, route, render</p>
-  <p class=msg data-from=cli data-to=chrome>read results</p>
-  <p class="msg reply" data-from=chrome data-to=cli>SVG and problems</p>
-  <p class=msg data-from=cli data-to=chrome>screenshot</p>
-  <p class="msg reply" data-from=chrome data-to=cli>PNG preview</p>
-  <p class="msg reply" data-from=cli data-to=agent>diagram.svg, diagram.png, ok</p>
+  <p class="msg async create" id=m3 data-from=gm data-to=server><span class=num>3</span>start, serving the skill and the diagram's folder</p>
+  <p class="msg async create" id=m4 data-from=gm data-to=browser><span class=num>4</span>launch, over a DevTools pipe</p>
+  <p class=msg id=m5 data-from=gm data-to=browser><span class=num>5</span>open the harness page</p>
+  <p class="msg http" id=m6a data-from=browser data-to=server><span class=num>6</span>GET engine, theme, icons, diagram</p>
+  <p class="msg reply http" id=m6b data-from=server data-to=browser>the files</p>
+  <p class=msg id=m7 data-from=browser data-to=browser><span class=num>7</span>lay out, route the connections, render the SVG</p>
+  <p class=msg id=m8a data-from=gm data-to=browser><span class=num>8</span>read the results</p>
+  <p class="msg reply" id=m8b data-from=browser data-to=gm>SVG and the list of problems</p>
+  <p class=msg id=m9a data-from=gm data-to=browser><span class=num>9</span>take a screenshot</p>
+  <p class="msg reply" id=m9b data-from=browser data-to=gm>PNG preview</p>
+  <p class=msg id=m10a data-from=gm data-to=gm><span class=num>10</span>write <code>diagram.svg</code><br>and <code>diagram.png</code></p>
+  <p class="msg reply" id=m10b data-from=gm data-to=agent>"ok", or the problems</p>
+
+  <div class=machine id=machine><span class=zone>This machine</span></div>
+  <div class=outside id=outside><span class=zone>Internet</span></div>
+  <p class=nothing id=nothing><b>Nothing else crosses this edge.</b>The rest runs over the command line, a pipe and <code>127.0.0.1</code>.</p>
 </div>
-<script type="graphally" before>sequence('#seq')</script>
-<script type="graphally">
+
+<div class=foot>
+  <div class=key>
+    <span><i class=swatch style="border-color: var(--rust)"></i>leaves the machine</span>
+    <span><i class=swatch style="border-color: var(--woad)"></i>HTTP on 127.0.0.1</span>
+    <span><i class=swatch style="border-color: var(--ink)"></i>command line, DevTools pipe</span>
+    <span><i class="swatch dashed"></i>reply, or a process started</span>
+  </div>
+  <div class=note>When the server and the browser stop is not drawn, so their lifelines run to the foot.</div>
+</div>
+
+<script type="graphally" before>
+const L = sequence('#seq', { number: false, activations: false });
+// Columns in px, so every label can sit centred between its own two lifelines.
+const W = { agent: 124, gm: 192, browser: 160, server: 144, net: 116 }, GAP = 16, SPACER = 24;
+const seq = el('#seq');
+seq.style.columnGap = GAP + 'px';
+seq.style.gridTemplateColumns = `[agent-s] ${W.agent}px [agent-e gm-s] ${W.gm}px [gm-e browser-s] ${W.browser}px [browser-e server-s] ${W.server}px [server-e] ${SPACER}px [net-s] ${W.net}px [net-e]`;
+const X = {}, S = {};
+let x = 0;
+for (const id of ['agent', 'gm', 'browser', 'server']) { S[id] = x; X[id] = x + W[id] / 2; x += W[id] + GAP; }
+const EDGE = x + SPACER / 2;
+x += SPACER + GAP; S.net = x; X.net = x + W.net / 2;
+const TOTAL = x + W.net, END = L.rows + 1;
+const HEAD = { agent: 112, gm: 176, browser: 140, server: 136 };
+for (const id in HEAD) el('#' + id).style.width = HEAD[id] + 'px';
+seq.style.setProperty('--guard-x', (W.gm / 2 - 6) + 'px');
+const row = id => +el('#' + id).style.gridRow;
+const lifeline = id => [...all('.lifeline')].find(l => l.style.gridColumn.startsWith(id + '-s'));
+
+// The server and the browser begin at the step that starts them.
+for (const [id, msg] of [['server', 'm3'], ['browser', 'm4']]) {
+  el('#' + id).style.gridRow = String(row(msg));
+  lifeline(id).style.gridRow = `${row(msg) + 1} / ${END}`;
+}
+// The internet is a place outside, not a process: no lifeline, its mark beside the download.
+lifeline('net').remove();
+el('#net').style.gridRow = `${row('m2a')} / ${row('m2b') + 1}`;
+
+// Each label centred between the lifelines it joins.
+const netLeft = X.net - 22;
+const headLeft = id => S[id] + (W[id] - HEAD[id]) / 2;
+const next = { agent: 'gm', gm: 'browser', browser: 'server', server: 'net' };
 for (const m of all('.msg')) {
-  const d = m.el.dataset, a = el(d.from).center.x, b = el(d.to).center.x, y = m.bottom.y - 6;
-  const o = { dashed: m.el.matches('.reply'), head: m.el.matches('.async') ? 'open' : 'arrow' };
-  if (d.from === d.to) draw.moveTo(pt(a + 6, y - 16)).lineTo(pt(a + 40, y - 16)).lineTo(pt(a + 40, y)).lineTo(pt(a + 6, y)).style(o);
-  else arrow(pt(a + (b > a ? 6 : -6), y), pt(b + (b > a ? -6 : 6), y), o);
+  const f = m.dataset.from, t = m.dataset.to;
+  m.style.gridColumn = 'agent-s / net-e';
+  let lo, hi;
+  if (f === t) { lo = X[f] + 44; hi = X[next[f]] - 10; }
+  else {
+    lo = Math.min(X[f], X[t]) + 8; hi = Math.max(X[f], X[t]) - 8;
+    if (m.classList.contains('create')) { lo = X[f] + 14; hi = headLeft(t) + HEAD[t] - 6; }
+    if (t === 'net' || f === 'net') hi = netLeft - 12;
+  }
+  m.style.paddingLeft = lo + 'px';
+  m.style.paddingRight = (TOTAL - hi) + 'px';
+}
+
+// Activation bars: busy from a call to its answer.
+const act = (id, a, b) => {
+  const bar = make('div', { class: 'activation' });
+  Object.assign(bar.style, { gridColumn: `${id}-s / ${id}-e`, gridRow: `${row(a) + 1} / ${row(b) + 1}` });
+  seq.append(bar);
+};
+act('gm', 'm1', 'm10b');
+act('browser', 'm5', 'm7'); act('browser', 'm8a', 'm8b'); act('browser', 'm9a', 'm9b');
+act('server', 'm6a', 'm6b');
+
+// The machine: a field behind its four columns, its right edge the boundary.
+Object.assign(el('#machine').style, { gridColumn: 'agent-s / server-e', gridRow: `1 / ${END}`, marginTop: '-34px', marginBottom: '-14px', marginRight: -(GAP + SPACER / 2) + 'px' });
+Object.assign(el('#outside').style, { gridColumn: 'net-s / net-e', gridRow: `1 / ${END}`, marginTop: '-34px', marginLeft: -(GAP + SPACER / 2) + 'px' });
+seq.prepend(el('#outside'));
+seq.prepend(el('#machine'));
+Object.assign(el('#nothing').style, { gridColumn: 'net-s / net-e', gridRow: `${row('m4')} / span 3` });
+</script>
+
+<script type="graphally">
+const edge = el('#machine').right.x;
+const busy = { gm: true };
+for (const m of all('.msg')) {
+  const d = m.el.dataset, c = m.el.classList;
+  const color = c.contains('out') ? 'rust' : c.contains('http') ? 'woad' : undefined;
+  const ax = el(d.from).center.x, bx = el(d.to).center.x;
+  const off = id => (id === 'agent' ? 0 : 6);
+  const y = m.bottom.y - 6;
+  if (c.contains('create')) {
+    arrow(pt(ax + 6, y), pt(el(d.to).left.x, y), { dashed: true, head: 'open', color });
+  } else if (d.from === d.to) {
+    draw.moveTo(pt(ax + 6, y - 16)).lineTo(pt(ax + 40, y - 16)).lineTo(pt(ax + 40, y)).lineTo(pt(ax + 6, y)).style({ head: 'arrow', color });
+  } else if (d.to === 'net') {
+    arrow(pt(ax + 6, y), pt(el('#net').left.x - 6, y), { color });
+  } else if (d.from === 'net') {
+    arrow(pt(el('#net').left.x - 6, y), pt(bx + 6, y), { dashed: true, head: 'open', color });
+  } else {
+    const right = bx > ax;
+    arrow(pt(ax + (right ? off(d.from) : -off(d.from)), y), pt(bx + (right ? -off(d.to) : off(d.to)), y),
+      { dashed: c.contains('reply'), head: c.contains('reply') ? 'open' : 'arrow', color });
+  }
+  if (c.contains('out')) draw.arc(pt(edge, y), 4.5, 0, 360).style({ color: 'rust', fill: 'card', width: 1.5 });
 }
 </script>
 </diagram>

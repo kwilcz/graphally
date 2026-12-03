@@ -32,7 +32,7 @@ script draws only what has no box.
 
 ## The pipeline
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/pipeline-dark.svg"><img alt="The render pipeline as a flowchart, with the agent's fix loop" src="diagrams/pipeline.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/pipeline-dark.svg"><img alt="Eight stages in one browser, and problems go back to the agent" src="diagrams/pipeline.svg"></picture>
 
 All of it runs in a headless Chrome, Chromium or Edge, driven by the skill's scripts over
 the DevTools protocol, so text is measured with the same font that draws it. The folders
@@ -60,11 +60,11 @@ One render, step by step: the script serves the skill and the diagram folder on
 127.0.0.1, starts the browser, lets the engine compile the page, and reads back the SVG
 and a screenshot.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/render-sequence-dark.svg"><img alt="A render as a sequence diagram" src="diagrams/render-sequence.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/render-sequence-dark.svg"><img alt="A render stays on this machine, apart from one-time downloads" src="diagrams/render-sequence.svg"></picture>
 
 Most of a render's time is starting the browser and compiling the diagram:
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/render-timeline-dark.svg"><img alt="A render's stages on a time axis" src="diagrams/render-timeline.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/render-timeline-dark.svg"><img alt="Starting the browser and compiling the diagram take nearly four-fifths of a render" src="diagrams/render-timeline.svg"></picture>
 
 The same engine also runs without the script. `tools/build-viewer.mjs` bundles it with the
 theme and an index of the icon packs (names and upstream files, no artwork) into
@@ -87,7 +87,7 @@ does. The CLI lays out in the same shadow roots, so a render and the viewer agre
 
 ## One page, many diagrams
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/layouts-dark.svg"><img alt="HTML and CSS place most diagrams; two helpers place plans and sequences" src="diagrams/layouts.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/layouts-dark.svg"><img alt="Eight kinds of diagram, one layout engine: the browser's" src="diagrams/layouts.svg"></picture>
 
 Every kind of diagram is a page, so no kind needs a layout algorithm of its own:
 
@@ -109,7 +109,7 @@ Every kind of diagram is a page, so no kind needs a layout algorithm of its own:
 flowchart, BPMN, stores, block arrows) over the box the browser gave it, with its background
 and border as fill and outline.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/shapes-dark.svg"><img alt="Every shape and marker" src="diagrams/shapes.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/shapes-dark.svg"><img alt="100 shape names: 29 general shapes, 71 for BPMN 2.0" src="diagrams/shapes.svg"></picture>
 
 ## Routing and labels
 
@@ -205,7 +205,7 @@ work. `icons=aws` on `<diagram>` makes AWS win names both vendors share, and `aw
 `azure:` picks a pack for one icon. A small set of generic outline icons (people,
 devices, servers, documents) covers what has no vendor icon.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/install-dark.svg"><img alt="Five install routes copy the same skills/graphally folder; the agent draws with it, and readers open the diagram in any browser with nothing installed" src="diagrams/install.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/install-dark.svg"><img alt="Only the agent's machine needs anything installed: five routes copy the same skills/graphally folder onto it, and readers install nothing" src="diagrams/install.svg"></picture>
 
 ## Theming and output
 
