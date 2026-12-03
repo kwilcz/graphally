@@ -69,6 +69,21 @@ const PAINTED = ['color', 'backgroundColor', 'borderTopColor', 'borderRightColor
   'boxShadow', 'backgroundImage'];
 const colorsIn = value => (value && value !== 'none' ? value.match(COLOR_IN) || [] : []);
 
+// The theme's tokens a page redefines (:root { --ink: #000 }) belong to the light copy; the dark
+// copy keeps the theme's own (own-tokens.js). While the dark colours are read, the page takes the
+// theme's dark values, so a colour mixed from a redefined token gets its dark value too.
+function setOwnTokensAside(root, host) {
+  const theme = getComputedStyle(host), page = getComputedStyle(root), saved = [];
+  for (const token of TOKENS) {
+    const name = `--${token}`, dark = theme.getPropertyValue(name).trim();
+    if (!dark || page.getPropertyValue(name).trim() === dark) continue;
+    saved.push([name, root.style.getPropertyValue(name), root.style.getPropertyPriority(name)]);
+    root.style.setProperty(name, dark, 'important');
+  }
+  return () => saved.forEach(([name, value, priority]) =>
+    value ? root.style.setProperty(name, value, priority) : root.style.removeProperty(name));
+}
+
 export function themePairs(root) {
   const host = root.getRootNode()?.host, pairs = new Map();
   if (!host || host.getAttribute('data-theme') === 'dark') return pairs;
@@ -79,7 +94,9 @@ export function themePairs(root) {
   });
   const before = host.getAttribute('data-theme'), light = read();
   host.setAttribute('data-theme', 'dark');
+  const restore = setOwnTokensAside(root, host);
   const dark = read();
+  restore();
   if (before === null) host.removeAttribute('data-theme'); else host.setAttribute('data-theme', before);
   light.forEach((properties, i) => properties.forEach((colors, j) => {
     const others = dark[i][j];

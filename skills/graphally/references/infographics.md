@@ -23,7 +23,9 @@ distinct roles keep type orderly (Bringhurst, *The Elements of Typographic Style
 title and the pictograms are what readers recall of an infographic (Borkin et al., *IEEE TVCG*,
 2013 and 2016).
 
-- **One hero**, larger than anything else on the page, carrying the point.
+- **One hero**, larger than anything else on the page, carrying the point and filling most of
+  the page between the headline and the foot; its marks are solid and heavy enough to read
+  from across a room, where a line of 2px on a pale ground disappears.
 - **A headline in a display face**: a display face for the headline, the big numbers and the
   labels, a text face for the sentences, two at most; the client's own when it has one
   ([fonts.md](fonts.md)). On a 1600px slide the headline is 56 to 72px, the point as a sentence.

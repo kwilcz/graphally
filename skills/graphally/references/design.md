@@ -109,6 +109,13 @@ a brand palette; [fonts.md](fonts.md)).
 - **One thing stands out.** The element the point is about is the largest of its kind or the
   only one in the strongest colour (the one bottleneck drawn larger than its neighbours, the one
   path in the strongest colour); everything else steps back.
+- **It reads at a glance.** A reader takes in a figure's coarse layout, its large shapes and
+  patches of colour, in the first fraction of a second, before any line or label (Schyns and
+  Oliva, *Psychological Science*, 1994). So the structure is carried by a few masses, not by
+  hairlines and small type on white: the second dimension as tinted fields, the hero at the
+  page's heaviest weight, the numbers that matter as large numerals, the outcome the reader
+  heads for as a solid mark. Air between the masses keeps them apart; a mass is not a card
+  around every item.
 - **A second dimension, when the content has one.** Something every item sits on (the stage it
   has reached, who owns it, which side of a boundary it sits on, how many items sit under it) laid out as bands, tinted columns or the thickness of a line turns a sequence or
   a tree into a picture of it.
@@ -152,6 +159,8 @@ a brand palette; [fonts.md](fonts.md)).
 Render with `--png1x` and look at the image at full size, as the reader will:
 
 - [ ] The title states the point, and the element it is about is the first thing the eye finds
+- [ ] At thumbnail size the figure still shows its structure as a few masses (fields, the hero,
+  large numerals) and its one thing that stands out, not only thin lines and small text
 - [ ] The hero belongs to this content: a familiar form is filled with what only this content
   has, so another client's facts would not fit it unchanged
 - [ ] Numbers that compare are drawn to scale and labelled; counts are written, not drawn

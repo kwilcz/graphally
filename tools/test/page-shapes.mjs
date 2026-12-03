@@ -48,6 +48,13 @@ async function checkComputedColours(dir, out) {
   check(!/color\(|oklab\(|oklch\(|\blab\(/.test(svg), 'a computed colour reached the SVG in a form SVG readers do not know');
   check(themed.length === 2 && /fill: var\(--gt-[a-z0-9]+\)/.test(svg) && /fill: rgb\(\d+, \d+, \d+\)/.test(svg),
     'a mix of theme tokens did not get a value per theme, or a literal colour was not written as rgb()');
+  // A brand palette redefines a token for the light copy; a mix of it still gets the dark theme's.
+  const own = '<style>:root { --ink: #102030; }</style>' +
+    '<div style="background: color-mix(in srgb, var(--ink) 20%, white)">own</div>';
+  const ownSvg = await renderedSvg(dir, out, pageDiagram(own));
+  const values = ownSvg.match(/--gt-[a-z0-9]+: rgb\(\d+, \d+, \d+\);/g) || [];
+  check(values.length === 2 && values[0].split(':')[1] !== values[1].split(':')[1],
+    'a mix of a token the page redefines kept its light colour in the dark theme');
 }
 
 // A script's mix of theme tokens stays as written (it follows the dark theme); it is never black.
