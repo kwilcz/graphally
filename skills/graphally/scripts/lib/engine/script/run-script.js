@@ -3,7 +3,8 @@
 // the script's line, instead of a broken render.
 export function runAuthorScript(code, scope, problems, details = {}) {
   try {
-    new Function(...Object.keys(scope), code)(...Object.values(scope));
+    // In a block of its own, the script's declarations may reuse a helper's name (const line = …).
+    new Function(...Object.keys(scope), `{${code}\n}`)(...Object.values(scope));
   } catch (error) {
     // Function() puts two lines of its own before the script's first.
     const line = String(error.stack || '').match(/<anonymous>:(\d+):\d+/);

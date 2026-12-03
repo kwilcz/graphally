@@ -63,27 +63,29 @@ const MARKER = {
   })],
 };
 
-// The figure's markers: one per kind and colour, numbered as they are first used.
+// Where a marker sits on its line's end. A thick line stops `tuck` before its arrowhead's tip
+// (line-ends.js), so that head is placed ahead of the line's end by as much.
+const refOf = (kind, { size, tuck }) => (tuck ? Math.round((10 - (10 * tuck) / size) * 100) / 100 : MARKER[kind][0]);
+
+// The figure's markers: one per kind, colour, size and tuck, numbered as they are first used.
 export function createMarkers(figureId) {
   const markers = new Map();
-  const markerId = (kind, color) => {
-    const key = `${kind}|${color}`;
-    if (!markers.has(key)) markers.set(key, { id: `${figureId}-m${markers.size}`, kind, color });
+  const markerId = (kind, color, end) => {
+    const key = `${kind}|${color}|${end.size}|${end.tuck}`;
+    if (!markers.has(key)) markers.set(key, { id: `${figureId}-m${markers.size}`, kind, color, end });
     return markers.get(key).id;
   };
   return {
-    // A line's dash and its marker-end and marker-start, as attributes.
-    endAttributes: (ends, color) => ({
+    // A line's dash and its marker-end and marker-start, as attributes; geometry: its ends' sizes
+    // and tucks (line-ends.js).
+    endAttributes: (ends, color, geometry) => ({
       'stroke-dasharray': ends.dash || null,
-      'marker-end': ends.head !== 'none' && `url(#${markerId(ends.head, color)})`,
-      'marker-start': ends.tail !== 'none' && `url(#${markerId(ends.tail, color)})`,
+      'marker-end': ends.head !== 'none' && `url(#${markerId(ends.head, color, geometry.end)})`,
+      'marker-start': ends.tail !== 'none' && `url(#${markerId(ends.tail, color, geometry.start)})`,
     }),
-    defs: () => [...markers.values()].map(({ id, kind, color }) => {
-      const [refX, drawing] = MARKER[kind];
-      return svgElement('marker', {
-        id, viewBox: '0 0 10 10', refX, refY: 5, markerUnits: 'userSpaceOnUse',
-        markerWidth: 9, markerHeight: 9, orient: 'auto-start-reverse',
-      }, drawing(color));
-    }),
+    defs: () => [...markers.values()].map(({ id, kind, color, end }) => svgElement('marker', {
+      id, viewBox: '0 0 10 10', refX: refOf(kind, end), refY: 5, markerUnits: 'userSpaceOnUse',
+      markerWidth: end.size, markerHeight: end.size, orient: 'auto-start-reverse',
+    }, MARKER[kind][1](color))),
   };
 }

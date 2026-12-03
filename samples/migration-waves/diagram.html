@@ -1,113 +1,132 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<diagram width=1100>
 <!--
 Design
-1. The point: the steering committee reading the approach section should see that we start with the
-   easiest 70 apps and leave the 10 mainframe-bound core apps for last, so the mainframe can be
-   switched off at the end of month 18.
-2. The metaphor: a staircase on a month ruler. Each step is as wide as its wave is long, and rises with
-   its risk. The steps stand on the landing zone and team routine built in wave 1. The mainframe is a
-   bar above them that the top step reaches, and it ends in a red "switched off" cap. One dot is one app.
-3. The build: one grid (label column, 18 month columns, a gutter), blocks bottom-aligned with different
-   heights, dots made by a before-script, a dependency line from wave 3 up to the mainframe.
+- Point: the proposal's evaluators see that each wave moves fewer apps at higher stakes: 70 low-risk
+  apps first (they build the landing zone and the routine), the 10 mainframe-bound core apps last,
+  and then the mainframe goes off.
+- Hero: a timeline across the boundary between the data centre and Azure. One square per app, piled in
+  its wave's months, so the piles shrink while the colour heats up; the 10 core squares are the only
+  thing tied back to the mainframe, which ends at month 18.
+  Weighed: moving house (boxes first, piano last); a 120-square waffle split three ways.
+- Numbers: months to scale on one 18-month axis; apps as a count of marks (70, 40, 10), each written.
+- The rest: wave labels in their colour (no colour key), the landing zone strip, a key line, a note.
 -->
-<diagram width=1200 title="Easiest first, mainframe last: 120 applications in three waves" subtitle="Move to Azure over 18 months; the mainframe is switched off at the end of month 18">
 <style>
-  .fig { display: grid; grid-template-columns: 96px repeat(18, minmax(0, 1fr)) 92px; row-gap: 4px; }
-  .lab { grid-column: 1; align-self: center; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  :root { --text-size: 15px; --w1: var(--teal); --w2: var(--woad); --w3: var(--rust); }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .title { margin-top: 6px; font-size: 28px; line-height: 34px; font-weight: 650; color: var(--ink); }
+  .deck { margin-top: 8px; max-width: 1000px; font-size: 16px; line-height: 23px; color: var(--muted); }
 
-  /* The mainframe: a bar over every month, ending in a red cap. */
-  .mf { grid-column: 2 / 20; height: 60px; display: flex; flex-direction: column; justify-content: center; padding: 0 20px; border-radius: 10px 0 0 10px; background: var(--ink); color: var(--card); font-size: 12px; }
-  .mf b { font-size: 16px; }
-  .off { grid-column: 20; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0 10px 10px 0; background: var(--rust); color: var(--card); font-size: 11px; line-height: 14px; text-align: center; }
-  .off b { font-size: 14px; }
+  .plan { margin-top: 26px; display: grid; grid-template-columns: 120px repeat(18, minmax(0, 1fr)) 24px; }
+  .ground { grid-column: 1 / -1; }
+  .ground.azure { grid-row: 1 / 3; background: var(--lane-a); border-radius: 10px 10px 0 0; }
+  .ground.dc { grid-row: 4; background: var(--wash); border-radius: 0 0 10px 10px; }
+  .side { grid-column: 1; padding: 16px 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 
-  /* The steps. */
-  .col1 { grid-column: 2 / 7; align-self: stretch; display: flex; flex-direction: column; }
-  .legend { margin: 0 0 auto 0; padding-top: 4px; font-size: 12px; line-height: 20px; color: var(--muted); }
-  .legend b { color: var(--ink); }
-  .legend i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--woad); }
-  .wave { display: flex; flex-direction: column; padding: 14px 16px; margin: 0 3px; border-radius: 10px 10px 0 0; }
-  .w1 { height: 276px; background: var(--lane-a); color: var(--ink); --dot: var(--woad); --track: var(--card); --fill: var(--woad); --soft: var(--muted); }
-  .w2 { grid-column: 7 / 14; align-self: end; height: 330px; background: var(--icon-soft); color: var(--ink); --dot: var(--woad); --track: var(--card); --fill: var(--woad); --soft: var(--ink); }
-  .w3 { grid-column: 14 / 20; align-self: end; height: 384px; margin-top: 44px; background: var(--woad); color: var(--card); --dot: var(--card); --track: color-mix(in srgb, var(--card) 30%, var(--woad)); --fill: var(--card); --soft: var(--card); }
-  .eye { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
-  .count { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
-  .count b { font-size: 54px; line-height: 54px; font-weight: 700; }
-  .count span { font-size: 14px; line-height: 18px; font-weight: 600; }
-  .goal { margin-top: 10px; font-size: 12.5px; line-height: 17px; color: var(--soft); }
-  .dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
-  .dot { width: 10px; height: 10px; border-radius: 2px; background: var(--dot); }
-  .foot { margin-top: 14px; }
-  .meter { height: 8px; border-radius: 4px; background: var(--track); }
-  .meter > i { display: block; height: 8px; border-radius: 4px; background: var(--fill); }
-  .moved { margin-top: 6px; font-size: 12px; font-weight: 600; }
+  .wave { grid-row: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 10px 40px 10px; }
+  .wave.w1 { grid-column: 2 / 7; --c: var(--w1); }
+  .wave.w2 { grid-column: 7 / 14; --c: var(--w2); }
+  .wave.w3 { grid-column: 14 / 20; --c: var(--w3); }
+  .wname { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c); }
+  .whead { display: flex; align-items: flex-start; gap: 10px; margin-top: 4px; }
+  .count { font-size: 46px; line-height: 44px; font-weight: 700; color: var(--c); letter-spacing: -0.02em; }
+  .what { font-size: 16px; line-height: 21px; font-weight: 600; color: var(--ink); }
+  .what small { display: block; margin-top: 2px; font-size: 14px; line-height: 19px; font-weight: 400; color: var(--muted); }
+  .pile { display: flex; flex-wrap: wrap-reverse; gap: 5px; margin-top: 12px; }
+  .app { width: 16px; height: 16px; border-radius: 3px; background: var(--c); }
 
-  /* The foundation the steps stand on. */
-  .base1 { grid-column: 2 / 7; margin-right: 3px; }
-  .base2 { grid-column: 7 / 20; margin-left: 3px; }
-  .base1, .base2 { display: flex; align-items: center; height: 44px; padding: 0 16px; font-size: 12.5px; }
-  .base1 { background: var(--teal); color: var(--card); font-weight: 600; border-radius: 0 0 0 10px; }
-  .base2 { background: var(--lane-b); color: var(--ink); border-radius: 0 0 10px 0; }
+  .lz { grid-row: 2; height: 30px; display: flex; align-items: center; padding: 0 10px; font-size: 14px; }
+  .lz.build { grid-column: 2 / 7; margin: 0 2px 14px 6px; border: 1.5px dashed var(--w1); border-radius: 6px; color: var(--w1); font-weight: 600; }
+  .lz.use { grid-column: 7 / 20; margin: 0 6px 14px 2px; background: var(--card); border-radius: 6px; color: var(--muted); }
 
-  /* The month ruler. */
-  .m { text-align: center; font-size: 11.5px; color: var(--muted); }
-  .m.end { color: var(--ink); font-weight: 700; }
+  .m { grid-row: 3; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); border-top: 1.5px solid var(--ink); }
+  .m.edge { border-left: 1.5px solid var(--ink); }
+  .split { grid-row: 1 / 3; border-left: 1px dashed var(--line); margin-bottom: 0; }
+  .axis-label { grid-row: 3; grid-column: 1; display: flex; align-items: center; padding-left: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-top: 1.5px solid var(--ink); }
+
+  .mf { grid-row: 4; grid-column: 2 / 20; align-self: start; margin: 16px 0 0 6px; height: 34px; display: flex; align-items: center; padding: 0 12px; background: var(--line); border-radius: 6px 0 0 6px; color: var(--card); font-size: 15px; font-weight: 600; }
+  .mf span { font-weight: 400; margin-left: 6px; }
+  .off { grid-row: 4; grid-column: 14 / 20; justify-self: end; align-self: end; margin: 8px 0 16px 0; font-size: 15px; font-weight: 700; color: var(--w3); text-align: right; }
+  .dc-pad { grid-row: 4; grid-column: 1; height: 100px; }
+
+  .foot { margin-top: 16px; display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+  .foot .sq { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 3px; vertical-align: -2px; }
+  .foot b { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 10px; }
 </style>
 
-<div class=fig>
-  <div class=lab>Legacy</div>
-  <div class=mf id=mf><b>Mainframe</b>stays in service through all three waves</div>
-  <div class=off><b>Switched off</b>end of month 18</div>
+<div class=kicker>Approach · 120 applications to Azure in 18 months</div>
+<div class=title>Each wave moves fewer apps at higher stakes, <span class=text-rust>the 10 core apps last</span></div>
+<div class=deck>Each square is one application, set in the months of its wave. The low-risk internal apps go first and build the landing zone and the team's routine; the mainframe is switched off once the 10 core apps that depend on it have moved.</div>
 
-  <div class=lab>Waves</div>
-  <div class=col1>
-    <div class=legend>
-      <div><b>Width</b> = months</div>
-      <div><b>Height</b> = risk</div>
-      <div><i></i>= one application</div>
-    </div>
-    <div class="wave w1" id=w1>
-      <div class=eye>Wave 1 · months 1-5</div>
-      <div class=count><b>70</b><span>low-risk<br>internal apps</span></div>
-      <div class=goal>Build the landing zone and the team's routine</div>
-      <div class=dots data-n=70></div>
-      <div class=foot><div class=meter><i style="width: 58.3%"></i></div><div class=moved>70 of 120 moved</div></div>
-    </div>
+<div class=plan id=plan>
+  <i class="ground azure"></i>
+  <i class="ground dc"></i>
+  <div class=side style="grid-row: 1">In Azure</div>
+  <i class=split style="grid-column: 7"></i>
+  <i class=split style="grid-column: 14"></i>
+
+  <div class="wave w1">
+    <div class=wname>Wave 1 · months 1–5</div>
+    <div class=whead><b class=count>70</b><div class=what>low-risk internal apps<small>about 14 a month</small></div></div>
+    <div class=pile data-n=70></div>
   </div>
-  <div class="wave w2" id=w2>
-    <div class=eye>Wave 2 · months 6-12</div>
-    <div class=count><b>40</b><span>customer-facing<br>apps</span></div>
-    <div class=goal>Run on the landing zone and routine from wave 1</div>
-    <div class=dots data-n=40></div>
-    <div class=foot><div class=meter><i style="width: 91.7%"></i></div><div class=moved>110 of 120 moved</div></div>
+  <div class="wave w2">
+    <div class=wname>Wave 2 · months 6–12</div>
+    <div class=whead><b class=count>40</b><div class=what>customer-facing apps<small>about 6 a month</small></div></div>
+    <div class=pile data-n=40></div>
   </div>
-  <div class="wave w3" id=w3>
-    <div class=eye>Wave 3 · months 13-18</div>
-    <div class=count><b>10</b><span>core apps that depend<br>on the mainframe</span></div>
-    <div class=goal>Moved last; then the mainframe is switched off</div>
-    <div class=dots data-n=10></div>
-    <div class=foot><div class=meter><i style="width: 100%"></i></div><div class=moved>120 of 120 moved</div></div>
+  <div class="wave w3">
+    <div class=wname>Wave 3 · months 13–18</div>
+    <div class=whead><b class=count>10</b><div class=what>core apps that depend on the mainframe<small>about 2 a month</small></div></div>
+    <div class=pile id=core data-n=10></div>
   </div>
 
-  <div class=lab>Foundation</div>
-  <div class=base1>Landing zone and routine are built</div>
-  <div class=base2>The same landing zone and team routine carry waves 2 and 3</div>
+  <div class="lz build">Landing zone and routine</div>
+  <div class="lz use">built in wave 1, in place for waves 2 and 3</div>
 
-  <div class=lab>Month</div>
-  <div class=m>1</div><div class=m>2</div><div class=m>3</div><div class=m>4</div><div class="m end">5</div>
-  <div class=m>6</div><div class=m>7</div><div class=m>8</div><div class=m>9</div><div class=m>10</div><div class=m>11</div><div class="m end">12</div>
-  <div class=m>13</div><div class=m>14</div><div class=m>15</div><div class=m>16</div><div class=m>17</div><div class="m end">18</div>
+  <div class=axis-label>Month</div>
+
+  <div class=side style="grid-row: 4">Data centre</div>
+  <div class=dc-pad></div>
+  <div class=mf id=mf>Mainframe<span>runs until the core apps have moved</span></div>
+  <div class=off id=off>Switched off at the end of month 18</div>
 </div>
 
-<script type="application/json">
-[
-  { "from": "w3", "to": "mf", "label": "10 core apps depend on it", "dashed": true, "out": "top", "in": "bottom" }
-]
-</script>
+<div class=foot>
+  <span><i class="sq bg-teal"></i><i class="sq bg-woad"></i><i class="sq bg-rust mr-[8px]"></i>one application, in its wave's colour</span>
+  <span>Squares show each wave's count, not the month each app moves. Months count from the start of the programme.</span>
+</div>
+
 <script type="graphally" before>
-for (const d of all('.dots')) for (let i = 0; i < Number(d.dataset.n); i++) d.append(make('i', { class: 'dot' }));
+for (const p of all('.pile')) {
+  const n = Number(p.dataset.n);
+  for (let i = 0; i < n; i++) p.append(make('i', { class: 'app' }));
+}
+const plan = el('#plan');
+const starts = [1, 6, 13];
+for (let m = 1; m <= 18; m++) {
+  plan.append(make('div', { class: 'm' + (starts.includes(m) && m > 1 ? ' edge' : ''), style: `grid-column: ${m + 1}` }, String(m)));
+}
+</script>
+<script type="graphally">
+// The ten core apps are the only thing tied back to the mainframe: fine rust threads that gather
+// into one trunk and drop onto the mainframe bar.
+const apps = all('#core .app');
+const months = all('.m');
+const trunkX = months[15].left.x;            // the boundary between months 15 and 16
+const gather = pt(trunkX, el('.lz.use').top.y - 8);
+for (const a of apps) {
+  const s = a.bottom;
+  draw.moveTo(s).bezierCurveTo(s.down(18), pt(gather.x, gather.y - 18), gather).style({ color: 'rust', width: 1.3 });
+}
+draw.moveTo(gather).lineTo(pt(trunkX, el('mf').top.y)).style({ color: 'rust', width: 2, head: 'arrow' });
+// The switch at the mainframe's end.
+const end = el('mf').right;
+shape('circle', end, { size: 30, fill: 'var(--rust)', stroke: 'var(--rust)' });
+icon(end, 'ph:power-bold', { size: 18, color: 'card' });
 </script>
 </diagram>

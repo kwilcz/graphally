@@ -1,141 +1,154 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
 <!--
 Design
-1. The point: for marketing, every number on a Power BI dashboard started in one of four
-   systems and was cleaned three times; the dashboards show the last, business-ready version.
-2. The metaphor: a river that clears as it flows. Four coloured streams (the systems) enter the
-   lakehouse, and the same dots (records) go from scattered (raw) to sorted (cleaned) to joined
-   into one card per customer (business-ready). The stage headers tint from murky orange to
-   strong blue; the business-ready panel and the Power BI outlet are the strongest things.
-3. The build: a three-column grid; stage panels with a tinted header; an empty cell per panel
-   that the drawing script fills with dots; two JSON bundles for the flow in and out.
+1. The point: the marketing team, asking where their numbers come from, sees that the customer
+   data on their dashboards starts in four named systems and passes three cleaning stages first.
+2. The hero. Candidates: (structure) four tributaries joining one river that runs clearer
+   through three basins and splits into two outlets; (reader's world) a metro map: one coloured
+   line per system, three stops in the lakehouse, two termini, "you are here" on the dashboards;
+   (main number) an ingredients label on the dashboard listing four sources and three
+   processing steps. Chosen: the metro map. Everyone reads one, it answers "where does it come
+   from" by following a line back from "you are here", and the four lines running side by side
+   through the stops show that every system's data is cleaned the same way.
+3. The numbers: four systems, three stages, two uses are counts: written, not drawn to scale.
+4. The rest: zone headings (where it starts, the lakehouse, where it is used), a gloss for each
+   stop, a key of the three marks, a note on what is assumed.
+5. The build: one grid whose rows place the source termini, the stops and the two termini;
+   the drawing script draws each line as a polyline at 45 degrees, offset so the four run
+   parallel, then stops and termini on top.
 -->
-<diagram width=1500 title="Your dashboards run on customer data that was cleaned three times" subtitle="Where customer data comes from, and what happens to it before it reaches Power BI">
+<diagram width=1200>
 <style>
-  .flow { display: grid; grid-template-columns: 240px 1fr 250px; column-gap: 72px; align-items: center; }
-  .col { display: flex; flex-direction: column; gap: 14px; }
-  .colhead { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  :root { --text-size: 15px; }
+  .head { max-width: 940px; margin-bottom: 26px; }
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .head h1 { margin: 8px 0 10px; font-size: 30px; line-height: 38px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .four { position: relative; }
+  .four::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 5px;
+    background: linear-gradient(90deg, var(--purple) 0 25%, var(--teal) 25% 50%, var(--green) 50% 75%, var(--amber) 75% 100%); }
+  .lede { font-size: 16px; line-height: 24px; color: var(--muted); }
+  .lede b { font-weight: 600; }
 
-  /* A source or an outlet: a framed card, with the colour of its dots on the left edge. */
-  .sys { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--card); border: 1.5px solid var(--line); border-left-width: 7px; border-radius: 10px; }
-  .sys b { display: block; font-size: 15px; }
-  .sys small { display: block; font-size: 13px; color: var(--muted); line-height: 17px; }
-  .sys icon { flex: none; }
+  .map { display: grid; grid-template-columns: 262px 180px 136px 136px 136px 90px 1fr; grid-template-rows: 74px repeat(7, 42px) 24px; }
+  .lake { grid-column: 3 / 6; grid-row: 1 / 9; margin: 0 -10px; background: var(--lane-a); border-radius: 18px; }
+  .zone { grid-row: 1; align-self: start; padding: 12px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--rule); }
+  .zone small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .zone.lakeh { grid-column: 3 / 6; margin: 0 6px; color: var(--woad); border-bottom-color: color-mix(in srgb, var(--woad) 22%, transparent); }
 
-  .lake { padding: 14px 18px 12px; }
-  .lake h4 { font-size: 14px; }
-  .lake h4 small { font-size: 12.5px; font-weight: 400; color: var(--muted); margin-left: 8px; }
-  .stages { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 44px; }
-  .st { display: flex; flex-direction: column; padding: 8px; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; }
-  .st.last { border: 3px solid var(--woad); padding: 6.5px; }
-  .sh { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px; border-radius: 8px; }
-  .sh b { display: block; font-size: 15px; line-height: 18px; }
-  .sh small { display: block; font-size: 12.5px; line-height: 15px; }
-  .num { flex: none; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--card); color: var(--ink); font-weight: 700; font-size: 13px; }
-  .dark { color: var(--card); }
-  .vis { display: block; height: 130px; margin: 8px 0; border-radius: 8px; background: var(--wash); }
-  .st p { margin: 0; padding: 0 4px 4px; font-size: 13.5px; line-height: 18px; }
-  .st p b { display: block; margin-bottom: 2px; }
-  .cap { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+  .src { grid-column: 1; display: flex; align-items: center; justify-content: flex-end; gap: 10px; text-align: right; padding-right: 10px; }
+  .src b { display: block; font-size: 16px; line-height: 20px; }
+  .src span { font-size: 13px; line-height: 17px; color: var(--muted); }
+  .src icon { width: 26px; height: 26px; flex: none; }
+  .anchor { width: 2px; height: 2px; align-self: center; }
 
-  .tagwrap { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-  .here { padding: 3px 10px; border-radius: 999px; background: var(--rust); color: var(--card); font-size: 12px; font-weight: 700; }
-  .sys.focus { background: var(--lane-a); border-color: var(--woad); border-width: 3px 3px 3px 7px; }
+  .stage { justify-self: center; width: 136px; text-align: center; }
+  .stage.name { grid-row: 2 / 5; align-self: end; padding-bottom: 34px; }
+  .stage.gloss { grid-row: 6 / 9; align-self: start; padding-top: 32px; font-size: 13px; line-height: 17px; color: var(--muted); }
+  .stage em { display: block; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--woad); }
+  .stage b { display: block; margin-top: 2px; font-size: 16px; line-height: 20px; }
+
+  .use { grid-column: 7; padding-left: 30px; align-self: center; }
+  .use b { display: block; font-size: 17px; line-height: 21px; }
+  .use span { display: block; margin-top: 1px; font-size: 13px; line-height: 17px; color: var(--muted); }
+  .use .here { display: block; margin-bottom: 2px; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--rust); }
+  .use.mine b { font-size: 19px; line-height: 23px; }
+
+  .foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; }
+  .legend { display: flex; align-items: center; gap: 30px; font-size: 13px; color: var(--ink); }
+  .legend > em { font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .legend > span { display: flex; align-items: center; gap: 9px; }
+  .ribbon { display: flex; flex-direction: column; gap: 1px; width: 30px; }
+  .ribbon i { height: 3px; border-radius: 2px; }
+  .capsule { width: 9px; height: 20px; border: 2px solid var(--ink); border-radius: 6px; background: var(--card); }
+  .capsule.here { border-color: var(--rust); border-width: 3px; }
+  .note { font-size: 13px; line-height: 18px; color: var(--muted); max-width: 1000px; }
 </style>
 
-<div class=flow>
-  <div class=col>
-    <div class=colhead>Four source systems</div>
-    <div class=sys id=crm style="border-left-color: var(--woad)"><icon name="my-customers" size=30></icon><div><b>CRM</b><small>who our customers are</small></div></div>
-    <div class=sys id=web style="border-left-color: var(--teal)"><icon name=globe></icon><div><b>Web analytics</b><small>what they do on our site</small></div></div>
-    <div class=sys id=bill style="border-left-color: var(--purple)"><icon name="cost-management-and-billing"></icon><div><b>Billing system</b><small>what they pay</small></div></div>
-    <div class=sys id=sup style="border-left-color: var(--amber)"><icon name="help-and-support"></icon><div><b>Support tickets</b><small>what goes wrong for them</small></div></div>
-  </div>
-
-  <div class="group lake">
-    <h4>The lakehouse <small>our central store for customer data, cleaned in three stages</small></h4>
-    <div class=stages>
-      <div class=st id=raw>
-        <div class="sh bg-lane-d"><i class=num>1</i><div><b>Raw</b><small>exactly as it arrived</small></div></div>
-        <i class=vis id=v1></i>
-        <p><b>An untouched copy.</b>Records from every system, side by side. Duplicates and odd formats included.</p>
-      </div>
-      <div class=st id=clean>
-        <div class="sh bg-lane-a"><i class=num>2</i><div><b>Cleaned</b><small>tidied up</small></div></div>
-        <i class=vis id=v2></i>
-        <p><b>Fit to compare.</b>Duplicates removed, dates and names in one format, records sorted.</p>
-      </div>
-      <div class="st last" id=ready>
-        <div class="sh bg-woad dark"><i class=num>3</i><div><b>Business-ready</b><small>ready to use</small></div></div>
-        <i class=vis id=v3></i>
-        <p><b>One picture per customer.</b>Four systems joined up; figures calculated one agreed way.</p>
-      </div>
-    </div>
-    <div class=cap>Each dot is one record. Its colour shows which source system it came from.</div>
-  </div>
-
-  <div class=col>
-    <div class=colhead>Where it ends up</div>
-    <div class=tagwrap>
-      <span class=here>Where marketing works</span>
-      <div class="sys focus w-full" id=pbi><icon name="powerbi" size=32></icon><div><b>Power BI dashboards</b><small>the reports marketing uses</small></div></div>
-    </div>
-    <div class="sys" id=churn style="margin-top: 12px"><icon name="machine-learning" size=32></icon><div><b>Churn model</b><small>predicts who may leave</small></div></div>
-  </div>
+<div class=head>
+  <div class=kicker>Customer data · for the marketing team</div>
+  <h1>The customer data on your dashboards starts in <span class=four>four systems</span></h1>
+  <div class=lede>Read it like a metro map: each line is one system's data, from
+    <b class=text-purple>CRM</b>, <b class=text-teal>web analytics</b>, <b class=text-green>billing</b> and
+    <b class=text-amber>support tickets</b>. All four run into the lakehouse, stop at three stages that clean them,
+    and arrive at your Power BI dashboards and at the churn model.</div>
 </div>
 
-<script type="application/json">
-[
-  { "from": ["crm", "web", "bill", "sup"], "to": "raw", "out": "right", "in": "left", "width": 2 },
-  { "from": "raw", "to": "clean", "width": 2 },
-  { "from": "clean", "to": "ready", "width": 2 },
-  { "from": "ready", "to": "pbi", "color": "woad", "width": 3.5 },
-  { "from": "ready", "to": "churn", "width": 2 }
-]
-</script>
+<div class=map>
+  <div class=lake></div>
+  <div class="zone col-[1/3]">Where it starts<small>four systems the company runs</small></div>
+  <div class="zone lakeh">Lakehouse<small>our central store for analysis, where the data is cleaned</small></div>
+  <div class="zone col-[6/8]">Where it is used<small>two destinations</small></div>
+
+  <div class="src row-[2]"><div><b class=text-purple>CRM</b><span>customer accounts and contacts</span></div><icon name="ph:address-book" class=text-purple></icon></div>
+  <div class="src row-[4]"><div><b class=text-teal>Web analytics</b><span>visits and clicks on the website</span></div><icon name="ph:cursor-click" class=text-teal></icon></div>
+  <div class="src row-[6]"><div><b class=text-green>Billing system</b><span>invoices and payments</span></div><icon name="ph:receipt" class=text-green></icon></div>
+  <div class="src row-[8]"><div><b class=text-amber>Support tickets</b><span>questions and complaints</span></div><icon name="ph:lifebuoy" class=text-amber></icon></div>
+
+  <i class="anchor col-[2] row-[2] ml-2" id=t0></i>
+  <i class="anchor col-[2] row-[4] ml-2" id=t1></i>
+  <i class="anchor col-[2] row-[6] ml-2" id=t2></i>
+  <i class="anchor col-[2] row-[8] ml-2" id=t3></i>
+  <i class="anchor col-[2] row-[5] justify-self-end mr-[26px]" id=merge></i>
+
+  <div class="stage name col-[3]"><em>Stop 1</em><b>Raw</b></div>
+  <div class="stage name col-[4]"><em>Stop 2</em><b>Cleaned</b></div>
+  <div class="stage name col-[5]"><em>Stop 3</em><b>Business-ready</b></div>
+  <div class="stage gloss col-[3]">copied in as it arrives, untouched</div>
+  <div class="stage gloss col-[4]">errors fixed and duplicates removed</div>
+  <div class="stage gloss col-[5]">joined up and shaped for reports</div>
+  <i class="anchor col-[3] row-[5] justify-self-center" id=stop1></i>
+  <i class="anchor col-[4] row-[5] justify-self-center" id=stop2></i>
+  <i class="anchor col-[5] row-[5] justify-self-center" id=stop3></i>
+
+  <i class="anchor col-[6] row-[5] ml-[14px]" id=split></i>
+  <i class="anchor col-[7] row-[3] ml-[8px]" id=endD></i>
+  <i class="anchor col-[7] row-[7] ml-[8px]" id=endC></i>
+  <div class="use mine row-[2/5] self-center"><em class=here>You are here</em><b>Power BI dashboards</b><span>the dashboards marketing uses</span></div>
+  <div class="use row-[7]"><b>Churn model</b><span>predicts which customers may leave</span></div>
+</div>
+
+<div class=foot>
+  <div class=legend>
+    <em>How to read it</em>
+    <span><span class=ribbon><i class=bg-purple></i><i class=bg-teal></i><i class=bg-green></i><i class=bg-amber></i></span>one line per system's data</span>
+    <span><i class=capsule></i>a stop: one stage of cleaning, or a destination</span>
+    <span><i class="capsule here"></i>you are here</span>
+  </div>
+  <div class=note>Assumed: what each system holds and what each stage does are described in general terms; the brief
+    names them but not their contents. It does not say which systems feed which dashboard or the churn model, so all
+    four lines are shown reaching the business-ready stage that both draw on.</div>
+</div>
 
 <script type="graphally">
-// The same records in each stage: scattered, then sorted by system, then joined per customer.
-const hue = ['woad', 'teal', 'purple', 'amber'];
-let seed = 11;
-const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const dot = (p, c) => shape('circle', p, { size: 10, fill: `var(--${c})`, stroke: 'card', width: 1.2 });
+// Four metro lines: each leaves its system, joins the others at 45 degrees and runs through the
+// stops side by side. Business-ready is the interchange: the four leave it twice, once towards
+// each destination, so the two bundles part without crossing. Corners of the inner lines move
+// by tan(22.5deg) of their offset, so the four stay parallel through every turn.
+const colors = ['purple', 'teal', 'green', 'amber'];
+const P = 8, W = 6, k = Math.tan(Math.PI / 8), S = 2 * P + 8;
+const yb = el('stop1').center.y, xm = el('merge').center.x, xs = el('split').center.x;
+const stops = ['stop1', 'stop2', 'stop3'].map(id => el(id).center);
+const D = el('endD').center, C = el('endC').center, x3 = stops[2].x;
+const opts = c => ({ turn: 'straight', radius: 10, width: W, color: c, arrow: false });
 
-// 1. Raw: scattered across the panel, with duplicates sitting on top of each other.
-{
-  const v = el('v1'), pad = 12, nx = 10, ny = 5, made = [];
-  let n = 0;
-  for (let i = 0; i < nx; i++)
-    for (let j = 0; j < ny; j++) {
-      if (rnd() < 0.2) continue;
-      const c = hue[Math.floor(rnd() * 4)];
-      const p = pt(v.x + pad + (i + rnd()) * (v.w - 2 * pad) / nx, v.y + pad + (j + rnd()) * (v.h - 2 * pad) / ny);
-      made.push([p, c]);
-      if (++n % 4 === 0) made.push([p.move(4, 3), c]);
-    }
-  for (const [p, c] of made) dot(p, c);
-}
+colors.forEach((c, i) => {
+  const o = (i - 1.5) * P, y = yb + o, t = el('t' + i).center;
+  const e = xm + k * Math.abs(o), d = Math.abs(y - t.y);
+  line([t, pt(e - d, t.y), pt(e, y), pt(x3, y)], opts(c));
+  const yu = yb - S + o, up = xs + k * o, rise = Math.abs(D.y - (yb - S));
+  line([pt(x3, yu), pt(up, yu), pt(up + rise, D.y + o), pt(D.x, D.y + o)], opts(c));
+  const yd = yb + S + o, down = xs - k * o, fall = Math.abs(C.y - (yb + S));
+  line([pt(x3, yd), pt(down, yd), pt(down + fall, C.y + o), pt(C.x, C.y + o)], opts(c));
+  shape('circle', t, { size: 14, fill: 'card', stroke: c, width: 3 });
+});
 
-// 2. Cleaned: duplicates gone, one row per system.
-{
-  const v = el('v2'), cols = 6;
-  for (let r = 0; r < 4; r++)
-    for (let k = 0; k < cols; k++)
-      dot(pt(v.x + v.w * (k + 0.5) / cols, v.y + v.h * (r + 0.5) / 4), hue[r]);
-}
-
-// 3. Business-ready: one card per customer, holding that customer's four systems.
-{
-  const v = el('v3'), rows = 5, rw = 150, rh = 20;
-  for (let r = 0; r < rows; r++) {
-    const c = pt(v.center.x, v.y + v.h * (r + 0.5) / rows);
-    shape('rounded', c, { w: rw, h: rh, fill: 'var(--card)', stroke: 'var(--line)', width: 1.2 });
-    draw.moveTo(c.left(rw / 2 - 18)).lineTo(c.right(rw / 2 - 18)).style({ color: 'line', width: 1.5 });
-    for (let k = 0; k < 4; k++) dot(c.right((k - 1.5) * ((rw - 36) / 3)), hue[k]);
-  }
-}
+const h = 4 * P + 10, stroke = { fill: 'card', stroke: 'ink', width: 2.5 };
+stops.slice(0, 2).forEach(s => shape('stadium', s, { w: 16, h, ...stroke }));
+shape('stadium', stops[2], { w: 18, h: 2 * S + h, ...stroke });
+shape('stadium', C, { w: 16, h, ...stroke });
+shape('stadium', D, { w: 18, h: h + 4, fill: 'card', stroke: 'rust', width: 3.5 });
 </script>
 </diagram>

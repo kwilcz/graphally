@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-source="shapes.html" viewBox="0 0 1088 2242" width="1088" height="2242" role="img" aria-label="Shapes. shape=&quot;…&quot; on any element; markers follow the name">
+<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-source="shapes.html" viewBox="0 0 881 1410" width="881" height="1410" role="img" aria-label="Diagram">
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
-   files embed them. A brand theme redefines the tokens and nothing else. */
+   files embed them. The light theme is a document's: white ground, near-black text, for figures
+   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
-  --ink: #1b2440; --muted: #5d6680; --line: #c8cfdd; --woad: #1f63b6; --rust: #c4391d;
+  --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
-  --wash: #eef2f8; --card: #ffffff; --bg: #f6f7fb; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
+  --wash: #f3f4f6; --card: #ffffff; --bg: #ffffff; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #3a445c; --woad: #7cacf0; --rust: #ff7d61;
+  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
   --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
   --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
   --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
@@ -24,365 +26,550 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
+<style>svg.graphally { --gt-19ksc2n: rgb(171, 197, 230); --gt-tirfvs: rgb(205, 221, 242); } svg.graphally[data-theme="dark"] { --gt-19ksc2n: rgb(56, 81, 120); --gt-tirfvs: rgb(40, 59, 90); }</style>
 <defs></defs>
-<rect class="g-bg" width="1088" height="2242" style="fill: var(--bg)"></rect>
+<rect class="g-bg" width="881" height="1410" style="fill: var(--bg)"></rect>
 <g>
-<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">Shapes</text>
-<text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">shape=&quot;…&quot; on any element; markers follow the name</text>
-<text x="24" y="93.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">BASIC AND GEOMETRIC</text>
-<path d="M35.4,108.6 H130.4 Q130.4,108.6 130.4,108.6 V161.6 Q130.4,161.6 130.4,161.6 H35.4 Q35.4,161.6 35.4,161.6 V108.6 Q35.4,108.6 35.4,108.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="72.7" y="179.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">rect</text>
-<path d="M177.1,108.6 H252.1 Q262.1,108.6 262.1,118.6 V151.6 Q262.1,161.6 252.1,161.6 H177.1 Q167.1,161.6 167.1,151.6 V118.6 Q167.1,108.6 177.1,108.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="192.9" y="179.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">rounded</text>
-<path d="M325.4,108.6 H367.4 A26.5,26.5 0 0 1 367.4,161.6 H325.4 A26.5,26.5 0 0 1 325.4,108.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="325.8" y="179.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">stadium</text>
-<path d="M430.6,135.1 A47.5,26.5 0 1 1 525.6,135.1 A47.5,26.5 0 1 1 430.6,135.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="461.4" y="179.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">ellipse</text>
-<path d="M583.4,135.1 A26.5,26.5 0 1 1 636.4,135.1 A26.5,26.5 0 1 1 583.4,135.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="595.7" y="179.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">circle</text>
-<path d="M741.6,108.6 L789.1,135.1 L741.6,161.6 L694.1,135.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="719.1" y="179.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">diamond</text>
-<path d="M841.2,108.6 L905.5,108.6 L920.9,135.1 L905.5,161.6 L841.2,161.6 L825.9,135.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="851" y="179.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">hexagon</text>
-<path d="M1005.1,108.6 L1052.6,161.6 L957.6,161.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="985.6" y="179.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">triangle</text>
-<path d="M53.9,201.4 L130.4,201.4 L111.8,254.4 L35.4,254.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="47.3" y="271.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">parallelogram</text>
-<path d="M185.7,201.4 L243.6,201.4 L262.1,254.4 L167.1,254.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="190.2" y="271.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">trapezoid</text>
-<path d="M298.9,254.4 A47.5,53 0 0 1 393.9,254.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="320" y="271.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">semicircle</text>
-<text x="24" y="309.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">PHASES AND BLOCK ARROWS</text>
-<path d="M35.4,324.4 L110.4,324.4 L130.4,350.9 L110.4,377.4 L35.4,377.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="47.5" y="394.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">chevron-start</text>
-<path d="M167.1,324.4 L242.1,324.4 L262.1,350.9 L242.1,377.4 L167.1,377.4 L187.1,350.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="193.5" y="394.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">chevron</text>
-<path d="M298.9,337.7 L351.1,337.7 L351.1,324.4 L393.9,350.9 L351.1,377.4 L351.1,364.2 L298.9,364.2 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="317" y="394.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">arrow-right</text>
-<path d="M525.6,337.7 L473.4,337.7 L473.4,324.4 L430.6,350.9 L473.4,377.4 L473.4,364.2 L525.6,364.2 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="452.5" y="394.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">arrow-left</text>
-<path d="M579.5,377.4 L579.5,344.6 L562.4,344.6 L609.9,324.4 L657.4,344.6 L640.3,344.6 L640.3,377.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="585.8" y="394.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">arrow-up</text>
-<path d="M711.2,324.4 L711.2,357.3 L694.1,357.3 L741.6,377.4 L789.1,357.3 L772,357.3 L772,324.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="709.8" y="394.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">arrow-down</text>
-<text x="24" y="432.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">STORES, DOCUMENTS AND NOTES</text>
-<path d="M35.4,453.8 A47.5,6.4 0 0 1 130.4,453.8 V494.1 A47.5,6.4 0 0 1 35.4,494.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M35.4,453.8 A47.5,6.4 0 0 0 130.4,453.8" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="62.2" y="518" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">cylinder</text>
-<path d="M177.1,447.5 H252.1 A10,26.5 0 0 1 252.1,500.5 H177.1 A10,26.5 0 0 1 177.1,447.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M252.1,447.5 A10,26.5 0 0 0 252.1,500.5" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="188.3" y="518" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">cylinder-h</text>
-<path d="M298.9,447.5 H393.9 V494.1 C370.1,481.4 322.6,506.8 298.9,494.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="320.2" y="518" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">document</text>
-<path d="M438.6,447.5 H525.6 V487.1 C503.9,476.3 460.4,497.9 438.6,487.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M434.6,451.5 H521.6 V491.1 C499.9,480.3 456.4,501.9 434.6,491.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M430.6,455.5 H517.6 V495.1 C495.9,484.3 452.4,505.9 430.6,495.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="449.1" y="518" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">documents</text>
-<path d="M562.4,447.5 L643.4,447.5 L657.4,461.5 L657.4,500.5 L562.4,500.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M643.4,447.5 V461.5 H657.4" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="598.4" y="518" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">note</text>
-<path d="M702.1,447.5 H781.1 Q789.1,447.5 789.1,455.5 V479.2 Q789.1,487.2 781.1,487.2 H726.4 L707.4,500.5 L713.1,487.2 H702.1 Q694.1,487.2 694.1,479.2 V455.5 Q694.1,447.5 702.1,447.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="724.3" y="518" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">callout</text>
-<path d="M849.6,494.1 C829.7,494.1 824.9,477.1 842,472.9 C837.3,459.1 860.1,451.7 873.4,460.2 C881,448.5 911.4,450.6 906.6,466.5 C923.7,468.7 923.7,492 901.9,494.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="859" y="518" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">cloud</text>
-<text x="24" y="555.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">FLOWCHART</text>
-<path d="M35.4,585.3 L130.4,570.5 L130.4,623.5 L35.4,623.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="48.5" y="641" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">manual-input</text>
-<path d="M167.1,570.5 H262.1 Q262.1,570.5 262.1,570.5 V623.5 Q262.1,623.5 262.1,623.5 H167.1 Q167.1,623.5 167.1,623.5 V570.5 Q167.1,570.5 167.1,570.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M176.6,570.5 V623.5 M252.6,570.5 V623.5" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="186.3" y="641" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">predefined</text>
-<path d="M298.9,570.5 H367.4 A26.5,26.5 0 0 1 367.4,623.5 H298.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="332.4" y="641" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">delay</text>
-<path d="M430.6,570.5 L525.6,570.5 L525.6,606.5 L478.1,623.5 L430.6,606.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="455.5" y="641" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">off-page</text>
-<text x="24" y="678.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">BPMN ACTIVITIES</text>
-<path d="M45.4,693.5 H120.4 Q130.4,693.5 130.4,703.5 V736.5 Q130.4,746.5 120.4,746.5 H45.4 Q35.4,746.5 35.4,736.5 V703.5 Q35.4,693.5 45.4,693.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="72" y="764" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task</text>
-<path d="M177.1,693.5 H252.1 Q262.1,693.5 262.1,703.5 V736.5 Q262.1,746.5 252.1,746.5 H177.1 Q167.1,746.5 167.1,736.5 V703.5 Q167.1,693.5 177.1,693.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M208.6,729.5 H220.6 V741.5 H208.6 Z M211.1,735.5 H218.1 M214.6,732 V739" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="184.3" y="764" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">subprocess</text>
-<path d="M308.9,693.5 H383.9 Q393.9,693.5 393.9,703.5 V736.5 Q393.9,746.5 383.9,746.5 H308.9 Q298.9,746.5 298.9,736.5 V703.5 Q298.9,693.5 308.9,693.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M350.9,739 A5.5,5.5 0 1 0 341.9,739 M341.9,739 l-0.5,-3.5 M341.9,739 l3.3,-1" style="fill: none; stroke: var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="322.7" y="764" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task loop</text>
-<path d="M440.6,693.5 H515.6 Q525.6,693.5 525.6,703.5 V736.5 Q525.6,746.5 515.6,746.5 H440.6 Q430.6,746.5 430.6,736.5 V703.5 Q430.6,693.5 440.6,693.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M474.1,730.5 V740.5 M478.1,730.5 V740.5 M482.1,730.5 V740.5" style="fill: none; stroke: var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="453.1" y="764" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task multi</text>
-<path d="M572.4,693.5 H647.4 Q657.4,693.5 657.4,703.5 V736.5 Q657.4,746.5 647.4,746.5 H572.4 Q562.4,746.5 562.4,736.5 V703.5 Q562.4,693.5 572.4,693.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M604.9,731.5 H614.9 M604.9,735.5 H614.9 M604.9,739.5 H614.9" style="fill: none; stroke: var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="570.8" y="764" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task sequential</text>
-<path d="M704.1,693.5 H779.1 Q789.1,693.5 789.1,703.5 V736.5 Q789.1,746.5 779.1,746.5 H704.1 Q694.1,746.5 694.1,736.5 V703.5 Q694.1,693.5 704.1,693.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M726.6,729.5 H738.6 V741.5 H726.6 Z M729.1,735.5 H736.1 M732.6,732 V739" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M755.1,739 A5.5,5.5 0 1 0 746.1,739 M746.1,739 l-0.5,-3.5 M746.1,739 l3.3,-1" style="fill: none; stroke: var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="698.5" y="764" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">subprocess loop</text>
-<path d="M835.9,693.5 H910.9 Q920.9,693.5 920.9,703.5 V736.5 Q920.9,746.5 910.9,746.5 H835.9 Q825.9,746.5 825.9,736.5 V703.5 Q825.9,693.5 835.9,693.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M835.9,696.5 H910.9 Q917.9,696.5 917.9,703.5 V736.5 Q917.9,743.5 910.9,743.5 H835.9 Q828.9,743.5 828.9,736.5 V703.5 Q828.9,696.5 835.9,696.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M867.4,729.5 H879.4 V741.5 H867.4 Z M869.9,735.5 H876.9 M873.4,732 V739" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="843" y="764" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">subprocess</text>
-<text x="844.3" y="778.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">transaction</text>
-<path d="M967.6,693.5 H1042.6 Q1052.6,693.5 1052.6,703.5 V736.5 Q1052.6,746.5 1042.6,746.5 H967.6 Q957.6,746.5 957.6,736.5 V703.5 Q957.6,693.5 967.6,693.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M990.1,729.5 H1002.1 V741.5 H990.1 Z M992.6,735.5 H999.6 M996.1,732 V739" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1.5,9.5 C3.5,5.2 6,5.2 8,8 C10,10.8 12.5,10.8 14.5,6.5" transform="matrix(0.8125 0 0 0.8125 1007.6 729)" style="fill: none; stroke: var(--ink)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="954.6" y="764" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">subprocess ad-hoc</text>
-<path d="M45.4,801.2 H120.4 Q130.4,801.2 130.4,811.2 V844.2 Q130.4,854.2 120.4,854.2 H45.4 Q35.4,854.2 35.4,844.2 V811.2 Q35.4,801.2 45.4,801.2 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M1.52,8 L7.62,3.81 L7.62,12.19 Z M7.62,8 L13.71,3.81 L13.71,12.19 Z" transform="matrix(0.8125 0 0 0.8125 76.4 836.7)" style="fill: none; stroke: var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="33.7" y="871.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task compensation</text>
-<path d="M178.1,802.2 H251.1 Q261.1,802.2 261.1,812.2 V843.2 Q261.1,853.2 251.1,853.2 H178.1 Q168.1,853.2 168.1,843.2 V812.2 Q168.1,802.2 178.1,802.2 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
-<text x="185.3" y="871.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">call activity</text>
-<path d="M308.9,801.2 H383.9 Q393.9,801.2 393.9,811.2 V844.2 Q393.9,854.2 383.9,854.2 H308.9 Q298.9,854.2 298.9,844.2 V811.2 Q298.9,801.2 308.9,801.2 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="1.5 3"></path>
-<path d="M340.4,837.2 H352.4 V849.2 H340.4 Z M342.9,843.2 H349.9 M346.4,839.7 V846.7" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="300.2" y="871.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event subprocess</text>
-<text x="24" y="909.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">BPMN TASK TYPES</text>
-<path d="M45.4,924.3 H120.4 Q130.4,924.3 130.4,934.3 V967.3 Q130.4,977.3 120.4,977.3 H45.4 Q35.4,977.3 35.4,967.3 V934.3 Q35.4,924.3 45.4,924.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M4.8,5 A3.2,3.2 0 1 1 11.2,5 A3.2,3.2 0 1 1 4.8,5 Z" transform="matrix(1 0 0 1 41.4 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M2,15 C2,10.5 4.5,9.2 8,9.2 C11.5,9.2 14,10.5 14,15 Z" transform="matrix(1 0 0 1 41.4 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="59" y="994.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task user</text>
-<path d="M177.1,924.3 H252.1 Q262.1,924.3 262.1,934.3 V967.3 Q262.1,977.3 252.1,977.3 H177.1 Q167.1,977.3 167.1,967.3 V934.3 Q167.1,924.3 177.1,924.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M6.81,2.84 L6.86,0.79 A7.3,7.3 0 0 1 9.14,0.79 L9.19,2.84 A5.3,5.3 0 0 1 10.81,3.51 L12.29,2.09 A7.3,7.3 0 0 1 13.91,3.71 L12.49,5.19 A5.3,5.3 0 0 1 13.16,6.81 L15.21,6.86 A7.3,7.3 0 0 1 15.21,9.14 L13.16,9.19 A5.3,5.3 0 0 1 12.49,10.81 L13.91,12.29 A7.3,7.3 0 0 1 12.29,13.91 L10.81,12.49 A5.3,5.3 0 0 1 9.19,13.16 L9.14,15.21 A7.3,7.3 0 0 1 6.86,15.21 L6.81,13.16 A5.3,5.3 0 0 1 5.19,12.49 L3.71,13.91 A7.3,7.3 0 0 1 2.09,12.29 L3.51,10.81 A5.3,5.3 0 0 1 2.84,9.19 L0.79,9.14 A7.3,7.3 0 0 1 0.79,6.86 L2.84,6.81 A5.3,5.3 0 0 1 3.51,5.19 L2.09,3.71 A7.3,7.3 0 0 1 3.71,2.09 L5.19,3.51 A5.3,5.3 0 0 1 6.81,2.84 Z" transform="matrix(1 0 0 1 173.1 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M5.8,8 A2.2,2.2 0 1 1 10.2,8 A2.2,2.2 0 1 1 5.8,8 Z" transform="matrix(1 0 0 1 173.1 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="183.2" y="994.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task service</text>
-<path d="M308.9,924.3 H383.9 Q393.9,924.3 393.9,934.3 V967.3 Q393.9,977.3 383.9,977.3 H308.9 Q298.9,977.3 298.9,967.3 V934.3 Q298.9,924.3 308.9,924.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1 0 0 1 304.9 930.3)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M3,5.3 L8,9 L13,5.3" transform="matrix(1 0 0 1 304.9 930.3)" style="fill: none; stroke: var(--card)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="321.3" y="994.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task send</text>
-<path d="M440.6,924.3 H515.6 Q525.6,924.3 525.6,934.3 V967.3 Q525.6,977.3 515.6,977.3 H440.6 Q430.6,977.3 430.6,967.3 V934.3 Q430.6,924.3 440.6,924.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1 0 0 1 436.6 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(1 0 0 1 436.6 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="446.7" y="994.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task receive</text>
-<path d="M572.4,924.3 H647.4 Q657.4,924.3 657.4,934.3 V967.3 Q657.4,977.3 647.4,977.3 H572.4 Q562.4,977.3 562.4,967.3 V934.3 Q562.4,924.3 572.4,924.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M1,6.5 H4 V12.9 H1 Z" transform="matrix(1 0 0 1 568.4 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M4,6.5 H7.5 L9.6,4.1 A0.8,0.8 0 0 1 10.9,5 L9.8,6.5 H14.2 A0.8,0.8 0 0 1 14.2,8.1 H13.4 A0.8,0.8 0 0 1 13.4,9.7 H12.8 A0.8,0.8 0 0 1 12.8,11.3 H12 A0.8,0.8 0 0 1 12,12.9 H4 Z M10.4,8.1 H13.4 M10.4,9.7 H12.8 M10.4,11.3 H12" transform="matrix(1 0 0 1 568.4 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="578.7" y="994.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task manual</text>
-<path d="M704.1,924.3 H779.1 Q789.1,924.3 789.1,934.3 V967.3 Q789.1,977.3 779.1,977.3 H704.1 Q694.1,977.3 694.1,967.3 V934.3 Q694.1,924.3 704.1,924.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M4.5,1.5 H13.5 C11.5,4 11.5,5.5 12.5,8 C13.5,10.5 13.5,12 11.5,14.5 H2.5 C4.5,12 4.5,10.5 3.5,8 C2.5,5.5 2.5,4 4.5,1.5 Z" transform="matrix(1 0 0 1 700.1 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M4.85,5 H9.85 M5.5,8 H10.5 M6.15,11 H11.15" transform="matrix(1 0 0 1 700.1 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="714.6" y="994.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task script</text>
-<path d="M835.9,924.3 H910.9 Q920.9,924.3 920.9,934.3 V967.3 Q920.9,977.3 910.9,977.3 H835.9 Q825.9,977.3 825.9,967.3 V934.3 Q825.9,924.3 835.9,924.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M1,2.5 H15 V13.5 H1 Z" transform="matrix(1 0 0 1 831.9 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1,2.5 H15 V5.5 H1 Z" transform="matrix(1 0 0 1 831.9 930.3)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1,9.5 H15 M5.5,5.5 V13.5" transform="matrix(1 0 0 1 831.9 930.3)" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="825.5" y="994.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">task business-rule</text>
-<text x="24" y="1032.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">BPMN START EVENTS</text>
-<path d="M65.4,1064.8 A17.5,17.5 0 1 1 100.4,1064.8 A17.5,17.5 0 1 1 65.4,1064.8 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="71.1" y="1099.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start</text>
-<path d="M197.1,1064.8 A17.5,17.5 0 1 1 232.1,1064.8 A17.5,17.5 0 1 1 197.1,1064.8 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 205.2 1055.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(1.1813 0 0 1.1813 205.2 1055.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="177.8" y="1099.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start message</text>
-<path d="M328.9,1064.8 A17.5,17.5 0 1 1 363.9,1064.8 A17.5,17.5 0 1 1 328.9,1064.8 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M0.38,8 A7.62,7.62 0 1 1 15.62,8 A7.62,7.62 0 1 1 0.38,8 Z" transform="matrix(1.1813 0 0 1.1813 336.9 1055.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,2.67 V8 L11.81,9.9" transform="matrix(1.1813 0 0 1.1813 336.9 1055.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="319.8" y="1099.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start timer</text>
-<path d="M460.6,1064.8 A17.5,17.5 0 1 1 495.6,1064.8 A17.5,17.5 0 1 1 460.6,1064.8 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M8,1.52 L14.48,12.57 L1.52,12.57 Z" transform="matrix(1.1813 0 0 1.1813 468.7 1055.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="449.5" y="1099.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start signal</text>
-<path d="M592.4,1064.8 A17.5,17.5 0 1 1 627.4,1064.8 A17.5,17.5 0 1 1 592.4,1064.8 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M3.81,1.9 H12.19 V14.1 H3.81 Z" transform="matrix(1.1813 0 0 1.1813 600.4 1055.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M5.33,4.57 H10.67 M5.33,6.86 H10.67 M5.33,9.14 H10.67 M5.33,11.43 H10.67" transform="matrix(1.1813 0 0 1.1813 600.4 1055.3)" style="fill: none; stroke: var(--ink)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="568.1" y="1099.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start conditional</text>
-<path d="M724.1,1064.8 A17.5,17.5 0 1 1 759.1,1064.8 A17.5,17.5 0 1 1 724.1,1064.8 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M8,1.14 L12.57,14.1 L8,9.9 L3.43,14.1 Z" transform="matrix(1.1813 0 0 1.1813 732.2 1055.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="701.8" y="1099.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start escalation</text>
-<path d="M855.9,1064.8 A17.5,17.5 0 1 1 890.9,1064.8 A17.5,17.5 0 1 1 855.9,1064.8 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M2.67,13.33 L5.71,2.67 L8.76,8.38 L13.33,2.67 L10.29,13.33 L7.24,7.62 Z" transform="matrix(1.1813 0 0 1.1813 863.9 1055.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="847.3" y="1099.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start error</text>
-<path d="M987.6,1064.8 A17.5,17.5 0 1 1 1022.6,1064.8 A17.5,17.5 0 1 1 987.6,1064.8 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M1.52,8 L7.62,3.81 L7.62,12.19 Z M7.62,8 L13.71,3.81 L13.71,12.19 Z" transform="matrix(1.1813 0 0 1.1813 995.7 1055.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="955" y="1099.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start compensation</text>
-<path d="M65.4,1139.6 A17.5,17.5 0 1 1 100.4,1139.6 A17.5,17.5 0 1 1 65.4,1139.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(1.1813 0 0 1.1813 73.4 1130.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="49" y="1174.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start multiple</text>
-<path d="M197.1,1139.6 A17.5,17.5 0 1 1 232.1,1139.6 A17.5,17.5 0 1 1 197.1,1139.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M6.1,2.06 H9.9 V6.1 H13.94 V9.9 H9.9 V13.94 H6.1 V9.9 H2.06 V6.1 H6.1 Z" transform="matrix(1.1813 0 0 1.1813 205.2 1130.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="159.4" y="1174.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start parallel-multiple</text>
-<text x="24" y="1212.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">BPMN INTERMEDIATE EVENTS, CATCHING</text>
-<path d="M65.4,1244.7 A17.5,17.5 0 1 1 100.4,1244.7 A17.5,17.5 0 1 1 65.4,1244.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M68.9,1244.7 A14,14 0 1 1 96.9,1244.7 A14,14 0 1 1 68.9,1244.7 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="68.5" y="1279.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event</text>
-<path d="M197.1,1244.7 A17.5,17.5 0 1 1 232.1,1244.7 A17.5,17.5 0 1 1 197.1,1244.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M200.6,1244.7 A14,14 0 1 1 228.6,1244.7 A14,14 0 1 1 200.6,1244.7 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 205.2 1235.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(1.1813 0 0 1.1813 205.2 1235.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="175.2" y="1279.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event message</text>
-<path d="M328.9,1244.7 A17.5,17.5 0 1 1 363.9,1244.7 A17.5,17.5 0 1 1 328.9,1244.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M332.4,1244.7 A14,14 0 1 1 360.4,1244.7 A14,14 0 1 1 332.4,1244.7 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M0.38,8 A7.62,7.62 0 1 1 15.62,8 A7.62,7.62 0 1 1 0.38,8 Z" transform="matrix(1.1813 0 0 1.1813 336.9 1235.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,2.67 V8 L11.81,9.9" transform="matrix(1.1813 0 0 1.1813 336.9 1235.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="317.3" y="1279.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event timer</text>
-<path d="M460.6,1244.7 A17.5,17.5 0 1 1 495.6,1244.7 A17.5,17.5 0 1 1 460.6,1244.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M464.1,1244.7 A14,14 0 1 1 492.1,1244.7 A14,14 0 1 1 464.1,1244.7 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,1.52 L14.48,12.57 L1.52,12.57 Z" transform="matrix(1.1813 0 0 1.1813 468.7 1235.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="447" y="1279.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event signal</text>
-<path d="M592.4,1244.7 A17.5,17.5 0 1 1 627.4,1244.7 A17.5,17.5 0 1 1 592.4,1244.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M595.9,1244.7 A14,14 0 1 1 623.9,1244.7 A14,14 0 1 1 595.9,1244.7 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M3.81,1.9 H12.19 V14.1 H3.81 Z" transform="matrix(1.1813 0 0 1.1813 600.4 1235.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M5.33,4.57 H10.67 M5.33,6.86 H10.67 M5.33,9.14 H10.67 M5.33,11.43 H10.67" transform="matrix(1.1813 0 0 1.1813 600.4 1235.2)" style="fill: none; stroke: var(--ink)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="565.5" y="1279.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event conditional</text>
-<path d="M724.1,1244.7 A17.5,17.5 0 1 1 759.1,1244.7 A17.5,17.5 0 1 1 724.1,1244.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M727.6,1244.7 A14,14 0 1 1 755.6,1244.7 A14,14 0 1 1 727.6,1244.7 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M2.29,5.71 L8.38,5.71 L8.38,3.05 L14.1,8 L8.38,12.95 L8.38,10.29 L2.29,10.29 Z" transform="matrix(1.1813 0 0 1.1813 732.2 1235.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="716.8" y="1279.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event link</text>
-<path d="M855.9,1244.7 A17.5,17.5 0 1 1 890.9,1244.7 A17.5,17.5 0 1 1 855.9,1244.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M859.4,1244.7 A14,14 0 1 1 887.4,1244.7 A14,14 0 1 1 859.4,1244.7 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M2.67,13.33 L5.71,2.67 L8.76,8.38 L13.33,2.67 L10.29,13.33 L7.24,7.62 Z" transform="matrix(1.1813 0 0 1.1813 863.9 1235.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="844.8" y="1279.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event error</text>
-<path d="M987.6,1244.7 A17.5,17.5 0 1 1 1022.6,1244.7 A17.5,17.5 0 1 1 987.6,1244.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M991.1,1244.7 A14,14 0 1 1 1019.1,1244.7 A14,14 0 1 1 991.1,1244.7 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,1.14 L12.57,14.1 L8,9.9 L3.43,14.1 Z" transform="matrix(1.1813 0 0 1.1813 995.7 1235.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="962.7" y="1279.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event escalation</text>
-<path d="M65.4,1319.5 A17.5,17.5 0 1 1 100.4,1319.5 A17.5,17.5 0 1 1 65.4,1319.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M68.9,1319.5 A14,14 0 1 1 96.9,1319.5 A14,14 0 1 1 68.9,1319.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1.52,8 L7.62,3.81 L7.62,12.19 Z M7.62,8 L13.71,3.81 L13.71,12.19 Z" transform="matrix(1.1813 0 0 1.1813 73.4 1310.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="30.2" y="1354.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event compensation</text>
-<path d="M197.1,1319.5 A17.5,17.5 0 1 1 232.1,1319.5 A17.5,17.5 0 1 1 197.1,1319.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M200.6,1319.5 A14,14 0 1 1 228.6,1319.5 A14,14 0 1 1 200.6,1319.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M10.96,3.21 L12.79,5.04 L9.83,8 L12.79,10.96 L10.96,12.79 L8,9.83 L5.04,12.79 L3.21,10.96 L6.17,8 L3.21,5.04 L5.04,3.21 L8,6.17 Z" transform="matrix(1.1813 0 0 1.1813 205.2 1310.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="181.5" y="1354.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event cancel</text>
-<path d="M328.9,1319.5 A17.5,17.5 0 1 1 363.9,1319.5 A17.5,17.5 0 1 1 328.9,1319.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M332.4,1319.5 A14,14 0 1 1 360.4,1319.5 A14,14 0 1 1 332.4,1319.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(1.1813 0 0 1.1813 336.9 1310.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="310" y="1354.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event multiple</text>
-<path d="M460.6,1319.5 A17.5,17.5 0 1 1 495.6,1319.5 A17.5,17.5 0 1 1 460.6,1319.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M464.1,1319.5 A14,14 0 1 1 492.1,1319.5 A14,14 0 1 1 464.1,1319.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M6.1,2.06 H9.9 V6.1 H13.94 V9.9 H9.9 V13.94 H6.1 V9.9 H2.06 V6.1 H6.1 Z" transform="matrix(1.1813 0 0 1.1813 468.7 1310.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="420.3" y="1354.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event parallel-multiple</text>
-<text x="24" y="1392.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">BPMN THROWING AND NON-INTERRUPTING EVENTS</text>
-<path d="M65.4,1424.5 A17.5,17.5 0 1 1 100.4,1424.5 A17.5,17.5 0 1 1 65.4,1424.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M68.9,1424.5 A14,14 0 1 1 96.9,1424.5 A14,14 0 1 1 68.9,1424.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 73.4 1415.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M3,5.3 L8,9 L13,5.3" transform="matrix(1.1813 0 0 1.1813 73.4 1415.1)" style="fill: none; stroke: var(--card)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="27.2" y="1459.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event message throw</text>
-<path d="M197.1,1424.5 A17.5,17.5 0 1 1 232.1,1424.5 A17.5,17.5 0 1 1 197.1,1424.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M200.6,1424.5 A14,14 0 1 1 228.6,1424.5 A14,14 0 1 1 200.6,1424.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,1.52 L14.48,12.57 L1.52,12.57 Z" transform="matrix(1.1813 0 0 1.1813 205.2 1415.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="167.2" y="1459.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event signal throw</text>
-<path d="M328.9,1424.5 A17.5,17.5 0 1 1 363.9,1424.5 A17.5,17.5 0 1 1 328.9,1424.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M332.4,1424.5 A14,14 0 1 1 360.4,1424.5 A14,14 0 1 1 332.4,1424.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,1.14 L12.57,14.1 L8,9.9 L3.43,14.1 Z" transform="matrix(1.1813 0 0 1.1813 336.9 1415.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="287.7" y="1459.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event escalation throw</text>
-<path d="M460.6,1424.5 A17.5,17.5 0 1 1 495.6,1424.5 A17.5,17.5 0 1 1 460.6,1424.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M464.1,1424.5 A14,14 0 1 1 492.1,1424.5 A14,14 0 1 1 464.1,1424.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M2.29,5.71 L8.38,5.71 L8.38,3.05 L14.1,8 L8.38,12.95 L8.38,10.29 L2.29,10.29 Z" transform="matrix(1.1813 0 0 1.1813 468.7 1415.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="437" y="1459.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event link throw</text>
-<path d="M592.4,1424.5 A17.5,17.5 0 1 1 627.4,1424.5 A17.5,17.5 0 1 1 592.4,1424.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M595.9,1424.5 A14,14 0 1 1 623.9,1424.5 A14,14 0 1 1 595.9,1424.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1.52,8 L7.62,3.81 L7.62,12.19 Z M7.62,8 L13.71,3.81 L13.71,12.19 Z" transform="matrix(1.1813 0 0 1.1813 600.4 1415.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="557.2" y="1459.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event compensation</text>
-<text x="595.1" y="1474.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">throw</text>
-<path d="M724.1,1424.5 A17.5,17.5 0 1 1 759.1,1424.5 A17.5,17.5 0 1 1 724.1,1424.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M727.6,1424.5 A14,14 0 1 1 755.6,1424.5 A14,14 0 1 1 727.6,1424.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(1.1813 0 0 1.1813 732.2 1415.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="688.9" y="1459.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event multiple throw</text>
-<path d="M855.9,1424.5 A17.5,17.5 0 1 1 890.9,1424.5 A17.5,17.5 0 1 1 855.9,1424.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="4 2.6"></path>
-<path d="M859.4,1424.5 A14,14 0 1 1 887.4,1424.5 A14,14 0 1 1 859.4,1424.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.4 2.2"></path>
-<path d="M0.38,8 A7.62,7.62 0 1 1 15.62,8 A7.62,7.62 0 1 1 0.38,8 Z" transform="matrix(1.1813 0 0 1.1813 863.9 1415.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,2.67 V8 L11.81,9.9" transform="matrix(1.1813 0 0 1.1813 863.9 1415.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="830.4" y="1459.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event timer non-</text>
-<text x="843.2" y="1474.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">interrupting</text>
-<path d="M987.6,1424.5 A17.5,17.5 0 1 1 1022.6,1424.5 A17.5,17.5 0 1 1 987.6,1424.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="4 2.6"></path>
-<path d="M991.1,1424.5 A14,14 0 1 1 1019.1,1424.5 A14,14 0 1 1 991.1,1424.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.4 2.2"></path>
-<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 995.7 1415.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(1.1813 0 0 1.1813 995.7 1415.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="951.9" y="1459.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">event message non-</text>
-<text x="975" y="1474.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">interrupting</text>
-<path d="M65.4,1514.2 A17.5,17.5 0 1 1 100.4,1514.2 A17.5,17.5 0 1 1 65.4,1514.2 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="4 2.6"></path>
-<path d="M0.38,8 A7.62,7.62 0 1 1 15.62,8 A7.62,7.62 0 1 1 0.38,8 Z" transform="matrix(1.1813 0 0 1.1813 73.4 1504.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,2.67 V8 L11.81,9.9" transform="matrix(1.1813 0 0 1.1813 73.4 1504.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="42.5" y="1549.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start timer non-</text>
-<text x="52.7" y="1564.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">interrupting</text>
-<path d="M197.1,1514.2 A17.5,17.5 0 1 1 232.1,1514.2 A17.5,17.5 0 1 1 197.1,1514.2 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="4 2.6"></path>
-<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 205.2 1504.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(1.1813 0 0 1.1813 205.2 1504.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="163.9" y="1549.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start message non-</text>
-<text x="184.5" y="1564.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">interrupting</text>
-<text x="24" y="1601.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">BPMN END EVENTS</text>
-<path d="M66.4,1634.1 A16.5,16.5 0 1 1 99.4,1634.1 A16.5,16.5 0 1 1 66.4,1634.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
-<text x="73" y="1669.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">end</text>
-<path d="M198.1,1634.1 A16.5,16.5 0 1 1 231.1,1634.1 A16.5,16.5 0 1 1 198.1,1634.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
-<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.1813 0 0 1.1813 205.2 1624.6)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M3,5.3 L8,9 L13,5.3" transform="matrix(1.1813 0 0 1.1813 205.2 1624.6)" style="fill: none; stroke: var(--card)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="179.8" y="1669.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">end message</text>
-<path d="M329.9,1634.1 A16.5,16.5 0 1 1 362.9,1634.1 A16.5,16.5 0 1 1 329.9,1634.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
-<path d="M2.67,13.33 L5.71,2.67 L8.76,8.38 L13.33,2.67 L10.29,13.33 L7.24,7.62 Z" transform="matrix(1.1813 0 0 1.1813 336.9 1624.6)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="322.3" y="1669.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">end error</text>
-<path d="M461.6,1634.1 A16.5,16.5 0 1 1 494.6,1634.1 A16.5,16.5 0 1 1 461.6,1634.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
-<path d="M8,1.14 L12.57,14.1 L8,9.9 L3.43,14.1 Z" transform="matrix(1.1813 0 0 1.1813 468.7 1624.6)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="440.3" y="1669.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">end escalation</text>
-<path d="M593.4,1634.1 A16.5,16.5 0 1 1 626.4,1634.1 A16.5,16.5 0 1 1 593.4,1634.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
-<path d="M8,1.52 L14.48,12.57 L1.52,12.57 Z" transform="matrix(1.1813 0 0 1.1813 600.4 1624.6)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="583.2" y="1669.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">end signal</text>
-<path d="M725.1,1634.1 A16.5,16.5 0 1 1 758.1,1634.1 A16.5,16.5 0 1 1 725.1,1634.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
-<path d="M1.52,8 L7.62,3.81 L7.62,12.19 Z M7.62,8 L13.71,3.81 L13.71,12.19 Z" transform="matrix(1.1813 0 0 1.1813 732.2 1624.6)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="693.5" y="1669.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">end compensation</text>
-<path d="M856.9,1634.1 A16.5,16.5 0 1 1 889.9,1634.1 A16.5,16.5 0 1 1 856.9,1634.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
-<path d="M10.96,3.21 L12.79,5.04 L9.83,8 L12.79,10.96 L10.96,12.79 L8,9.83 L5.04,12.79 L3.21,10.96 L6.17,8 L3.21,5.04 L5.04,3.21 L8,6.17 Z" transform="matrix(1.1813 0 0 1.1813 863.9 1624.6)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.02" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="844.8" y="1669.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">end cancel</text>
-<path d="M988.6,1634.1 A16.5,16.5 0 1 1 1021.6,1634.1 A16.5,16.5 0 1 1 988.6,1634.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
-<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(1.1813 0 0 1.1813 995.7 1624.6)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="973.2" y="1669.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">end multiple</text>
-<path d="M66.4,1708.9 A16.5,16.5 0 1 1 99.4,1708.9 A16.5,16.5 0 1 1 66.4,1708.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
-<path d="M1.14,8 A6.86,6.86 0 1 1 14.86,8 A6.86,6.86 0 1 1 1.14,8 Z" transform="matrix(1.1813 0 0 1.1813 73.4 1699.5)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="47" y="1743.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">end terminate</text>
-<text x="24" y="1781.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">BPMN GATEWAYS</text>
-<path d="M82.9,1796.5 L104.4,1818 L82.9,1839.5 L61.4,1818 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<text x="61" y="1857" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">gateway</text>
-<path d="M214.6,1796.5 L236.1,1818 L214.6,1839.5 L193.1,1818 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(1.4713 0 0 1.4713 202.9 1806.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="167" y="1857" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">gateway exclusive</text>
-<path d="M346.4,1796.5 L367.9,1818 L346.4,1839.5 L324.9,1818 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M2.38,8 H13.62 M8,2.38 V13.62" transform="matrix(1.4713 0 0 1.4713 334.6 1806.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="304" y="1857" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">gateway parallel</text>
-<path d="M478.1,1796.5 L499.6,1818 L478.1,1839.5 L456.6,1818 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M2.83,8 A5.17,5.17 0 1 1 13.17,8 A5.17,5.17 0 1 1 2.83,8 Z" transform="matrix(1.4713 0 0 1.4713 466.4 1806.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="431.9" y="1857" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">gateway inclusive</text>
-<path d="M609.9,1796.5 L631.4,1818 L609.9,1839.5 L588.4,1818 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M2.38,8 H13.62 M8,2.38 V13.62 M3.95,3.95 L12.05,12.05 M12.05,3.95 L3.95,12.05" transform="matrix(1.4713 0 0 1.4713 598.1 1806.2)" style="fill: none; stroke: var(--ink)" stroke-width="1.77" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="564.4" y="1857" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">gateway complex</text>
-<path d="M741.6,1796.5 L763.1,1818 L741.6,1839.5 L720.1,1818 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M730.6,1818 A11,11 0 1 1 752.6,1818 A11,11 0 1 1 730.6,1818 Z" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M733.1,1818 A8.5,8.5 0 1 1 750.1,1818 A8.5,8.5 0 1 1 733.1,1818 Z" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(0.9487 0 0 0.9487 734 1810.4)" style="fill: none; stroke: var(--ink)" stroke-width="1.37" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="685.4" y="1857" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">gateway event-based</text>
-<path d="M873.4,1796.5 L894.9,1818 L873.4,1839.5 L851.9,1818 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M862.4,1818 A11,11 0 1 1 884.4,1818 A11,11 0 1 1 862.4,1818 Z" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(1.1275 0 0 1.1275 864.4 1808.9)" style="fill: none; stroke: var(--ink)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="817.2" y="1857" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">gateway event-based</text>
-<text x="861.6" y="1871.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">start</text>
-<path d="M1005.1,1796.5 L1026.6,1818 L1005.1,1839.5 L983.6,1818 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M994.1,1818 A11,11 0 1 1 1016.1,1818 A11,11 0 1 1 994.1,1818 Z" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M6.1,2.06 H9.9 V6.1 H13.94 V9.9 H9.9 V13.94 H6.1 V9.9 H2.06 V6.1 H6.1 Z" transform="matrix(1.1275 0 0 1.1275 996.1 1808.9)" style="fill: none; stroke: var(--ink)" stroke-width="1.06" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="948.9" y="1857" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">gateway event-based</text>
-<text x="986.3" y="1871.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">parallel</text>
-<text x="24" y="1909.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">BPMN ARTIFACTS</text>
-<path d="M47.4,1924.3 H35.4 V1977.3 H47.4" style="fill: none; stroke: var(--ink)" stroke-width="1"></path>
-<text x="35.9" y="1955.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">A note</text>
-<text x="55.4" y="1994.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">annotation</text>
-<path d="M177.1,1924.3 H252.1 Q262.1,1924.3 262.1,1934.3 V1967.3 Q262.1,1977.3 252.1,1977.3 H177.1 Q167.1,1977.3 167.1,1967.3 V1934.3 Q167.1,1924.3 177.1,1924.3 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-dasharray="9 3 1.5 3"></path>
-<text x="199.3" y="1994.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">group</text>
-<text x="24" y="2032.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">BPMN DATA</text>
-<path d="M35.4,2047.4 L116.4,2047.4 L130.4,2061.4 L130.4,2100.4 L35.4,2100.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M116.4,2047.4 V2061.4 H130.4" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="52.8" y="2117.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">data-object</text>
-<path d="M167.1,2047.4 L248.1,2047.4 L262.1,2061.4 L262.1,2100.4 L167.1,2100.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M248.1,2047.4 V2061.4 H262.1" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M2,5.5 H8.5 V2.5 L14.5,8 L8.5,13.5 V10.5 H2 Z" transform="matrix(0.8125 0 0 0.8125 170.6 2050.9)" style="fill: none; stroke: var(--ink)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="170" y="2117.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">data-object input</text>
-<path d="M298.9,2047.4 L379.9,2047.4 L393.9,2061.4 L393.9,2100.4 L298.9,2100.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M379.9,2047.4 V2061.4 H393.9" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M2,5.5 H8.5 V2.5 L14.5,8 L8.5,13.5 V10.5 H2 Z" transform="matrix(0.8125 0 0 0.8125 302.4 2050.9)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="298" y="2117.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">data-object output</text>
-<path d="M430.6,2047.4 L511.6,2047.4 L525.6,2061.4 L525.6,2100.4 L430.6,2100.4 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M511.6,2047.4 V2061.4 H525.6" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M474.1,2084.4 V2094.4 M478.1,2084.4 V2094.4 M482.1,2084.4 V2094.4" style="fill: none; stroke: var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-<text x="421.4" y="2117.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">data-object collection</text>
-<text x="24" y="2155.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.72px; fill: var(--muted)">BADGES</text>
-<path d="M69.4,2183.9 A13.5,13.5 0 1 1 96.4,2183.9 A13.5,13.5 0 1 1 69.4,2183.9 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
-<path d="M76,2181.4 A7.3,7.3 0 0 1 88.1,2178.8" style="fill: none; stroke: var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M90.6,2182.7 L90.2,2177 L85.9,2179.6 Z" style="fill: var(--ink); stroke: none"></path>
-<path d="M89.7,2186.4 A7.3,7.3 0 0 1 77.6,2189" style="fill: none; stroke: var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-<path d="M75.2,2185.1 L75.5,2190.8 L79.9,2188.3 Z" style="fill: var(--ink); stroke: none"></path>
-<text x="69.2" y="2214.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">cycle</text>
-
-
-
+<text x="35" y="36" style="font-family: Inter; font-size: 10px; font-weight: 600; letter-spacing: 1.4px; fill: var(--muted)">GRAPHALLY DESIGN ·</text>
+<text x="170.2" y="36" style="font-family: Inter, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--ink)">shape=&quot;…&quot;</text>
+<text x="35" y="65" style="font-family: Inter; font-size: 21px; font-weight: 700; letter-spacing: -0.21px; fill: var(--ink)">100 shape names: 29 general shapes,</text>
+<text x="418.4" y="65" style="font-family: Inter; font-size: 21px; font-weight: 700; letter-spacing: -0.21px; fill: var(--woad)">71 for BPMN 2.0</text>
+<text x="35" y="90" style="font-family: Inter; font-size: 12.5px; font-weight: 400; fill: var(--muted)">The first word of a name draws the shape over the element's box, filled with its background and outlined with its</text>
+<text x="35" y="108" style="font-family: Inter; font-size: 12.5px; font-weight: 400; fill: var(--muted)">border;</text>
+<text x="81.6" y="108" style="font-family: Inter, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--woad)">blue words</text>
+<text x="152.4" y="108" style="font-family: Inter; font-size: 12.5px; font-weight: 400; fill: var(--muted)">after it add markers. Each drawing is the name on its own, at its default fill and outline.</text>
+<rect x="24" y="131" width="832" height="379" rx="10" style="fill: var(--wash)"></rect>
+<text x="35" y="171" style="font-family: Inter; font-size: 30px; font-weight: 700; letter-spacing: -0.6px; fill: var(--ink)">29</text>
+<text x="82.2" y="171" style="font-family: Inter; font-size: 13px; font-weight: 600; fill: var(--ink)">general shapes</text>
+<text x="188.3" y="171" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">for any figure, flowcharts included</text>
+<line x1="35" y1="203.5" x2="835" y2="203.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="35" y="196" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">BASIC AND GEOMETRIC</text>
+<text x="171.5" y="196" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">11</text>
+<path d="M42.5,218.5 H97.5 Q97.5,218.5 97.5,218.5 V253.5 Q97.5,253.5 97.5,253.5 H42.5 Q42.5,253.5 42.5,253.5 V218.5 Q42.5,218.5 42.5,218.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="60.2" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">rect</text>
+<path d="M126.5,218.5 H161.5 Q171.5,218.5 171.5,228.5 V243.5 Q171.5,253.5 161.5,253.5 H126.5 Q116.5,253.5 116.5,243.5 V228.5 Q116.5,218.5 126.5,218.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="123" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">rounded</text>
+<path d="M203,221.5 H233 A14.5,14.5 0 0 1 233,250.5 H203 A14.5,14.5 0 0 1 203,221.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="198" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">stadium</text>
+<path d="M263.5,236 A28.5,17.5 0 1 1 320.5,236 A28.5,17.5 0 1 1 263.5,236 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="275.8" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">ellipse</text>
+<path d="M347.5,236 A18.5,18.5 0 1 1 384.5,236 A18.5,18.5 0 1 1 347.5,236 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="352.3" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">circle</text>
+<path d="M440,216.5 L468.5,236 L440,255.5 L411.5,236 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="418.2" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">diamond</text>
+<path d="M494.1,219.5 L533.9,219.5 L543.5,236 L533.9,252.5 L494.1,252.5 L484.5,236 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="492.4" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">hexagon</text>
+<path d="M588,217.5 L609.5,254.5 L566.5,254.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="569" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">triangle</text>
+<path d="M644.1,219.5 L691.5,219.5 L680,252.5 L632.5,252.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="627.6" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">parallelogram</text>
+<path d="M718.1,219.5 L754,219.5 L765.5,252.5 L706.5,252.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="712.4" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">trapezoid</text>
+<path d="M782.5,249.5 A27.5,27 0 0 1 837.5,249.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="784.4" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">semicircle</text>
+<line x1="35" y1="310.5" x2="539" y2="310.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="35" y="303" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">STORES, DOCUMENTS AND NOTES</text>
+<text x="230.9" y="303" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">7</text>
+<path d="M49.5,325.9 A20.5,5.4 0 0 1 90.5,325.9 V360.1 A20.5,5.4 0 0 1 49.5,360.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M49.5,325.9 A20.5,5.4 0 0 0 90.5,325.9" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="49.9" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">cylinder</text>
+<path d="M120.7,327.5 H167.3 A6.2,15.5 0 0 1 167.3,358.5 H120.7 A6.2,15.5 0 0 1 120.7,327.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M167.3,327.5 A6.2,15.5 0 0 0 167.3,358.5" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="118.5" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">cylinder-h</text>
+<path d="M191.5,322.5 H244.5 V358.6 C231.3,348.7 204.8,368.4 191.5,358.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="192.7" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">document</text>
+<path d="M273.5,322.5 H318.5 V351.5 C307.3,343.6 284.8,359.5 273.5,351.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M269.5,326.5 H314.5 V355.5 C303.3,347.6 280.8,363.5 269.5,355.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M265.5,330.5 H310.5 V359.5 C299.3,351.6 276.8,367.5 265.5,359.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="263.9" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">documents</text>
+<path d="M346.5,320.5 L375.8,320.5 L385.5,330.3 L385.5,365.5 L346.5,365.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M375.8,320.5 V330.3 H385.5" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="354.8" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">note</text>
+<path d="M419.5,323.5 H460.5 Q468.5,323.5 468.5,331.5 V344.8 Q468.5,352.8 460.5,352.8 H430.9 L419.5,362.5 L422.9,352.8 H419.5 Q411.5,352.8 411.5,344.8 V331.5 Q411.5,323.5 419.5,323.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="423.2" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">callout</text>
+<path d="M498.3,358.6 C485,358.6 481.9,345.5 493.2,342.2 C490.1,331.5 505.2,325.8 514,332.3 C519,323.3 539.2,325 536.1,337.3 C547.4,338.9 547.4,356.9 532.9,358.6 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="500.1" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">cloud</text>
+<line x1="553" y1="310.5" x2="835" y2="310.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="553" y="303" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">FLOWCHART</text>
+<text x="629.4" y="303" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">4</text>
+<path d="M559.5,334.9 L616.5,324.5 L616.5,361.5 L559.5,361.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="554.6" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">manual-input</text>
+<path d="M631.5,325.5 H692.5 Q692.5,325.5 692.5,325.5 V360.5 Q692.5,360.5 692.5,360.5 H631.5 Q631.5,360.5 631.5,360.5 V325.5 Q631.5,325.5 631.5,325.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M637.6,325.5 V360.5 M686.4,325.5 V360.5" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="634.6" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">predefined</text>
+<path d="M708.5,325.5 H746 A17.5,17.5 0 0 1 746,360.5 H708.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="722.4" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">delay</text>
+<path d="M790.5,321.5 L829.5,321.5 L829.5,350.7 L810,364.5 L790.5,350.7 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="788.1" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">off-page</text>
+<line x1="35" y1="417.5" x2="465" y2="417.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="35" y="410" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">PHASES AND BLOCK ARROWS</text>
+<text x="204.8" y="410" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">6</text>
+<path d="M39.5,435.5 L86,435.5 L100.5,450 L86,464.5 L39.5,464.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="35.6" y="489" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">chevron-start</text>
+<path d="M113.5,435.5 L160,435.5 L174.5,450 L160,464.5 L113.5,464.5 L128,450 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="123.5" y="489" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">chevron</text>
+<path d="M187.5,442.8 L222.4,442.8 L222.4,435.5 L248.5,450 L222.4,464.5 L222.4,457.3 L187.5,457.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="189.5" y="489" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">arrow-right</text>
+<path d="M322.5,442.8 L287.6,442.8 L287.6,435.5 L261.5,450 L287.6,464.5 L287.6,457.3 L322.5,457.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="267.1" y="489" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">arrow-left</text>
+<path d="M356.7,471.5 L356.7,443 L351.5,443 L366,428.5 L380.5,443 L375.3,443 L375.3,471.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="342.7" y="489" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">arrow-up</text>
+<path d="M430.7,428.5 L430.7,457 L425.5,457 L440,471.5 L454.5,457 L449.3,457 L449.3,428.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="409.3" y="489" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">arrow-down</text>
+<line x1="479" y1="417.5" x2="539" y2="417.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="479" y="410" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">BADGES</text>
+<text x="530.8" y="410" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">1</text>
+<path d="M500.5,450 A13.5,13.5 0 1 1 527.5,450 A13.5,13.5 0 1 1 500.5,450 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M507.2,447.5 A7.3,7.3 0 0 1 519.2,444.9" style="fill: none; stroke: var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M521.7,448.8 L521.4,443.1 L517,445.7 Z" style="fill: var(--ink); stroke: none"></path>
+<path d="M520.8,452.5 A7.3,7.3 0 0 1 508.8,455.1" style="fill: none; stroke: var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M506.3,451.2 L506.6,456.9 L511,454.3 Z" style="fill: var(--ink); stroke: none"></path>
+<text x="500.7" y="489" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">cycle</text>
+<text x="563" y="433.5" style="font-family: Inter; font-size: 11px; font-weight: 400; fill: var(--muted)">Aliases also work, such as</text>
+<text x="702.8" y="433.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--ink)">decision</text>
+<text x="751.6" y="433.5" style="font-family: Inter; font-size: 11px; font-weight: 400; fill: var(--muted)">for diamond,</text>
+<text x="563" y="449.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--ink)">database</text>
+<text x="616" y="449.5" style="font-family: Inter; font-size: 11px; font-weight: 400; fill: var(--muted)">for cylinder and</text>
+<text x="700.6" y="449.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--ink)">terminator</text>
+<text x="760.2" y="449.5" style="font-family: Inter; font-size: 11px; font-weight: 400; fill: var(--muted)">for stadium;</text>
+<text x="563" y="465.5" style="font-family: Inter; font-size: 11px; font-weight: 400; fill: var(--muted)">the sheet lists the names.</text>
+<rect x="24" y="522" width="832" height="864" rx="10" style="fill: var(--lane-a)"></rect>
+<text x="35" y="562" style="font-family: Inter; font-size: 30px; font-weight: 700; letter-spacing: -0.6px; fill: var(--woad)">71</text>
+<text x="74.2" y="562" style="font-family: Inter; font-size: 13px; font-weight: 600; fill: var(--ink)">BPMN 2.0 names</text>
+<text x="192" y="562" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">and two activities drawn with CSS on a named shape, in grey</text>
+<line x1="35" y1="594.5" x2="835" y2="594.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<text x="35" y="587" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">ACTIVITIES</text>
+<text x="104.3" y="587" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">11</text>
+<path d="M48.5,604.5 H91.5 Q101.5,604.5 101.5,614.5 V639.5 Q101.5,649.5 91.5,649.5 H48.5 Q38.5,649.5 38.5,639.5 V614.5 Q38.5,604.5 48.5,604.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="59.4" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<path d="M122.5,604.5 H165.5 Q175.5,604.5 175.5,614.5 V639.5 Q175.5,649.5 165.5,649.5 H122.5 Q112.5,649.5 112.5,639.5 V614.5 Q112.5,604.5 122.5,604.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M148.5,642 A5.5,5.5 0 1 0 139.5,642 M139.5,642 l-0.5,-3.5 M139.5,642 l3.3,-1" style="fill: none; stroke: var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="133.4" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="133.1" y="678" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">loop</text>
+<path d="M196.5,604.5 H239.5 Q249.5,604.5 249.5,614.5 V639.5 Q249.5,649.5 239.5,649.5 H196.5 Q186.5,649.5 186.5,639.5 V614.5 Q186.5,604.5 196.5,604.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M214,633.5 V643.5 M218,633.5 V643.5 M222,633.5 V643.5" style="fill: none; stroke: var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="207.4" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="205.7" y="678" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">multi</text>
+<path d="M270.5,604.5 H313.5 Q323.5,604.5 323.5,614.5 V639.5 Q323.5,649.5 313.5,649.5 H270.5 Q260.5,649.5 260.5,639.5 V614.5 Q260.5,604.5 270.5,604.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M287,634.5 H297 M287,638.5 H297 M287,642.5 H297" style="fill: none; stroke: var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="281.4" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="266" y="678" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">sequential</text>
+<path d="M344.5,604.5 H387.5 Q397.5,604.5 397.5,614.5 V639.5 Q397.5,649.5 387.5,649.5 H344.5 Q334.5,649.5 334.5,639.5 V614.5 Q334.5,604.5 344.5,604.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M1.52,8 L7.62,3.81 L7.62,12.19 Z M7.62,8 L13.71,3.81 L13.71,12.19 Z" transform="matrix(0.8125 0 0 0.8125 359.5 632)" style="fill: none; stroke: var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="355.4" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="330.4" y="678" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">compensation</text>
+<path d="M419.5,605.5 H460.5 Q470.5,605.5 470.5,615.5 V638.5 Q470.5,648.5 460.5,648.5 H419.5 Q409.5,648.5 409.5,638.5 V615.5 Q409.5,605.5 419.5,605.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<text x="429.4" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="415.4" y="678" style="font-family: Inter; font-size: 9.5px; font-weight: 400; fill: var(--muted)">3px border</text>
+<text x="414.2" y="690" style="font-family: Inter; font-size: 9.5px; font-weight: 400; font-style: italic; fill: var(--muted)">call activity</text>
+<path d="M492.5,604.5 H535.5 Q545.5,604.5 545.5,614.5 V639.5 Q545.5,649.5 535.5,649.5 H492.5 Q482.5,649.5 482.5,639.5 V614.5 Q482.5,604.5 492.5,604.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M508,632.5 H520 V644.5 H508 Z M510.5,638.5 H517.5 M514,635 V642" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="484.6" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">subprocess</text>
+<path d="M566.5,604.5 H609.5 Q619.5,604.5 619.5,614.5 V639.5 Q619.5,649.5 609.5,649.5 H566.5 Q556.5,649.5 556.5,639.5 V614.5 Q556.5,604.5 566.5,604.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M573,632.5 H585 V644.5 H573 Z M575.5,638.5 H582.5 M579,635 V642" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M601.5,642 A5.5,5.5 0 1 0 592.5,642 M592.5,642 l-0.5,-3.5 M592.5,642 l3.3,-1" style="fill: none; stroke: var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="558.6" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">subprocess</text>
+<text x="577.1" y="678" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">loop</text>
+<path d="M640.5,604.5 H683.5 Q693.5,604.5 693.5,614.5 V639.5 Q693.5,649.5 683.5,649.5 H640.5 Q630.5,649.5 630.5,639.5 V614.5 Q630.5,604.5 640.5,604.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M640.5,607.5 H683.5 Q690.5,607.5 690.5,614.5 V639.5 Q690.5,646.5 683.5,646.5 H640.5 Q633.5,646.5 633.5,639.5 V614.5 Q633.5,607.5 640.5,607.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M656,632.5 H668 V644.5 H656 Z M658.5,638.5 H665.5 M662,635 V642" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="632.6" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">subprocess</text>
+<text x="633.8" y="678" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">transaction</text>
+<path d="M714.5,604.5 H757.5 Q767.5,604.5 767.5,614.5 V639.5 Q767.5,649.5 757.5,649.5 H714.5 Q704.5,649.5 704.5,639.5 V614.5 Q704.5,604.5 714.5,604.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M721,632.5 H733 V644.5 H721 Z M723.5,638.5 H730.5 M727,635 V642" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M1.5,9.5 C3.5,5.2 6,5.2 8,8 C10,10.8 12.5,10.8 14.5,6.5" transform="matrix(0.8125 0 0 0.8125 738.5 632)" style="fill: none; stroke: var(--ink)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="706.6" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">subprocess</text>
+<text x="718" y="678" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">ad-hoc</text>
+<path d="M788.5,604.5 H831.5 Q841.5,604.5 841.5,614.5 V639.5 Q841.5,649.5 831.5,649.5 H788.5 Q778.5,649.5 778.5,639.5 V614.5 Q778.5,604.5 788.5,604.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="1.5 3"></path>
+<path d="M804,632.5 H816 V644.5 H804 Z M806.5,638.5 H813.5 M810,635 V642" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="780.7" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">subprocess</text>
+<text x="779.2" y="678" style="font-family: Inter; font-size: 9.5px; font-weight: 400; fill: var(--muted)">dotted border</text>
+<text x="770.2" y="690" style="font-family: Inter; font-size: 9.5px; font-weight: 400; font-style: italic; fill: var(--muted)">event subprocess</text>
+<line x1="35" y1="725.5" x2="539" y2="725.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<text x="35" y="718" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">TASK TYPES</text>
+<text x="110.3" y="718" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">7</text>
+<path d="M48.5,735.5 H91.5 Q101.5,735.5 101.5,745.5 V770.5 Q101.5,780.5 91.5,780.5 H48.5 Q38.5,780.5 38.5,770.5 V745.5 Q38.5,735.5 48.5,735.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M4.8,5 A3.2,3.2 0 1 1 11.2,5 A3.2,3.2 0 1 1 4.8,5 Z" transform="matrix(0.8846 0 0 0.8846 43.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.36" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2,15 C2,10.5 4.5,9.2 8,9.2 C11.5,9.2 14,10.5 14,15 Z" transform="matrix(0.8846 0 0 0.8846 43.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.36" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="59.4" y="797" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="58.9" y="809" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">user</text>
+<path d="M122.5,735.5 H165.5 Q175.5,735.5 175.5,745.5 V770.5 Q175.5,780.5 165.5,780.5 H122.5 Q112.5,780.5 112.5,770.5 V745.5 Q112.5,735.5 122.5,735.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M6.81,2.84 L6.86,0.79 A7.3,7.3 0 0 1 9.14,0.79 L9.19,2.84 A5.3,5.3 0 0 1 10.81,3.51 L12.29,2.09 A7.3,7.3 0 0 1 13.91,3.71 L12.49,5.19 A5.3,5.3 0 0 1 13.16,6.81 L15.21,6.86 A7.3,7.3 0 0 1 15.21,9.14 L13.16,9.19 A5.3,5.3 0 0 1 12.49,10.81 L13.91,12.29 A7.3,7.3 0 0 1 12.29,13.91 L10.81,12.49 A5.3,5.3 0 0 1 9.19,13.16 L9.14,15.21 A7.3,7.3 0 0 1 6.86,15.21 L6.81,13.16 A5.3,5.3 0 0 1 5.19,12.49 L3.71,13.91 A7.3,7.3 0 0 1 2.09,12.29 L3.51,10.81 A5.3,5.3 0 0 1 2.84,9.19 L0.79,9.14 A7.3,7.3 0 0 1 0.79,6.86 L2.84,6.81 A5.3,5.3 0 0 1 3.51,5.19 L2.09,3.71 A7.3,7.3 0 0 1 3.71,2.09 L5.19,3.51 A5.3,5.3 0 0 1 6.81,2.84 Z" transform="matrix(0.8846 0 0 0.8846 117.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M5.8,8 A2.2,2.2 0 1 1 10.2,8 A2.2,2.2 0 1 1 5.8,8 Z" transform="matrix(0.8846 0 0 0.8846 117.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="133.4" y="797" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="125.5" y="809" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">service</text>
+<path d="M196.5,735.5 H239.5 Q249.5,735.5 249.5,745.5 V770.5 Q249.5,780.5 239.5,780.5 H196.5 Q186.5,780.5 186.5,770.5 V745.5 Q186.5,735.5 196.5,735.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(0.8846 0 0 0.8846 191.8 740.8)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.36" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M3,5.3 L8,9 L13,5.3" transform="matrix(0.8846 0 0 0.8846 191.8 740.8)" style="fill: none; stroke: var(--card)" stroke-width="1.47" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="207.4" y="797" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="205.7" y="809" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">send</text>
+<path d="M270.5,735.5 H313.5 Q323.5,735.5 323.5,745.5 V770.5 Q323.5,780.5 313.5,780.5 H270.5 Q260.5,780.5 260.5,770.5 V745.5 Q260.5,735.5 270.5,735.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(0.8846 0 0 0.8846 265.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.36" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(0.8846 0 0 0.8846 265.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.36" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="281.4" y="797" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="273.5" y="809" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">receive</text>
+<path d="M344.5,735.5 H387.5 Q397.5,735.5 397.5,745.5 V770.5 Q397.5,780.5 387.5,780.5 H344.5 Q334.5,780.5 334.5,770.5 V745.5 Q334.5,735.5 344.5,735.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M1,6.5 H4 V12.9 H1 Z" transform="matrix(0.8846 0 0 0.8846 339.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M4,6.5 H7.5 L9.6,4.1 A0.8,0.8 0 0 1 10.9,5 L9.8,6.5 H14.2 A0.8,0.8 0 0 1 14.2,8.1 H13.4 A0.8,0.8 0 0 1 13.4,9.7 H12.8 A0.8,0.8 0 0 1 12.8,11.3 H12 A0.8,0.8 0 0 1 12,12.9 H4 Z M10.4,8.1 H13.4 M10.4,9.7 H12.8 M10.4,11.3 H12" transform="matrix(0.8846 0 0 0.8846 339.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="355.4" y="797" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="347.7" y="809" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">manual</text>
+<path d="M418.5,735.5 H461.5 Q471.5,735.5 471.5,745.5 V770.5 Q471.5,780.5 461.5,780.5 H418.5 Q408.5,780.5 408.5,770.5 V745.5 Q408.5,735.5 418.5,735.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M4.5,1.5 H13.5 C11.5,4 11.5,5.5 12.5,8 C13.5,10.5 13.5,12 11.5,14.5 H2.5 C4.5,12 4.5,10.5 3.5,8 C2.5,5.5 2.5,4 4.5,1.5 Z" transform="matrix(0.8846 0 0 0.8846 413.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M4.85,5 H9.85 M5.5,8 H10.5 M6.15,11 H11.15" transform="matrix(0.8846 0 0 0.8846 413.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="429.4" y="797" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="425.7" y="809" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">script</text>
+<path d="M492.5,735.5 H535.5 Q545.5,735.5 545.5,745.5 V770.5 Q545.5,780.5 535.5,780.5 H492.5 Q482.5,780.5 482.5,770.5 V745.5 Q482.5,735.5 492.5,735.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M1,2.5 H15 V13.5 H1 Z" transform="matrix(0.8846 0 0 0.8846 487.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M1,2.5 H15 V5.5 H1 Z" transform="matrix(0.8846 0 0 0.8846 487.8 740.8)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M1,9.5 H15 M5.5,5.5 V13.5" transform="matrix(0.8846 0 0 0.8846 487.8 740.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="503.4" y="797" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">task</text>
+<text x="479.5" y="809" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">business-rule</text>
+<line x1="553" y1="725.5" x2="835" y2="725.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<text x="553" y="718" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">DATA</text>
+<text x="588.7" y="718" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">4</text>
+<path d="M571.5,737.5 L596.3,737.5 L604.5,745.8 L604.5,778.5 L571.5,778.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M596.3,737.5 V745.8 H604.5" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="558.9" y="797" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">data-object</text>
+<path d="M645.5,737.5 L670.3,737.5 L678.5,745.8 L678.5,778.5 L645.5,778.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M670.3,737.5 V745.8 H678.5" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2,5.5 H8.5 V2.5 L14.5,8 L8.5,13.5 V10.5 H2 Z" transform="matrix(0.8125 0 0 0.8125 649 741)" style="fill: none; stroke: var(--ink)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="632.9" y="797" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">data-object</text>
+<text x="649.3" y="809" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">input</text>
+<path d="M719.5,737.5 L744.3,737.5 L752.5,745.8 L752.5,778.5 L719.5,778.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M744.3,737.5 V745.8 H752.5" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2,5.5 H8.5 V2.5 L14.5,8 L8.5,13.5 V10.5 H2 Z" transform="matrix(0.8125 0 0 0.8125 723 741)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="706.9" y="797" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">data-object</text>
+<text x="719.7" y="809" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">output</text>
+<path d="M793.5,737.5 L818.3,737.5 L826.5,745.8 L826.5,778.5 L793.5,778.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M818.3,737.5 V745.8 H826.5" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M806,762.5 V772.5 M810,762.5 V772.5 M814,762.5 V772.5" style="fill: none; stroke: var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="780.9" y="797" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">data-object</text>
+<text x="785.6" y="809" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">collection</text>
+<line x1="35" y1="848.5" x2="835" y2="848.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<text x="35" y="841" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">EVENTS</text>
+<text x="85.8" y="841" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">41</text>
+<text x="35" y="867" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">A name is its row's pattern with its column's trigger word: the ringed cell is</text>
+<text x="442.8" y="867" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; fill: var(--ink)">event</text>
+<text x="479" y="867" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; fill: var(--woad)">message throw</text>
+<text x="569" y="867" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">, written</text>
+<text x="616.3" y="867" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; fill: var(--ink)">shape=&quot;event message throw&quot;</text>
+<text x="799.1" y="867" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">. A</text>
+<text x="35" y="883" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">blank cell is a combination this sheet does not list.</text>
+<line x1="35" y1="960.5" x2="205" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<line x1="205" y1="960.5" x2="254" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -558.3583 369.9246)">
+<text x="229" y="949" style="font-family: Inter; font-size: 11px; font-weight: 400; font-style: italic; fill: var(--muted)">none</text>
+</g>
+<line x1="254" y1="960.5" x2="303" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -546.8944 401.4212)">
+<text x="278" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">message</text>
+</g>
+<line x1="303" y1="960.5" x2="352" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -535.4306 432.9178)">
+<text x="327" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">timer</text>
+</g>
+<line x1="352" y1="960.5" x2="401" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -523.9667 464.4144)">
+<text x="376" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">escalation</text>
+</g>
+<line x1="401" y1="960.5" x2="450" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -512.5029 495.911)">
+<text x="425" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">conditional</text>
+</g>
+<line x1="450" y1="960.5" x2="499" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -501.039 527.4076)">
+<text x="474" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">link</text>
+</g>
+<line x1="499" y1="960.5" x2="548" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -489.5752 558.9042)">
+<text x="523" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">error</text>
+</g>
+<line x1="548" y1="960.5" x2="597" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -478.1113 590.4008)">
+<text x="572" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">cancel</text>
+</g>
+<line x1="597" y1="960.5" x2="646" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -466.6475 621.8975)">
+<text x="621" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">compensation</text>
+</g>
+<line x1="646" y1="960.5" x2="695" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -455.1837 653.3941)">
+<text x="670" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">signal</text>
+</g>
+<line x1="695" y1="960.5" x2="744" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -443.7198 684.8907)">
+<text x="719" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">multiple</text>
+</g>
+<line x1="744" y1="960.5" x2="793" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -432.256 716.3873)">
+<text x="768" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">parallel-multiple</text>
+</g>
+<line x1="793" y1="960.5" x2="842" y2="960.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<g transform="matrix(0.766 -0.6428 0.6428 0.766 -420.7921 747.8839)">
+<text x="817" y="949" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; fill: var(--woad)">terminate</text>
+</g>
+<line x1="35" y1="1006.5" x2="205" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<text x="35" y="981.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--ink)">start</text>
+<text x="62.1" y="981.5" style="font-family: Inter; font-size: 11px; font-weight: 400; font-style: italic; fill: var(--woad)">trigger</text>
+<text x="35" y="993.5" style="font-family: Inter; font-size: 9.5px; font-weight: 400; fill: var(--muted)">start · 10</text>
+<line x1="205" y1="1006.5" x2="254" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M214,983.5 A15.5,15.5 0 1 1 245,983.5 A15.5,15.5 0 1 1 214,983.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<line x1="254" y1="1006.5" x2="303" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M263,983.5 A15.5,15.5 0 1 1 294,983.5 A15.5,15.5 0 1 1 263,983.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.05 0 0 1.05 270.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(1.05 0 0 1.05 270.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="303" y1="1006.5" x2="352" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M312,983.5 A15.5,15.5 0 1 1 343,983.5 A15.5,15.5 0 1 1 312,983.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M0.38,8 A7.62,7.62 0 1 1 15.62,8 A7.62,7.62 0 1 1 0.38,8 Z" transform="matrix(1.05 0 0 1.05 319.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,2.67 V8 L11.81,9.9" transform="matrix(1.05 0 0 1.05 319.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="352" y1="1006.5" x2="401" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M361,983.5 A15.5,15.5 0 1 1 392,983.5 A15.5,15.5 0 1 1 361,983.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M8,1.14 L12.57,14.1 L8,9.9 L3.43,14.1 Z" transform="matrix(1.05 0 0 1.05 368.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="401" y1="1006.5" x2="450" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M410,983.5 A15.5,15.5 0 1 1 441,983.5 A15.5,15.5 0 1 1 410,983.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M3.81,1.9 H12.19 V14.1 H3.81 Z" transform="matrix(1.05 0 0 1.05 417.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M5.33,4.57 H10.67 M5.33,6.86 H10.67 M5.33,9.14 H10.67 M5.33,11.43 H10.67" transform="matrix(1.05 0 0 1.05 417.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="450" y1="1006.5" x2="499" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="499" y1="1006.5" x2="548" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M508,983.5 A15.5,15.5 0 1 1 539,983.5 A15.5,15.5 0 1 1 508,983.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M2.67,13.33 L5.71,2.67 L8.76,8.38 L13.33,2.67 L10.29,13.33 L7.24,7.62 Z" transform="matrix(1.05 0 0 1.05 515.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="548" y1="1006.5" x2="597" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="597" y1="1006.5" x2="646" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M606,983.5 A15.5,15.5 0 1 1 637,983.5 A15.5,15.5 0 1 1 606,983.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M1.52,8 L7.62,3.81 L7.62,12.19 Z M7.62,8 L13.71,3.81 L13.71,12.19 Z" transform="matrix(1.05 0 0 1.05 613.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="646" y1="1006.5" x2="695" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M655,983.5 A15.5,15.5 0 1 1 686,983.5 A15.5,15.5 0 1 1 655,983.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M8,1.52 L14.48,12.57 L1.52,12.57 Z" transform="matrix(1.05 0 0 1.05 662.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="695" y1="1006.5" x2="744" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M704,983.5 A15.5,15.5 0 1 1 735,983.5 A15.5,15.5 0 1 1 704,983.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(1.05 0 0 1.05 711.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="744" y1="1006.5" x2="793" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M753,983.5 A15.5,15.5 0 1 1 784,983.5 A15.5,15.5 0 1 1 753,983.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M6.1,2.06 H9.9 V6.1 H13.94 V9.9 H9.9 V13.94 H6.1 V9.9 H2.06 V6.1 H6.1 Z" transform="matrix(1.05 0 0 1.05 760.1 975.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="793" y1="1006.5" x2="842" y2="1006.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="35" y1="1052.5" x2="205" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<text x="35" y="1027.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--ink)">start</text>
+<text x="62.1" y="1027.5" style="font-family: Inter; font-size: 11px; font-weight: 400; font-style: italic; fill: var(--woad)">trigger</text>
+<text x="99.5" y="1027.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--woad)">non-interrupting</text>
+<text x="35" y="1039.5" style="font-family: Inter; font-size: 9.5px; font-weight: 400; fill: var(--muted)">start, non-interrupting · 2</text>
+<line x1="205" y1="1052.5" x2="254" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="254" y1="1052.5" x2="303" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M263,1029.5 A15.5,15.5 0 1 1 294,1029.5 A15.5,15.5 0 1 1 263,1029.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="4 2.6"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.05 0 0 1.05 270.1 1021.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(1.05 0 0 1.05 270.1 1021.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="303" y1="1052.5" x2="352" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M312,1029.5 A15.5,15.5 0 1 1 343,1029.5 A15.5,15.5 0 1 1 312,1029.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="4 2.6"></path>
+<path d="M0.38,8 A7.62,7.62 0 1 1 15.62,8 A7.62,7.62 0 1 1 0.38,8 Z" transform="matrix(1.05 0 0 1.05 319.1 1021.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,2.67 V8 L11.81,9.9" transform="matrix(1.05 0 0 1.05 319.1 1021.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="352" y1="1052.5" x2="401" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="401" y1="1052.5" x2="450" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="450" y1="1052.5" x2="499" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="499" y1="1052.5" x2="548" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="548" y1="1052.5" x2="597" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="597" y1="1052.5" x2="646" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="646" y1="1052.5" x2="695" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="695" y1="1052.5" x2="744" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="744" y1="1052.5" x2="793" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="793" y1="1052.5" x2="842" y2="1052.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="35" y1="1098.5" x2="205" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<text x="35" y="1073.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--ink)">event</text>
+<text x="67.1" y="1073.5" style="font-family: Inter; font-size: 11px; font-weight: 400; font-style: italic; fill: var(--woad)">trigger</text>
+<text x="35" y="1085.5" style="font-family: Inter; font-size: 9.5px; font-weight: 400; fill: var(--muted)">intermediate, catching · 12</text>
+<line x1="205" y1="1098.5" x2="254" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M214,1075.5 A15.5,15.5 0 1 1 245,1075.5 A15.5,15.5 0 1 1 214,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M217.5,1075.5 A12,12 0 1 1 241.5,1075.5 A12,12 0 1 1 217.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="254" y1="1098.5" x2="303" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M263,1075.5 A15.5,15.5 0 1 1 294,1075.5 A15.5,15.5 0 1 1 263,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M266.5,1075.5 A12,12 0 1 1 290.5,1075.5 A12,12 0 1 1 266.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.05 0 0 1.05 270.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(1.05 0 0 1.05 270.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="303" y1="1098.5" x2="352" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M312,1075.5 A15.5,15.5 0 1 1 343,1075.5 A15.5,15.5 0 1 1 312,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M315.5,1075.5 A12,12 0 1 1 339.5,1075.5 A12,12 0 1 1 315.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M0.38,8 A7.62,7.62 0 1 1 15.62,8 A7.62,7.62 0 1 1 0.38,8 Z" transform="matrix(1.05 0 0 1.05 319.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,2.67 V8 L11.81,9.9" transform="matrix(1.05 0 0 1.05 319.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="352" y1="1098.5" x2="401" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M361,1075.5 A15.5,15.5 0 1 1 392,1075.5 A15.5,15.5 0 1 1 361,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M364.5,1075.5 A12,12 0 1 1 388.5,1075.5 A12,12 0 1 1 364.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,1.14 L12.57,14.1 L8,9.9 L3.43,14.1 Z" transform="matrix(1.05 0 0 1.05 368.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="401" y1="1098.5" x2="450" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M410,1075.5 A15.5,15.5 0 1 1 441,1075.5 A15.5,15.5 0 1 1 410,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M413.5,1075.5 A12,12 0 1 1 437.5,1075.5 A12,12 0 1 1 413.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M3.81,1.9 H12.19 V14.1 H3.81 Z" transform="matrix(1.05 0 0 1.05 417.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M5.33,4.57 H10.67 M5.33,6.86 H10.67 M5.33,9.14 H10.67 M5.33,11.43 H10.67" transform="matrix(1.05 0 0 1.05 417.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="450" y1="1098.5" x2="499" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M459,1075.5 A15.5,15.5 0 1 1 490,1075.5 A15.5,15.5 0 1 1 459,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M462.5,1075.5 A12,12 0 1 1 486.5,1075.5 A12,12 0 1 1 462.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2.29,5.71 L8.38,5.71 L8.38,3.05 L14.1,8 L8.38,12.95 L8.38,10.29 L2.29,10.29 Z" transform="matrix(1.05 0 0 1.05 466.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="499" y1="1098.5" x2="548" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M508,1075.5 A15.5,15.5 0 1 1 539,1075.5 A15.5,15.5 0 1 1 508,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M511.5,1075.5 A12,12 0 1 1 535.5,1075.5 A12,12 0 1 1 511.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2.67,13.33 L5.71,2.67 L8.76,8.38 L13.33,2.67 L10.29,13.33 L7.24,7.62 Z" transform="matrix(1.05 0 0 1.05 515.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="548" y1="1098.5" x2="597" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M557,1075.5 A15.5,15.5 0 1 1 588,1075.5 A15.5,15.5 0 1 1 557,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M560.5,1075.5 A12,12 0 1 1 584.5,1075.5 A12,12 0 1 1 560.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M10.96,3.21 L12.79,5.04 L9.83,8 L12.79,10.96 L10.96,12.79 L8,9.83 L5.04,12.79 L3.21,10.96 L6.17,8 L3.21,5.04 L5.04,3.21 L8,6.17 Z" transform="matrix(1.05 0 0 1.05 564.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="597" y1="1098.5" x2="646" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M606,1075.5 A15.5,15.5 0 1 1 637,1075.5 A15.5,15.5 0 1 1 606,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M609.5,1075.5 A12,12 0 1 1 633.5,1075.5 A12,12 0 1 1 609.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M1.52,8 L7.62,3.81 L7.62,12.19 Z M7.62,8 L13.71,3.81 L13.71,12.19 Z" transform="matrix(1.05 0 0 1.05 613.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="646" y1="1098.5" x2="695" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M655,1075.5 A15.5,15.5 0 1 1 686,1075.5 A15.5,15.5 0 1 1 655,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M658.5,1075.5 A12,12 0 1 1 682.5,1075.5 A12,12 0 1 1 658.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,1.52 L14.48,12.57 L1.52,12.57 Z" transform="matrix(1.05 0 0 1.05 662.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="695" y1="1098.5" x2="744" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M704,1075.5 A15.5,15.5 0 1 1 735,1075.5 A15.5,15.5 0 1 1 704,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M707.5,1075.5 A12,12 0 1 1 731.5,1075.5 A12,12 0 1 1 707.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(1.05 0 0 1.05 711.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="744" y1="1098.5" x2="793" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M753,1075.5 A15.5,15.5 0 1 1 784,1075.5 A15.5,15.5 0 1 1 753,1075.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M756.5,1075.5 A12,12 0 1 1 780.5,1075.5 A12,12 0 1 1 756.5,1075.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M6.1,2.06 H9.9 V6.1 H13.94 V9.9 H9.9 V13.94 H6.1 V9.9 H2.06 V6.1 H6.1 Z" transform="matrix(1.05 0 0 1.05 760.1 1067.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="793" y1="1098.5" x2="842" y2="1098.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="35" y1="1144.5" x2="205" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<text x="35" y="1119.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--ink)">event</text>
+<text x="67.1" y="1119.5" style="font-family: Inter; font-size: 11px; font-weight: 400; font-style: italic; fill: var(--woad)">trigger</text>
+<text x="104.6" y="1119.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--woad)">non-interrupting</text>
+<text x="35" y="1131.5" style="font-family: Inter; font-size: 9.5px; font-weight: 400; fill: var(--muted)">intermediate, non-interrupting · 2</text>
+<line x1="205" y1="1144.5" x2="254" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="254" y1="1144.5" x2="303" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M263,1121.5 A15.5,15.5 0 1 1 294,1121.5 A15.5,15.5 0 1 1 263,1121.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="4 2.6"></path>
+<path d="M266.5,1121.5 A12,12 0 1 1 290.5,1121.5 A12,12 0 1 1 266.5,1121.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.4 2.2"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.05 0 0 1.05 270.1 1113.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M1.4,4.2 L8,9 L14.6,4.2" transform="matrix(1.05 0 0 1.05 270.1 1113.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="303" y1="1144.5" x2="352" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M312,1121.5 A15.5,15.5 0 1 1 343,1121.5 A15.5,15.5 0 1 1 312,1121.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="4 2.6"></path>
+<path d="M315.5,1121.5 A12,12 0 1 1 339.5,1121.5 A12,12 0 1 1 315.5,1121.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.4 2.2"></path>
+<path d="M0.38,8 A7.62,7.62 0 1 1 15.62,8 A7.62,7.62 0 1 1 0.38,8 Z" transform="matrix(1.05 0 0 1.05 319.1 1113.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,2.67 V8 L11.81,9.9" transform="matrix(1.05 0 0 1.05 319.1 1113.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="352" y1="1144.5" x2="401" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="401" y1="1144.5" x2="450" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="450" y1="1144.5" x2="499" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="499" y1="1144.5" x2="548" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="548" y1="1144.5" x2="597" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="597" y1="1144.5" x2="646" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="646" y1="1144.5" x2="695" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="695" y1="1144.5" x2="744" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="744" y1="1144.5" x2="793" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="793" y1="1144.5" x2="842" y2="1144.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="35" y1="1190.5" x2="205" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<text x="35" y="1165.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--ink)">event</text>
+<text x="67.1" y="1165.5" style="font-family: Inter; font-size: 11px; font-weight: 400; font-style: italic; fill: var(--woad)">trigger</text>
+<text x="104.6" y="1165.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--woad)">throw</text>
+<text x="35" y="1177.5" style="font-family: Inter; font-size: 9.5px; font-weight: 400; fill: var(--muted)">intermediate, throwing · 6</text>
+<line x1="205" y1="1190.5" x2="254" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="254" y1="1190.5" x2="303" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<rect x="257" y="1146" width="43" height="43" rx="21.5" style="fill: none; stroke: var(--woad)" stroke-width="1"></rect>
+<path d="M263,1167.5 A15.5,15.5 0 1 1 294,1167.5 A15.5,15.5 0 1 1 263,1167.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M266.5,1167.5 A12,12 0 1 1 290.5,1167.5 A12,12 0 1 1 266.5,1167.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.05 0 0 1.05 270.1 1159.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M3,5.3 L8,9 L13,5.3" transform="matrix(1.05 0 0 1.05 270.1 1159.1)" style="fill: none; stroke: var(--card)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="303" y1="1190.5" x2="352" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="352" y1="1190.5" x2="401" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M361,1167.5 A15.5,15.5 0 1 1 392,1167.5 A15.5,15.5 0 1 1 361,1167.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M364.5,1167.5 A12,12 0 1 1 388.5,1167.5 A12,12 0 1 1 364.5,1167.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,1.14 L12.57,14.1 L8,9.9 L3.43,14.1 Z" transform="matrix(1.05 0 0 1.05 368.1 1159.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="401" y1="1190.5" x2="450" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="450" y1="1190.5" x2="499" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M459,1167.5 A15.5,15.5 0 1 1 490,1167.5 A15.5,15.5 0 1 1 459,1167.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M462.5,1167.5 A12,12 0 1 1 486.5,1167.5 A12,12 0 1 1 462.5,1167.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2.29,5.71 L8.38,5.71 L8.38,3.05 L14.1,8 L8.38,12.95 L8.38,10.29 L2.29,10.29 Z" transform="matrix(1.05 0 0 1.05 466.1 1159.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="499" y1="1190.5" x2="548" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="548" y1="1190.5" x2="597" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="597" y1="1190.5" x2="646" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M606,1167.5 A15.5,15.5 0 1 1 637,1167.5 A15.5,15.5 0 1 1 606,1167.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M609.5,1167.5 A12,12 0 1 1 633.5,1167.5 A12,12 0 1 1 609.5,1167.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M1.52,8 L7.62,3.81 L7.62,12.19 Z M7.62,8 L13.71,3.81 L13.71,12.19 Z" transform="matrix(1.05 0 0 1.05 613.1 1159.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="646" y1="1190.5" x2="695" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M655,1167.5 A15.5,15.5 0 1 1 686,1167.5 A15.5,15.5 0 1 1 655,1167.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M658.5,1167.5 A12,12 0 1 1 682.5,1167.5 A12,12 0 1 1 658.5,1167.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,1.52 L14.48,12.57 L1.52,12.57 Z" transform="matrix(1.05 0 0 1.05 662.1 1159.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="695" y1="1190.5" x2="744" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M704,1167.5 A15.5,15.5 0 1 1 735,1167.5 A15.5,15.5 0 1 1 704,1167.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M707.5,1167.5 A12,12 0 1 1 731.5,1167.5 A12,12 0 1 1 707.5,1167.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(1.05 0 0 1.05 711.1 1159.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="744" y1="1190.5" x2="793" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="793" y1="1190.5" x2="842" y2="1190.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="35" y1="1236.5" x2="205" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<text x="35" y="1211.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--ink)">end</text>
+<text x="57.8" y="1211.5" style="font-family: Inter; font-size: 11px; font-weight: 400; font-style: italic; fill: var(--woad)">trigger</text>
+<text x="35" y="1223.5" style="font-family: Inter; font-size: 9.5px; font-weight: 400; fill: var(--muted)">end · 9</text>
+<line x1="205" y1="1236.5" x2="254" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M215,1213.5 A14.5,14.5 0 1 1 244,1213.5 A14.5,14.5 0 1 1 215,1213.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<line x1="254" y1="1236.5" x2="303" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M264,1213.5 A14.5,14.5 0 1 1 293,1213.5 A14.5,14.5 0 1 1 264,1213.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z" transform="matrix(1.05 0 0 1.05 270.1 1205.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M3,5.3 L8,9 L13,5.3" transform="matrix(1.05 0 0 1.05 270.1 1205.1)" style="fill: none; stroke: var(--card)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="303" y1="1236.5" x2="352" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="352" y1="1236.5" x2="401" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M362,1213.5 A14.5,14.5 0 1 1 391,1213.5 A14.5,14.5 0 1 1 362,1213.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M8,1.14 L12.57,14.1 L8,9.9 L3.43,14.1 Z" transform="matrix(1.05 0 0 1.05 368.1 1205.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="401" y1="1236.5" x2="450" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="450" y1="1236.5" x2="499" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="499" y1="1236.5" x2="548" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M509,1213.5 A14.5,14.5 0 1 1 538,1213.5 A14.5,14.5 0 1 1 509,1213.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M2.67,13.33 L5.71,2.67 L8.76,8.38 L13.33,2.67 L10.29,13.33 L7.24,7.62 Z" transform="matrix(1.05 0 0 1.05 515.1 1205.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="548" y1="1236.5" x2="597" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M558,1213.5 A14.5,14.5 0 1 1 587,1213.5 A14.5,14.5 0 1 1 558,1213.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M10.96,3.21 L12.79,5.04 L9.83,8 L12.79,10.96 L10.96,12.79 L8,9.83 L5.04,12.79 L3.21,10.96 L6.17,8 L3.21,5.04 L5.04,3.21 L8,6.17 Z" transform="matrix(1.05 0 0 1.05 564.1 1205.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="597" y1="1236.5" x2="646" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M607,1213.5 A14.5,14.5 0 1 1 636,1213.5 A14.5,14.5 0 1 1 607,1213.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M1.52,8 L7.62,3.81 L7.62,12.19 Z M7.62,8 L13.71,3.81 L13.71,12.19 Z" transform="matrix(1.05 0 0 1.05 613.1 1205.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="646" y1="1236.5" x2="695" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M656,1213.5 A14.5,14.5 0 1 1 685,1213.5 A14.5,14.5 0 1 1 656,1213.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M8,1.52 L14.48,12.57 L1.52,12.57 Z" transform="matrix(1.05 0 0 1.05 662.1 1205.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="695" y1="1236.5" x2="744" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M705,1213.5 A14.5,14.5 0 1 1 734,1213.5 A14.5,14.5 0 1 1 705,1213.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(1.05 0 0 1.05 711.1 1205.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.24" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="744" y1="1236.5" x2="793" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<line x1="793" y1="1236.5" x2="842" y2="1236.5" style="stroke: var(--gt-tirfvs)" stroke-width="1"></line>
+<path d="M803,1213.5 A14.5,14.5 0 1 1 832,1213.5 A14.5,14.5 0 1 1 803,1213.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
+<path d="M1.14,8 A6.86,6.86 0 1 1 14.86,8 A6.86,6.86 0 1 1 1.14,8 Z" transform="matrix(1.05 0 0 1.05 809.1 1205.1)" style="fill: var(--ink); stroke: var(--ink)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"></path>
+<line x1="35" y1="1269.5" x2="613" y2="1269.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<text x="35" y="1262" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">GATEWAYS</text>
+<text x="102.8" y="1262" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">8</text>
+<path d="M70,1282.5 L89.5,1302 L70,1321.5 L50.5,1302 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<text x="48.8" y="1341" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">gateway</text>
+<path d="M144,1282.5 L163.5,1302 L144,1321.5 L124.5,1302 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(1.3375 0 0 1.3375 133.3 1291.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.94" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="122.8" y="1341" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">gateway</text>
+<text x="120.5" y="1353" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">exclusive</text>
+<path d="M218,1282.5 L237.5,1302 L218,1321.5 L198.5,1302 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M2.38,8 H13.62 M8,2.38 V13.62" transform="matrix(1.3375 0 0 1.3375 207.3 1291.3)" style="fill: none; stroke: var(--ink)" stroke-width="2.09" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="196.8" y="1341" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">gateway</text>
+<text x="199.7" y="1353" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">parallel</text>
+<path d="M292,1282.5 L311.5,1302 L292,1321.5 L272.5,1302 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M2.83,8 A5.17,5.17 0 1 1 13.17,8 A5.17,5.17 0 1 1 2.83,8 Z" transform="matrix(1.3375 0 0 1.3375 281.3 1291.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.79" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="270.8" y="1341" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">gateway</text>
+<text x="269.8" y="1353" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">inclusive</text>
+<path d="M366,1282.5 L385.5,1302 L366,1321.5 L346.5,1302 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M2.38,8 H13.62 M8,2.38 V13.62 M3.95,3.95 L12.05,12.05 M12.05,3.95 L3.95,12.05" transform="matrix(1.3375 0 0 1.3375 355.3 1291.3)" style="fill: none; stroke: var(--ink)" stroke-width="1.94" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="344.8" y="1341" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">gateway</text>
+<text x="344.7" y="1353" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">complex</text>
+<path d="M440,1282.5 L459.5,1302 L440,1321.5 L420.5,1302 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M430,1302 A10,10 0 1 1 450,1302 A10,10 0 1 1 430,1302 Z" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M432.5,1302 A7.5,7.5 0 1 1 447.5,1302 A7.5,7.5 0 1 1 432.5,1302 Z" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(0.8625 0 0 0.8625 433.1 1295.1)" style="fill: none; stroke: var(--ink)" stroke-width="1.51" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="418.8" y="1341" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">gateway</text>
+<text x="408.3" y="1353" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">event-based</text>
+<path d="M514,1282.5 L533.5,1302 L514,1321.5 L494.5,1302 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M504,1302 A10,10 0 1 1 524,1302 A10,10 0 1 1 504,1302 Z" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z" transform="matrix(1.025 0 0 1.025 505.8 1293.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.27" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="492.8" y="1341" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">gateway</text>
+<text x="482.3" y="1353" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">event-based</text>
+<text x="502.5" y="1365" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">start</text>
+<path d="M588,1282.5 L607.5,1302 L588,1321.5 L568.5,1302 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
+<path d="M578,1302 A10,10 0 1 1 598,1302 A10,10 0 1 1 578,1302 Z" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M6.1,2.06 H9.9 V6.1 H13.94 V9.9 H9.9 V13.94 H6.1 V9.9 H2.06 V6.1 H6.1 Z" transform="matrix(1.025 0 0 1.025 579.8 1293.8)" style="fill: none; stroke: var(--ink)" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="566.8" y="1341" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">gateway</text>
+<text x="556.3" y="1353" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">event-based</text>
+<text x="569.7" y="1365" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--woad)">parallel</text>
+<line x1="627" y1="1269.5" x2="761" y2="1269.5" style="stroke: var(--gt-19ksc2n)" stroke-width="1"></line>
+<text x="627" y="1262" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">ARTIFACTS</text>
+<text x="695.3" y="1262" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">2</text>
+<path d="M646.5,1282.5 H634.5 V1321.5 H646.5" style="fill: none; stroke: var(--ink)" stroke-width="1"></path>
+<text x="635.3" y="1341" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">annotation</text>
+<path d="M715.5,1280.5 H756.5 Q766.5,1280.5 766.5,1290.5 V1313.5 Q766.5,1323.5 756.5,1323.5 H715.5 Q705.5,1323.5 705.5,1313.5 V1290.5 Q705.5,1280.5 715.5,1280.5 Z" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-dasharray="9 3 1.5 3"></path>
+<text x="721.2" y="1341" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">group</text>
 </g>
 </svg>

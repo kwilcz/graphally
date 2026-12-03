@@ -28,8 +28,9 @@ export function parseShape(text) {
   return { base: name, marks: [...(BASES[name].marks || []), ...marks], round: !!BASES[name].round };
 }
 
-// SVG for one shape over a box. style: { fill, stroke, width, dash } as CSS values ('none' for
-// no fill or outline). The outline sits inside the box, as a CSS border does.
+// SVG for one shape over a box. style: { fill, stroke, width, dash, marker } as CSS values ('none'
+// for no fill or outline). The outline sits inside the box, as a CSS border does. The markers (a
+// gateway's cross, an event's envelope, a task's type) take the marker colour, else the outline's.
 export function drawShape(spec, box, style) {
   const base = BASES[spec.base], inset = style.stroke === 'none' ? 0 : style.width / 2;
   // A non-interrupting event (BPMN 2.0.2, Table 10.93) has dashed rings.
@@ -39,19 +40,20 @@ export function drawShape(spec, box, style) {
   const inner = {
     x: box.x + inset, y: box.y + inset, w: Math.max(0, box.w - 2 * inset), h: Math.max(0, box.h - 2 * inset),
   };
-  const ink = style.stroke === 'none' ? 'var(--ink)' : style.stroke;
+  const edge = style.stroke === 'none' ? 'var(--ink)' : style.stroke, ink = style.marker || edge;
   const paint = (d, fill = style.fill) => svgElement('path', {
     d, style: `fill: ${fill}; stroke: ${style.stroke}`,
     'stroke-width': fmt(style.width), 'stroke-dasharray': style.dash || null,
   });
-  const line = (d, width = 1.5, fill = 'none', extra = {}) => svgElement('path', {
-    d, style: `fill: ${fill}; stroke: ${ink}`, 'stroke-width': fmt(width),
+  const lineIn = color => (d, width = 1.5, fill = 'none', extra = {}) => svgElement('path', {
+    d, style: `fill: ${fill}; stroke: ${color}`, 'stroke-width': fmt(width),
     'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...extra,
   });
+  const line = lineIn(ink), outline = lineIn(edge);
   return [
     ...(base.under?.(inner) || []).map(d => paint(d)),
     paint(base.path(inner), base.open ? 'none' : style.fill),
-    ...(base.lines?.(inner) || []).map(d => line(d, Math.max(1, style.width || 1.5))),
-    ...markersOf({ base, spec, box, inset, style, ink, line, broken }),
+    ...(base.lines?.(inner) || []).map(d => outline(d, Math.max(1, style.width || 1.5))),
+    ...markersOf({ base, spec, box, inset, style, ink, line, outline, broken }),
   ];
 }

@@ -1,23 +1,35 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
-// Line labels, each where it collides with nothing: near the middle of its line, above or below
-// a horizontal run, beside an upright one, or on the line itself in a narrow channel.
+// Line labels, each where it collides with nothing: near the middle of its line (or the end it is
+// near), above or below a horizontal run, beside an upright one, or on the line itself in a narrow
+// channel.
 import { T } from '../style.js';
 import { intersects } from './geometry.js';
 
 const HEIGHT = 14;
 
-// What a label may not cover: nodes (their routing margin aside), drawn lines, and the borders
-// of boxes, which a label straddling them would read as part of.
-function blocksOf(router) {
-  const { geometry, obstacles, clearance } = router, inner = clearance - 3, edge = 3;
-  const blocks = obstacles.map(o => ({
+// What a label may not cover: nodes (their routing margin aside), drawn lines, the script's marks
+// (a lock where a line crosses a boundary), and the borders of boxes, which a label straddling
+// them would read as part of.
+// What of an obstacle a label keeps off: an unframed item's icon and words, 6px clear, so a label
+// may sit in the empty room of its box but not against its name, where it would read as part of
+// it; a framed one's box.
+const WORDS_CLEAR = 6;
+function solidOf(o, inner) {
+  if (o.parts) return o.parts.map(part => ({ x: part.x - WORDS_CLEAR, y: part.y - WORDS_CLEAR, w: part.w + 2 * WORDS_CLEAR, h: part.h + 2 * WORDS_CLEAR }));
+  return [{
     x: o.x + (o.node ? inner : 0), y: o.y + (o.node ? inner : 0),
     w: o.w - (o.node ? 2 * inner : 0), h: o.h - (o.node ? 2 * inner : 0),
-  }));
+  }];
+}
+
+function blocksOf(router) {
+  const { geometry, obstacles, clearance } = router, inner = clearance - 3, edge = 3;
+  const blocks = obstacles.flatMap(o => solidOf(o, inner));
   for (const run of geometry.taken || []) {
     const x = Math.min(run.x1, run.x2) - 3, y = Math.min(run.y1, run.y2) - 3;
     blocks.push({ x, y, w: Math.abs(run.x2 - run.x1) + 6, h: Math.abs(run.y2 - run.y1) + 6 });
   }
+  for (const mark of geometry.marks || []) blocks.push({ x: mark.x - 2, y: mark.y - 2, w: mark.w + 4, h: mark.h + 4 });
   for (const rect of geometry.groups.values()) {
     if (rect.group.style === 'plain') continue;
     blocks.push({ x: rect.x - edge, y: rect.y - edge, w: rect.w + 2 * edge, h: 2 * edge });
@@ -44,35 +56,52 @@ function fractionsAlong(length) {
   return fractions;
 }
 
+// Every few pixels along a run, its ends aside: for a label near one end of the line, which the
+// scores order.
+function fractionsAcross(length) {
+  const fractions = [];
+  for (let d = 9; d <= length - 9; d += 6) fractions.push(d / length);
+  return fractions;
+}
+
 // The places for a label at a fraction along a run: above or below a horizontal run, beside an
-// upright one, or on the line itself, its halo interrupting it, in a narrow channel.
-function spotsAt(run, t, width) {
+// upright one, or on the line itself, its halo interrupting it, in a narrow channel. A label
+// near one end scores by its distance from that end (away, a share of the line's length).
+function spotsAt(run, t, { w: width, h: height }, away = null) {
   const { a, b, length, middle, horizontal } = run;
-  const cx = a.x + (b.x - a.x) * t, cy = a.y + (b.y - a.y) * t, score = middle + Math.abs(t - 0.5) * 0.4;
-  const at = (x, y, extra, inline) => ({ x, y, w: width, h: HEIGHT, score: score + extra, ...inline });
+  const cx = a.x + (b.x - a.x) * t, cy = a.y + (b.y - a.y) * t;
+  const score = away ?? middle + Math.abs(t - 0.5) * 0.4;
+  const at = (x, y, extra, inline) => ({ x, y, w: width, h: height, score: score + extra, ...inline });
   const spots = [];
-  if (horizontal && length >= Math.min(width + 16, width * 0.75 + 24)) {
-    spots.push(at(cx - width / 2, cy - HEIGHT - 3, 0), at(cx - width / 2, cy + 4, 0.15));
+  // Above or below a level run is a label's best place, so a short run takes one a little longer
+  // than itself, overhanging its ends.
+  if (horizontal && length >= Math.min(width + 16, width * 0.75 + 24, width * 0.8)) {
+    spots.push(at(cx - width / 2, cy - height - 3, 0), at(cx - width / 2, cy + 4, 0.15));
   }
-  if (!horizontal && length >= HEIGHT + 16) {
-    spots.push(at(cx + 7, cy - HEIGHT / 2, 0.25), at(cx - 7 - width, cy - HEIGHT / 2, 0.35));
+  if (!horizontal && length >= height + 16) {
+    spots.push(at(cx + 7, cy - height / 2, 0.25), at(cx - 7 - width, cy - height / 2, 0.35));
   }
-  if (!horizontal && length >= HEIGHT + 24) spots.push(at(cx - width / 2, cy - HEIGHT / 2, 0.6, { inline: true }));
-  if (horizontal && length >= width + 24) spots.push(at(cx - width / 2, cy - HEIGHT / 2, 0.7, { inline: true }));
+  if (!horizontal && length >= height + 24) spots.push(at(cx - width / 2, cy - height / 2, 0.6, { inline: true }));
+  if (horizontal && length >= width + 24) spots.push(at(cx - width / 2, cy - height / 2, 0.7, { inline: true }));
   return spots;
 }
 
-// The places a label may go on a route, best first: lower scores lie nearer the line's middle
-// and on the better side of it. Runs shorter than 18px hold none.
-function candidatesOf(points, width) {
-  const total = routeLength(points), candidates = [];
+// The places a label may go on a route, best first: lower scores lie nearer the line's middle,
+// or the end it is near ('from' or 'to'), and on the better side of it. Runs shorter than 18px
+// hold none.
+function candidatesOf(points, size, near) {
+  const total = routeLength(points) || 1, candidates = [], aim = { from: 0, to: total }[near];
   let travelled = 0;
   for (let s = 0; s + 1 < points.length; s++) {
-    const a = points[s], b = points[s + 1], length = runLength(a, b);
-    const middle = Math.abs(travelled + length / 2 - total / 2) / (total || 1);
+    const a = points[s], b = points[s + 1], length = runLength(a, b), start = travelled;
+    const middle = Math.abs(travelled + length / 2 - total / 2) / total;
     travelled += length;
     const run = { a, b, length, middle, horizontal: Math.abs(a.y - b.y) < 0.01 };
-    if (length >= 18) candidates.push(...fractionsAlong(length).flatMap(t => spotsAt(run, t, width)));
+    if (length < 18) continue;
+    const spots = aim === undefined
+      ? fractionsAlong(length).flatMap(t => spotsAt(run, t, size))
+      : fractionsAcross(length).flatMap(t => spotsAt(run, t, size, Math.abs(start + t * length - aim) / total));
+    candidates.push(...spots);
   }
   return candidates.sort((a, b) => a.score - b.score);
 }
@@ -89,9 +118,20 @@ class LabelSpace {
   constructor(router, routes) {
     this.geometry = router.geometry;
     this.obstacles = router.obstacles;
+    this.solids = router.obstacles.flatMap(o => solidOf(o, router.clearance - 3).map(rect => ({ ...rect, node: o.node, id: o.id })));
     this.blocks = blocksOf(router);
     this.placed = [];
     this.nearLines = routes.map(route => nearBoxes(route.points));
+    // Each route's own runs, as drawn: a label beside one run must not lie across another.
+    this.ownRuns = routes.map(route => route.points.slice(1).map((q, i) => {
+      const p = route.points[i];
+      return { x: Math.min(p.x, q.x) - 1, y: Math.min(p.y, q.y) - 1, w: Math.abs(p.x - q.x) + 2, h: Math.abs(p.y - q.y) + 2 };
+    }));
+  }
+
+  // A label off its line (not on it, halo and all) that lies across its own line elsewhere.
+  crossesOwn(spot, index) {
+    return !spot.inline && this.ownRuns[index].some(run => intersects(spot, run));
   }
 
   offPage(r) {
@@ -109,21 +149,27 @@ class LabelSpace {
 
   // Best: touches nothing. Next: lies over another line (its halo cuts the line).
   cleanSpot(candidates, index) {
-    return candidates.find(c => !this.hits(c) && !this.crossesLine(c, index)) || candidates.find(c => !this.hits(c));
+    const free = c => !this.hits(c) && !this.crossesOwn(c, index);
+    return candidates.find(c => free(c) && !this.crossesLine(c, index)) || candidates.find(free);
   }
 
   // Nowhere clean: the spot that covers the least, text and boxes weighing most.
   leastCovering(candidates, index) {
-    const cost = c => 10 * covered(c, this.obstacles) + 10 * covered(c, this.placed) + 3 * covered(c, this.blocks)
-      + (this.crossesLine(c, index) ? 1 : 0) + c.score + (this.offPage(c) ? 100 : 0);
+    const cost = c => 10 * covered(c, this.solids) + 10 * covered(c, this.placed) + 3 * covered(c, this.blocks)
+      + (this.crossesLine(c, index) ? 1 : 0) + (this.crossesOwn(c, index) ? 10 : 0) + c.score + (this.offPage(c) ? 100 : 0);
     return candidates.reduce((best, c) => (!best || cost(c) < cost(best) ? c : best), null);
   }
 
-  // Only a label over a node, over an obstacle whose id has a '#', or over another label is a
-  // problem worth a re-render; touching a box border is the best the space allows.
+  // Only a label over a node, over an obstacle whose id has a '#', over another label or across
+  // a line the script drew (a separator) is a problem worth a re-render; touching a box border
+  // is the best the space allows.
   isCrowded(spot) {
-    return this.obstacles.some(o => intersects(spot, o) && (o.node || o.id.includes('#')))
-      || this.placed.some(b => intersects(spot, b));
+    return this.solids.some(o => intersects(spot, o) && (o.node || o.id.includes('#')))
+      || this.placed.some(b => intersects(spot, b))
+      || (this.geometry.taken || []).some(run => intersects(spot, {
+        x: Math.min(run.x1, run.x2) - 1, y: Math.min(run.y1, run.y2) - 1,
+        w: Math.abs(run.x2 - run.x1) + 2, h: Math.abs(run.y2 - run.y1) + 2,
+      }));
   }
 
   // A placed label keeps its neighbours a little apart.
@@ -131,20 +177,20 @@ class LabelSpace {
 }
 
 // With no candidate at all: the middle between the line's ends.
-function middleSpot(points, width) {
+function middleSpot(points, { w, h }) {
   const a = points[0], b = points.at(-1);
-  return { x: (a.x + b.x) / 2 - width / 2, y: (a.y + b.y) / 2 - HEIGHT / 2, w: width, h: HEIGHT };
+  return { x: (a.x + b.x) / 2 - w / 2, y: (a.y + b.y) / 2 - h / 2, w, h };
 }
 
-function placeLabel(space, route, index, width) {
-  const candidates = candidatesOf(route.points, width);
+function placeLabel(space, route, index, size) {
+  const candidates = candidatesOf(route.points, size, route.edge.near);
   let spot = space.cleanSpot(candidates, index);
   if (!spot) {
-    spot = space.leastCovering(candidates, index) || middleSpot(route.points, width);
+    spot = space.leastCovering(candidates, index) || middleSpot(route.points, size);
     route.labelCrowded = space.isCrowded(spot);
   }
   space.place(spot);
-  route.label = { text: route.edge.label, x: spot.x, y: spot.y, w: width, h: HEIGHT };
+  route.label = { text: route.edge.label, x: spot.x, y: spot.y, w: size.w, h: size.h };
 }
 
 // Longest labels first: they have the fewest places to go. The lines of a bundle that merged
@@ -152,6 +198,8 @@ function placeLabel(space, route, index, width) {
 // that runs on its own keeps its label.
 export function placeLabels(router, routes) {
   const space = new LabelSpace(router, routes), widthOf = text => router.measurer.width(text, T.edge);
+  // A label in the theme's font is 14px tall; one in a font of the author's own, as tall as it measures.
+  const height = router.measurer.styles.has(T.edge) ? Math.ceil(router.measurer.text('Hg', T.edge).h) : HEIGHT;
   const order = routes.map((route, index) => index).filter(index => routes[index].edge.label)
     .sort((a, b) => widthOf(routes[b].edge.label) - widthOf(routes[a].edge.label));
   const labelledTrees = new Set();
@@ -159,6 +207,6 @@ export function placeLabels(router, routes) {
     const { tree } = routes[index];
     if (tree && labelledTrees.has(tree)) continue;
     if (tree) labelledTrees.add(tree);
-    placeLabel(space, routes[index], index, widthOf(routes[index].edge.label));
+    placeLabel(space, routes[index], index, { w: widthOf(routes[index].edge.label), h: height });
   }
 }

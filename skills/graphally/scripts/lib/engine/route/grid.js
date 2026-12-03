@@ -52,6 +52,14 @@ function gridLinesThrough({ geometry, obstacles, containers }, extraX, extraY) {
     yLines.add(y1);
   };
   for (const o of obstacles) add(o.x, o.x + o.w, o.y, o.y + o.h);
+  // A waypoint is a place the line must pass: its middle (and the sides of the mark on it) are
+  // grid lines, so the line runs through it rather than along the nearest other line.
+  for (const rect of geometry.nodes.values()) {
+    if (!rect.virtual) continue;
+    xLines.add(rect.x + rect.w / 2);
+    yLines.add(rect.y + rect.h / 2);
+    if (rect.w) add(rect.x, rect.x + rect.w, rect.y, rect.y + rect.h);
+  }
   const margin = CONTAINER_MARGIN;
   for (const c of containers) add(c.x - margin, c.x + c.w + margin, c.y - margin, c.y + c.h + margin);
   for (const run of geometry.taken || []) {

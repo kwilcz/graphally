@@ -1,86 +1,141 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
 <!--
 Design
-1. The point: for architects reviewing the landing zone, every route out of a spoke runs
-   through the one firewall in the hub, and the hub is the only thing the spokes touch.
-2. The metaphor: a topology laid out as a cross with the firewall at its centre. Internet above,
-   Warsaw and Private DNS beside the hub, the two spokes below; the egress path is the only blue
-   line and it crosses the firewall.
-3. The build: grid map with named areas, hub as a grid of three subnets, spokes as VNets with
-   two subnets each, peering and UDR as connections, the firewall accented.
+1. The point: for the people who review and build the landing zone, every packet that leaves a
+   spoke passes the hub firewall, whether it goes to the internet, to Warsaw or to the other spoke.
+2. The hero. Candidates: (structure) a bow-tie, the spokes' routes converging on the firewall
+   and fanning out to the three destinations; (reader's world) a border post, one booth on every
+   road out of the spokes; (number) three destinations, one firewall: a colour per destination,
+   every colour through the same box. Chosen: the topology drawn as that bow-tie, lines coloured
+   by destination, all of them knotted at the firewall; the spokes sit side by side with an empty,
+   marked gap between them, so the spoke-to-spoke route visibly climbs to the firewall and comes
+   back down (the hairpin), and gaps nowhere else let a line skip it.
+3. The numbers: four /16 ranges of one size, nothing to compare: written, not drawn.
+4. The rest: route tables as badges on the subnets they apply to, their routes written there;
+   peering as bands only between the hub and each spoke; crossings of the region's edge marked;
+   key at the foot; note on what is left out.
+5. The build: one grid for the zones, internet, office, hub and spokes, the region a box behind
+   its cells; the spokes' lanes drawn as paths through the peering bands, the rest routed;
+   rings on the region's edge; the firewall's subnet the one rust-framed box.
 -->
-<diagram width=1560 title="All spoke egress passes through the hub firewall" subtitle="Landing zone network, hub and spoke in West Europe, with a site-to-site VPN to the Warsaw office">
+<diagram width=1000 fonts="JetBrains Mono:500" title="Landing zone network: every packet leaving a spoke passes the hub firewall" subtitle="Hub and spoke, West Europe · lines coloured by where the traffic goes">
 <style>
-  .map { grid-template-areas: ". inet ." "onprem hub dns" ". spokes ."; }
-  .figure { width: 130px; }
-  .figure.wide { width: 210px; }
+  :root { --text-size: 15px; }
+  .map { display: grid; grid-template-columns: 28px auto 48px auto 28px; grid-template-rows: auto 56px auto 120px auto 44px; }
+  .regionbg { grid-column: 1 / 6; grid-row: 2 / 7; }
+  .figure { width: 170px; }
+  #fw { width: 200px; }
+  .spoke { grid-template-columns: repeat(2, 180px); padding-top: 30px; }
+  .spoke > h4 { order: 9; }
+  .route { font: 500 12px 'JetBrains Mono', ui-monospace, monospace; color: var(--ink); margin: 2px 0 0; line-height: 17px; }
+  #snet-fw { width: 330px; border: 2px solid var(--rust); background: var(--lane-d); align-items: center; }
+  #snet-fw > h4 { align-self: stretch; color: var(--rust); }
+  #fw icon { width: 52px; height: 52px; }
+  #snet-gw, #snet-bas { width: 260px; align-items: center; }
+  #snet-gw > h4, #snet-bas > h4 { align-self: stretch; }
+  #office { width: 260px; }
+  .route .off { font: 400 11.5px Inter, sans-serif; color: var(--muted); }
+  .zone { display: flex; align-items: center; gap: 10px; }
+  .zone icon { width: 28px; height: 28px; }
+  .zone small { display: block; color: var(--muted); }
+  .note { margin: 10px 0 0; font-size: 12px; color: var(--muted); max-width: 900px; }
+  .ring { width: 10px; height: 10px; border: 2px solid var(--wire); border-radius: 50%; }
+  .bandkey { width: 26px; height: 14px; background: color-mix(in srgb, var(--line) 24%, transparent); }
 </style>
-<div class="map grid grid-cols-[170px_1fr_250px] items-center gap-x-16 gap-y-20">
-  <div class="figure external justify-self-center [grid-area:inet]" id=inet><icon name=globe></icon>Internet<small>egress destination</small></div>
+<div class=map>
+  <div class="figure external [grid-column:3] [grid-row:1] justify-self-center mb-10" id=inet><icon name=globe></icon>Internet<small>any public address</small></div>
 
-  <div class="group external [grid-area:onprem]" id=onprem><h4>On-premises</h4>
-    <div class="figure external self-center" id=warsaw><icon name=building></icon>Warsaw office<small>192.168.0.0/16</small></div>
+  <div class="group [grid-column:1/3] [grid-row:1] justify-self-start self-end mb-10 gap-2" id=global><h4>Global <small>private DNS zones</small></h4>
+    <div class=zone id=zsql><icon name="private dns"></icon><span>privatelink.database.windows.net<small>Azure SQL</small></span></div>
+    <div class=zone id=zkv><icon name="private dns"></icon><span>privatelink.vaultcore.azure.net<small>Key Vault</small></span></div>
   </div>
 
-  <div class="group vnet grid grid-cols-3 gap-x-4 [grid-area:hub]" id=hub>
-    <h4 class=col-span-full><icon name=vnet></icon>Hub VNet <small>10.0.0.0/16 · West Europe</small></h4>
-    <div class="group subnet"><h4>GatewaySubnet</h4>
-      <div class="figure self-center" id=vpn><icon name="vpn gateway"></icon>VPN gateway<small>site-to-site</small></div></div>
-    <div class="group subnet"><h4>AzureFirewallSubnet</h4>
-      <div class="figure accent self-center" id=fw><icon name=firewall></icon>Azure Firewall<small>all egress</small></div></div>
-    <div class="group subnet"><h4>AzureBastionSubnet</h4>
-      <div class="figure self-center" id=bastion><icon name=bastion></icon>Azure Bastion<small>admin access</small></div></div>
+  <div class="group external [grid-column:2/5] [grid-row:1] justify-self-end self-end mb-10 mr-[23px]" id=office><h4>Warsaw office</h4>
+    <div class="figure external self-center" id=warsaw><icon name=building></icon>Office network<small>192.168.0.0/16</small></div>
   </div>
 
-  <div class="group [grid-area:dns]" id=dns><h4>Private DNS zones</h4>
-    <div class="figure wide self-center" id=dnssql><icon name="private dns"></icon>Azure SQL<small>privatelink.database.windows.net</small></div>
-    <div class="figure wide self-center" id=dnskv><icon name="private dns"></icon>Key Vault<small>privatelink.vaultcore.azure.net</small></div>
+  <div class="group region regionbg" id=region><h4>Azure <small>West Europe</small></h4></div>
+
+  <div id=hub class="group vnet grid grid-cols-[repeat(3,auto)] gap-x-6 [grid-column:2/5] [grid-row:3] justify-self-center"><h4 class=col-span-full><icon name=vnet></icon>Hub VNet <small>10.0.0.0/16</small></h4>
+    <div class="group subnet" id=snet-bas><h4>AzureBastionSubnet</h4>
+      <div class=figure id=bastion><icon name=bastion></icon>Azure Bastion<small>its VM sessions not shown</small></div></div>
+    <div class="group subnet" id=snet-fw><h4>AzureFirewallSubnet</h4>
+      <div class=figure id=fw><icon name=firewall></icon>Azure Firewall<small>every route's next hop</small></div></div>
+    <div class="group subnet" id=snet-gw><h4>GatewaySubnet<span class=badges><span class=badge><icon name="route table"></icon></span></span></h4>
+      <div class=figure id=gw><icon name="vpn gateway"></icon>VPN gateway<small>shared by both spokes</small></div>
+      <p class=route>10.1.0.0/16 → firewall<br>10.2.0.0/16 → firewall</p></div>
   </div>
 
-  <div class="grid grid-cols-2 items-start gap-x-6 [grid-area:spokes]">
-    <div class="group vnet" id=prod><h4><icon name=vnet></icon>Production <small>10.1.0.0/16</small></h4>
-      <div class="grid grid-cols-2 gap-x-3">
-        <div class="group subnet"><h4>App subnet</h4>
-          <div class="figure self-center"><icon name=server></icon>App tier<small>workloads</small></div></div>
-        <div class="group subnet"><h4>Data subnet</h4>
-          <div class="figure self-center"><icon name=database></icon>Data tier<small>workloads</small></div></div>
-      </div>
-    </div>
-    <div class="group vnet" id=nonprod><h4><icon name=vnet></icon>Non-production <small>10.2.0.0/16</small></h4>
-      <div class="grid grid-cols-2 gap-x-3">
-        <div class="group subnet"><h4>App subnet</h4>
-          <div class="figure self-center"><icon name=server></icon>App tier<small>workloads</small></div></div>
-        <div class="group subnet"><h4>Data subnet</h4>
-          <div class="figure self-center"><icon name=database></icon>Data tier<small>workloads</small></div></div>
-      </div>
-    </div>
+  <div id=prod class="group vnet spoke grid gap-x-3 [grid-column:2] [grid-row:5]"><h4 class=col-span-full><icon name=vnet></icon>Production spoke <small>10.1.0.0/16</small></h4>
+    <div class="group subnet" id=p-app><h4>app subnet<span class=badges><span class=badge><icon name="route table"></icon></span></span></h4><p class=route>0.0.0.0/0 → firewall<br><span class=off>gateway propagation off</span></p></div>
+    <div class="group subnet" id=p-data><h4>data subnet<span class=badges><span class=badge><icon name="route table"></icon></span></span></h4><p class=route>0.0.0.0/0 → firewall<br><span class=off>gateway propagation off</span></p></div>
   </div>
+  <div id=non class="group vnet spoke grid gap-x-3 [grid-column:4] [grid-row:5]"><h4 class=col-span-full><icon name=vnet></icon>Non-production spoke <small>10.2.0.0/16</small></h4>
+    <div class="group subnet" id=n-app><h4>app subnet<span class=badges><span class=badge><icon name="route table"></icon></span></span></h4><p class=route>0.0.0.0/0 → firewall<br><span class=off>gateway propagation off</span></p></div>
+    <div class="group subnet" id=n-data><h4>data subnet<span class=badges><span class=badge><icon name="route table"></icon></span></span></h4><p class=route>0.0.0.0/0 → firewall<br><span class=off>gateway propagation off</span></p></div>
+  </div>
+
 </div>
-<script type="application/json">
-[
-  { "from": "warsaw", "to": "vpn", "both": true },
-  { "from": "dns", "to": "hub", "label": "VNet link", "dashed": true, "arrow": false }
-]
-</script>
+
+<div class="key flex-row flex-wrap gap-x-6 gap-y-2 mt-6">
+  <span><i class=swatch style="border-color: var(--rust)"></i>leaving a spoke, to any address</span>
+  <span><i class=swatch style="border-color: var(--woad)"></i>to the internet</span>
+  <span><i class=swatch style="border-color: var(--teal)"></i>to the Warsaw office</span>
+  <span><i class=swatch style="border-color: var(--purple)"></i>into a spoke, from the other spoke or Warsaw</span>
+</div>
+<div class="key flex-row flex-wrap gap-x-6 gap-y-2 mt-2">
+  <span><span class=badge><icon name="route table"></icon></span>route table, its routes written in the subnet</span>
+  <span><i class=bandkey></i>VNet peering, gateway transit on</span>
+  <span><i class="swatch box"></i>outside our control</span>
+  <span><i class=ring></i>crossing the region's edge</span>
+</div>
+<p class="note">Not shown: the Azure SQL and Key Vault resources and their private endpoints, how the spokes resolve the private DNS zones, and the sessions Bastion opens to spoke VMs. No subnet range is decided yet.</p>
+
 <script type="graphally">
-// Peering: a straight two-way arrow up the outer side of each spoke into the hub.
-// UDR: a dashed blue path up the inner side, along the gap, and into the firewall.
-const hub = el('hub'), fw = el('fw');
-const ym = (el('prod').y + hub.bottom.y) / 2;
-[['prod', 0.2, 0.6], ['nonprod', 0.8, 0.4]].forEach(([id, outer, inner]) => {
-  const s = el(id);
-  arrow(pt(s.x + s.w * outer, s.y), pt(s.x + s.w * outer, hub.bottom.y), { both: true, label: 'peering' });
-  const xu = s.x + s.w * inner;
-  draw.moveTo(pt(xu, s.y)).lineTo(pt(xu, ym)).lineTo(pt(fw.center.x, ym)).style({ color: 'woad', width: 2, dashed: true, head: 'none' });
-  text(pt((xu + fw.center.x) / 2, ym - 10), 'UDR 0.0.0.0/0', { size: 11, color: 'woad' });
-});
-arrow(pt(fw.center.x, ym), fw.bottom, { color: 'woad', width: 2, dashed: true });
-// The VPN label sits in the gap between the office and the hub, clear of the borders.
-text(pt((el('onprem').right.x + hub.left.x) / 2, el('warsaw').center.y - 8), 'VPN', { size: 11 });
-// Egress: straight up from the firewall to the internet, clear of the subnet title.
-arrow(fw.top, el('inet').bottom, { color: 'woad', width: 2, label: 'egress' });
+const region = el('region'), hub = el('hub'), prod = el('prod'), non = el('non'), fw = el('fw');
+const cx = fw.center.x, yb = hub.bottom.y, ym = mid(hub.bottom, prod.top).y, yf = fw.bottom.y + 6;
+// Peering: a band between the hub and each spoke, under the firewall; none between the spokes.
+const bands = { prod: [cx - 98, cx - 28], non: [cx + 28, cx + 98] };
+for (const [id, [x0, x1]] of Object.entries(bands)) {
+  draw.moveTo(pt(x0, yb)).lineTo(pt(x1, yb)).lineTo(pt(x1, el(id).y)).lineTo(pt(x0, el(id).y)).closePath()
+    .style({ fill: 'color-mix(in srgb, var(--line) 22%, transparent)', width: 0 });
+}
+text(pt(bands.prod[0] - 10, ym), 'peering', { size: 12, color: 'var(--muted)', anchor: 'end' });
+text(pt(bands.non[1] + 10, ym), 'peering', { size: 12, color: 'var(--muted)', anchor: 'start' });
+// Each spoke's pair of lanes runs through its band: rust up (every subnet's 0.0.0.0/0 to the
+// firewall), purple down (into the spoke, from the other spoke or from Warsaw).
+const lanes = { prod: [cx - 80, cx - 46], non: [cx + 80, cx + 46] };
+const subnets = { prod: ['p-app', 'p-data'], non: ['n-data', 'n-app'] };
+for (const id of ['prod', 'non']) {
+  const [xr, xp] = lanes[id], ylow = el(id).y + 15;
+  const [outer, inner] = subnets[id].map(el);
+  draw.moveTo(outer.top).lineTo(pt(outer.center.x, ylow)).lineTo(pt(xr, ylow)).lineTo(pt(xr, yf)).style({ color: 'rust', head: 'arrow' });
+  draw.moveTo(inner.top).lineTo(pt(inner.center.x, ylow)).style({ color: 'rust' });
+  shape('circle', pt(inner.center.x, ylow), { size: 6, fill: 'var(--rust)', stroke: 'var(--rust)', width: 1 });
+  draw.moveTo(pt(xp, yf)).lineTo(pt(xp, el(id).y)).style({ color: 'purple', head: 'arrow' });
+}
+// Warsaw: out through the gateway (teal); in through the GatewaySubnet's route table (purple).
+const fi = el('#fw icon'), gi = el('#gw icon');
+arrow(pt(fi.right.x + 8, gi.center.y - 8), pt(gi.x - 8, gi.center.y - 8), { color: 'teal' });
+arrow(pt(gi.x - 8, gi.center.y + 8), pt(fi.right.x + 8, gi.center.y + 8), { color: 'purple' });
+// Internet: out through the firewall's public IP.
+const top = pt(el('inet').center.x, region.y);
+connect('fw', 'inet', { color: 'woad', label: 'public IP', via: [top] });
+shape('circle', top, { size: 12, fill: 'var(--card)', stroke: 'var(--wire)', width: 2 });
+// The VPN tunnel to Warsaw.
+const vt = pt(el('gw').center.x, region.y);
+connect('gw', 'warsaw', { both: true, label: 'site-to-site IPsec', via: [vt] });
+shape('circle', vt, { size: 12, fill: 'var(--card)', stroke: 'var(--wire)', width: 2 });
+// The zones are linked to the hub VNet.
+connect('global', 'hub', { dashed: true, label: 'VNet links', near: 'from' });
+// The gap between the spokes: no peering there.
+const gy = prod.bottom.y - 34, ga = pt(prod.right.x, gy), gb = pt(non.x, gy), gm = mid(ga, gb);
+draw.moveTo(ga).lineTo(gb).style({ color: 'var(--line)', dashed: true });
+draw.moveTo(gm.move(-5, -5)).lineTo(gm.move(5, 5)).style({ color: 'rust', width: 2 });
+draw.moveTo(gm.move(-5, 5)).lineTo(gm.move(5, -5)).style({ color: 'rust', width: 2 });
+text(pt(gm.x, prod.bottom.y + 18), 'the spokes are not peered: traffic between them goes through the firewall', { size: 12, color: 'var(--muted)' });
 </script>
 </diagram>

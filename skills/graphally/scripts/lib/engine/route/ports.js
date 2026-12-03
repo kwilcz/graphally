@@ -52,6 +52,11 @@ function portAtStandoff(rect, side, coord, grid, near, standoff) {
 // that far before it may turn; else at the clearance. longer: a first choice further out (a
 // bundle's marked end, so its trunk turns away from the box). Null when no standoff is free.
 export function portAt(end, side, coord, grid, clearance, longer = 0) {
+  // A waypoint carries no arrowhead: the line may turn right beside it (beside the mark drawn on
+  // it), so the turn stays where the author left room, not an end length out; further out only
+  // where that point is taken (a waypoint in text).
+  const close = end.rect.virtual && portAtStandoff(end.rect, side, coord, grid, 2, 2);
+  if (close) return close;
   const near = end.isGroup ? CONTAINER_MARGIN : clearance;
   const standoffs = [...new Set([longer, grid.endLength, near])].filter(out => out >= near).sort((a, b) => b - a);
   for (const standoff of standoffs) {
@@ -77,11 +82,14 @@ function portsOnSide(end, side, shared, grid, clearance) {
   return [middle, ...facing];
 }
 
-// The ports an end may use, on all four sides.
+// The ports an end may use, on all four sides. A bare waypoint (a point, with no mark on it) is
+// faced as if 16px wide, so a side across from it offers a port right opposite.
 export function portsOf(connection, which, grid, clearance) {
   const end = connection[which], { rect } = end;
   const other = connection[which === 'source' ? 'target' : 'source'].rect;
-  const acrossY = sharedSpan(rect.y, rect.h, other.y, other.h), acrossX = sharedSpan(rect.x, rect.w, other.x, other.w);
+  const span = (start, length) => (other.virtual && length < 16 ? [start + length / 2 - 8, 16] : [start, length]);
+  const acrossY = sharedSpan(rect.y, rect.h, ...span(other.y, other.h));
+  const acrossX = sharedSpan(rect.x, rect.w, ...span(other.x, other.w));
   return [0, 1, 2, 3]
     .flatMap(side => portsOnSide(end, side, side % 2 === 0 ? acrossY : acrossX, grid, clearance))
     .filter(Boolean);

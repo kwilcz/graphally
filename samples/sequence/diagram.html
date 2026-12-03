@@ -1,53 +1,244 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1240 title="Checkout payment" subtitle="Payments runbook">
-  <div class="seq" id=seq>
-    <div class="node" id=browser data-who><icon name=browser></icon>Shopper<small>browser</small></div>
-    <div class="node" id=shop data-who><icon name="app service"></icon>Web shop<small>App Service</small></div>
-    <div class="node" id=pay data-who><icon name="container app"></icon>Payments API<small>Container App</small></div>
-    <div class="node external" id=stripe data-who><icon name=cloud></icon>Stripe<small>payment provider</small></div>
-    <div class="node external" id=bank data-who><icon name=shield></icon>Bank<small>3-D Secure page</small></div>
-    <div class="node" id=db data-who><icon name=sql></icon>Orders DB<small>Azure SQL</small></div>
-    <div class="node" id=sb data-who><icon name="service bus"></icon>Service Bus<small>order events</small></div>
-    <div class="group external" data-who-group="stripe bank"><h4>Third parties</h4></div>
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<!--
+  Design
+  The point: for the payments team, the order turns paid only when Stripe's webhook reaches the
+  Payments API (steps 12-15); the browser hearing back (10, 11) or polling (16, 17) never marks it.
+  The hero: the webhook operand of the par frame, the one rust passage in an ink diagram, with
+  its own rust execution bar on the Payments API, a UML note beside it and the rail's rust
+  chapter "12-15".
+  Colour: grounds say who owns a lifeline: grey = the shopper, purple = third parties (Stripe,
+  the bank), blue = our Azure services, whose left edge is the trust boundary. Rust = the steps
+  that mark the order paid. Grey ink = the browser waiting (polling). Everything else is ink.
+  Line styles stay UML's: solid + filled head = call, dashed + open head = reply, solid + open
+  head = asynchronous.
+  The rail: four chapters with their step numbers, so the runbook can say "step 12" and a reader
+  finds it. Labels start at the sender's lifeline, the number first, so the numbers stand where
+  each arrow leaves.
+-->
+<diagram width=1530 fonts="IBM Plex Sans:400,500,600,700; IBM Plex Mono:500,600">
+<style>
+  :root { font-family: 'IBM Plex Sans', sans-serif; }
+  code { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 0.93em; }
 
-    <p class=msg data-from=browser data-to=shop>POST checkout</p>
-    <p class=msg data-from=shop data-to=pay>create payment</p>
-    <p class=msg data-from=pay data-to=stripe>create PaymentIntent</p>
-    <p class="msg reply" data-from=stripe data-to=pay>client secret</p>
-    <p class="msg reply" data-from=pay data-to=shop>client secret</p>
-    <p class="msg reply" data-from=shop data-to=browser>client secret</p>
-    <p class=msg data-from=browser data-to=stripe>confirm payment</p>
-    <div class=frag data-kind=alt data-guard="3-D Secure required">
-      <p class="msg reply" data-from=stripe data-to=browser>redirect to bank</p>
-      <p class=msg data-from=browser data-to=bank>shopper approves</p>
-      <p class="msg reply" data-from=bank data-to=browser>redirect to shop</p>
-      <p class="msg async" data-from=browser data-to=shop>return</p>
-      <div class=else data-guard="no 3-D Secure"></div>
-      <p class="msg reply" data-from=stripe data-to=browser>payment completes</p>
-    </div>
-    <div class=frag data-kind=par data-guard=webhook>
-      <p class="msg async" data-from=stripe data-to=pay>payment_intent.succeeded</p>
-      <p class=msg data-from=pay data-to=db>mark order paid</p>
-      <p class="msg async" data-from=pay data-to=sb>order paid event</p>
-      <p class="msg reply" data-from=pay data-to=stripe>200 OK</p>
-      <div class=else data-guard=polling></div>
-      <div class=frag data-kind=loop data-guard="every 2 s until paid">
-        <p class=msg data-from=browser data-to=shop>GET order status</p>
-        <p class="msg reply" data-from=shop data-to=browser>pending or paid</p>
-      </div>
-      <p class=msg data-from=browser data-to=browser>confirmation page</p>
-    </div>
+  /* Heading */
+  .top { display: grid; gap: 8px; margin-bottom: 34px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .top h1 { margin: 0; font-size: 31px; line-height: 38px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+  .top h1 em { font-style: normal; color: var(--rust); }
+  .top p { margin: 0; font-size: 15px; line-height: 22px; color: var(--muted); }
+
+  /* The sequence */
+  .seq { padding-top: 46px; padding-bottom: 18px; row-gap: 0; }
+  .frag-end { height: 22px; }
+  #m7 { padding-top: 24px; }
+  .zone { margin: -46px -9px -18px; border-radius: 0; padding: 0; }
+  .zone > h4 { display: flex; align-items: center; gap: 6px; margin: 0; padding: 10px 12px 0; font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .zone > h4 > icon { width: 15px; height: 15px; }
+  .zone.shopper { background: var(--wash); }
+  .zone.shopper > h4 { color: var(--muted); }
+  .zone.third { background: var(--lane-c); }
+  .zone.third > h4 { color: var(--purple); }
+  .zone.ours { margin-right: 0; background: var(--lane-a); border-left: 2px solid var(--woad); }
+  .zone.ours > h4 { color: var(--woad); }
+
+  .head { display: flex; flex-direction: column; align-items: center; align-self: stretch; text-align: center;
+          margin: 0 6px 8px; padding: 11px 6px 10px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 7px;
+          font-size: 15px; line-height: 19px; }
+  .head > icon { width: 32px; height: 32px; margin-bottom: 7px; color: var(--ink); }
+  .head > b { font-weight: 600; }
+  .head > small { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .head.third { border-color: var(--purple); }
+  .head.third > icon { color: var(--purple); }
+  .head.ours { border-color: var(--woad); }
+
+  .msg { padding-top: 8px; font-size: 14px; line-height: 18px; color: var(--ink); }
+  .msg > .label { display: inline-flex; align-items: center; padding: 1px 7px 1px 2px; border-radius: 11px; background: var(--card); }
+  .msg.ltr { text-align: left; padding-left: calc((100% - (var(--k) - 1) * 18px) / var(--k) / 2 + 10px); }
+  .msg.rtl { text-align: right; padding-right: calc((100% - (var(--k) - 1) * 18px) / var(--k) / 2 + 10px); }
+  .msg.rtl > .label { flex-direction: row-reverse; padding: 1px 2px 1px 7px; }
+  .msg.hot { color: var(--rust); font-weight: 600; }
+  .msg.wait { color: var(--muted); }
+  .seq .num { display: inline-grid; place-items: center; width: 20px; height: 20px; margin: 0 7px 0 0; border-radius: 50%;
+              background: var(--ink); color: var(--card); font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+              font-weight: 600; vertical-align: 1px; }
+  .seq .msg.rtl .num { margin: 0 0 0 7px; }
+  .msg.hot .num { background: var(--rust); }
+  .msg.wait .num { background: var(--muted); }
+
+  .lifeline { border-left: 1.2px dashed var(--line); }
+  .activation { background: var(--card); border: 1.2px solid var(--ink); }
+  .activation.ours { background: var(--card); border-color: var(--woad); }
+  .activation.third { background: var(--card); border-color: var(--purple); }
+  .activation.hot { background: var(--rust); border-color: var(--rust); }
+  .activation.stub { align-self: start; height: 26px; }
+
+  .frag-box { border: 1.3px solid var(--ink); }
+  .frag-tab { font-size: 13px; }
+  .frag-tab > b { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; }
+  .guard { color: var(--ink); font-weight: 500; }
+  .frag-else { border-top: 1.3px dashed var(--ink); font-size: 13px; }
+
+  /* A UML note beside the hero */
+  .umlnote { align-self: center; justify-self: end; width: 282px; margin: 10px 14px 0 0; padding: 12px 26px 13px 15px;
+             background: var(--card); border: 1.4px solid var(--rust); text-align: left; justify-content: start;
+             font-size: 14px; line-height: 20px; color: var(--ink); }
+  .umlnote b { color: var(--rust); font-weight: 600; }
+
+  /* The rail: chapters of the runbook, with their step numbers */
+  .phase { display: grid; align-content: start; gap: 4px; margin: 0 10px 0 0; padding: 6px 12px 12px 14px; border-left: 2px solid var(--line); }
+  .phase > .steps { font-family: 'IBM Plex Mono', monospace; font-size: 20px; line-height: 24px; font-weight: 600; }
+  .phase > b { font-size: 14.5px; line-height: 18px; font-weight: 600; }
+  .phase > span { font-size: 13px; line-height: 17px; color: var(--muted); }
+  .phase.hot { border-left: 4px solid var(--rust); }
+  .phase.hot > .steps, .phase.hot > b { color: var(--rust); }
+
+  /* Key */
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink); }
+  .kgroup { display: inline-flex; align-items: center; gap: 14px; }
+  .kgroup > h5 { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .kgroup > span { display: inline-flex; align-items: center; gap: 8px; }
+  .kline { display: inline-block; width: 36px; height: 10px; }
+  .chip { display: inline-block; width: 16px; height: 16px; border-radius: 3px; border: 1.2px solid; }
+  .gate { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.6px solid var(--woad); background: var(--card); }
+  .bound { display: inline-block; width: 2px; height: 18px; margin: 0 4px 0 7px; background: var(--woad); }
+  .note { flex-basis: 100%; font-size: 12.5px; line-height: 18px; color: var(--muted); }
+</style>
+
+<header class=top>
+  <div class=eyebrow>Payments runbook · Checkout</div>
+  <h1>Only <em>Stripe's webhook</em> marks the order paid; the browser just waits for it</h1>
+  <p>What happens when a shopper pays. The numbers are the steps this runbook refers to; 3-D Secure runs only when the shopper's bank asks for it.</p>
+</header>
+
+<div class=seq id=seq>
+  <div class="head" id=browser data-who><icon name="ph:browser"></icon><b>Browser</b><small>the shopper's</small></div>
+  <div class="head third" id=bank data-who><icon name="ph:bank"></icon><b>Bank</b><small>3-D Secure page</small></div>
+  <div class="head third" id=stripe data-who><icon name="ph:credit-card"></icon><b>Stripe</b><small>payment provider</small></div>
+  <div class="head ours" id=shop data-who><icon name="app service"></icon><b>Web shop</b><small>App Service</small></div>
+  <div class="head ours" id=api data-who><icon name="container app"></icon><b>Payments API</b><small>Container App</small></div>
+  <div class="head ours" id=db data-who><icon name=sql></icon><b>Orders DB</b><small>Azure SQL</small></div>
+  <div class="head ours" id=bus data-who><icon name="service bus"></icon><b>Service Bus</b><small>Azure</small></div>
+  <div class="zone shopper" data-who-group="browser"><h4><icon name="ph:user-bold"></icon>Shopper</h4></div>
+  <div class="zone third" data-who-group="bank stripe"><h4><icon name="ph:buildings-bold"></icon>Third parties</h4></div>
+  <div class="zone ours" data-who-group="shop api db bus"><h4><icon name="ph:shield-check-bold"></icon>Our Azure services</h4></div>
+
+  <div class=phase data-span="m1 m6 0 0"><span class=steps>1–6</span><b>Create the payment</b><span>The client secret goes back to the browser.</span></div>
+  <div class=phase data-span="m7 m11 0 1"><span class=steps>7–11</span><b>Confirm with Stripe</b><span>3-D Secure only if the bank asks for it.</span></div>
+  <div class="phase hot" data-span="m12 m15 1 0"><span class=steps>12–15</span><b>Mark the order paid</b><span>Stripe calls back on its own, asynchronously.</span></div>
+  <div class=phase data-span="m16 m18 1 1"><span class=steps>16–18</span><b>Browser waits</b><span>Meanwhile, it polls every 2 s until the order is paid.</span></div>
+  <div class=umlnote shape=note data-rows="m12 m15" data-cols="browser bank"><span><b>The order turns paid at 13</b>, when Stripe's webhook arrives; not at 10 or 11, when the browser hears back.</span></div>
+
+  <p class=msg id=m1 data-from=browser data-to=shop>POST checkout</p>
+  <p class=msg id=m2 data-from=shop data-to=api>create payment</p>
+  <p class=msg id=m3 data-from=api data-to=stripe>create PaymentIntent</p>
+  <p class="msg reply" id=m4 data-from=stripe data-to=api>client secret</p>
+  <p class="msg reply" id=m5 data-from=api data-to=shop>client secret</p>
+  <p class="msg reply" id=m6 data-from=shop data-to=browser>client secret</p>
+  <p class=msg id=m7 data-from=browser data-to=stripe>confirm payment</p>
+  <div class=frag data-kind=alt data-guard="bank requires 3-D Secure">
+    <p class="msg reply" id=m8 data-from=stripe data-to=browser>redirect to the bank's page</p>
+    <p class=msg id=m9 data-from=browser data-to=bank>shopper approves</p>
+    <p class="msg reply" id=m10 data-from=bank data-to=browser>return to the shop</p>
+    <div class=else data-guard="else"></div>
+    <p class="msg reply" id=m11 data-from=stripe data-to=browser>payment completes</p>
   </div>
-  <script type="graphally" before>sequence('#seq')</script>
-  <script type="graphally">
-    for (const m of all('.msg')) {
-      const d = m.el.dataset, a = el(d.from).center.x, b = el(d.to).center.x, y = m.bottom.y - 6;
-      const o = { dashed: m.el.matches('.reply'), head: m.el.matches('.async') ? 'open' : 'arrow' };
-      if (d.from === d.to) draw.moveTo(pt(a + 6, y - 16)).lineTo(pt(a + 40, y - 16)).lineTo(pt(a + 40, y)).lineTo(pt(a + 6, y)).style(o);
-      else arrow(pt(a + (b > a ? 6 : -6), y), pt(b + (b > a ? -6 : 6), y), o);
-    }
-  </script>
+  <div class=frag data-kind=par>
+    <p class="msg async hot" id=m12 data-from=stripe data-to=api>webhook&nbsp;<code>payment_intent.succeeded</code></p>
+    <p class="msg hot" id=m13 data-from=api data-to=db>mark order paid</p>
+    <p class="msg async hot" id=m14 data-from=api data-to=bus>publish “order paid”</p>
+    <p class="msg reply hot" id=m15 data-from=api data-to=stripe><code>200</code></p>
+    <div class=else></div>
+    <div class=frag data-kind=loop data-guard="every 2 s, until paid">
+      <p class="msg wait" id=m16 data-from=browser data-to=shop>poll order status</p>
+      <p class="msg reply wait" id=m17 data-from=shop data-to=browser>order status</p>
+    </div>
+    <p class=msg id=m18 data-from=browser data-to=browser>show confirmation page</p>
+  </div>
+</div>
+
+<div class=foot>
+  <div class=kgroup><h5>Messages</h5>
+    <span><i class=kline id=k-call></i>call</span>
+    <span><i class=kline id=k-reply></i>reply</span>
+    <span><i class=kline id=k-async></i>asynchronous</span>
+  </div>
+  <div class=kgroup><h5>Owner</h5>
+    <span><i class=chip style="background: var(--wash); border-color: var(--line)"></i>shopper</span>
+    <span><i class=chip style="background: var(--lane-c); border-color: var(--purple)"></i>third party</span>
+    <span><i class=chip style="background: var(--lane-a); border-color: var(--woad)"></i>our Azure services</span>
+    <span><i class=bound></i>trust boundary</span>
+    <span><i class=gate></i>crossing</span>
+  </div>
+  <div class=kgroup><h5>Emphasis</h5>
+    <span><i class=kline id=k-hot></i>marks the order paid</span>
+    <span><i class=kline id=k-wait></i>waiting</span>
+  </div>
+  <span class=note>Assumed where the brief is silent: publishing to Service Bus (14) is asynchronous; the database's reply to 13 is not drawn; the confirmation page (18) follows the polling, inside the par frame.</span>
+</div>
+
+<script type="graphally" before>
+sequence('#seq');
+const seq = el('#seq');
+// A rail column before the lifelines, for the runbook's chapters.
+seq.style.gridTemplateColumns = '[rail-s] 190px [rail-e ' + seq.style.gridTemplateColumns.slice(1);
+const row = id => parseInt(el('#' + id).style.gridRow, 10);
+for (const p of all('.phase')) {
+  const [a, b, pa, pb] = p.dataset.span.split(' ');
+  p.style.gridColumn = 'rail-s / rail-e';
+  p.style.gridRow = `${row(a) - +pa} / ${row(b) + +pb + 1}`;
+}
+const note = el('.umlnote'), [r1, r2] = note.dataset.rows.split(' '), [c1, c2] = note.dataset.cols.split(' ');
+Object.assign(note.style, { gridRow: `${row(r1)} / ${row(r2) + 1}`, gridColumn: `${c1}-s / ${c2}-e` });
+
+// Labels start at the sender's lifeline, the number first, on the side the arrow leaves from.
+const order = ['browser', 'bank', 'stripe', 'shop', 'api', 'db', 'bus'];
+for (const m of all('.msg')) {
+  const a = order.indexOf(m.dataset.from), b = order.indexOf(m.dataset.to);
+  if (a === b) continue;
+  m.classList.add(b > a ? 'ltr' : 'rtl');
+  m.style.setProperty('--k', Math.abs(b - a) + 1);
+}
+
+// Execution bars in their owner's colour.
+const owner = { shop: 'ours', api: 'ours', db: 'ours', bus: 'ours', bank: 'third', stripe: 'third' };
+for (const a of all('.activation')) {
+  const id = a.style.gridColumn.split('-s')[0].trim(), start = parseInt(a.style.gridRow, 10);
+  if (owner[id]) a.classList.add(owner[id]);
+  // Stripe answers 7 with 8 or with 11: its bar runs to the end of the alt.
+  if (id === 'stripe' && start === row('m7') + 1) a.style.gridRow = `${start} / ${row('m11') + 1}`;
+  // The write at 13 has no reply drawn: a short bar, not one that lasts through 14.
+  if (id === 'db') a.classList.add('stub');
+}
+// The webhook starts an execution on the Payments API (the helper gives bars to calls only).
+const bar = make('div', { class: 'activation hot' });
+Object.assign(bar.style, { gridRow: `${row('m12') + 1} / ${row('m15') + 1}`, gridColumn: 'api-s / api-e' });
+const bars = seq.querySelectorAll('.activation');
+bars[bars.length - 1].after(bar);
+</script>
+
+<script type="graphally">
+for (const m of all('.msg')) {
+  const d = m.el.dataset, a = el(d.from).center.x, b = el(d.to).center.x, y = m.bottom.y - 6;
+  const hot = m.el.matches('.hot'), wait = m.el.matches('.wait');
+  const o = { dashed: m.el.matches('.reply'), head: m.el.matches('.reply, .async') ? 'open' : 'arrow',
+              color: hot ? 'rust' : wait ? 'muted' : 'ink', width: hot ? 1.9 : 1.3 };
+  if (d.from === d.to) draw.moveTo(pt(a + 6, y - 16)).lineTo(pt(a + 40, y - 16)).lineTo(pt(a + 40, y)).lineTo(pt(a + 6, y)).style(o);
+  else arrow(pt(a + (b > a ? 6 : -6), y), pt(b + (b > a ? -6 : 6), y), o);
+}
+// Where a message crosses the trust boundary, a gate on the boundary.
+const edge = el('.zone.ours').x + 1, inside = id => ['shop', 'api', 'db', 'bus'].includes(id);
+for (const m of all('.msg')) {
+  const d = m.el.dataset;
+  if (inside(d.from) !== inside(d.to)) shape('circle', pt(edge, m.bottom.y - 6), { size: 9, fill: 'card', stroke: 'woad', width: 1.6 });
+}
+const k = (id, o) => { const e = el(id); arrow(e.left, e.right, { width: 1.4, color: 'ink', ...o }); };
+k('k-call', {});
+k('k-reply', { dashed: true, head: 'open' });
+k('k-async', { head: 'open' });
+k('k-hot', { color: 'rust', width: 1.9 });
+k('k-wait', { color: 'muted' });
+</script>
 </diagram>

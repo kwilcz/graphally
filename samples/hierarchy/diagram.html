@@ -1,52 +1,163 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1100 title="Fabrikam management group hierarchy" subtitle="Azure tenant, governance board">
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<diagram width=1240 fonts="IBM Plex Sans:400,500,600; IBM Plex Mono:600; Newsreader:600">
+<!--
+Design
+1. Point: for the governance board, where each of Fabrikam's ten subscriptions sits, traced back to the
+   tenant root, branch by branch; and that Decommissioned holds nothing.
+2. Hero: candidates: (a) classic top-down org chart in level bands; (b) a sunburst, rings as levels;
+   (c) an icicle, each group a bar as wide as its subscriptions. Chosen: a left-to-right tree in which
+   every subscription is one coloured strand running from the tenant root to its leaf, bundled at each
+   group and fanning out where the tree splits. The bundle's thickness is the number of subscriptions
+   beneath each group; the empty Decommissioned branch is a dashed thread that ends in an empty slot.
+3. Numbers: subscriptions beneath each group (counted from the brief) drawn as strands, one per
+   subscription; level counts written.
+4. Rest: level columns headed root / top-level / management groups / subscriptions; branch colour
+   named on its plate; key: one strand = one subscription, dashed = a group with none.
+5. Build: grid, one row per leaf, one column per depth; plates span their leaves' rows; strands and
+   level strata from the drawing script.
+-->
 <style>
-  .lab { grid-column: 1; padding: 14px 12px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
-  .subs { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 0; }
+  :root { font-family: 'IBM Plex Sans', sans-serif; color: var(--ink); --amber: #9c6114; }
+
+  .head { padding-bottom: 22px; }
+  .kick { font-family: 'IBM Plex Mono'; font-weight: 600; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .head h1 { font-family: 'Newsreader', serif; font-weight: 600; font-size: 34px; line-height: 38px; letter-spacing: -0.4px; margin: 0; }
+  .head p { margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); max-width: 640px; }
+
+  .tree {
+    display: grid;
+    grid-template-columns: 146px 48px 150px minmax(110px, 1fr) 176px 72px 156px 72px 200px;
+    grid-template-rows: 84px repeat(3, 40px) 26px repeat(3, 40px) 12px repeat(2, 40px) 26px repeat(2, 40px) 26px 40px;
+    align-items: center;
+    padding: 0 12px;
+  }
+  .lvl { grid-row: 1; align-self: start; font-family: 'IBM Plex Mono'; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink); padding-top: 14px; }
+  .lvl b { display: block; font-family: 'IBM Plex Sans'; font-weight: 400; font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--muted); margin-top: 4px; }
+  .lvl b em { font-family: 'Newsreader'; font-style: normal; font-weight: 600; font-size: 28px; line-height: 30px; color: var(--ink); margin-right: 5px; }
+
+  .band-l { grid-row: 1 / -1; align-self: stretch; justify-self: stretch; margin: 0 -12px -14px; border-radius: 12px; background: var(--wash); }
+  .plate { display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 6px; border-radius: 8px; color: var(--bg); font-weight: 600; font-size: 13.5px; line-height: 16px; justify-self: stretch; }
+  .plate small { display: block; font-weight: 400; font-size: 11.5px; line-height: 14px; opacity: .85; }
+  .plate .ic { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; background: var(--card); }
+  .plate .ic icon { width: 20px; height: 20px; }
+  .tall { flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; padding: 12px 14px; height: 112px; }
+  .tall .ic { width: 36px; height: 36px; }
+  .tall .ic icon { width: 26px; height: 26px; }
+  .tall span { font-size: 15px; line-height: 18px; }
+  .root { background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
+  .root .ic { background: var(--wash); }
+  .fab { background: var(--ink); color: var(--bg); }
+  .p { background: var(--teal); }
+  .l { background: var(--woad); }
+  .s { background: var(--amber); }
+  .d { background: none; border: 1.5px dashed var(--line); color: var(--muted); }
+  .kid { background: none; color: var(--ink); font-weight: 600; padding: 4px 10px 4px 4px; border-radius: 7px; border: 1.5px solid; }
+  .kid .ic { width: 24px; height: 24px; }
+  .kid .ic icon { width: 18px; height: 18px; }
+  .kid.p { border-color: var(--teal); background: var(--lane-b); }
+  .kid.l { border-color: var(--woad); background: var(--lane-a); }
+
+  .sub { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 500; padding-left: 2px; }
+  .sub icon { width: 14px; height: 22px; flex: none; }
+  .none { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-style: italic; color: var(--muted); border: 1.5px dashed var(--line); border-radius: 7px; height: 30px; padding: 0 12px; justify-self: start; }
+
+  .foot { display: flex; gap: 28px; align-items: center; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+  .foot i { display: inline-block; vertical-align: middle; margin-right: 8px; }
 </style>
-<!-- One row per level, a column per leaf: a parent spans the columns of its children. -->
-<div class="grid grid-cols-[150px_repeat(7,1fr)] grid-rows-[110px_110px_110px_110px_auto] place-items-center">
-  <div class="row-[1] col-span-full self-stretch justify-self-stretch my-1 rounded-lg bg-wash"></div>
-  <div class="row-[2] col-span-full self-stretch justify-self-stretch my-1 rounded-lg bg-wash"></div>
-  <div class="row-[3/5] col-span-full self-stretch justify-self-stretch my-1 rounded-lg bg-wash"></div>
-  <div class="row-[5] col-span-full self-stretch justify-self-stretch my-1 rounded-lg bg-wash"></div>
-  <div class="lab row-[1] justify-self-start self-start">Tenant root group</div>
-  <div class="lab row-[2] justify-self-start self-start">Top-level management group</div>
-  <div class="lab row-[3] justify-self-start self-start">Management groups</div>
-  <div class="lab row-[5] justify-self-start self-start">Subscriptions</div>
 
-  <div class="figure row-[1] col-[2/-1]" id=root><icon name=mg></icon>Tenant Root Group</div>
-  <div class="figure row-[2] col-[2/-1]" id=fab><icon name=mg></icon>Fabrikam</div>
-  <div class="figure row-[3] col-[2/5]" id=platform><icon name=mg></icon>Platform</div>
-  <div class="figure row-[3] col-[5/7]" id=lz><icon name=mg></icon>Landing zones</div>
-  <div class="figure row-[3] col-[7]" id=sandbox><icon name=mg></icon>Sandbox</div>
-  <div class="figure row-[3] col-[8]" id=decom><icon name=mg></icon>Decommissioned</div>
-  <div class="figure row-[4] col-[2]" id=mgmt><icon name=mg></icon>Management</div>
-  <div class="figure row-[4] col-[3]" id=conn><icon name=mg></icon>Connectivity</div>
-  <div class="figure row-[4] col-[4]" id=ident><icon name=mg></icon>Identity</div>
-  <div class="figure row-[4] col-[5]" id=corp><icon name=mg></icon>Corp</div>
-  <div class="figure row-[4] col-[6]" id=online><icon name=mg></icon>Online</div>
-
-  <div class="subs row-[5] col-[2] self-start"><div class=figure id=s1><icon name=subscription></icon>Management</div></div>
-  <div class="subs row-[5] col-[3] self-start"><div class=figure id=s2><icon name=subscription></icon>Connectivity</div></div>
-  <div class="subs row-[5] col-[4] self-start"><div class=figure id=s3><icon name=subscription></icon>Identity</div></div>
-  <div class="subs row-[5] col-[5] self-start"><div class=figure id=s4><icon name=subscription></icon>Payroll</div><div class=figure id=s5><icon name=subscription></icon>HR portal</div><div class=figure id=s6><icon name=subscription></icon>Finance reporting</div></div>
-  <div class="subs row-[5] col-[6] self-start"><div class=figure id=s7><icon name=subscription></icon>E-commerce</div><div class=figure id=s8><icon name=subscription></icon>Loyalty app</div></div>
-  <div class="subs row-[5] col-[7] self-start"><div class=figure id=s9><icon name=subscription></icon>Sandbox Team A</div><div class=figure id=s10><icon name=subscription></icon>Sandbox Team B</div></div>
+<div class=head>
+  <div>
+    <div class=kick>Azure management group hierarchy &middot; for the governance board</div>
+    <h1>Fabrikam: ten subscriptions, one root</h1>
+    <p>Each line is one subscription, traced from the tenant root through every management group above it.
+      Where the lines part, the hierarchy branches; Decommissioned holds none.</p>
+  </div>
 </div>
-<script type="application/json">
-[
-  { "from": "root", "to": "fab" },
-  { "from": "fab", "to": ["platform", "lz", "sandbox", "decom"], "out": "bottom", "in": "top" },
-  { "from": "platform", "to": ["mgmt", "conn", "ident"], "out": "bottom", "in": "top" },
-  { "from": "lz", "to": ["corp", "online"], "out": "bottom", "in": "top" },
-  ["mgmt", "s1"], ["conn", "s2"], ["ident", "s3"],
-  { "from": "corp", "to": ["s4", "s5", "s6"], "out": "bottom", "in": "left" },
-  { "from": "online", "to": ["s7", "s8"], "out": "bottom", "in": "left" },
-  { "from": "sandbox", "to": ["s9", "s10"], "out": "bottom", "in": "left" }
-]
+
+<div class=tree id=tree>
+  <div class="band-l col-[1]"></div>
+  <div class="band-l col-[3]"></div>
+  <div class="band-l col-[5/8]"></div>
+  <div class="band-l col-[9]"></div>
+
+  <div class="lvl col-[1]">Root<b><em>1</em>group</b></div>
+  <div class="lvl col-[3]">Top-level<b><em>1</em>group</b></div>
+  <div class="lvl col-[5/8]">Management groups<b><em>9</em>groups</b></div>
+  <div class="lvl col-[9]">Subscriptions<b><em>10</em>subscriptions</b></div>
+
+  <div class="plate tall root col-[1] row-[2/-1]" id=root><span class=ic><icon name="management groups"></icon></span><span>Tenant root group</span></div>
+  <div class="plate tall fab col-[3] row-[2/-1]" id=fab><span class=ic><icon name="management groups"></icon></span><span>Fabrikam<small>10 subscriptions</small></span></div>
+
+  <div class="plate p col-[5] row-[2/5]" id=platform><span class=ic><icon name="management groups"></icon></span><span>Platform<small>3 subscriptions</small></span></div>
+  <div class="plate l col-[5] row-[6/12]" id=lz><span class=ic><icon name="management groups"></icon></span><span>Landing zones<small>5 subscriptions</small></span></div>
+  <div class="plate s col-[5] row-[13/15]" id=sandbox><span class=ic><icon name="management groups"></icon></span><span>Sandbox<small>2 subscriptions</small></span></div>
+  <div class="plate d col-[5] row-[16]" id=decom><span class=ic><icon name="management groups"></icon></span><span>Decommissioned<small>0 subscriptions</small></span></div>
+
+  <div class="plate kid p col-[7] row-[2]" id=mgmt><span class=ic><icon name="management groups"></icon></span>Management</div>
+  <div class="plate kid p col-[7] row-[3]" id=conn><span class=ic><icon name="management groups"></icon></span>Connectivity</div>
+  <div class="plate kid p col-[7] row-[4]" id=ident><span class=ic><icon name="management groups"></icon></span>Identity</div>
+  <div class="plate kid l col-[7] row-[6/9]" id=corp><span class=ic><icon name="management groups"></icon></span>Corp</div>
+  <div class="plate kid l col-[7] row-[10/12]" id=online><span class=ic><icon name="management groups"></icon></span>Online</div>
+
+  <div class="sub col-[9] row-[2]" id=s1><icon name=subscriptions></icon>Management</div>
+  <div class="sub col-[9] row-[3]" id=s2><icon name=subscriptions></icon>Connectivity</div>
+  <div class="sub col-[9] row-[4]" id=s3><icon name=subscriptions></icon>Identity</div>
+  <div class="sub col-[9] row-[6]" id=s4><icon name=subscriptions></icon>Payroll</div>
+  <div class="sub col-[9] row-[7]" id=s5><icon name=subscriptions></icon>HR portal</div>
+  <div class="sub col-[9] row-[8]" id=s6><icon name=subscriptions></icon>Finance reporting</div>
+  <div class="sub col-[9] row-[10]" id=s7><icon name=subscriptions></icon>E-commerce</div>
+  <div class="sub col-[9] row-[11]" id=s8><icon name=subscriptions></icon>Loyalty app</div>
+  <div class="sub col-[9] row-[13]" id=s9><icon name=subscriptions></icon>Sandbox Team A</div>
+  <div class="sub col-[9] row-[14]" id=s10><icon name=subscriptions></icon>Sandbox Team B</div>
+  <div class="none col-[9] row-[16]" id=empty>no subscriptions</div>
+</div>
+
+<div class=foot>
+  <span><i style="width:24px;height:4px;background:var(--teal);border-radius:2px;margin-right:3px"></i><i style="width:24px;height:4px;background:var(--woad);border-radius:2px;margin-right:3px"></i><i style="width:24px;height:4px;background:var(--amber);border-radius:2px"></i>each line is one subscription, in the colour of its branch under Fabrikam</span>
+  <span><i style="width:28px;height:0;border-top:1.5px dashed var(--line)"></i>a group that holds no subscriptions</span>
+</div>
+
+<script type="graphally">
+const P = 8, W = 5;
+const leaves = [
+  ['s1', 'teal', ['root', 'fab', 'platform', 'mgmt']],
+  ['s2', 'teal', ['root', 'fab', 'platform', 'conn']],
+  ['s3', 'teal', ['root', 'fab', 'platform', 'ident']],
+  ['s4', 'woad', ['root', 'fab', 'lz', 'corp']],
+  ['s5', 'woad', ['root', 'fab', 'lz', 'corp']],
+  ['s6', 'woad', ['root', 'fab', 'lz', 'corp']],
+  ['s7', 'woad', ['root', 'fab', 'lz', 'online']],
+  ['s8', 'woad', ['root', 'fab', 'lz', 'online']],
+  ['s9', 'amber', ['root', 'fab', 'sandbox']],
+  ['s10', 'amber', ['root', 'fab', 'sandbox']],
+];
+// the slot of a leaf's strand at a node: the strands through the node, stacked in leaf order
+const through = id => leaves.filter(l => l[2].includes(id)).map(l => l[0]);
+const slot = (node, leaf) => {
+  const ids = through(node), k = ids.indexOf(leaf), b = el(node);
+  return b.center.y + (k - (ids.length - 1) / 2) * P;
+};
+const strand = (a, b, color, dashed) => {
+  const dx = (b.x - a.x) * 0.5;
+  const path = () => draw.moveTo(a).bezierCurveTo(pt(a.x + dx, a.y), pt(b.x - dx, b.y), b);
+  if (!dashed) path().style({ color: 'wash', width: W + 3 });
+  path().style({ color, width: dashed ? 1.5 : W, dashed });
+};
+for (const [leaf, color, path] of leaves) {
+  const hops = [...path, leaf];
+  for (let i = 0; i < hops.length - 1; i++) {
+    const A = hops[i], B = hops[i + 1];
+    const ya = slot(A, leaf), yb = B === leaf ? el(B).center.y : slot(B, leaf);
+    const xb = B === leaf ? el(B).left.x : el(B).left.x;
+    strand(pt(el(A).right.x, ya), pt(xb, yb), color);
+  }
+}
+// Decommissioned: a dashed thread to a group with nothing in it
+const f = el('fab'), d = el('decom'), e = el('empty');
+strand(pt(f.right.x, slot('fab', 's10') + 16), d.left, 'line', true);
+strand(d.right, e.left, 'line', true);
 </script>
 </diagram>

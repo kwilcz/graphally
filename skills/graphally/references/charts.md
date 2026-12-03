@@ -6,7 +6,7 @@ rows are what happens in each stage. Bands of cards line up with the stages thro
 the elements on either side.
 
 ```html
-<diagram width=1300 title="Who does what" subtitle="From discovery to release">
+<diagram width=1300 title="Making the book" subtitle="From manuscript to bookshop">
 <style>
   .lab { display: flex; flex-direction: column; justify-content: center; padding: 0 14px; border-radius: 8px; background: var(--wash); font-weight: 600; }
   .lab small { font-weight: 400; color: var(--muted); }
@@ -19,28 +19,28 @@ the elements on either side.
 </style>
 <div class="grid grid-cols-[160px_repeat(4,minmax(0,1fr))] gap-x-3 gap-y-2 mx-[6px]">
   <div class=lab>Phase</div>
-  <div class="phase col-[2/4] ml-0 bg-woad" shape=chevron-start>1&nbsp; Discover</div>
-  <div class="phase col-[4/6] mr-0 bg-teal" shape=chevron id=p2>2&nbsp; Build</div>
+  <div class="phase col-[2/4] ml-0 bg-woad" shape=chevron-start>1&nbsp; Write</div>
+  <div class="phase col-[4/6] mr-0 bg-teal" shape=chevron id=p2>2&nbsp; Produce</div>
 
   <div class=lab>Stage</div>
-  <div class=stage id=s0>Align<small>week 1</small></div>
-  <div class=stage id=s1>Design<small>weeks 2-3</small></div>
-  <div class=stage id=s2>Implement<small>weeks 4-7</small></div>
-  <div class=stage id=s3>Release<small>week 8</small></div>
+  <div class=stage id=s0>Outline<small>month 1</small></div>
+  <div class=stage id=s1>Draft<small>months 2-4</small></div>
+  <div class=stage id=s2>Edit<small>months 5-6</small></div>
+  <div class=stage id=s3>Print<small>month 7</small></div>
 
-  <div class="lab mt-3">Customer<small>what they bring</small></div>
+  <div class="lab mt-3">Author<small>what they write</small></div>
   <div class="strip mt-3 bg-lane-a">
-    <div class=card id=c0>Sponsor<small>Agrees the goal</small></div>
-    <div class=card id=c1>Owners<small>Share how work is done</small></div>
-    <div class=card id=c2>Testers<small>Try each build</small></div>
-    <div class=card id=c3>Owners<small>Accept the release</small></div>
+    <div class=card id=c0>Pitch<small>The idea and the outline</small></div>
+    <div class=card id=c1>Chapters<small>One a fortnight</small></div>
+    <div class=card id=c2>Answers<small>Every query in the margin</small></div>
+    <div class=card id=c3>Sign-off<small>On the final proof</small></div>
   </div>
-  <div class=lab>Provider<small>what they bring</small></div>
+  <div class=lab>Publisher<small>what it makes</small></div>
   <div class="strip bg-lane-b">
-    <div class=card id=v0>Lead<small>Runs the workshop</small></div>
-    <div class=card id=v1>Architect<small>Designs the system</small></div>
-    <div class=card id=v2>Engineers<small>Build in sprints</small></div>
-    <div class=card id=v3>Engineers<small>Ship and support</small></div>
+    <div class=card id=v0>Editor<small>Agrees the plan</small></div>
+    <div class=card id=v1>Editor<small>Reads each chapter</small></div>
+    <div class=card id=v2>Copy-editor<small>Marks the text</small></div>
+    <div class=card id=v3>Printer<small>Runs the copies</small></div>
   </div>
 </div>
 <script type="graphally">
@@ -55,8 +55,10 @@ for (let i = 0; i < 4; i++) arrow(el('c' + i).bottom, el('v' + i).top, { color: 
 ## How to
 
 - **Columns are stages**: `grid-cols-[160px_repeat(N,minmax(0,1fr))]`, a label column and
-  N equal columns. Phase bars span their stages (`col-[2/4]`) with `shape=chevron`;
-  the first one `chevron-start`.
+  N equal columns. A phase spans its stages (`col-[2/4]`). A chevron (`shape=chevron`, the
+  first one `chevron-start`) is one shape for it; a tinted column behind its stages, a band
+  across the top, or a line that climbs from phase to phase are others. Choose the one that
+  shows the point, not the one in the example.
 - **Bands that line up with the stages**: `grid-column: 2 / -1; display: grid;
   grid-template-columns: subgrid`. Each card in the band falls into its stage's column.
 - **Boundaries**: the x of the boundary after stage i is `mid(el(si).right, el(si+1).left).x`.

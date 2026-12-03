@@ -1,74 +1,158 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1880 title="Contoso Field Service on Azure" subtitle="Production architecture: request path, event path, external systems">
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<!--
+Design
+1. Point: engineers joining the team see that a request comes in through Front Door and is
+   answered synchronously by jobs-api, that job events go out asynchronously through
+   Service Bus, and that everything past the subscription's border is someone else's.
+2. Visual metaphor: our subscription is one tinted territory with a firm border; outside
+   it, muted and dashed, the people, the identity provider and the third parties. Inside,
+   jobs-api is the crossroads: the request runs straight across the middle row (solid
+   blue), the data sits above it, the events drop below it and run out to the right
+   (dashed purple). Shared platform services sit in their own corner and appear on each
+   tier as badges, not as lines.
+3. Build: one outer grid; the subscription spans its middle columns with subgrid rows and
+   columns, so what is outside lines up with the rows inside; tier groups in its cells;
+   lines coloured by meaning (request, event, operations); badges in the tier titles.
+-->
+<diagram width=1700 title="Requests come in through Front Door; job events go out through Service Bus" subtitle="Contoso Field Service · production on Azure · for engineers joining the team">
 <style>
-  .map { grid-template-areas: "users edge frontend apps msg fns" "key . . data ext ext" "band band band band band band" }
+  .map {
+    display: grid;
+    grid-template-columns: 170px 360px 300px 424px 164px;
+    column-gap: 64px;
+    row-gap: 52px;
+  }
+  .figure { width: 132px; }
+  .group > h4 { align-self: stretch; }
+  /* The subscription: its rows and columns are the page's, so what is outside lines up with what is inside. */
+  .sub {
+    grid-column: 2 / 5; grid-row: 1 / 4;
+    display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid;
+    position: relative; padding: 46px 24px 24px;
+    background: var(--vnet); border: 1.4px solid var(--woad);
+  }
+  .sub > h4 { position: absolute; top: 14px; left: 20px; margin: 0; }
+  .web { grid-column: 1; grid-row: 1; }
+  .data { grid-column: 2 / 4; grid-row: 1; }
+  .edge { grid-column: 1; grid-row: 2; justify-self: end; align-self: center; }
+  .aca {
+    grid-column: 2 / 4; grid-row: 2; align-self: center;
+    display: grid; grid-template-columns: subgrid; align-items: center;
+    position: relative; padding: 40px 16px 16px;
+  }
+  .aca > h4 { position: absolute; top: 11px; left: 16px; right: 16px; margin: 0; }
+  .bus { grid-column: 2; grid-row: 3; justify-self: end; align-self: center; width: 290px; align-items: flex-end; }
+  .fn { grid-column: 3; grid-row: 3; align-items: center; }
+  .platform { grid-column: 1; grid-row: 3; display: grid; grid-template-columns: repeat(2, auto); justify-content: space-around; }
+  .platform > h4 { grid-column: 1 / -1; }
+  /* Outside the subscription. */
+  .idp { grid-column: 1; grid-row: 1; align-self: center; }
+  .people { grid-column: 1; grid-row: 2; align-self: center; }
+  .legend { grid-column: 1; grid-row: 3; align-self: end; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .legend > span { align-items: flex-start; line-height: 15px; }
+  .legend .swatch, .legend .badge { flex: none; margin-top: 2px; }
+  .third {
+    grid-column: 5; grid-row: 2 / 4;
+    display: grid; grid-template-rows: subgrid; justify-items: center;
+    position: relative; padding: 40px 8px 16px;
+  }
+  .third > h4 { position: absolute; top: 11px; left: 12px; margin: 0; }
+  .ext-col { display: flex; flex-direction: column; gap: 18px; align-self: end; }
 </style>
-<div class="map grid gap-x-20 gap-y-10 items-start justify-between">
-  <div class="group plain [grid-area:users]"><h4>Users</h4>
-    <div class="node external" id=dispatch><icon name=browser></icon>Dispatcher<small>web browser</small></div>
-    <div class="node external" id=tech><icon name=mobile></icon>Technician<small>mobile app</small></div>
+<div class=map>
+  <div class="group external idp items-center" id=idp><h4>Identity</h4>
+    <div class="figure external" id=entra><icon name=entra></icon>Microsoft Entra ID<small>customers' own tenants, single sign-on</small></div>
   </div>
-  <div class="group [grid-area:edge]" id=edge><h4><icon name="front door"></icon>Edge</h4>
-    <div class=node id=fd><icon name="front door"></icon>Front Door<small>WAF</small></div>
+
+  <div class="group external people items-center" id=people><h4>Customers' staff</h4>
+    <div class="figure external" id=dispatcher><icon name=browser></icon>Dispatchers<small>web app in a browser</small></div>
+    <div class="figure external" id=tech><icon name=mobile></icon>Technicians<small>mobile app</small></div>
   </div>
-  <div class="group gap-[34px] [grid-area:frontend]" id=frontend><h4>Web front end <small>App Service</small><span class=badges><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h4>
-    <div class=node id=web><icon name="app service"></icon>Web app<small>production slot</small></div>
-    <div class=node id=stg><icon name="app service"></icon>Web app<small>staging slot</small></div>
-  </div>
-  <div class="group [grid-area:apps]" id=apps><h4>Container Apps environment<span class=badges><span class=badge><icon name=acr></icon></span><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h4>
-    <div class=node id=api><icon name="container app"></icon>jobs-api<small>public API</small></div>
-    <div class=node id=engine><icon name="container app"></icon>scheduling-engine<small>internal</small></div>
-  </div>
-  <div class="group [grid-area:msg]" id=msg><h4>Messaging</h4>
-    <div class="node accent" id=sb><icon name="service bus"></icon>Service Bus<small>job-events topic</small></div>
-  </div>
-  <div class="group [grid-area:fns]" id=fns><h4>Functions<span class=badges><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h4>
-    <div class=node id=notify><icon name=functions></icon>notify<small>SMS and push</small></div>
-    <div class=node id=billing><icon name=functions></icon>billing-sync<small>completed jobs</small></div>
-  </div>
-  <div class="group [grid-area:data]" id=data><h4>Data</h4>
-    <div class=node id=sql><icon name=sql></icon>Jobs<small>Azure SQL Database</small></div>
-    <div class=node id=cosmos><icon name=cosmos></icon>Locations<small>Cosmos DB</small></div>
-    <div class=node id=blob><icon name=storage></icon>Job photos<small>Storage account</small></div>
-  </div>
-  <div class="group external [grid-area:ext]" id=ext><h4>External services</h4>
-    <div class="node external" id=twilio><icon name=mobile></icon>Twilio<small>SMS and push</small></div>
-    <div class="node external" id=sap><icon name=building></icon>SAP ERP<small>customer ERP</small></div>
-    <div class="node external" id=maps><icon name=globe></icon>Google Maps<small>Routes API</small></div>
-  </div>
-  <div class="key flex-col items-start gap-[10px] [grid-area:key]"><h4>Key</h4>
-    <span><i class="swatch border-0 h-2" id=k1></i>synchronous call</span>
-    <span><i class="swatch border-0 h-2" id=k2></i>asynchronous message or event</span>
+
+  <div class="key legend"><h4>Key</h4>
+    <span><i class="swatch border-0 h-2" id=k-sync></i>request: the caller waits for the answer</span>
+    <span><i class="swatch border-0 h-2" id=k-async></i>event: a message through Service Bus, handled later</span>
+    <span><i class="swatch border-0 h-2" id=k-ops></i>deployment and operations</span>
     <span><i class="swatch box"></i>outside our control</span>
-    <span><span class=badge><icon name=acr></icon></span>uses the shared service with this icon</span>
+    <span><span class=badge><icon name=acr></icon></span>pulls container images from Container Registry</span>
+    <span><span class=badge><icon name=kv></icon></span>reads secrets from Key Vault with a managed identity</span>
+    <span><span class=badge><icon name="app insights"></icon></span>sends telemetry to Application Insights</span>
   </div>
-  <div class="band justify-between px-10 py-[14px] [grid-area:band]">
-    <div class=node id=entra><icon name=entra></icon>Entra ID<small>sign-in, tokens</small></div>
-    <div class=node id=acr><icon name=acr></icon>Container Registry<small>images</small></div>
-    <div class=node id=kv><icon name=kv></icon>Key Vault<small>secrets</small></div>
-    <div class=node id=appi><icon name="app insights"></icon>App Insights<small>telemetry</small></div>
-    <div class=node id=law><icon name="log analytics"></icon>Log Analytics<small>logs</small></div>
+
+  <div class="group region sub" id=sub><h4><icon name=subscription></icon>Our Azure subscription · production</h4>
+    <div class="group web" id=web-tier><h4>Web front end <small>App Service</small><span class=badges><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h4>
+      <div class="flex justify-end gap-16">
+        <div class=figure id=staging><icon name="app service"></icon>staging slot<small>each release lands here first</small></div>
+        <div class=figure id=prod><icon name="app service"></icon>production slot<small>serves the web app</small></div>
+      </div>
+    </div>
+
+    <div class="group data" id=data-tier><h4>Data</h4>
+      <div class="flex justify-around">
+        <div class=figure id=sql><icon name=sql></icon>Azure SQL Database<small>jobs</small></div>
+        <div class=figure id=cosmos><icon name=cosmos></icon>Cosmos DB<small>technician locations</small></div>
+        <div class=figure id=storage><icon name=storage></icon>Storage account<small>job photos</small></div>
+      </div>
+    </div>
+
+    <div class="group edge items-center" id=edge-tier><h4>Edge</h4>
+      <div class="figure accent" id=fd><icon name="front door"></icon>Azure Front Door<small>WAF · all traffic</small></div>
+    </div>
+
+    <div class="group aca" id=aca><h4><icon name="container app"></icon>Container Apps environment<span class=badges><span class=badge><icon name=acr></icon></span><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h4>
+      <div class="figure justify-self-end mr-4" id=api><icon name="container app"></icon>jobs-api<small>public API · checks the Entra ID token on every call</small></div>
+      <div class="figure justify-self-center" id=engine><icon name="container app"></icon>scheduling-engine<small>internal · plans technician routes</small></div>
+    </div>
+
+    <div class="group bus" id=msg-tier><h4>Service Bus <small>namespace</small></h4>
+      <div class="figure accent" id=topic><icon name="service bus"></icon>job-events<small>topic</small></div>
+    </div>
+
+    <div class="group fn" id=fn-tier><h4>Azure Functions<span class=badges><span class=badge><icon name=kv></icon></span><span class=badge><icon name="app insights"></icon></span></span></h4>
+      <div class=figure id=notify><icon name=functions></icon>notify<small>SMS and push messages</small></div>
+      <div class=figure id=billing><icon name=functions></icon>billing-sync<small>ERP sync</small></div>
+    </div>
+
+    <div class="group platform" id=platform><h4>Platform</h4>
+      <div class=figure id=kv><icon name=kv></icon>Key Vault<small>secrets, reached with managed identities</small></div>
+      <div class=figure id=acr><icon name=acr></icon>Container Registry<small>images of both containers</small></div>
+      <div class=figure id=ai><icon name="app insights"></icon>Application Insights<small>telemetry from every app</small></div>
+      <div class=figure id=la><icon name="log analytics"></icon>Log Analytics<small>logs workspace</small></div>
+    </div>
+  </div>
+
+  <div class="group external third" id=third><h4>Third parties</h4>
+    <div class="figure external self-center" id=maps><icon name=globe></icon>Google Maps<small>Routes API</small></div>
+    <div class=ext-col>
+      <div class="figure external" id=twilio><icon name=mail></icon>Twilio<small>messaging API</small></div>
+      <div class="figure external" id=sap><icon name=building></icon>SAP ERP<small>the customer's own</small></div>
+    </div>
   </div>
 </div>
 <script type="application/json">
 [
-  { "from": ["dispatch", "tech"], "to": "entra", "label": "sign in (OIDC)" },
-  { "from": ["dispatch", "tech"], "to": "fd", "label": "HTTPS" },
-  ["fd", "web", "web app"], ["fd", "api", "API calls"],
-  { "from": "stg", "to": "web", "label": "swap", "arrow": false },
-  { "from": "api", "to": "entra", "label": "validates tokens", "in": "top" }, ["api", "sql", "jobs"], ["api", "blob", "photos"],
-  { "from": "api", "to": "sb", "label": "job-events", "dashed": true },
-  { "from": "sb", "to": ["notify", "billing"], "label": "events", "dashed": true },
-  { "from": "notify", "to": "twilio", "label": "SMS, push", "dashed": true },
-  { "from": "billing", "to": "sap", "label": "completed jobs", "dashed": true },
-  ["engine", "maps", "route plans"], ["engine", "cosmos", "locations"],
-  ["appi", "law", "stores logs"]
+  { "from": "people", "to": "entra", "label": "sign in (OIDC)", "color": "woad" },
+  { "from": "people", "to": "fd", "label": "HTTPS", "color": "woad" },
+  { "from": "fd", "to": "prod", "label": "web pages", "color": "woad" },
+  { "from": "fd", "to": "api", "label": "API calls", "color": "woad" },
+  { "from": "api", "to": ["sql", "cosmos", "storage"], "label": "reads, writes", "color": "woad", "out": "top", "in": "bottom" },
+  { "from": "api", "to": "engine", "label": "scheduling requests", "color": "woad" },
+  { "from": "engine", "to": "maps", "label": "route requests", "color": "woad" },
+  { "from": "api", "to": "topic", "label": "job events", "color": "purple", "dashed": true },
+  { "from": "topic", "to": "notify", "label": "subscriptions", "color": "purple", "dashed": true, "in": "left" },
+  { "from": "topic", "to": "billing", "label": "subscriptions", "color": "purple", "dashed": true, "in": "left" },
+  { "from": "notify", "to": "twilio", "label": "messages", "color": "woad" },
+  { "from": "billing", "to": "sap", "label": "completed jobs", "color": "woad" },
+  { "from": "staging", "to": "prod", "label": "swap", "both": true, "color": "muted" },
+  { "from": "ai", "to": "la", "label": "logs", "color": "muted" }
 ]
 </script>
 <script type="graphally">
-arrow(el('k1').left, el('k1').right); arrow(el('k2').left, el('k2').right, { dashed: true });
+arrow(el('k-sync').left, el('k-sync').right, { color: 'woad' });
+arrow(el('k-async').left, el('k-async').right, { color: 'purple', dashed: true });
+arrow(el('k-ops').left, el('k-ops').right, { color: 'muted' });
 </script>
 </diagram>

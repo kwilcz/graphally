@@ -1,34 +1,141 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=2000 title="From source to SVG" subtitle="One render, and the agent's fix loop">
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<diagram width=832>
+<!--
+Design
+1. The point: contributors and engineers want to see what happens between diagram.html and
+   diagram.svg. Eight stages run inside one browser; the browser lays the page out by itself,
+   graphally's engine does every other stage, and the check is where the agent comes back in.
+2. The hero. Candidates:
+   - from the content: a track through eight stations, with a loop from the last back to the start;
+   - from the reader's world: a browser window that holds the whole render;
+   - from the main number: eight stations in a row, one blue (the browser's), two hollow (scripts).
+   Chosen: a browser window holding one track of eight stations. The browser's one stage is a
+   blue band across the window, the two script stages are hollow stations, and the check's
+   problems leave the window in a thick rust loop that climbs back to the agent: the one line
+   that crosses the browser's edge back out.
+3. The numbers: eight stages, written as station numbers; nothing to draw to scale.
+4. The rest: the stage's words beside each station, a key at the foot.
+5. The build: one grid; the window and the blue band painted behind the cells they share; the
+   track drawn station to station, the loop with line().
+-->
 <style>
-  [shape=task] { position: relative; width: 150px; min-height: 58px; font-weight: 500; }
-  [shape=task]:has(> icon) { padding-left: 28px; }
-  [shape=task] > icon { position: absolute; top: 6px; left: 8px; width: 16px; height: 16px; }
-  [shape=task] small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
-  .ev, .gw { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100px; text-align: center; font-size: 11.5px; }
-  .up { flex-direction: column-reverse; translate: 0 -10px; }
+  .page { display: flex; flex-direction: column; gap: 22px; }
+  .head .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .head h1 { margin: 6px 0 0; font-size: 21px; line-height: 28px; font-weight: 700; color: var(--ink); }
+  .head h1 em { font-style: normal; color: var(--rust); }
+  .head p { margin: 6px 0 0; font-size: 13px; line-height: 19px; color: var(--muted); max-width: 660px; }
+
+  .run { display: grid; grid-template-columns: 132px 20px 36px 184px 1fr 20px; grid-template-rows: auto 26px auto repeat(8, minmax(54px, auto)) 12px 26px auto auto; }
+  .window { grid-column: 2 / -1; grid-row: 3 / 13; background: var(--wash); border: 1.5px solid var(--line); border-radius: 12px; }
+  .bar { grid-column: 4 / 6; grid-row: 3; display: flex; align-items: center; gap: 8px; padding: 13px 0 11px 4px; font-size: 12.5px; color: var(--ink); }
+  .bar .dots { display: flex; gap: 5px; margin-right: 6px; }
+  .bar .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .bar b { font-weight: 600; }
+  .bar span { color: var(--muted); }
+  .browserband { grid-column: 2 / -1; grid-row: 6; background: var(--lane-a); margin: 0 1.5px; }
+
+  .stn { grid-column: 3; justify-self: center; align-self: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--card); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .stn.browser { background: var(--woad); }
+  .stn.script { background: var(--wash); color: var(--purple); border: 2px dashed var(--purple); width: 22px; height: 22px; }
+  .stn.check { width: 38px; height: 38px; padding: 0; min-height: 0; border: 0; background: var(--ink); color: var(--card); }
+  .name { grid-column: 4; align-self: center; padding: 12px 0 12px 4px; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 18px; }
+  .name small { display: block; font-size: 11.5px; font-weight: 500; line-height: 15px; margin-top: 1px; }
+  .name.script small { color: var(--purple); }
+  .name.browser small { color: var(--woad); }
+  .what { grid-column: 5; align-self: center; padding: 12px 0; font-size: 12.5px; line-height: 17px; color: var(--ink); }
+  .what b { font-weight: 600; }
+
+  .agent { grid-column: 1; grid-row: 1; justify-self: start; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--rust); }
+  .disc { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--rust); }
+  .disc icon { width: 26px; height: 26px; color: var(--card); }
+  .file { grid-column: 3; justify-self: center; align-self: center; width: 30px; height: 30px; color: var(--ink); }
+  .disc.out { grid-column: 3; justify-self: center; align-self: center; width: 36px; height: 36px; background: var(--green); }
+  .disc.out icon { width: 22px; height: 22px; }
+  .key { grid-column: 1 / -1; grid-row: 15; display: flex; align-items: center; gap: 22px; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink); }
+  .key .kh { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .key span { display: flex; align-items: center; gap: 7px; }
+  .key i { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+  .key i.browser { background: var(--woad); }
+  .key i.script { width: 12px; height: 12px; background: var(--card); border: 2px dashed var(--purple); }
+  .fname { grid-column: 4 / 6; align-self: center; padding-left: 4px; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .fname span { font-weight: 400; color: var(--muted); font-size: 12.5px; margin-left: 6px; }
+  .fname.out { color: var(--green); }
+  .gap { grid-column: 1 / -1; height: 26px; }
+  .foot { grid-column: 4 / 6; grid-row: 12; height: 12px; }
 </style>
-<div class="grid grid-cols-[repeat(10,auto)] grid-rows-[auto_auto] justify-between items-center gap-x-8 gap-y-14">
-  <div class="ev up row-[1] col-[1]"><i shape=start id=s></i>diagram.html</div>
-  <div shape=task class="row-[1] col-[2]" id=before><icon name=code></icon>Before script<small>dates, sequences</small></div>
-  <div shape=task class="row-[1] col-[3]" id=layout><icon name=browser></icon>Lay out<small>the browser, HTML and CSS</small></div>
-  <div shape=task class="row-[1] col-[4]" id=read>Read geometry<small>every box, every line of text</small></div>
-  <div shape=task class="row-[1] col-[5]" id=route>Route<small>connections around boxes</small></div>
-  <div shape=task class="row-[1] col-[6]" id=draw><icon name=code></icon>Drawing script<small>marks with no box</small></div>
-  <div shape=task class="row-[1] col-[7]" id=render><icon name=file></icon>Render<small>SVG with tokens</small></div>
-  <div shape=task class="row-[1] col-[8]" id=check>Check<small>overlaps, ids, icons</small></div>
-  <div class="gw up row-[1] col-[9]"><i shape="gateway exclusive" id=ok></i>Problems?</div>
-  <div class="ev row-[1] col-[10]"><i shape=end id=done></i>diagram.svg</div>
-  <div shape=task class="row-[2] col-[5]" id=fix><icon name=user></icon>Agent edits<small>the source</small></div>
+<div class=page>
+  <div class=head>
+    <div class=eyebrow>graphally · the pipeline</div>
+    <h1>Eight stages in one browser, and <em>problems go back to the agent</em></h1>
+    <p>A render turns diagram.html into diagram.svg inside a headless browser, so text is measured with the font that draws it. The browser lays the page out by itself; graphally's engine does every other stage.</p>
+  </div>
+
+  <div class=run>
+    <div class=window></div>
+    <div class=browserband></div>
+
+    <div class=agent id=agent style="grid-row: 1"><span class=disc id=bot><icon name="ph:robot"></icon></span>Agent</div>
+    <icon class=file id=src name="ph:file-html" style="grid-row: 1; align-self: start; margin-top: 7px"></icon>
+    <div class=fname style="grid-row: 1; align-self: start; margin-top: 12px">diagram.html<span>the source</span></div>
+    <div class=gap style="grid-row: 2"></div>
+
+    <div class=bar><span class=dots><i></i><i></i><i></i></span><b>Headless Chrome, Chromium or Edge</b><span>driven over the DevTools protocol</span></div>
+
+    <b class="stn script" id=s1 style="grid-row: 4">1</b>
+    <div class="name script" style="grid-row: 4">Before script<small>only when the diagram has one</small></div>
+    <div class=what style="grid-row: 4">Makes or places elements before layout, with the helpers schedule(), timeline() and sequence().</div>
+
+    <b class=stn id=s2 style="grid-row: 5">2</b>
+    <div class=name style="grid-row: 5">Utility classes</div>
+    <div class=what style="grid-row: 5">The classes the page uses become CSS; a class that reads like a utility but means nothing is reported.</div>
+
+    <b class="stn browser" id=s3 style="grid-row: 6">3</b>
+    <div class="name browser" style="grid-row: 6">Lay out<small>the browser, by itself</small></div>
+    <div class=what style="grid-row: 6">Building blocks and shapes are defaults with zero specificity, so any rule of the author wins.</div>
+
+    <b class=stn id=s4 style="grid-row: 7">4</b>
+    <div class=name style="grid-row: 7">Read geometry</div>
+    <div class=what style="grid-row: 7">Every element's box, and every line of text with its own position and baseline.</div>
+
+    <b class=stn id=s5 style="grid-row: 8">5</b>
+    <div class=name style="grid-row: 8">Route</div>
+    <div class=what style="grid-row: 8">The JSON connections, at right angles, around the boxes.</div>
+
+    <b class="stn script" id=s6 style="grid-row: 9">6</b>
+    <div class="name script" style="grid-row: 9">Drawing script<small>only when the diagram has one</small></div>
+    <div class=what style="grid-row: 9">Runs with the geometry of every element and draws what has no box: arrows, gates, drawn lines and tracks, dependency lines, text, shapes.</div>
+
+    <b class=stn id=s7 style="grid-row: 10">7</b>
+    <div class=name style="grid-row: 10">Render</div>
+    <div class=what style="grid-row: 10">SVG with colours as theme tokens, icons as reusable symbols, shapes drawn from path templates over the boxes the browser gave them.</div>
+
+    <b class="stn check" id=s8 shape=diamond style="grid-row: 11">8</b>
+    <div class=name style="grid-row: 11">Check</div>
+    <div class=what style="grid-row: 11">Unknown ids, icons, shapes and classes; crowded labels; overlapping lines and text; content wider than the page. <b>Each problem is one line that names its fix.</b></div>
+
+    <div class=foot></div>
+    <div class=gap style="grid-row: 13"></div>
+
+    <span class="disc out" id=svg style="grid-row: 14"><icon name="ph:file-svg"></icon></span>
+    <div class="fname out" style="grid-row: 14">diagram.svg<span>done</span></div>
+
+    <div class=key><span class=kh>Stages</span><span><i></i>graphally's engine</span><span><i class=browser></i>the browser, by itself</span><span><i class=script></i>the diagram's own script, only when it has one</span></div>
+  </div>
 </div>
-<script type="application/json">
-[
-  ["s", "before"], ["before", "layout"], ["layout", "read"], ["read", "route"], ["route", "draw"], ["draw", "render"], ["render", "check"], ["check", "ok"],
-  ["ok", "done", "none"], { "from": "ok", "to": "fix", "label": "some", "out": "bottom" },
-  { "from": "fix", "to": "s", "label": "render again", "in": "bottom" }
-]
+<script type="graphally">
+const s8 = el('s8'), agent = el('agent'), gx = agent.center.x;
+// The render's track: from the source down through the eight stations, station edge to station edge.
+const stops = ['src', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'].map(id => el(id));
+for (let i = 0; i < stops.length - 1; i++) draw.moveTo(stops[i].bottom.down(i ? 0 : 4)).lineTo(stops[i + 1].top).style({ color: 'ink', width: 3 });
+// None: the SVG is done.
+line([s8.bottom, el('svg').top], { color: 'green', width: 3, turn: 'straight', labels: [{ text: 'none', side: 'right', along: 0.78 }], labelColor: true });
+// Problems: out of the browser and back up to the agent.
+line([{ at: s8.left, dir: 'h' }, { at: agent.bottom, dir: 'v' }], { color: 'rust', width: 4, turn: 'round', radius: 18 });
+text(pt(mid(pt(gx, 0), el('s1').left).x - 4, s8.center.y - 11), 'problems', { size: 11.5, weight: 600, color: 'rust' });
+// The agent edits the source and renders again.
+arrow(el('bot').right, el('src').left, { color: 'rust', width: 2.5, label: 'edits', labelColor: true });
 </script>
 </diagram>

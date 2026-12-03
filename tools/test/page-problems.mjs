@@ -58,7 +58,229 @@ async function checkShortEnds(dir, out) {
   const shortArrow = pageDiagram(CARD_A, "arrow(el('a').bottom.down(20), el('a').bottom.down(28))");
   const short = await render(write(dir, shortArrow), out);
   checkReported(short,/short-end: line=a drawn line end=head/, 'short-end');
-  checkSucceeded(await render(write(dir, pageDiagram(BPMN_FRAGMENT, BPMN_FLOWS)), out));
+  const whole = await render(write(dir, pageDiagram(BPMN_FRAGMENT, BPMN_FLOWS)), out);
+  checkSucceeded(whole);
+  check(!/flow-missing/.test(whole.text), `a whole process reports a missing flow: ${tail(whole.text)}`);
+  // The flow into the end event left out: a warning names it.
+  const cut = BPMN_FLOWS.replace("connect('g', 'e', { label: 'valid' }); ", '');
+  const open = await render(write(dir, pageDiagram(BPMN_FRAGMENT, cut)), out);
+  check(open.code === 0 && /warning: flow-missing: step=e gap=no flow reaches it/.test(open.text),
+    `expected a flow-missing warning for e: ${tail(open.text)}`);
+}
+
+const HEADING_BETWEEN = '<style>.r { display: grid; grid-template-columns: 140px 140px; gap: 120px 200px } ' +
+  'h3 { grid-column: 1 / -1; justify-self: center; margin: 0 }</style><div class=r>' +
+  '<h3 id=note>A heading between the rows</h3><div class=card id=a>A</div><div class=card id=b>B</div></div>';
+const THROUGH_HEADING = "connect('a', 'b', { via: [pt(mid(el('a').right, el('b').left).x, el('note').center.y)] })";
+
+// A line forced through a heading, a drawn text past the page's left edge, and a task's label
+// under its type's marker (where the author's padding takes the room back) are reported.
+async function checkTextHits(dir, out) {
+  const through = await render(write(dir, pageDiagram(HEADING_BETWEEN, THROUGH_HEADING)), out);
+  checkReported(through, /line-through-text: line=a->b text="A heading between the rows"/, 'line-through-text');
+  const cut = pageDiagram(CARD_A, "text(pt(10, 20), 'a label that runs off the left', { anchor: 'end' })");
+  checkReported(await render(write(dir, cut), out), /text-cut: text="a label that runs off the left"/, 'text-cut');
+  const task = padding => `<div shape="task user" id=t style="width: 130px${padding}">Review the claim</div>`;
+  checkSucceeded(await render(write(dir, pageDiagram(task(''))), out));
+  checkReported(await render(write(dir, pageDiagram(task('; padding: 8px 10px'))), out),
+    /marker-overlap: box=t text="Review the claim"/, 'marker-overlap');
+}
+
+// Labels a page would shrink below 9px (a 1500-wide figure at the theme's 13px) are a warning that
+// names the --text-size to set; at that size, or in a figure a page shows whole, nothing is said.
+async function checkSmallText(dir, out) {
+  const cards = '<div style="display: flex; gap: 40px"><div class=card>Orders API</div>' +
+    '<div class=card style="width: 1200px">Customer records and order history</div></div>';
+  const small = await render(write(dir, pageDiagram(cards, '', 'width=1500')), out);
+  check(small.code === 0 && /warning: text-small: labels=13px width=1548 shown=7\.4px .*--text-size: 16px/.test(small.text),
+    `expected a text-small warning naming --text-size: 16px: ${tail(small.text)}`);
+  const sized = pageDiagram(`<style>:root { --text-size: 16px }</style>${cards}`, '', 'width=1500');
+  const narrow = pageDiagram('<div class=card>Orders API</div>');
+  for (const fine of [sized, narrow]) {
+    const result = await render(write(dir, fine), out);
+    check(!/text-small/.test(result.text), `a legible figure reports small text: ${tail(result.text)}`);
+  }
+}
+
+// A line between two items that nearly share a column meets them off their centres; items
+// lined up, a fan of lines from one side of an item, and a badge at an icon's corner are not.
+const COLUMN = '<style>.c { display: grid; grid-template-columns: 320px; row-gap: 80px; justify-items: center }' +
+  '</style><div class=c><div class=figure id=top><icon name=browser></icon>Customers</div>' +
+  '<div class=figure id=low style="SHIFT"><icon name="app gateway"></icon>Gateway</div></div>';
+const FAN = '<style>.f { display: grid; grid-template-columns: 1fr 1fr; gap: 80px 40px }</style><div class=f>' +
+  '<div class=card id=hub style="grid-column: 1 / -1">Hub</div><div class=card id=a>A</div>' +
+  '<div class=card id=b>B</div></div>';
+async function checkOffCentre(dir, out) {
+  const shifted = pageDiagram(COLUMN.replace('SHIFT', 'margin-left: 40px'), "connect('top', 'low')");
+  const result = await render(write(dir, shifted), out);
+  check(result.code === 0 && /warning: off-centre: line=top->low by=\d+px/.test(result.text),
+    `expected an off-centre warning for top->low: ${tail(result.text)}`);
+  const aligned = pageDiagram(COLUMN.replace('SHIFT', ''), "connect('top', 'low')");
+  const fan = pageDiagram(FAN, "connect('hub', 'a'); connect('hub', 'b')");
+  const badged = pageDiagram(COLUMN.replace('SHIFT', '').replace('<icon name="app gateway"></icon>',
+    '<icon name="app gateway"></icon><span class=badges><span class=badge><icon name=kv></icon></span></span>'),
+    "connect('top', 'low')");
+  for (const fine of [aligned, fan, badged]) {
+    const lined = await render(write(dir, fine), out);
+    check(lined.code === 0 && !/warning/.test(lined.text), `lined-up items report a warning: ${tail(lined.text)}`);
+  }
+}
+
+const TITLED = '<style>.figure { width: 150px; align-self: center }</style>' +
+  '<div class="group vnet gap-[40px]"><h4>vnet-hub</h4>' +
+  '<div class="group subnet"><h4>AzureFirewallSubnet</h4><div class=figure id=fw><icon name=firewall></icon>Firewall</div></div>' +
+  '<div class="group subnet"><h4 TITLE>GatewaySubnet for the hub <small>10.0.0.0/27</small></h4>' +
+  '<div class=figure id=gw><icon name="vpn gateway"></icon>Gateway</div></div></div>';
+
+// A title across the straight way between two lined-up items is named; below the items, it is not.
+// BPMN styling: a line's label in its colour; a note joined to a flow; markers in --marker's
+// colour, thicker in an enlarged gateway, and a throwing marker too light reported; a drawn
+// path with nothing after its start reported, not a crash.
+const STYLED = [
+  '<style>.p { display: grid; grid-template-columns: repeat(4, auto); gap: 50px 70px; align-items: center; ' +
+    'justify-items: center } .big { width: 66px; height: 66px } .amber { border-color: var(--amber) } ' +
+    '.inked { border-color: var(--rust); --marker: var(--ink) }</style>',
+  '<div class=p><div shape=task id=a>Review</div><i shape="gateway exclusive" class=big id=g></i>' +
+    '<div shape=task id=b>Pay</div><i shape="end message" class=inked id=e1></i>' +
+    '<div shape=annotation id=n style="grid-column: 2 / 4">Exactly £1,000 goes to payment</div>' +
+    '<i shape="end message" class=amber id=e2></i></div>',
+].join('\n');
+const STYLED_LINES = "connect('a', 'g'); " +
+  "connect('g', 'b', { label: 'up to £1,000', color: 'green', labelColor: true, id: 'cheap' }); " +
+  "connect('b', 'e1'); connect('n', 'line:cheap', { dotted: true, arrow: false }); " +
+  "connect('g', 'e2', { out: 'bottom', label: 'over', labelColor: 'rust' }); " +
+  "draw.moveTo(pt(5, 5)).style({ head: 'arrow' })";
+
+async function checkBpmnStyling(dir, out) {
+  const result = await render(write(dir, pageDiagram(STYLED, STYLED_LINES, 'width=760')), out);
+  check(result.code === 0, `the styled BPMN fragment did not render: ${tail(result.text)}`);
+  check(/warning: marker-light: item=e2 contrast=3\.\d:1/.test(result.text) && !/marker-light: item=e1/.test(result.text),
+    `expected marker-light for e2 only: ${tail(result.text)}`);
+  check(/warning: path-empty/.test(result.text), `expected path-empty: ${tail(result.text)}`);
+  check(!/unknown-line|unroutable|off-centre: line=n/.test(result.text), `the note's line to a flow failed: ${tail(result.text)}`);
+  const svg = svgOf(out);
+  check(/data-edge="n-&gt;line:cheap"/.test(svg), 'no line from the note to the flow');
+  check(/style="fill: var\(--green\)[^"]*">up to £1,000</.test(svg), 'the label does not take its line\'s colour');
+  check(/style="fill: var\(--rust\)[^"]*">over</.test(svg), 'labelColor rust was not applied');
+  // e1's envelope is filled with ink though its ring is rust; e2's takes its amber ring.
+  check(/d="M2,3\.5 H14[^"]*" transform="[^"]*" style="fill: var\(--ink\); stroke: var\(--ink\)"/.test(svg),
+    'the --marker colour did not reach the marker');
+  // The enlarged gateway's cross is drawn thicker than the 2.6px of a 44px gateway.
+  const cross = /d="M3\.5,3\.5 L12\.5,12\.5[^"]*" transform="matrix\(([\d.]+) [^"]*"[^>]*stroke-width="([\d.]+)"/.exec(svg);
+  check(cross && Number(cross[1]) * Number(cross[2]) > 3, `the enlarged gateway's cross is not thicker: ${cross?.[1]} x ${cross?.[2]}`);
+}
+
+// line and track: one line through points that turns by itself, with markers and leg labels; drawn
+// lines through text and drawn text on text are reported; a turned text is measured turned.
+const TRACKED = '<style>.m { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 90px 90px; ' +
+  'justify-items: center; align-items: center } .m i { width: 0; height: 0 }</style>' +
+  '<div class=m><i id=a class="row-[2] col-[1]"></i><i id=b class="row-[2] col-[2]"></i>' +
+  '<i id=c class="row-[1] col-[3]"></i><i id=d class="row-[1] col-[4]"></i><i id=f class="row-[2] col-[4]"></i>' +
+  '<div id=w class="row-[1] col-[1]">Words in the way</div></div>';
+const TRACK_LINES = "const gate = 'mine'; " +
+  "line(['a', { at: 'f', dir: 90 }], { labels: ['down'] }); " +
+  "track(['a', 'b', { at: 'c', mark: 'diamond' }, 'd'], { labels: [null, 'climb', null] }); " +
+  "track(['c', { at: 'f', icon: 'ph:bell', color: 'rust' }], { color: 'rust', width: 4, turn: 'step', stations: false, labels: ['fail'] }); " +
+  "track([el('w').left.left(10), el('w').right.right(10)], { width: 2, stations: false }); " +
+  "text(pt(8, 60), 'Turned near the edge', { rotate: -90 }); connect('a', 'd', { radius: 40, out: 'bottom', in: 'bottom' })";
+
+async function checkTracks(dir, out) {
+  const result = await render(write(dir, pageDiagram(TRACKED, TRACK_LINES, 'width=700')), out);
+  check(result.code === 0, `the track figure did not render: ${tail(result.text)}`);
+  check(/warning: line-through-text: line=a track text="Words in the way"/.test(result.text),
+    `expected a drawn line through text: ${tail(result.text)}`);
+  check(!/text-cut/.test(result.text), `a turned text was measured unturned: ${tail(result.text)}`);
+  const svg = svgOf(out);
+  check(/ C[\d.]+,[\d.]+ [\d.]+,[\d.]+ [\d.]+,[\d.]+/.test(svg), 'the track did not bend between levels');
+  check(/>climb</.test(svg) && />fail</.test(svg) && />down</.test(svg), 'the leg labels were not drawn');
+  check(!/script-error/.test(result.text), `a script could not reuse a helper's name: ${tail(result.text)}`);
+  // line to a point it reaches upright: a rounded corner (a quadratic), then an arrowhead.
+  check(/ Q[\d.]+,[\d.]+ [\d.]+,[\d.]+ L[\d.]+,[\d.]+"[^>]*marker-end/.test(svg), 'the line did not turn a rounded corner into its arrow');
+  check(/stroke-linecap="round"/.test(svg), 'the track has no round caps');
+  // The routed line's corners are rounded by its radius (a quadratic over 40px, not 6).
+  check(/data-edge="a-&gt;d"/.test(svg), 'the routed line with a radius is missing');
+}
+
+// The one drawn line: an area behind the page, a line that swells, connections drawn directly
+// through their via points (by script and as data), marked via points on a routed line, arrow and
+// curve through via points, and a line through another line's label.
+const UNIFIED = TRACKED.replace('Words in the way', 'Way') +
+  '<script type="application/json">[{ "from": "b", "to": "d", "route": "direct", ' +
+  '"via": [{ "at": "c.center", "mark": "diamond" }], "color": "green", "label": "data" }]</script>';
+const UNIFIED_LINES = "area([pt(0, 0), pt(120, 0), pt(120, 80), pt(0, 80)], { radius: 10, fill: 'note' }); " +
+  "line(['a', { at: 'b', width: 16 }, 'f'], { color: 'rust', widths: [2, 16, 4] }); " +
+  "connect('a', 'c', { route: 'direct', via: [{ at: mid(el('a'), el('c')), mark: 'dot' }], color: 'teal' }); " +
+  "connect('w', 'f', { via: [{ at: el('d').center.down(30), mark: 'ring' }] }); " +
+  "arrow('a', 'd', { via: [el('b').center.down(40)], color: 'purple' }); " +
+  "curve('c', 'f', { via: [el('d').center.left(30)], color: 'amber', label: 'bent' }); " +
+  "track([el('b').center.up(70), el('f').center.up(70)], { width: 3, stations: false, labels: ['far'] }); " +
+  "line([el('c').center.up(25), el('c').center.down(25)], { width: 1 }); " +
+  "track([el('a').center.down(60), { at: el('f').center.down(60), mark: 'diamond', icon: 'ph:flask' }], " +
+  "{ stations: false, labels: [{ text: 'early', along: 0.1 }], flow: true }); " +
+  "line([el('a').center.down(30), el('b').center.down(30)], { width: 3, casing: 4, color: 'woad' })";
+
+async function checkUnified(dir, out) {
+  const result = await render(write(dir, pageDiagram(UNIFIED, UNIFIED_LINES, 'width=700')), out);
+  check(result.code === 0, `the unified line figure did not render: ${tail(result.text)}`);
+  const svg = svgOf(out);
+  // The area lies behind the page: before the page's first text.
+  const area = svg.indexOf('fill: var(--note)'), page = svg.indexOf('>Way<');
+  check(area > 0 && area < page, 'the area is not behind the page');
+  // The swelling line is a filled ribbon ending in an arrow's point.
+  check(/<path d="M[^"]+ Z" style="fill: var\(--rust\); stroke: none"/.test(svg), 'the swelling line is not a filled ribbon');
+  // Drawn connections are no routed edges; their via marks are drawn.
+  check(!/data-edge="a-&gt;c"/.test(svg) && /stroke: var\(--teal\)/.test(svg), 'the direct connection was routed');
+  check(/stroke: var\(--green\)/.test(svg) && />data</.test(svg), 'the direct connection given as data is missing');
+  check(/data-edge="w-&gt;f"/.test(svg), 'the routed connection with a marked via point is missing');
+  check((svg.match(/A[\d.]+,[\d.]+ 0 1 1/g) || []).length >= 4, 'the via points carry no markers');
+  check(/stroke: var\(--purple\)/.test(svg) && />bent</.test(svg), 'arrow or curve through via points is missing');
+  check(/warning: line-through-text: line=a drawn line text="far"/.test(result.text),
+    `expected a drawn line through another line's label: ${tail(result.text)}`);
+  // A label a tenth of the way along its leg sits near the leg's start, not its middle.
+  const early = /<text[^>]* x="([\d.]+)"[^>]*>early</.exec(svg);
+  const a = /<path d="M([\d.]+),[\d.]+ [^"]* ([\d.]+),[\d.]+" style="fill: none; stroke: var\(--wire\)" stroke-width="6"/.exec(svg);
+  check(early && a && Number(early[1]) < Number(a[1]) + (Number(a[2]) - Number(a[1])) * 0.3, 'the label is not a tenth of the way along its leg');
+  // An icon in a diamond; a drawn line that flows.
+  check(/<use href="#[^"]*flask/.test(svg), 'the icon in the diamond is missing');
+  check(/class="g-flow"/.test(svg) && /\.g-flow/.test(svg), 'the drawn line does not flow');
+  // The casing stops short of the arrowhead: its end is left of the line's.
+  const ends = [...svg.matchAll(/<path d="M[\d.]+,([\d.]+) L([\d.]+),\1" style="fill: none; stroke: var\(--(bg|woad)\)"/g)];
+  const rim = ends.find(match => match[3] === 'bg'), line = ends.find(match => match[3] === 'woad' && match[1] === rim?.[1]);
+  check(rim && line && Number(rim[2]) < Number(line[2]) - 9, 'the casing runs under the arrowhead');
+}
+
+async function checkDetour(dir, out) {
+  const blocked = await render(write(dir, pageDiagram(TITLED.replace(' TITLE', ''), "connect('gw', 'fw')", 'width=420')), out);
+  check(/warning: detour: line=gw->fw title="GatewaySubnet/.test(blocked.text), `expected a detour warning: ${tail(blocked.text)}`);
+  const clear = await render(write(dir, pageDiagram(TITLED.replace(' TITLE', ' style="order: 9"'), "connect('gw', 'fw')", 'width=420')), out);
+  check(clear.code === 0 && !/warning/.test(clear.text), `a title below the items still warns: ${tail(clear.text)}`);
+}
+
+// A ring drawn as two arcs round a label is tested along its curve, not its chords; a ring
+// through the label still warns. A text in place of connect's options is its label.
+async function checkArcsAndLabels(dir, out) {
+  const ring = radius => `const c = el('c').center;
+draw.moveTo(pt(c.x + ${radius}, c.y)).arc(c, ${radius}, 0, 180);
+draw.moveTo(pt(c.x - ${radius}, c.y)).arc(c, ${radius}, 180, 360);
+connect('a', 'b', 'reads');`;
+  const body = '<div class="flex gap-40 items-center"><div class=card id=a>A</div>'
+    + '<div id=c class="w-24 text-center my-16">Shared core</div><div class=card id=b>B</div></div>';
+  const clear = await render(write(dir, pageDiagram(body, ring(72), 'width=500')), out);
+  check(!/line-through-text/.test(clear.text), `a ring clear of its label warns: ${tail(clear.text)}`);
+  check(/>reads</.test(svgOf(out)), 'a text label given in place of the options is missing');
+  const through = await render(write(dir, pageDiagram(body, ring(28), 'width=500')), out);
+  check(/line-through-text: line=a drawn line text="Shared core"/.test(through.text),
+    `a ring through its label does not warn: ${tail(through.text)}`);
+}
+
+// --frames writes the moving figure at each time asked; a still figure gets a note instead.
+async function checkFrames(dir, out) {
+  const moving = await render(write(dir, pageDiagram(CARD_A, "animate('a', [{ rotate: 0 }, { rotate: 10 }], { duration: 1000 })")),
+    out, ['--frames', '0,500']);
+  check(moving.code === 0 && ['0', '500'].every(ms => fs.existsSync(path.join(out, `diagram-${ms}ms.png`))),
+    `--frames wrote no frame of the moving figure: ${tail(moving.text)}`);
+  const still = await render(write(dir, pageDiagram(CARD_A)), out, ['--frames', '0']);
+  check(/note: --frames: diagram has no motion/.test(still.text), `a still figure gets no note for --frames: ${tail(still.text)}`);
 }
 
 export async function pageProblems() {
@@ -71,6 +293,15 @@ export async function pageProblems() {
   checkReported(await render(write(dir, longLabel), out), /label-crowded: edge=a -> b/, 'label-crowded');
   await checkSharedGap(dir, out);
   await checkShortEnds(dir, out);
+  await checkTextHits(dir, out);
+  await checkSmallText(dir, out);
+  await checkOffCentre(dir, out);
+  await checkDetour(dir, out);
+  await checkBpmnStyling(dir, out);
+  await checkTracks(dir, out);
+  await checkUnified(dir, out);
+  await checkArcsAndLabels(dir, out);
+  await checkFrames(dir, out);
   const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
   const wide = await render(write(dir, tooWide), out);
   checkReported(wide, /page-overflow: width=600 content=9\d\d/, 'page-overflow');

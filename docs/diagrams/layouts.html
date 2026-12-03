@@ -1,35 +1,231 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1300 title="One page, many diagrams" subtitle="HTML and CSS place almost everything; two helpers do what CSS cannot">
-<style> .figure { width: 120px; } </style>
-<div class="grid grid-cols-[150px_repeat(8,1fr)] grid-rows-[120px_120px_auto] place-items-center">
-  <div class="row-[1] col-span-full self-stretch justify-self-stretch my-1 rounded-lg bg-wash"></div>
-  <div class="row-[2] col-span-full self-stretch justify-self-stretch my-1 rounded-lg bg-wash"></div>
-  <div class="row-[3] col-span-full self-stretch justify-self-stretch my-1 rounded-lg bg-wash"></div>
-  <div class="row-[1] col-[1] justify-self-start self-start p-3 text-sm font-semibold text-muted">Engine</div>
-  <div class="row-[2] col-[1] justify-self-start self-start p-3 text-sm font-semibold text-muted">What places it</div>
-  <div class="row-[3] col-[1] justify-self-start self-start p-3 text-sm font-semibold text-muted">Diagrams</div>
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<diagram width=832 fonts="IBM Plex Mono:500,600">
+<!--
+Design
+1. The point: engineers who know a layout engine per kind of diagram see that here eight kinds
+   share one: the browser lays out every kind as a web page; only two need a helper first, for
+   what CSS cannot do, and all come out as the same SVG.
+2. Hero, three candidates:
+   - content's structure (many become one): eight inputs converge on one layout and one SVG;
+   - reader's world (a web page): one page holding eight small diagrams, each showing the grid
+     tracks that place it;
+   - main number (8 kinds : 1 engine): eight columns standing on one shared floor, where the
+     reader expects eight foundations.
+   Chosen: eight columns on one floor. Each column is a miniature of its kind drawn over the grid
+   tracks that place it (blue: written in CSS; orange: made by a helper), all eight stand on one
+   blue band, HTML + CSS; the two helpers sit only in their two columns; the drawing script runs
+   across all eight; eight lines meet in one SVG.
+3. Numbers: counts only (eight kinds, six direct, two helpers, one SVG): written, not drawn.
+4. The rest: group headings in the colours of what places each kind, the script band in teal,
+   a note on the tinted tracks.
+5. Build: one 8-column grid; miniatures as small CSS grids with track cells behind their boxes;
+   the script draws arrows, a gate and the converging lines.
+-->
+<style>
+  .code { font-family: 'IBM Plex Mono', monospace; }
+  .eyebrow { font-size: 10.5px; line-height: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .ttl { font-size: 21px; line-height: 27px; font-weight: 700; margin: 4px 0 6px; }
+  .lede { font-size: 12.5px; line-height: 18px; color: var(--muted); max-width: 790px; }
 
-  <div class="node row-[1] col-[2/-1]" id=g><icon name=code></icon>graphally<small>HTML and CSS to SVG</small></div>
-  <div class="node row-[2] col-[2/8]" id=css><icon name=browser></icon>HTML and CSS<small>utilities, building blocks</small></div>
-  <div class="node row-[2] col-[8]" id=tl><icon name=timer></icon>timeline()<small>dates to columns</small></div>
-  <div class="node row-[2] col-[9]" id=sq><icon name=message></icon>sequence()<small>messages to rows</small></div>
-  <div class="figure row-[3] col-[2] my-5" id=d1><icon name=cloud></icon>Architecture</div>
-  <div class="figure row-[3] col-[3] my-5" id=d2><icon name=vnet></icon>Network</div>
-  <div class="figure row-[3] col-[4] my-5" id=d3><icon name=mg></icon>Hierarchy</div>
-  <div class="figure row-[3] col-[5] my-5" id=d4><icon name=users></icon>BPMN process</div>
-  <div class="figure row-[3] col-[6] my-5" id=d5><icon name=gear></icon>Flowchart</div>
-  <div class="figure row-[3] col-[7] my-5" id=d6><icon name=globe></icon>Charts of your own</div>
-  <div class="figure row-[3] col-[8] my-5" id=d7><icon name=timer></icon>Plan, roadmap</div>
-  <div class="figure row-[3] col-[9] my-5" id=d8><icon name=message></icon>Sequence</div>
+  .kinds { display: grid; grid-template-columns: repeat(8, 1fr); column-gap: 10px; margin-top: 22px; }
+  .grp { font-size: 10.5px; line-height: 14px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; padding-bottom: 5px; border-bottom: 1.5px solid currentColor; margin-bottom: 12px; }
+  .kname { font-weight: 700; font-size: 12.5px; line-height: 15px; margin-top: 10px; }
+  .how { align-self: start; font-size: 11px; line-height: 14px; color: var(--muted); margin-top: 4px; padding-bottom: 14px; }
+  .helper { margin-top: 6px; margin-bottom: 0; padding: 7px 7px 10px; background: var(--lane-d); border-top: 2px solid var(--amber); font-size: 11px; line-height: 14px; color: var(--ink); }
+  .helper .fn { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 12px; color: var(--amber); display: block; margin-bottom: 2px; }
+  .helper .pre { display: block; margin-top: 6px; padding-top: 5px; border-top: 1px solid color-mix(in srgb, var(--amber) 35%, var(--lane-d)); color: var(--muted); }
+  .helper .pre b { font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: var(--amber); }
+
+  .floor { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; padding: 12px 16px; background: var(--woad); color: var(--card); }
+  .floor b { font-size: 17px; white-space: nowrap; }
+  .floor span { font-size: 12px; opacity: .92; }
+  .script { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; padding: 9px 16px; background: color-mix(in srgb, var(--teal) 12%, var(--card)); color: var(--teal); }
+  .script b { font-size: 13.5px; }
+  .script span { font-size: 12px; color: var(--ink); }
+  .out { grid-column: 1 / -1; justify-self: center; margin-top: 64px; display: flex; align-items: center; gap: 10px; padding: 9px 18px; background: var(--ink); color: var(--card); border-radius: 4px; }
+  .out b { font-size: 16px; }
+  .out span { font-size: 12px; }
+  .note { font-size: 11px; line-height: 15px; color: var(--muted); margin-top: 16px; }
+
+  /* Miniatures: each kind drawn over the grid tracks that place it. */
+  .mini { height: 80px; display: grid; gap: 3px; }
+  .t { background: var(--lane-a); border-radius: 2px; }
+  .hx .t { background: var(--lane-d); }
+  .s { background: color-mix(in srgb, var(--ink) 30%, var(--card)); border-radius: 2px; min-height: 9px; }
+  .w { background: var(--card); border: 1px solid var(--line); border-radius: 2px; }
+
+  .arch { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; grid-template-areas: 'a b b' 'a c d'; gap: 4px; }
+  .arch .t { padding: 4px; display: flex; }
+  .arch .w { flex: 1; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 3px; padding: 3px; }
+  .arch .s { width: 8px; height: 8px; min-height: 0; }
+
+  .net { display: flex; padding: 0; }
+  .net .vnet { flex: 1; display: flex; gap: 4px; padding: 12px 5px 5px; background: var(--lane-a); border: 1.2px solid color-mix(in srgb, var(--woad) 55%, var(--card)); border-radius: 4px; }
+  .net .sub { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 5px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; }
+  .net .s { height: 9px; }
+
+  .hier { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); }
+  .hier .s { margin: 6px 3px; }
+
+  .bpmn { grid-template-columns: 11px 1fr 1fr 11px; grid-template-rows: 1fr 1fr; column-gap: 12px; }
+  .bpmn .s { align-self: center; height: 14px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; align-self: center; justify-self: center; border: 1.4px solid var(--wire); background: var(--card); }
+  .dot.end { border-width: 2.6px; }
+
+  .flow { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); column-gap: 8px; }
+  .flow .s { align-self: center; justify-self: center; width: 22px; height: 12px; }
+  .flow .term { border-radius: 6px; }
+  .flow .dia { width: 16px; height: 16px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+
+  .own { grid-template-columns: repeat(3, 1fr); grid-template-rows: 14px 1fr 1fr 1fr; column-gap: 3px; }
+  .own .ph { background: color-mix(in srgb, var(--ink) 30%, var(--card)); clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 0 100%, 5px 50%); }
+  .own .s { align-self: center; height: 8px; margin: 0 2px; }
+
+  .plan { grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(3, 1fr); column-gap: 1.5px; }
+  .plan .s { align-self: center; height: 10px; }
+
+  .seq { }
+  .sq { grid-template-columns: repeat(3, 1fr); grid-template-rows: 14px repeat(4, 1fr); column-gap: 6px; row-gap: 0; }
+  .sq .hd { margin: 0 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 30%, var(--card)); }
+  .sq .ll { justify-self: center; width: 0; border-left: 1px dashed var(--wire); }
+  .sq .m { }
+</style>
+
+<div class=head>
+  <div class=eyebrow>graphally · design · one page, many diagrams</div>
+  <div class=ttl>Eight kinds of diagram, <span class=text-woad>one layout engine: the browser's</span></div>
+  <div class=lede>Diagram tools you may know run a separate layout engine for each kind of diagram. In graphally every kind is a web page, so none needs a layout algorithm of its own: HTML and CSS place six kinds directly, two helpers do only what CSS cannot, and all eight come out as the same kind of SVG.</div>
 </div>
-<script type="application/json">
-[
-  { "from": "g", "to": ["css", "tl", "sq"], "out": "bottom", "in": "top" },
-  { "from": "css", "to": ["d1", "d2", "d3", "d4", "d5", "d6"], "out": "bottom", "in": "top" },
-  { "from": "tl", "to": "d7" }, { "from": "sq", "to": "d8" }
-]
+
+<div class=kinds>
+  <div class="grp text-woad" style="grid-column: 1 / 7">Six kinds, placed directly by HTML and CSS</div>
+  <div class="grp text-amber" style="grid-column: 7 / 9">Two, with a helper first</div>
+
+  <!-- architecture: a grid map of areas holding groups of services -->
+  <div class="mini arch">
+    <div class=t style="grid-area: a"><div class=w><i class=s></i><i class=s></i><i class=s></i></div></div>
+    <div class=t style="grid-area: b"><div class=w><i class=s></i><i class=s></i><i class=s></i><i class=s></i></div></div>
+    <div class=t style="grid-area: c"><div class=w><i class=s></i></div></div>
+    <div class=t style="grid-area: d"><div class=w><i class=s></i><i class=s></i></div></div>
+  </div>
+  <!-- networks: VNets and subnets as nested groups -->
+  <div class="mini net">
+    <div class=vnet>
+      <div class=sub><i class=s></i><i class=s></i></div>
+      <div class=sub><i class=s></i><i class=s></i><i class=s></i></div>
+    </div>
+  </div>
+  <!-- hierarchies: one column per leaf, one row per level -->
+  <div class="mini hier">
+    <i class=t style="grid-area: 1/1/4/2"></i><i class=t style="grid-area: 1/2/4/3"></i><i class=t style="grid-area: 1/3/4/4"></i><i class=t style="grid-area: 1/4/4/5"></i>
+    <i class=s id=h0 style="grid-area: 1/1/2/5"></i>
+    <i class=s id=h1 style="grid-area: 2/1/3/3"></i><i class=s id=h2 style="grid-area: 2/3/3/5"></i>
+    <i class=s id=h3 style="grid-area: 3/1"></i><i class=s id=h4 style="grid-area: 3/2"></i><i class=s id=h5 style="grid-area: 3/3"></i><i class=s id=h6 style="grid-area: 3/4"></i>
+  </div>
+  <!-- BPMN: one column per step in flow order, one row per lane -->
+  <div class="mini bpmn">
+    <i class=t style="grid-area: 1/1/2/-1"></i><i class=t style="grid-area: 2/1/3/-1"></i>
+    <i class=dot id=b0 style="grid-area: 1/1"></i>
+    <i class=s id=b1 style="grid-area: 1/2"></i>
+    <i class=s id=b2 style="grid-area: 2/3"></i>
+    <i class="dot end" id=b3 style="grid-area: 1/4"></i>
+  </div>
+  <!-- flowcharts: the same grid of steps -->
+  <div class="mini flow">
+    <i class=t style="grid-area: 1/1/4/2"></i><i class=t style="grid-area: 1/2/4/3"></i><i class=t style="grid-area: 1/3/4/4"></i>
+    <i class="s term" id=f0 style="grid-area: 1/1"></i>
+    <i class=s id=f1 style="grid-area: 2/1"></i>
+    <i class="s dia" id=f2 style="grid-area: 2/2"></i>
+    <i class=s id=f3 style="grid-area: 2/3"></i>
+    <i class=s id=f4 style="grid-area: 3/2"></i>
+  </div>
+  <!-- charts of your own: a phase and role chart -->
+  <div class="mini own">
+    <i class=t style="grid-area: 2/1/5/2"></i><i class=t style="grid-area: 2/2/5/3"></i><i class=t style="grid-area: 2/3/5/4"></i>
+    <i class=ph style="grid-area: 1/1"></i><i class=ph style="grid-area: 1/2"></i><i class=ph style="grid-area: 1/3"></i>
+    <i class=s style="grid-area: 2/1/3/3"></i>
+    <i class=s style="grid-area: 3/2/4/4"></i>
+    <i class=s style="grid-area: 4/1/5/2"></i><i class=s style="grid-area: 4/3/5/4"></i>
+    <i class=gx id=gate style="grid-area: 1/2; justify-self: start; align-self: center; width: 0; height: 0"></i>
+  </div>
+  <!-- plans and roadmaps: one grid column per day -->
+  <div class="mini plan hx">
+    <i class=t style="grid-area: 1/1/4/2"></i><i class=t style="grid-area: 1/2/4/3"></i><i class=t style="grid-area: 1/3/4/4"></i><i class=t style="grid-area: 1/4/4/5"></i><i class=t style="grid-area: 1/5/4/6"></i><i class=t style="grid-area: 1/6/4/7"></i><i class=t style="grid-area: 1/7/4/8"></i><i class=t style="grid-area: 1/8/4/9"></i><i class=t style="grid-area: 1/9/4/10"></i><i class=t style="grid-area: 1/10/4/11"></i><i class=t style="grid-area: 1/11/4/12"></i><i class=t style="grid-area: 1/12/4/13"></i>
+    <i class=s id=p1 style="grid-area: 1/1/2/5"></i>
+    <i class=s id=p2 style="grid-area: 2/6/3/11"></i>
+    <i class=s id=p3 style="grid-area: 3/3/4/8"></i>
+  </div>
+  <!-- sequence diagrams: a column per participant, a row per message -->
+  <div class="mini sq hx">
+    <i class=t style="grid-area: 1/1/-1/2"></i><i class=t style="grid-area: 1/2/-1/3"></i><i class=t style="grid-area: 1/3/-1/4"></i>
+    <i class=hd style="grid-area: 1/1"></i><i class=hd style="grid-area: 1/2"></i><i class=hd style="grid-area: 1/3"></i>
+    <i class=ll id=l1 style="grid-area: 2/1/-1/2"></i><i class=ll id=l2 style="grid-area: 2/2/-1/3"></i><i class=ll id=l3 style="grid-area: 2/3/-1/4"></i>
+    <i class=m data-a=1 data-b=2 style="grid-area: 2/1/3/-1"></i>
+    <i class=m data-a=2 data-b=3 style="grid-area: 3/1/4/-1"></i>
+    <i class=m data-a=3 data-b=2 style="grid-area: 4/1/5/-1"></i>
+    <i class=m data-a=2 data-b=1 style="grid-area: 5/1/6/-1"></i>
+  </div>
+
+  <div class=kname>Architecture</div>
+  <div class=kname>Networks</div>
+  <div class=kname>Hierarchies</div>
+  <div class=kname>BPMN processes</div>
+  <div class=kname>Flowcharts</div>
+  <div class=kname>Charts of your own</div>
+  <div class=kname>Plans and roadmaps</div>
+  <div class=kname>Sequence diagrams</div>
+
+  <div class=how>a grid map of areas holding groups of services</div>
+  <div class=how>VNets and subnets as nested groups</div>
+  <div class=how>a column per leaf, a row per level, a parent spanning its children's columns</div>
+  <div class=how>a column per step in flow order, a row per lane</div>
+  <div class=how>the same grid of steps</div>
+  <div class=how>phase and role charts, matrices, step cards</div>
+  <div class=helper><span class=fn>timeline()</span>a grid column per day, so a bar's left edge is its start date<span class=pre><b>schedule()</b> first turns dependencies and durations into dates</span></div>
+  <div class=helper><span class=fn>sequence()</span>a column per participant and a row per message</div>
+
+  <div class=floor id=floor><b>HTML and CSS</b><span>the browser places every box, in all eight kinds: utility classes with Tailwind's names, and graphally's building blocks</span></div>
+  <div class=script id=script><b>Drawing script</b><span>adds the marks that have no box, in any kind</span></div>
+  <div class=out id=out><icon name="ph:file-svg" style="width: 22px; height: 22px; color: var(--card)"></icon><b>SVG</b><span>the same kind for all eight</span></div>
+</div>
+<div class=note>In each miniature the tint shows what places the boxes: blue, the grid or the nested groups written in HTML and CSS; orange, the grid a helper makes first. Teal marks are the drawing script's.</div>
+
+<script type="graphally">
+const wire = { color: 'wire', width: 1 };
+// BPMN and flowchart flows, kept tiny.
+const hop = (a, b, opt = {}) => draw.moveTo(a).lineTo(b).style({ ...wire, head: 'arrow', ...opt });
+hop(el('b0').right, el('b1').left);
+draw.moveTo(el('b1').right).lineTo(pt(el('b2').center.x, el('b1').center.y)).lineTo(el('b2').top).style({ ...wire, head: 'arrow' });
+draw.moveTo(el('b2').right).lineTo(pt(el('b3').center.x, el('b2').center.y)).lineTo(el('b3').bottom).style({ ...wire, head: 'arrow' });
+hop(el('f0').bottom, el('f1').top);
+hop(el('f1').right, el('f2').left);
+hop(el('f2').right, el('f3').left);
+hop(el('f2').bottom, el('f4').top);
+// Hierarchy buses.
+for (const [p, kids] of [['h0', ['h1', 'h2']], ['h1', ['h3', 'h4']], ['h2', ['h5', 'h6']]]) {
+  const top = el(p).bottom, y = (el(p).bottom.y + el(kids[0]).top.y) / 2;
+  draw.moveTo(top).lineTo(pt(top.x, y)).style(wire);
+  draw.moveTo(pt(el(kids[0]).center.x, y)).lineTo(pt(el(kids[1]).center.x, y)).style(wire);
+  for (const k of kids) draw.moveTo(pt(el(k).center.x, y)).lineTo(el(k).top).style(wire);
+}
+// Marks the drawing script adds, in teal: sequence messages, a dependency, a phase gate.
+for (const m of all('.m')) {
+  const d = m.el.dataset, a = el('l' + d.a).center.x, b = el('l' + d.b).center.x, y = m.center.y;
+  arrow(pt(a + (b > a ? 2 : -2), y), pt(b + (b > a ? -2 : 2), y), { color: 'teal', width: 1.2, dashed: b < a });
+}
+draw.moveTo(el('p1').right).lineTo(pt(el('p2').left.x + 4, el('p1').right.y)).lineTo(pt(el('p2').left.x + 4, el('p2').top.y)).style({ color: 'teal', width: 1.2, head: 'arrow' });
+shape('diamond', el('gate').center.left(1.5), { size: 10, fill: 'teal', stroke: 'teal' });
+// The six direct kinds drop straight onto HTML and CSS; the other two reach it through their helper.
+const hows = all('.how'), y0 = Math.max(...hows.map(h => h.bottom.y)) - 6;
+for (const h of hows) arrow(pt(h.center.x, y0), pt(h.center.x, el('floor').top.y), { color: 'woad', width: 1.5 });
+// Every kind comes out as the same SVG: eight lines meet at it.
+const outTop = el('out').top;
+for (const k of all('.kname')) {
+  const s = pt(k.center.x, el('script').bottom.y);
+  draw.moveTo(s).bezierCurveTo(s.down(34), outTop.up(30), outTop).style({ color: 'line', width: 1.2 });
+}
 </script>
 </diagram>

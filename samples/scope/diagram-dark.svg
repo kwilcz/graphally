@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-theme="dark" data-source="diagram.html" viewBox="0 0 1348 738" width="1348" height="738" role="img" aria-label="What this proposal covers. Northwind claims platform: the closer to the centre, the more certain. Phase 2 is priced as an option; the outer ring is not part of this work.">
+<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-theme="dark" data-source="diagram.html" viewBox="0 0 1108 905" width="1108" height="905" role="img" aria-label="Diagram">
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
-   files embed them. A brand theme redefines the tokens and nothing else. */
+   files embed them. The light theme is a document's: white ground, near-black text, for figures
+   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
-  --ink: #1b2440; --muted: #5d6680; --line: #c8cfdd; --woad: #1f63b6; --rust: #c4391d;
+  --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
-  --wash: #eef2f8; --card: #ffffff; --bg: #f6f7fb; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
+  --wash: #f3f4f6; --card: #ffffff; --bg: #ffffff; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #3a445c; --woad: #7cacf0; --rust: #ff7d61;
+  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
   --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
   --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
   --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
@@ -24,99 +26,85 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<defs><symbol id="pg-g-mobile" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 18.5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-browser" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="2.5" y="4" width="19" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 8.5h19M5.5 6.3h.01M8 6.3h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-api" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 9.5 6 12l2.5 2.5M15.5 9.5 18 12l-2.5 2.5M13 9l-2 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-file" viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M6 2.5h8l4.5 4.5v14.5H6zM14 2.5V7h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13" style="fill: var(--icon-soft, #dbe6f6)"/><ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" style="fill: var(--icon-soft, #dbe6f6)"/><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v4l2.5 2M10 2.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="4" y="5" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 19h20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8A6 6 0 0 0 6.6 9.2 4.7 4.7 0 0 0 7 18.5z" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M7 18.5h10.5a4 4 0 0 0 .6-8A6 6 0 0 0 6.6 9.2 4.7 4.7 0 0 0 7 18.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs>
-<rect class="g-bg" width="1348" height="738" style="fill: var(--bg)"></rect>
+<defs><symbol id="pg-ph-device-mobile" viewBox="0 0 256 256"><g fill="currentColor"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></g></symbol>
+<symbol id="pg-ph-flow-arrow" viewBox="0 0 256 256"><g fill="currentColor"><path d="M245.66,74.34l-32-32a8,8,0,0,0-11.32,11.32L220.69,72H208c-49.33,0-61.05,28.12-71.38,52.92-9.38,22.51-16.92,40.59-49.48,42.84a40,40,0,1,0,.1,16c43.26-2.65,54.34-29.15,64.14-52.69C161.41,107,169.33,88,208,88h12.69l-18.35,18.34a8,8,0,0,0,11.32,11.32l32-32A8,8,0,0,0,245.66,74.34ZM48,200a24,24,0,1,1,24-24A24,24,0,0,1,48,200Z"/></g></symbol>
+<symbol id="pg-ph-database" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/></g></symbol>
+<symbol id="pg-ph-pulse" viewBox="0 0 256 256"><g fill="currentColor"><path d="M240,128a8,8,0,0,1-8,8H204.94l-37.78,75.58A8,8,0,0,1,160,216h-.4a8,8,0,0,1-7.08-5.14L95.35,60.76,63.28,131.31A8,8,0,0,1,56,136H24a8,8,0,0,1,0-16H50.85L88.72,36.69a8,8,0,0,1,14.76.46l57.51,151,31.85-63.71A8,8,0,0,1,200,120h32A8,8,0,0,1,240,128Z"/></g></symbol></defs>
+<rect class="g-bg" width="1108" height="905" style="fill: var(--bg)"></rect>
 <g>
-<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">What this proposal covers</text>
-<text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Northwind claims platform: the closer to the centre, the more certain. Phase 2 is priced as an option; the outer ring is not part of this work.</text>
-<path d="M104.5,681.4 A569.5,569 0 0 1 1243.5,681.4 Z" style="fill: var(--wash); stroke: var(--line)" stroke-width="1" stroke-dasharray="5 4"></path>
-<path d="M224,681.9 A450,450 0 0 1 1124,681.9 Z" style="fill: var(--icon-soft); stroke: none" stroke-width="0"></path>
-<path d="M344,681.9 A330,330 0 0 1 1004,681.9 Z" style="fill: var(--woad); stroke: none" stroke-width="0"></path>
-<g data-id="core" data-box="554,562,240,120">
-<path d="M554,681.9 A120,120 0 0 1 794,681.9 Z" style="fill: var(--ink); stroke: none" stroke-width="0"></path>
-<text x="616.2" y="641.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: var(--card)">Claims platform</text>
-<g opacity="0.8">
-<text x="649.6" y="657.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--card)">on Azure</text>
+<text x="24" y="35" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.54px; fill: var(--muted)">NORTHWIND INSURANCE · CLAIMS PLATFORM PROPOSAL · SCOPE</text>
+<text x="24" y="70.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--woad)">Eight capabilities inside the fixed price</text>
+<text x="475.6" y="70.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--ink)">, live in nine months;</text>
+<text x="721.7" y="70.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--amber)">four options</text>
+<text x="869.8" y="70.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--ink)">wait</text>
+<text x="24" y="101.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--ink)">for a second phase</text>
+<text x="24" y="131.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">Read from the centre out. Inside the heavy line is the work at a fixed price; the dashed ring holds the options, each priced and planned</text>
+<text x="24" y="151.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">separately; outside lies what is not included. The line falls in the same place in every area: two capabilities in, one option, one left out.</text>
+<g data-id="target" data-box="24,161,720,720">
+<g data-id="phase2" data-box="94,231,580,580">
+<rect x="95" y="231.8" width="578" height="578" rx="289" style="fill: var(--lane-d); stroke: var(--amber)" stroke-width="2" stroke-dasharray="5 4"></rect>
 </g>
+<g data-id="inscope" data-box="184,321,400,400">
+<rect x="184" y="320.8" width="400" height="400" rx="200" style="fill: var(--woad)"></rect>
 </g>
-<text x="24" y="105.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: var(--woad)">8 capabilities</text>
-<text x="24" y="123.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">in scope, fixed price, live in nine months</text>
-<text x="1204.7" y="105.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: var(--woad)">4 options</text>
-<text x="1112.1" y="123.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">for phase 2, each priced and planned</text>
-<text x="1264.7" y="139.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">separately</text>
-<text x="85.6" y="454.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 1.44px; fill: var(--woad)">ENGAGE</text>
-<text x="408.9" y="126.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 1.44px; fill: var(--woad)">PROCESS</text>
-<text x="886.4" y="126.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 1.44px; fill: var(--woad)">DATA</text>
-<text x="1217.8" y="454.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 1.44px; fill: var(--woad)">RUN</text>
-<rect x="402.6" y="613.4" width="106.1" height="28" rx="14" style="fill: var(--card)"></rect>
-<use href="#pg-g-mobile" x="409.6" y="618.4" width="18" height="18" style="color: var(--ink)"></use>
-<text x="433.6" y="631.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">Mobile app</text>
-<rect x="415.2" y="548.6" width="136" height="28" rx="14" style="fill: var(--card)"></rect>
-<use href="#pg-g-browser" x="422.2" y="553.6" width="18" height="18" style="color: var(--ink)"></use>
-<text x="446.2" y="566.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">Customer portal</text>
-<rect x="541.4" y="492.3" width="119.8" height="28" rx="14" style="fill: var(--card)"></rect>
-<use href="#pg-g-api" x="548.4" y="497.3" width="18" height="18" style="color: var(--ink)"></use>
-<text x="572.4" y="510.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">Claims intake</text>
-<rect x="512.4" y="409.2" width="108.8" height="28" rx="14" style="fill: var(--card)"></rect>
-<use href="#pg-g-gear" x="519.4" y="414.2" width="18" height="18" style="color: var(--ink)"></use>
-<text x="543.4" y="427.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">Auto-triage</text>
-<rect x="692.6" y="492.3" width="108.3" height="28" rx="14" style="fill: var(--card)"></rect>
-<use href="#pg-g-file" x="699.6" y="497.3" width="18" height="18" style="color: var(--ink)"></use>
-<text x="723.6" y="510.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">Documents</text>
-<rect x="717.7" y="409.2" width="126.8" height="28" rx="14" style="fill: var(--card)"></rect>
-<use href="#pg-g-database" x="724.7" y="414.2" width="18" height="18" style="color: var(--ink)"></use>
-<text x="748.7" y="427.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">Data migration</text>
-<rect x="797.5" y="548.6" width="134.6" height="28" rx="14" style="fill: var(--card)"></rect>
-<use href="#pg-g-timer" x="804.5" y="553.6" width="18" height="18" style="color: var(--ink)"></use>
-<text x="828.5" y="566.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">24/7 monitoring</text>
-<rect x="846.9" y="613.4" width="90.8" height="28" rx="14" style="fill: var(--card)"></rect>
-<use href="#pg-g-lock" x="853.9" y="618.4" width="18" height="18" style="color: var(--ink)"></use>
-<text x="877.9" y="631.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--ink)">Security</text>
-<rect x="249.5" y="517.4" width="124.6" height="29" rx="14.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1" stroke-dasharray="5 4"></rect>
-<use href="#pg-g-message" x="257" y="522.9" width="18" height="18" style="color: var(--ink)"></use>
-<text x="281" y="535.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: var(--ink)">Chat assistant</text>
-<rect x="463" y="305.2" width="122.1" height="29" rx="14.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1" stroke-dasharray="5 4"></rect>
-<use href="#pg-g-shield" x="470.5" y="310.7" width="18" height="18" style="color: var(--ink)"></use>
-<text x="494.5" y="323.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: var(--ink)">Fraud scoring</text>
-<rect x="768" y="305.2" width="112" height="29" rx="14.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1" stroke-dasharray="5 4"></rect>
-<use href="#pg-g-laptop" x="775.5" y="310.7" width="18" height="18" style="color: var(--ink)"></use>
-<text x="799.5" y="323.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: var(--ink)">Dashboards</text>
-<rect x="979.7" y="517.4" width="113" height="29" rx="14.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1" stroke-dasharray="5 4"></rect>
-<use href="#pg-g-cloud" x="987.2" y="522.9" width="18" height="18" style="color: var(--ink)"></use>
-<text x="1011.2" y="535.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: var(--ink)">Cost control</text>
-<text x="164.1" y="490.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; text-decoration: line-through; fill: var(--muted)">Broker portal</text>
-<text x="440" y="214.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; text-decoration: line-through; fill: var(--muted)">Underwriting</text>
-<text x="821.1" y="214.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; text-decoration: line-through; fill: var(--muted)">Data warehouse</text>
-<text x="1103.5" y="490.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; text-decoration: line-through; fill: var(--muted)">Office laptops</text>
-<line x1="104" y1="690.9" x2="224" y2="690.9" style="stroke: var(--line)" stroke-width="2"></line>
-<text x="129.3" y="708.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--muted)">out of scope</text>
-<line x1="224" y1="690.9" x2="344" y2="690.9" style="stroke: var(--line)" stroke-width="2"></line>
-<text x="242.9" y="708.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--muted)">phase 2 option</text>
-<line x1="344" y1="690.9" x2="554" y2="690.9" style="stroke: var(--line)" stroke-width="2"></line>
-<text x="425.5" y="708.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--muted)">in scope</text>
-<line x1="554" y1="690.9" x2="794" y2="690.9" style="stroke: var(--line)" stroke-width="2"></line>
-<text x="661.6" y="708.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--muted)">core</text>
-<line x1="794" y1="690.9" x2="1004" y2="690.9" style="stroke: var(--line)" stroke-width="2"></line>
-<text x="875.5" y="708.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--muted)">in scope</text>
-<line x1="1004" y1="690.9" x2="1124" y2="690.9" style="stroke: var(--line)" stroke-width="2"></line>
-<text x="1022.9" y="708.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--muted)">phase 2 option</text>
-<line x1="1124" y1="690.9" x2="1244" y2="690.9" style="stroke: var(--line)" stroke-width="2"></line>
-<text x="1149.3" y="708.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--muted)">out of scope</text>
-
-<path d="M758.9,597 L1077.1,278.8" style="fill: none; stroke: var(--card)" stroke-width="3"></path>
-<path d="M674,561.9 L674,111.9" style="fill: none; stroke: var(--card)" stroke-width="3"></path>
-<path d="M589.1,597 L270.9,278.8" style="fill: none; stroke: var(--card)" stroke-width="3"></path>
-
+<g data-id="core" data-box="322,459,124,124">
+<rect x="322" y="458.8" width="124" height="124" rx="62" style="fill: var(--ink)"></rect>
+<text x="362.3" y="517.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: var(--card)">Claims</text>
+<text x="357.1" y="533.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: var(--card)">platform</text>
+</g>
+<text x="220" y="460" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Mobile app</text>
+<text x="287.3" y="388.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Customer</text>
+<text x="299.7" y="404.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">portal</text>
+<text x="162.3" y="349.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">Chat assistant</text>
+<text x="95.3" y="276.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; text-decoration: line-through; fill: var(--muted)">Broker portal</text>
+<use href="#pg-ph-device-mobile" x="276.6" y="194.8" width="20" height="20" style="color: var(--ink)"></use>
+<text x="303.6" y="209" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.82px; fill: var(--ink)">ENGAGE</text>
+<text x="407.7" y="396.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Claims intake</text>
+<text x="478.6" y="452" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Automated</text>
+<text x="494.9" y="468" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">triage</text>
+<text x="517.5" y="349.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">Fraud scoring</text>
+<text x="593" y="276.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; text-decoration: line-through; fill: var(--muted)">Underwriting</text>
+<use href="#pg-ph-flow-arrow" x="394.8" y="194.8" width="20" height="20" style="color: var(--ink)"></use>
+<text x="421.8" y="209" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.82px; fill: var(--ink)">PROCESS</text>
+<text x="480.8" y="583.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Document</text>
+<text x="497.1" y="599.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">store</text>
+<text x="413" y="647" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Claims data</text>
+<text x="420" y="663" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">migration</text>
+<text x="519.4" y="694.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">Management</text>
+<text x="523.5" y="710.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">dashboards</text>
+<text x="583" y="774.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; text-decoration: line-through; fill: var(--muted)">Data warehouse</text>
+<use href="#pg-ph-database" x="411" y="826.9" width="20" height="20" style="color: var(--ink)"></use>
+<text x="438" y="841.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.82px; fill: var(--ink)">DATA</text>
+<text x="284" y="639" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Monitoring</text>
+<text x="284.2" y="655" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">around the</text>
+<text x="301.2" y="671" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">clock</text>
+<text x="228.4" y="583.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Security</text>
+<text x="228.3" y="599.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">baseline</text>
+<text x="168.8" y="702.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">Cost control</text>
+<text x="92.1" y="774.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; text-decoration: line-through; fill: var(--muted)">Office laptops</text>
+<use href="#pg-ph-pulse" x="292.3" y="826.9" width="20" height="20" style="color: var(--ink)"></use>
+<text x="319.3" y="841.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.82px; fill: var(--ink)">RUN</text>
+</g>
+<text x="784" y="405.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 56px; font-weight: 800; letter-spacing: -1.12px; fill: var(--woad)">8</text>
+<text x="862" y="376.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: var(--woad)">In scope</text>
+<text x="862" y="395.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">capabilities at a fixed price, live in</text>
+<text x="862" y="413.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">nine months</text>
+<text x="784" y="495.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 56px; font-weight: 800; letter-spacing: -1.12px; fill: var(--amber)">4</text>
+<text x="862" y="466.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: var(--amber)">Phase 2 options</text>
+<text x="862" y="485.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">each priced and planned separately</text>
+<text x="784" y="581.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 56px; font-weight: 800; letter-spacing: -1.12px; fill: var(--muted)">4</text>
+<text x="862" y="552.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: var(--muted)">Out of scope</text>
+<text x="862" y="571.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">not part of this work</text>
+<line x1="784" y1="620.3" x2="1084" y2="620.3" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="784" y="645.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">Each option and exclusion is shown in the area it</text>
+<text x="784" y="662.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">extends, as the brief lists them in the order Engage,</text>
+<text x="784" y="679.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">Process, Data, Run.</text>
+<path d="M446,520.8 L677,520.8" style="fill: none; stroke: var(--bg)" stroke-width="5"></path>
+<path d="M384,582.8 L384,813.8" style="fill: none; stroke: var(--bg)" stroke-width="5"></path>
+<path d="M322,520.8 L91,520.8" style="fill: none; stroke: var(--bg)" stroke-width="5"></path>
+<path d="M384,458.8 L384,227.8" style="fill: none; stroke: var(--bg)" stroke-width="5"></path>
+<path d="M584,520.8 L584,520.8 A200,200 0 0 1 184,520.8 A200,200 0 0 1 584,520.8" style="fill: none; stroke: var(--ink)" stroke-width="5"></path>
+<path d="M276,304.8 L492,304.8 L492,328.8 L276,328.8 Z" style="fill: var(--ink); stroke: none" stroke-width="0"></path>
+<text x="384" y="320.7" text-anchor="middle" style="font: 700 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--card)">FIXED PRICE · LIVE IN 9 MONTHS</text>
 </g>
 </svg>

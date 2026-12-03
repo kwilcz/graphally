@@ -32,19 +32,50 @@ async function compileFile(page, job, { options, server }) {
 const UNTHEMED_ROOT = /^<svg ([^>]*?)class="graphally"(?! data-theme)/;
 const darkCopy = svg => svg.replace(UNTHEMED_ROOT, '<svg $1class="graphally" data-theme="dark"');
 
+// The page goes dark too, so a figure with no background of its own (background="none") is shown
+// on the dark ground it was drawn for.
 async function captureDark(page, selector, file, box, fast) {
-  await page.evaluate(`${selector}.setAttribute('data-theme', 'dark')`);
+  await page.evaluate(`${selector}.setAttribute('data-theme', 'dark');`
+    + " document.documentElement.dataset.theme = 'dark'");
   fs.writeFileSync(file, await page.screenshot(box, { fast }));
-  await page.evaluate(`${selector}.removeAttribute('data-theme')`);
+  await page.evaluate(`${selector}.removeAttribute('data-theme'); delete document.documentElement.dataset.theme`);
 }
 
 // The expression for where the element the selector finds sits on the page, scrolling included.
 const pageBoxExpression = selector => `(() => { const b = ${selector}.getBoundingClientRect();`
   + ' return { x: b.x + scrollX, y: b.y + scrollY, width: b.width, height: b.height }; })()';
 
+// --frames 600,1800: the moving figure as it stands that many ms after it is shown, one PNG each
+// (<name>-600ms.png), every animation paused at that time, so the motion can be checked by eye.
+const pauseAt = (selector, ms) => `(async () => {
+  const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  let moving = [];
+  // The motion styles apply once the page allows motion: a few frames at most.
+  for (let tries = 0; tries < 10 && !moving.length; tries++) {
+    await frame();
+    moving = ${selector}.getAnimations({ subtree: true });
+  }
+  moving.forEach(animation => { animation.pause(); animation.currentTime = ${ms}; });
+  await frame();
+  return moving.length;
+})()`;
+
+async function writeFrames(page, job, frames, selector, box, name, fast) {
+  await page.motion(true);
+  const written = [];
+  for (const ms of frames) {
+    if (!(await page.evaluate(pauseAt(selector, ms)))) break;
+    const file = path.join(job.outDir, `${name}-${ms}ms.png`);
+    fs.writeFileSync(file, await page.screenshot(box, { fast }));
+    written.push(file);
+  }
+  await page.motion(false);
+  return written;
+}
+
 // Previews are encoded for speed; --png2x is for publishing, encoded small. A later diagram of the
 // file sits below the first: the window grows to hold it, so the capture stays inside the window.
-async function writePngs(page, job, { scale, dark }, result, index, name) {
+async function writePngs(page, job, { scale, dark, options }, result, index, name) {
   const fast = scale <= 1, selector = `document.querySelectorAll('.out svg')[${index}]`;
   const width = Math.max(800, result.width), height = Math.max(600, result.height);
   await page.viewport(width, height, scale);
@@ -53,6 +84,8 @@ async function writePngs(page, job, { scale, dark }, result, index, name) {
   const png = path.join(job.outDir, `${name}.png`);
   fs.writeFileSync(png, await page.screenshot(box, { fast }));
   if (dark) await captureDark(page, selector, path.join(job.outDir, `${name}-dark.png`), box, fast);
+  const frames = options.frames?.length ? await writeFrames(page, job, options.frames, selector, box, name, fast) : [];
+  if (options.frames?.length && !frames.length) job.out.push(`  note: --frames: ${name} has no motion to capture`);
   return png;
 }
 
@@ -62,7 +95,7 @@ async function writeDiagram(page, job, context, result, index, name) {
   const { dark, options } = context;
   fs.writeFileSync(svg, `${result.svg}\n`);
   if (dark) fs.writeFileSync(darkSvg, `${darkCopy(result.svg)}\n`);
-  const wantsPng = options.png || options.png1x || options.png2x;
+  const wantsPng = options.png || options.png1x || options.png2x || options.frames?.length;
   const png = wantsPng ? await writePngs(page, job, context, result, index, name) : null;
   const { id, width, height, problems, stats } = result;
   return { id, svg, ...(dark ? { darkSvg } : {}), ...(png ? { png } : {}), width, height, problems, stats };

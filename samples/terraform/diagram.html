@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
 <diagram width=1700 title="Fabrikam logistics platform" subtitle="Azure, North Europe, production">
 <style>
   .map { grid-template-areas: "users hub" "key workload"; grid-template-columns: auto 1fr; }
@@ -55,14 +55,16 @@
   ["dispatch", "agw_ingress", "HTTPS"],
   { "from": "vnet_hub", "to": "vnet_spoke", "label": "peering", "both": true },
   ["agw_ingress", "aks_main", "logistics API"],
-  { "from": "aks_main", "to": "acr_acr", "label": "AcrPull" },
-  ["aks_main", "id_aks", "identity"],
-  ["id_aks", "kv_kv", "Secrets User"], ["id_aks", "sb_events", "Data Owner"],
+  { "from": "aks_main", "to": "id_aks", "label": "identity", "in": "bottom" },
+  { "from": "id_aks", "to": "kv_kv", "label": "Secrets User", "near": "to" }, ["id_aks", "sb_events", "Data Owner"],
   ["pe_sb", "sb_events", "private link"],
-  { "from": "aks_main", "to": "log_law", "label": "diagnostics", "dashed": true }
+  { "from": "aks_main", "to": "log_law", "label": "diagnostics", "dashed": true, "out": "bottom" }
 ]
 </script>
 <script type="graphally">
 arrow(el('k1').left, el('k1').right); arrow(el('k2').left, el('k2').right, { dashed: true });
+// AcrPull rises beside the Key Vault and Service Bus column, clear of the identity's lines.
+const lane = el('kv_kv').right.x + 20;
+connect('aks_main', 'acr_acr', { label: 'AcrPull', via: [pt(lane, el('aks_main').center.y), pt(lane, el('acr_acr').center.y)] });
 </script>
 </diagram>

@@ -8,6 +8,7 @@ import { SIDES } from '../route/geometry.js';
 import { haloAt } from './colors.js';
 import { flowMarks } from './motion.js';
 import { hopsOf } from './hops.js';
+import { lineEnds, lineWidth, routeRoom, tuckedPoints } from './line-ends.js';
 
 // The sides a line was routed by, and the sides the author fixed.
 const sidesOf = (route, fixed) => ({
@@ -16,16 +17,31 @@ const sidesOf = (route, fixed) => ({
   'data-in': fixed.in != null ? SIDES[fixed.in] : null,
 });
 
+// A line's colour: muted when disabled, else its own, else the accent's or the theme's wire.
+function lineTone(figure, edge) {
+  const plainTone = edge.accent ? 'var(--woad)' : 'var(--wire)';
+  return edge.off ? 'var(--muted)' : figure.colorOf(toneOf(edge.color)) || plainTone;
+}
+
+// A label's colour: labelColor true takes its line's, a colour name that colour; else the
+// figure's --line-label-color, else ink. A disabled line's label is muted like the line.
+export function labelTone(figure, labelColor, lineColor) {
+  if (labelColor === true) return lineColor;
+  return (labelColor && figure.colorOf(toneOf(labelColor))) || figure.lineLabel.color || 'var(--ink)';
+}
+
 function lineOf(figure, route, markers, steps, hops) {
   const { edge } = route;
-  const plainTone = edge.accent ? 'var(--woad)' : 'var(--ink)';
-  const tone = edge.off ? 'var(--muted)' : figure.paintOf(toneOf(edge.color)) || plainTone;
-  const path = roundedPath(route.points, S.edge.radius, hops, S.edge.hop);
+  const tone = lineTone(figure, edge);
+  // radius: the corners' rounding; a large one turns a jog into a soft S, as on a transit map.
+  const radius = Number(edge.radius) > 0 ? Number(edge.radius) : S.edge.radius;
+  const width = lineWidth(edge), geometry = lineEnds(edge.ends, width, routeRoom(route.points, radius));
+  const path = roundedPath(tuckedPoints(route.points, geometry), radius, hops, S.edge.hop);
   const line = svgElement('path', {
     d: path,
     style: `fill: none; stroke: ${tone}`,
-    'stroke-width': edge.width || (edge.accent ? 2 : S.edge.width),
-    ...markers.endAttributes(edge.ends, tone),
+    'stroke-width': width,
+    ...markers.endAttributes(edge.ends, tone, geometry),
   });
   const delay = edge.step ? steps.delayOf(edge.step) : 0;
   const flow = edge.flow ? flowMarks(figure, path, route.points, tone, delay) : '';
@@ -39,12 +55,13 @@ function labelOf(figure, route) {
   const { edge, label } = route;
   const baseline = figure.measurer.baseline(label.y, label.h, T.edge);
   const halo = haloAt(figure.boxes, label.x + label.w / 2, label.y + label.h / 2);
+  const tone = edge.off ? 'var(--muted)' : labelTone(figure, edge.labelColor, lineTone(figure, edge));
   return svgElement('text', {
     'data-step': edge.step || null,
     class: T.edge,
     x: fmt(label.x),
     y: fmt(baseline),
-    style: `fill: ${edge.off ? 'var(--muted)' : 'var(--ink)'}; ${halo}`,
+    style: `${figure.lineLabel.font}fill: ${tone}; ${halo}`,
   }, escapeXml(label.text));
 }
 

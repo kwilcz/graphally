@@ -5,26 +5,58 @@ give each message a row of its own, so `sequence()` does that placing: it puts e
 participant in a column and each message in a row, and adds lifelines, activation bars,
 numbers and fragment boxes. The arrows are the drawing script's, one loop for all.
 
-```html
-<diagram width=1100 title="Checkout" subtitle="Payment with 3-D Secure">
-<div class=seq id=seq>
-  <div class=node id=browser data-who><icon name=browser></icon>Shopper<small>browser</small></div>
-  <div class=node id=shop data-who><icon name="app service"></icon>Web shop<small>App Service</small></div>
-  <div class="node external" id=psp data-who><icon name=cloud></icon>Payment provider</div>
-  <div class="node external" id=bank data-who><icon name=shield></icon>Bank</div>
-  <div class="group external" data-who-group="psp bank"><h4>Third parties</h4></div>
+## UML: the rules
 
-  <p class=msg data-from=browser data-to=shop>POST checkout</p>
-  <p class=msg data-from=shop data-to=psp>create payment</p>
-  <p class="msg reply" data-from=psp data-to=shop>client secret</p>
-  <div class=frag data-kind=alt data-guard="3-D Secure required">
-    <p class="msg reply" data-from=psp data-to=browser>redirect to bank</p>
-    <p class=msg data-from=browser data-to=bank>shopper approves</p>
-    <div class=else data-guard="no 3-D Secure"></div>
-    <p class="msg reply" data-from=psp data-to=browser>payment completes</p>
+A sequence diagram keeps UML 2.5's notation, which its readers already know, and is designed
+inside it (Designed within UML, below):
+
+- **Lifelines**: each participant a head box with its name (a person may be an actor), and a
+  dashed line down from it; time runs downward.
+- **Messages**: a synchronous call is a solid line with a filled head; an asynchronous message a
+  solid line with an open head (`async`); a reply a dashed line with an open or a filled head
+  (`reply`; UML 2.5.1, 17.4.4.1), one of the two throughout. A message is named by what it asks
+  or carries ("reserve seat", "booking reference").
+- **Activation bars** show while a participant is busy with a call.
+- **Combined fragments** are frames with their operator in the corner tab (`alt`, `opt`,
+  `loop`, `par`, `break`, `critical`) and each operand's guard in square brackets; `alt`'s
+  operands are split by a dashed line.
+- **Numbers** before the messages when the order is referred to elsewhere.
+
+## Designed within UML
+
+The line styles, heads, lifelines and fragments stay UML's; everything else is designed for the
+reader:
+
+- **Owners.** Participants grouped by who runs them (our services, third parties, the person),
+  each group a pale tint behind its columns and named over it. Where a trust boundary runs
+  between groups, a line down the page marks it, with a small ring where a message crosses it.
+- **The passage that makes the point** (the call that changes the state, the one that fails,
+  the retry) in the strongest colour: its arrows, its labels and its activation bar; what waits
+  or polls steps back to grey.
+- **Chapters.** A long flow or a runbook names its step ranges in a column at the side ("1–4
+  Sign in"), so a reader finds the step a page refers to.
+- **A note by the point**: one sentence beside the passage, saying why it matters.
+
+```html
+<diagram width=1100 title="Sign-in" subtitle="Password, then a one-time code">
+<div class=seq id=seq>
+  <div class=node id=browser data-who><icon name=browser></icon>User<small>browser</small></div>
+  <div class=node id=app data-who><icon name="app service"></icon>Web app<small>App Service</small></div>
+  <div class="node external" id=idp data-who><icon name=shield></icon>Identity provider</div>
+  <div class="node external" id=sms data-who><icon name=mail></icon>SMS gateway</div>
+  <div class="group external" data-who-group="idp sms"><h4>Third parties</h4></div>
+
+  <p class=msg data-from=browser data-to=app>POST sign-in</p>
+  <p class=msg data-from=app data-to=idp>verify password</p>
+  <p class="msg reply" data-from=idp data-to=app>challenge</p>
+  <div class=frag data-kind=alt data-guard="code required">
+    <p class="msg async" data-from=idp data-to=sms>send code</p>
+    <p class=msg data-from=browser data-to=app>enter code</p>
+    <div class=else data-guard="trusted device"></div>
+    <p class="msg reply" data-from=app data-to=browser>signed in</p>
   </div>
-  <p class="msg async" data-from=psp data-to=shop>payment succeeded</p>
-  <p class=msg data-from=shop data-to=shop>mark order paid</p>
+  <p class="msg async" data-from=idp data-to=app>sign-in event</p>
+  <p class=msg data-from=app data-to=app>start session</p>
 </div>
 <script type="graphally" before>sequence('#seq')</script>
 <script type="graphally">
@@ -41,18 +73,25 @@ for (const m of all('.msg')) {
 ## How to
 
 - **Participants** are direct children of the container with `data-who`, in the order of
-  their columns. Any block works; `node` gives the usual card.
+  their columns. Any block works; `node` gives the usual card. The columns share the
+  container's width equally and each head fills its own: for longer names widen the diagram
+  (about 170px a participant holds an icon, a two-word name and a `<small>` line). A `width` on
+  a head moves it off its lifeline; a narrower head takes `justify-self: center`.
 - **Messages**: `<p class=msg data-from=a data-to=b>text</p>`. Add `reply` for a dashed
   return, `async` for an open arrowhead. A message to oneself loops on the right.
 - **Fragments**: `<div class=frag data-kind=alt data-guard="condition">` around messages;
   `<div class=else data-guard="other">` divides its parts. Kinds: `alt`, `opt`, `loop`,
   `par`, `break`, `critical`. Fragments nest.
 - **A group behind participants** (third parties, one system): `<div class="group external"
-  data-who-group="psp bank"><h4>Third parties</h4></div>`.
+  data-who-group="idp sms"><h4>Third parties</h4></div>`.
 - **Activation bars** run from a call to the reply that answers it (or one row). Numbers
   come first in each message; `sequence('#seq', { number: false, activations: false })`
   leaves them out.
 - **The arrows** are the loop in the example, copied as it is.
+- **The point's messages** (the event that changes a state, the call that fails) take a
+  class of their own, `msg hot`: the text in CSS (`.msg.hot { color: var(--rust) }`), the arrow
+  in the loop (`color: m.el.matches('.hot') ? 'rust' : undefined` among the options), and a
+  `key` under the diagram names it (`format.md`).
 
 ## Pitfalls
 

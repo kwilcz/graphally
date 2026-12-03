@@ -52,6 +52,10 @@ export async function pageCssPaint() {
   // A plain rule drawn edge to edge, and a label turned upright in a narrow column, stay inside the page.
   const rule = "draw.moveTo(el('w').left).lineTo(el('w').right).style({ dashed: true });";
   checkSucceeded(await render(write(dir, pageDiagram(UPRIGHT_LABEL, rule, 'width=300')), out));
+  // A brand palette: the tokens redefined in :root travel with the SVG, after the theme's.
+  const brand = pageDiagram('<style>:root { --woad: #0b5fff }</style><div class="card accent">A</div>');
+  check(/<style>svg\.graphally \{ --woad: #0b5fff; \}<\/style>/.test(await renderedSvg(dir, out, brand)),
+    'a token redefined in :root is not carried into the SVG');
 }
 
 const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 10">' +
@@ -110,4 +114,79 @@ export async function pageUtilities() {
   check(bad.code === 1 && /unknown-utility: class=bg-blue-500/.test(bad.text) && /class=md:flex/.test(bad.text),
     `expected unknown-utility: ${tail(bad.text)}`);
   check(!/wobble/.test(bad.text), 'an author class was reported as a utility');
+}
+
+// Text set on its side (a BPMN pool's name) is one <text> turned a quarter round about its box's
+// centre, upward for sideways-lr; the diagram's title takes the family the page sets on :root.
+export async function pageText() {
+  const dir = folder('page-text');
+  const out = path.join(dir, 'out');
+  const body = '<style>:root { font-family: Georgia, serif } .pool { writing-mode: sideways-lr; height: 160px; }' +
+    ' .down { writing-mode: vertical-rl; height: 120px; }</style>' +
+    '<div class="flex gap-10"><div class=pool>Northwind Insurance</div><div class=down>Down the side</div></div>';
+  const svg = await renderedSvg(dir, out, pageDiagram(body, '', 'width=500 title="Claims process"'));
+  const pool = svg.match(/<text [^>]*>Northwind Insurance<\/text>/)?.[0] || '';
+  const down = svg.match(/<text [^>]*>Down the side<\/text>/)?.[0] || '';
+  check(/text-anchor="middle"/.test(pool) && /transform="rotate\(-90 [\d.]+ [\d.]+\)"/.test(pool),
+    `sideways-lr text is not one upward text: ${pool}`);
+  check(/transform="rotate\(90 /.test(down), `vertical-rl text is not one downward text: ${down}`);
+  check(/<text [^>]*font-family: Georgia, serif[^>]*>Claims process</.test(svg),
+    'the title did not take the page\'s font family');
+  await checkIconRoom(dir, out);
+}
+
+const MIXED = '<style>.r { display: flex; gap: 40px; align-items: center } .c { display: grid; gap: 12px; width: 220px }' +
+  ' [shape^=task] { width: 130px }</style>' +
+  '<div class=r><div class=figure><icon name="app service"></icon>Web app</div><div class=figure>Legacy ERP</div></div>' +
+  '<div class=c><div class=node><icon name="app service"></icon>Web shop</div><div class=node>Partner API</div></div>' +
+  '<div class=c><div shape=task id=plain>Review</div><div shape="task user" id=typed>Review</div></div>';
+
+// The x and y a text is written at.
+const at = (svg, text) => {
+  const tag = svg.match(new RegExp(`<text [^>]*>${text}</text>`))?.[0] || '';
+  return ['x', 'y'].map(name => Number(new RegExp(` ${name}="([\\d.]+)"`).exec(tag)?.[1]));
+};
+
+// An item without an icon among siblings with one keeps the icon's room: a figure's name on its
+// neighbour's line, a node's name beside where the icon would be; a typed task keeps room for its
+// marker on the marker's side only, so its label sits half that room (6px) right of a plain one's.
+async function checkIconRoom(dir, out) {
+  const svg = await renderedSvg(dir, out, pageDiagram(MIXED, '', 'width=600'));
+  const [, appY] = at(svg, 'Web app'), [, erpY] = at(svg, 'Legacy ERP');
+  const [shopX] = at(svg, 'Web shop'), [apiX] = at(svg, 'Partner API');
+  check(Math.abs(appY - erpY) < 1 && Math.abs(shopX - apiX) < 1,
+    `names off their neighbours': figures at y ${appY} and ${erpY}, nodes at x ${shopX} and ${apiX}`);
+  // The same label in a plain and a typed task of one width: the typed one's 6px to the right.
+  const file = path.join(out, 'diagram.svg');
+  const [plainX, typedX] = [...svg.matchAll(/<text [^>]*x="([\d.]+)"[^>]*>Review<\/text>/g)].map(m => Number(m[1]));
+  const [plainBox, typedBox] = ['plain', 'typed'].map(id => nodeRect(file, id));
+  check(Math.abs((typedX - typedBox[0]) - (plainX - plainBox[0]) - 6) < 1,
+    `a typed task's label is not 6px right of a plain one's: ${plainX - plainBox[0]} and ${typedX - typedBox[0]} from the left`);
+}
+
+// Paint the stylesheet gives an inline SVG's marks reaches the copy, a token as a token; a mark's
+// own attribute stays as written.
+export async function pageInlineSvgPaint() {
+  const dir = folder('page-inline-svg'), out = path.join(dir, 'out');
+  const body = '<style>.mk circle { fill: var(--woad); stroke: #ff0000; stroke-width: 3px }</style>'
+    + '<svg class=mk width=40 height=40><circle cx=20 cy=20 r=15></circle>'
+    + '<rect x=2 y=2 width=6 height=6 fill="currentColor"></rect></svg>';
+  const svg = await renderedSvg(dir, out, pageDiagram(body));
+  const filled = /<circle[^>]*fill="var\(--woad\)"/.test(svg);
+  const painted = filled && /<circle[^>]*stroke="(#ff0000|rgb\(255, 0, 0\))"/.test(svg);
+  check(painted, 'stylesheet paint on an inline SVG mark did not reach the figure');
+  check(/<circle[^>]*stroke-width="3"/.test(svg), 'a stylesheet stroke width on an inline SVG mark was lost');
+  check(/<rect[^>]*fill="currentColor"/.test(svg), 'a mark\'s own fill attribute was overwritten');
+}
+
+// A repeating-linear-gradient() is one period of the line, repeated: a hatch keeps its stripes.
+export async function pageRepeatingGradient() {
+  const dir = folder('page-repeating-gradient'), out = path.join(dir, 'out');
+  const body = '<style>.h { width: 200px; height: 60px;'
+    + ' background: repeating-linear-gradient(45deg, #c4391d 0 4px, transparent 4px 10px) }</style><div class=h></div>';
+  const svg = await renderedSvg(dir, out, pageDiagram(body));
+  const gradient = /<linearGradient[^>]*spreadMethod="repeat"[^>]*>/.exec(svg)?.[0] || '';
+  const value = name => Number(new RegExp(`${name}="([-\\d.]+)"`).exec(gradient)?.[1]);
+  const period = Math.hypot(value('x2') - value('x1'), value('y2') - value('y1'));
+  check(gradient && Math.abs(period - 10) < 0.5, `a repeating gradient lost its 10px period: ${gradient}`);
 }

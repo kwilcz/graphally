@@ -6,8 +6,14 @@ import { createGeometry } from '../script/geometry.js';
 import { addConnectionsData } from '../script/connections-data.js';
 import { walkPage } from '../walk/walk.js';
 import { routeConnections, exposeRoutes } from '../connect/connectors.js';
-import { checkLines } from '../checks/lines.js';
+import { checkCutText, checkLines } from '../checks/lines.js';
+import { checkFlows } from '../checks/flows.js';
 import { checkBoxes, checkPageWidth } from '../checks/boxes.js';
+import { checkTakenClasses } from '../checks/taken-classes.js';
+import { checkTextSize } from '../checks/text-size.js';
+import { checkAlignment } from '../checks/alignment.js';
+import { checkLoneItems } from '../checks/lone.js';
+import { checkDrawn } from '../checks/drawn.js';
 import { createFigure, measurePage } from './figure.js';
 import { resolvePageIcons } from './page-icons.js';
 import { pageSize } from './page-size.js';
@@ -19,6 +25,7 @@ import { assembleSvg } from './assemble.js';
 
 export function buildFigure(setup) {
   const figure = createFigure(setup);
+  checkTakenClasses(figure);
   // Icon sizes change the layout, so the page is measured after them.
   resolvePageIcons(figure);
   measurePage(figure);
@@ -30,7 +37,13 @@ export function buildFigure(setup) {
   const size = pageSize(figure);
   const routes = routeConnections(figure, size);
   checkLines(figure, routes);
+  checkDrawn(figure);
+  checkAlignment(figure, routes);
   checkPageWidth(figure, size);
+  checkCutText(figure, routes, size);
+  checkFlows(figure);
+  checkLoneItems(figure);
+  checkTextSize(figure, size);
   if (figure.options.debug) exposeRoutes(routes);
   const markers = createMarkers(figure.id), steps = stepTimes(figure.steps);
   const lines = drawRoutes(figure, routes, markers, steps);

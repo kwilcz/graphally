@@ -3,6 +3,7 @@
 // cross into it), the rest are nodes (lines go round them). Text that sits in no node is an
 // obstacle too, so lines do not run through headings or free text.
 import { excerpt } from '../shared/messages.js';
+import { markBox } from '../script/geometry.js';
 
 // Whole pixels: the router's grid is rounded, and a fractional box edge (a 1fr column) rounds
 // inside its own box and blocks every port on that side.
@@ -14,11 +15,12 @@ function wholePixels(rect) {
 const near = (a, b) => Math.abs(a - b) <= 2;
 const holds = (outer, inner) => inner.x >= outer.x - 0.5 && inner.y >= outer.y - 0.5
   && inner.x + inner.w <= outer.x + outer.w + 0.5 && inner.y + inner.h <= outer.y + outer.h + 0.5;
-const isFramed = element => {
+const sidesDrawn = element => {
   const style = getComputedStyle(element);
   return ['Top', 'Right', 'Bottom', 'Left']
-    .every(side => style[`border${side}Style`] !== 'none' && parseFloat(style[`border${side}Width`]) > 0);
+    .filter(side => style[`border${side}Style`] !== 'none' && parseFloat(style[`border${side}Width`]) > 0).length;
 };
+const isFramed = element => sidesDrawn(element) === 4;
 
 const PATH_COMMAND = /([MLQCAZ])\s*(?:(-?[\d.]+),(-?[\d.]+))?/g;
 
@@ -43,9 +45,34 @@ function runsOfPath(path) {
 }
 
 // The script's straight lines (gate lines, arrows) are taken: connections avoid running on them.
+// An area's outline is not a line.
 const takenRuns = drawings => drawings
-  .filter(drawing => drawing.kind === 'path')
+  .filter(drawing => drawing.kind === 'path' && !drawing.area)
   .flatMap(drawing => runsOfPath(drawing.path));
+
+// A box turned a quarter about a point: its extent along x becomes its extent along y.
+function turnedBox(box, at, degrees) {
+  const corners = [[box.x, box.y], [box.x + box.w, box.y], [box.x, box.y + box.h], [box.x + box.w, box.y + box.h]]
+    .map(([x, y]) => (degrees > 0 ? [at.x - (y - at.y), at.y + (x - at.x)] : [at.x + (y - at.y), at.y - (x - at.x)]));
+  const xs = corners.map(corner => corner[0]), ys = corners.map(corner => corner[1]);
+  return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+}
+
+// The script's marks at a point (an icon, a shape, a gate, a text), which line labels keep off. A
+// text's width is estimated from its size and length: close enough to keep a label clear of it.
+export function markRects(drawings) {
+  return drawings.filter(drawing => drawing.at).map(drawing => {
+    if (drawing.kind !== 'text' && drawing.kind !== 'label') return markBox(drawing);
+    const { at } = drawing, options = drawing.kind === 'label' ? { anchor: drawing.anchor } : drawing.options || {};
+    const size = options.size || 12;
+    const w = drawing.text.length * size * 0.56, h = size * 1.3;
+    const x = options.anchor === 'start' ? at.x : options.anchor === 'end' ? at.x - w : at.x - w / 2;
+    const box = { x, y: at.y - h / 2, w, h };
+    // Turned upright (rotate ±90), the box turns about the point with it.
+    if (Math.abs(Math.abs(Number(options.rotate) || 0) - 90) > 1) return box;
+    return turnedBox(box, at, Number(options.rotate));
+  });
+}
 
 // Each box's name for the router: its id, else its tag and classes and a number (div.lane@2).
 function keysOf(boxes) {
@@ -80,6 +107,14 @@ class BoxRoles {
       && Math.abs(entry.box.w - entry.parent.box.w) <= 6 && entry.box.h <= 48;
   }
 
+  // So is a rule beside words (a section's name over a line, a quote's bar): a box no line ends
+  // at, without a fill, that draws some of its sides. A line crosses the rule; the words still
+  // block it.
+  isRule(entry) {
+    const { element } = entry, sides = sidesDrawn(element);
+    return !this.isGroup(entry) && !this.lineEnds.has(element) && !entry.background && sides > 0 && sides < 4;
+  }
+
   // So is a box painted behind boxes it does not hold in the HTML (a lane's or a band's
   // background in the same grid cells): it would otherwise wall in everything on top of it.
   isBackdrop(entry) {
@@ -89,7 +124,7 @@ class BoxRoles {
   }
 
   isPartOfParent(entry) {
-    return this.isStrip(entry) || this.isBackdrop(entry)
+    return this.isStrip(entry) || this.isRule(entry) || this.isBackdrop(entry)
       || (this.isDecor(entry) && entry.parent && !this.isGroup(entry.parent));
   }
 
@@ -122,7 +157,7 @@ class PageModel {
     // The author set the gaps; a 6px clearance lets lines use any gap wider than 12px.
     this.geometry = {
       nodes: new Map(), groups: new Map(), extraObstacles: [],
-      ...size, nodePad: 6, taken: takenRuns(drawings),
+      ...size, nodePad: 6, taken: takenRuns(drawings), marks: markRects(drawings),
     };
     this.roles = new BoxRoles(boxes, calls);
     this.keyOf = keysOf(boxes);
@@ -153,6 +188,20 @@ class PageModel {
     return group;
   }
 
+  // An unframed item (a figure: an icon over its name) shows only its icon and its words: those
+  // are what a line's label keeps off, not the empty room of its box around them.
+  addVisibleParts(boxes, texts) {
+    for (const entry of boxes) {
+      if (entry.painted && !entry.plain) continue;
+      const id = this.keyOf.get(entry), rect = this.geometry.nodes.get(id);
+      if (!rect || rect.virtual || this.objectOf.get(entry)?.id !== id) continue;
+      const icons = boxes.filter(other => other.element.tagName === 'ICON' && entry.element.contains(other.element))
+        .map(other => wholePixels(other.box));
+      const words = texts.filter(text => insideNode(text, rect)).map(({ x, y, w, h }) => ({ x, y, w, h }));
+      if (icons.length + words.length) rect.parts = [...icons, ...words];
+    }
+  }
+
   addTextObstacles(texts) {
     const nodes = [...this.geometry.nodes.values()];
     for (const text of texts.filter(each => !nodes.some(rect => insideNode(each, rect)))) {
@@ -165,5 +214,6 @@ export function pageModel(page) {
   const built = new PageModel(page);
   page.boxes.forEach(entry => built.ensure(entry));
   built.addTextObstacles(page.texts);
+  built.addVisibleParts(page.boxes, page.texts);
   return { model: built.model, geometry: built.geometry, keyOf: built.keyOf, rootGroup: built.rootGroup };
 }

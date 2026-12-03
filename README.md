@@ -10,8 +10,9 @@ theme, and writes an SVG and a PNG. Nobody writes a coordinate.
 
 It draws architecture (with Azure and AWS icons), networks, hierarchies, BPMN processes,
 flowcharts, sequence diagrams, Gantt plans and roadmaps, phase and role charts, figures
-for proposals and solution designs, and any other figure a grid can hold, and drafts
-diagrams of Terraform repositories from the code.
+for proposals and solution designs, infographics and slides for business decks, and any
+other figure a grid can hold, and drafts diagrams of Terraform repositories from the code.
+A figure can wear your company's look: its licensed fonts and its own icon set.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="samples/azure-platform/diagram-dark.png"><img alt="An Azure order platform: hub and spoke, private endpoints, the SAP sync through the hub firewall" src="samples/azure-platform/diagram.png"></picture>
 
@@ -20,16 +21,16 @@ Every figure above was drawn by an agent from a brief; the
 
 | | |
 |---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/cost-rise/diagram-dark.png"><img alt="Why the cloud bill grew: the rise magnified to scale" src="samples/cost-rise/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/data-lineage/diagram-dark.png"><img alt="Where customer data comes from: records tidied stage by stage" src="samples/data-lineage/diagram.png"></picture> |
-| **Why the cloud bill grew.** The 24k rise, magnified to scale. | **Where customer data comes from.** The same records, tidied stage by stage. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/migration-waves/diagram-dark.png"><img alt="Three waves to Azure: width for months, height for risk" src="samples/migration-waves/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/release-gates/diagram-dark.png"><img alt="How a change reaches production: waits to scale, users as dots" src="samples/release-gates/diagram.png"></picture> |
-| **Three waves to Azure.** Width for months, height for risk, a square per application. | **How a change reaches production.** Waits to scale; the users who have the change, as dots. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/responsibility-split/diagram-dark.png"><img alt="Who is responsible for what: two territories that overlap" src="samples/responsibility-split/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/data-lake/diagram-dark.png"><img alt="The same data-lineage brief, designed as a lake that clears" src="samples/data-lake/diagram.png"></picture> |
-| **Who is responsible for what.** Two territories that overlap at a weekly round table. | **The same brief, another design.** The lakehouse as water that clears. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/cost-rise/diagram-dark.png"><img alt="Why the cloud bill grew: two bills hung from one slot, length to scale" src="samples/cost-rise/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/data-lineage/diagram-dark.png"><img alt="Where customer data comes from: a metro map, one line per source system" src="samples/data-lineage/diagram.png"></picture> |
+| **Why the cloud bill grew.** The bill printed twice, length to scale; the new paper is the three causes. | **Where customer data comes from.** A metro map, read back from "you are here". |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/migration-waves/diagram-dark.png"><img alt="Three waves to Azure: a square per application, the core apps last" src="samples/migration-waves/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/release-gates/diagram-dark.png"><img alt="How a change reaches production: four gates and one way back" src="samples/release-gates/diagram.png"></picture> |
+| **Three waves to Azure.** A square per application on an 18-month axis; only the core apps are tied to the mainframe. | **How a change reaches production.** Four gates, one red way back, and the users who have the change. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/responsibility-split/diagram-dark.png"><img alt="Who is responsible for what: two fields that overlap" src="samples/responsibility-split/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/data-lake/diagram-dark.png"><img alt="The same data-lineage brief, designed as four strands braided into one ribbon" src="samples/data-lake/diagram.png"></picture> |
+| **Who is responsible for what.** Two fields that overlap; the shared areas and the joint board sit where they cross. | **The same brief, another design.** Four strands, straightened and braided into one ribbon. |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/aws-telemetry/diagram-dark.png"><img alt="Telemetry ingestion on AWS: validated once, split three ways" src="samples/aws-telemetry/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/landing-zone/diagram-dark.png"><img alt="Landing zone network: all spoke egress through the hub firewall" src="samples/landing-zone/diagram.png"></picture> |
 | **Telemetry ingestion on AWS.** Validated once, then split three ways. | **Landing zone network.** Every spoke's egress through the hub firewall. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/claims-process/diagram-dark.png"><img alt="Insurance claim process in BPMN" src="samples/claims-process/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/order-journey/diagram-dark.png"><img alt="An orders topology redrawn for business readers" src="samples/order-journey/diagram.png"></picture> |
-| **Insurance claim process.** BPMN; the four ways a claim ends are the only colour. | **The orders diagram, for business.** An engineer's topology, redrawn around one wall. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/claims-process/diagram-dark.png"><img alt="Insurance claim process in BPMN, the customer as a separate pool" src="samples/claims-process/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/order-journey/diagram-dark.png"><img alt="An order is saved while the shopper waits; the follow-up happens behind the scenes" src="samples/order-journey/diagram.png"></picture> |
+| **Insurance claim process.** BPMN; the four ways a claim ends are the only colour. | **The orders diagram, for business.** What the shopper waits for, and the notice that drops behind the scenes. |
 
 Every diagram comes in a light and a dark theme from the same source: `render --themes`
 writes both, a page shows the one that matches its reader, and a diagram opened in a
@@ -44,9 +45,10 @@ browser follows the system setting.
 The skill is self-contained: one folder with its instructions, scripts and assets. It
 needs **Node.js 18 or later** and **Chrome, Chromium or Edge** on the machine where the
 agent runs. There is no `npm install` and nothing to clone. The first render downloads
-the Azure and AWS icon packs into the skill, which takes a few seconds once.
+the icon packs (Azure, AWS and Phosphor's line icons) into the skill, which takes a few
+seconds once, and a diagram that names a Google font downloads it on first use.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/install-dark.svg"><img alt="Five install routes copy the same skills/graphally folder; the agent draws with it, and readers open the diagram in any browser with nothing installed" src="docs/diagrams/install.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/install-dark.svg"><img alt="Only the agent's machine needs anything installed: five routes copy the same skills/graphally folder onto it, and readers install nothing" src="docs/diagrams/install.svg"></picture>
 
 **Claude Code**
 
@@ -61,7 +63,7 @@ On versions of Claude Code without the one-step form, run
 and the other agents it supports:
 
 ```sh
-gh skill install kwilcz/graphally graphally --scope user
+gh skill install kwilcz/graphally --all --scope user
 ```
 
 **GitHub Copilot CLI**
@@ -78,7 +80,7 @@ boxes where its layout allows rather than by coordinates.
 **skills CLI**
 
 ```sh
-npx skills add kwilcz/graphally --skill graphally -g
+npx skills add kwilcz/graphally --skill '*' -g
 ```
 
 **Claude.ai and Claude Desktop**: download `graphally-skill.zip` from the
@@ -94,6 +96,14 @@ once online.
 
 Ask your agent for a diagram as you would ask a colleague: "draw the architecture of
 this service", "diagram the Terraform in ./infra", "a sequence diagram of the checkout".
+
+Or name the kind yourself. Beside the `graphally` skill, which holds the engine and draws
+anything, come entry skills that the agent can also pick on its own: `diagram` (any figure,
+its form chosen for the point), `infographic` (slides, one-pagers, fact sheets),
+`architecture-diagram`, `flowchart`, `bpmn`, `sequence-diagram`, `roadmap`, `org-chart` and
+`terraform-diagram`. In Claude Code, GitHub Copilot and VS Code they run as
+`/graphally:infographic` and so on; in Codex as `$infographic`. Each sends the agent to
+graphally with the right reference, so installing `graphally` alone still draws everything.
 The agent writes the source, renders it, fixes anything reported, and looks at a preview
 once.
 
@@ -106,6 +116,22 @@ firewall, commit [`skills/graphally/viewer/graphally.min.js`](skills/graphally/v
 next to the diagrams and point the header's `src` at it; `graphallyOptions` (see the top of
 [`viewer.js`](skills/graphally/scripts/lib/viewer.js)) points the icons and the typeface at a
 mirror.
+
+Your company's look travels with the diagrams. Keep a brand folder beside them: the font files
+your licence covers, named in each diagram with CSS's own `@font-face`, and your icon set as a
+folder of SVG files or a sprite, named with `icon-sets="acme: ../brand/icons"` and drawn as
+`<icon name="acme:shield">`. The render measures the text in your font and puts it in the SVG
+(or leaves it out, with `embed-fonts="no"`, where the licence forbids embedding); one-colour
+icons take the colour the CSS gives them. The skill's
+[fonts](skills/graphally/references/fonts.md) and [icons](skills/graphally/references/icons.md)
+references have the details.
+
+Each diagram gets a look of its own: the agent has artistic freedom, and designs every figure for
+its content and its reader, with no house style to repeat. When a set of diagrams must look alike
+(one document, a series, your company's style), the style can be shared or enforced: keep it in one
+file in the diagrams' folder, a `<style>` with your palette as CSS custom properties, your fonts and
+the classes the diagrams share, and include it in each diagram with
+`<include src="house-style.html"></include>`. Or ask the agent to follow an existing diagram's style.
 
 To put diagrams in a page of your own (a site, a wiki, a report), load the viewer once and
 write any number of `<diagram>` elements where they should appear. Each one is isolated:
@@ -200,11 +226,14 @@ was given and the source it wrote.
   [three waves to Azure](samples/README.md#three-waves-to-azure),
   [how a change reaches production](samples/README.md#how-a-change-reaches-production),
   [who is responsible for what](samples/README.md#who-is-responsible-for-what),
-  [the orders diagram, for business](samples/README.md#the-orders-diagram-for-business);
+  [the orders diagram, for business](samples/README.md#the-orders-diagram-for-business),
+  [a card that tilts as it's dragged](samples/README.md#a-card-that-tilts-as-its-dragged),
+  [agents on your backlog](samples/README.md#agents-on-your-backlog);
   and, in depth, [an Azure platform](samples/README.md#order-platform-on-azure),
   [AWS telemetry ingestion](samples/README.md#telemetry-ingestion-on-aws),
-  [a landing zone network](samples/README.md#landing-zone-network) and
-  [a BPMN claim process](samples/README.md#insurance-claim-process).
+  [a landing zone network](samples/README.md#landing-zone-network),
+  [a BPMN claim process](samples/README.md#insurance-claim-process) and
+  [a retail platform landing zone](samples/README.md#retail-platform-landing-zone).
 
 ## Releases
 
@@ -214,7 +243,7 @@ the next version from the last tag, commits it to `main`, tags it and publishes 
 with the skill attached; on the pull request, its summary says which version the merge will
 make. The version lives in `SKILL.md`, the three plugin manifests and the skill folder's
 `package.json`: `node tools/version.mjs` prints it, and `--check` checks that they agree.
-Diagrams load the viewer of their major version (`…/graphally@2/…`), which follows its
+Diagrams load the viewer of their major version (`…/graphally@3/…`), which follows its
 latest release.
 
 The skill folder is also the npm package `graphally`, with nothing copied: the `graphally`
@@ -246,4 +275,6 @@ and licence notices ([NOTICE](NOTICE)). The diagrams you make with it are yours.
 
 Cloud icons are not part of graphally and not covered by this licence. The skill
 downloads Microsoft's Azure icons from the draw.io project and the AWS Architecture Icons
-from the npm registry; they remain subject to Microsoft's and Amazon's terms.
+from the npm registry; they remain subject to Microsoft's and Amazon's terms. Phosphor's
+line icons (MIT licence) come from the npm registry, and Google fonts from Fontsource,
+under their open licences. Your own fonts and icons stay under the terms you have them on.

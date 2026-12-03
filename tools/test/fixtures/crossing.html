@@ -1,0 +1,121 @@
+<diagram width=1440 title="Order platform on Azure: production architecture" subtitle="Customers reach it only through Front Door's WAF, the databases only over private endpoints, and SAP only through the hub firewall over ExpressRoute">
+<!--
+Design (working diagram for the solution design document; readers: the architects, security
+reviewers and engineers who build and run the platform).
+1. Point: there are three guarded crossings and no others: in through Front Door + WAF, to the
+   data over private endpoints, out to on-premises SAP through the hub firewall over ExpressRoute.
+2. Hero candidates: (a) concentric walls around the data core, each ring a trust level;
+   (b) the CAF hub-and-spoke map the reader knows, hub left, spokes right;
+   (c) the zones as columns from the customer (left) to SAP (right), an order crossing each wall
+   at its guard, lines coloured by the network they travel on (public internet, Azure private,
+   ExpressRoute). Chosen: (c) - only this platform has customers at one edge and SAP at the other,
+   and the colour shows where traffic is public before a label is read.
+3. Numbers: none to compare; zone redundancy written on SQL.
+4. Rest: key for line colours and styles; shared services as a band; assumptions in a note.
+5. Build: one outer grid; the region and VNets share its columns and rows through subgrid, so
+   lines between zones run straight; private endpoint and ExpressRoute marks drawn by the script
+   where the lines cross a zone's edge.
+-->
+<style>
+  :root { --text-size: 16px; }
+  #g { display: grid;
+       grid-template-columns: 130px 128px 156px 150px 156px 206px 248px;
+       grid-template-rows: auto auto auto auto auto;
+       column-gap: 44px; row-gap: 56px; }
+  .zone { position: relative; display: grid; grid-template-rows: subgrid; }
+  .zone > h4 { position: absolute; top: 10px; left: 12px; margin: 0; }
+  #internet { grid-area: 1 / 1 / 4 / 2; padding: 40px 0; }
+  #region   { grid-area: 1 / 3 / 4 / 7; grid-template-columns: subgrid; padding: 40px 20px; }
+  #region, #spoke { column-gap: 48px; }
+  #spoke    { grid-area: 2 / 1 / 3 / 4; grid-template-columns: subgrid; grid-template-rows: auto; padding: 36px 12px; }
+  #hub      { grid-area: 2 / 4 / 3 / 5; display: flex; justify-content: center; padding: 36px 12px; margin-left: 48px; }
+  #third    { grid-area: 1 / 7 / 2 / 8; display: flex; justify-content: center; padding: 40px 0; }
+  #onprem   { grid-area: 2 / 7 / 3 / 8; display: flex; justify-content: center; padding: 36px 0; align-self: center; margin-left: 100px; }
+  #third    { margin-left: 100px; }
+  .figure { width: 136px; justify-self: center; align-self: center; }
+  #fd { grid-area: 1 / 2 / 3 / 3; align-self: stretch; display: flex; align-items: center; justify-content: center;
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; }
+  #sb { margin-right: 12px; }
+  #band { grid-area: 4 / 1 / 5 / 8; justify-content: space-around; align-items: center; }
+  #foot { grid-area: 5 / 1 / 6 / 8; display: flex; flex-direction: column; gap: 10px; margin-top: -28px; }
+  #foot .key icon { width: 18px; height: 18px; }
+  .note { color: var(--muted); font-size: 14px; }
+  .bandhead { width: 170px; font-weight: 600; }
+  .bandhead small { display: block; font-weight: 400; color: var(--muted); }
+</style>
+<div id=g>
+  <div class="group plain zone" id=internet><h4>Internet</h4>
+    <div class="figure external" id=web style="grid-row: 1"><icon name="browser"></icon>Web app<small>customers</small></div>
+    <div class="figure external" id=mobile style="grid-row: 2"><icon name="mobile"></icon>Mobile app<small>customers</small></div>
+  </div>
+
+  <div id=fd><div class="figure"><icon name="front door"></icon>Front Door<small>with WAF · global</small></div></div>
+
+  <div class="group region zone" id=region><h4>Azure · production region</h4>
+    <div class="figure" id=app style="grid-area: 1/1"><icon name="app service"></icon>App Service<small>web front end</small></div>
+    <div class="group vnet zone" id=spoke><h4>Spoke VNet</h4>
+      <div class="figure" id=agw style="grid-column: 1"><icon name="app gateway"></icon>Application Gateway<small>internal</small></div>
+      <div class="figure" id=aks style="grid-column: 2"><icon name="aks"></icon>AKS<small>order APIs</small></div>
+      <div class="figure" id=func style="grid-column: 3"><icon name="functions"></icon>Azure Functions<small>event consumers</small></div>
+    </div>
+    <div class="group vnet zone" id=hub><h4>Hub VNet</h4>
+      <div class="figure" id=fw><icon name="firewall"></icon>Azure Firewall</div>
+    </div>
+    <div class="figure" id=cosmos style="grid-area: 3/1"><icon name="cosmos"></icon>Cosmos DB<small>product data</small></div>
+    <div class="figure" id=sql style="grid-area: 3/2"><icon name="sql"></icon>Azure SQL<small>orders<br>zone-redundant</small></div>
+    <div class="figure" id=sb style="grid-area: 3/3"><icon name="service bus"></icon>Service Bus<small>order events</small></div>
+  </div>
+
+  <div class="group external zone" id=third><h4>Third party</h4>
+    <div class="figure external" id=sendgrid><icon name="mail"></icon>SendGrid<small>email</small></div>
+  </div>
+  <div class="group external zone" id=onprem><h4>On-premises</h4>
+    <div class="figure external" id=sap><icon name="building"></icon>SAP ERP</div>
+  </div>
+
+  <div class="band" id=band>
+    <div class="bandhead">Shared services<small>used across the platform</small></div>
+    <div class="figure"><icon name="kv"></icon>Key Vault<small>secrets</small></div>
+    <div class="figure"><icon name="entra"></icon>Entra ID<small>identities</small></div>
+    <div class="figure"><icon name="app insights"></icon>Application Insights<small>monitoring</small></div>
+    <div class="figure"><icon name="log analytics"></icon>Log Analytics<small>logs</small></div>
+  </div>
+
+  <div id=foot>
+    <div class=key>
+      <span><i class=swatch style="border-color: var(--rust); border-width: 2px"></i>public internet, HTTPS</span>
+      <span><i class=swatch style="border-width: 2px"></i>private, inside Azure</span>
+      <span><i class=swatch style="border-color: var(--purple); border-width: 2px"></i>ExpressRoute to on-premises</span>
+      <span><i class="swatch dashed" style="border-width: 2px"></i>order events, asynchronous</span>
+      <span><icon name="private endpoint"></icon>private endpoint</span>
+    </div>
+    <div class=note>Assumed: Azure Functions are VNet-integrated in the spoke, so SAP traffic reaches the hub firewall. Not in the brief: whether SendGrid calls pass the firewall, and how Service Bus is reached.</div>
+  </div>
+</div>
+<script type="application/json">
+[
+  { "from": "web", "to": "fd", "label": "HTTPS", "color": "rust" },
+  { "from": "mobile", "to": "fd", "label": "HTTPS", "color": "rust" },
+  { "from": "fd", "to": "app", "label": "web", "near": "from" },
+  { "from": "fd", "to": "agw", "label": "APIs", "near": "from" },
+  ["agw", "aks"],
+  { "from": "aks", "to": "sb", "label": "publishes", "dashed": true },
+  { "from": "sb", "to": "func", "label": "consume", "dashed": true },
+  { "from": "func", "to": "sendgrid", "label": "emails", "color": "rust" },
+  { "from": "func", "to": "fw", "label": "order sync" },
+  { "from": "fw", "to": "sap", "label": "ExpressRoute", "color": "purple", "near": "to" }
+]
+</script>
+<script type="graphally">
+  const edge = el('spoke').bottom.y;
+  const pSql = pt(el('sql').center.x, edge), pCos = pt(el('cosmos').center.x, edge);
+  connect('aks', 'sql', { label: 'orders' });
+  connect('aks', 'cosmos', { label: 'product data', via: [pCos] });
+  for (const p of [pSql, pCos]) { shape('circle', p, { size: 28, fill: 'var(--bg)', stroke: 'none' }); icon(p, 'private endpoint', { size: 22 }); }
+  const gapX = mid(el('spoke').right, el('hub').left).x;
+  const yP = el('spoke').bottom.y - 22;
+  arrow(pt(el('spoke').right.x, yP), pt(el('hub').left.x, yP), { dotted: true, both: true, label: 'peering' });
+  const pEr = pt(el('region').right.x, el('fw').center.y);
+  shape('circle', pEr, { size: 38, fill: 'var(--bg)', stroke: 'none' }); icon(pEr, 'expressroute', { size: 32 });
+</script>
+</diagram>

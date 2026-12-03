@@ -1,52 +1,192 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=2600 title="Orders service release pipeline" subtitle="From merge to main to production: the happy path runs along the middle, failures branch up">
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<diagram width=1500 fonts="IBM Plex Sans:400,500,600,700; IBM Plex Sans Condensed:600,700; IBM Plex Mono:400,500,600">
+<!--
+  Point: for the on-call engineer, two of the five endings page you, and each page comes only
+  after the pipeline has undone its change.
+  Hero: an exposure profile. Height = how far the new image has reached (not deployed, staging
+  slot, production slot). The release line climbs at deploy and at the swap; every failure that
+  pages is a drop (the undo) running on to a bell; the quiet stops are short spurs that end where
+  they are, at their own level, and never reach the column of endings that concern on-call.
+-->
 <style>
-  [shape=task] { position: relative; width: 150px; min-height: 58px; font-weight: 500; }
-  [shape=task] small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
-  [shape=task]:has(> icon) { padding-left: 28px; }
-  [shape=task] > icon { position: absolute; top: 6px; left: 8px; width: 16px; height: 16px; }
-  .ev { width: 120px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; }
-  .gw { width: 120px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; translate: 0 10px; }
+  :root { font-family: 'IBM Plex Sans', sans-serif; color: var(--ink); }
+  i, b { font-style: normal; }
+  .head { padding: 4px 0 30px 0; }
+  .kicker { font: 600 12px 'IBM Plex Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .head h1 { font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -0.015em; margin: 0; }
+  .head h1 em { font-style: normal; color: var(--rust); }
+  .lead { font-size: 15.5px; line-height: 23px; color: var(--muted); margin-top: 10px; max-width: 900px; }
+  .lead b { color: var(--ink); font-weight: 600; }
+
+  .map { display: grid; position: relative;
+    grid-template-columns: [gut] 152px [c1] 96px [c2] 104px [c3] 110px [c4] 108px [c5] 124px [c6] 128px [c7] 120px [c8] 124px [c9] 128px [c10] 72px [ends] 234px;
+    grid-template-rows: [h] 30px [p] 84px [p-t] 56px [p-s] 40px [s] 84px [s-t] 56px [s-s] 40px [b] 84px [b-t] 56px [b-s] 40px [z]; }
+  .stratum { grid-column: 1 / -1; border-top: 1px solid var(--rule); }
+  .stratum.prod { grid-row: p / s; background: var(--lane-a); }
+  .stratum.stag { grid-row: s / b; background: var(--wash); }
+  .stratum.none { grid-row: b / z; background: var(--bg); border-bottom: 1px solid var(--rule); }
+
+  .lvl { grid-column: gut; align-self: start; padding: 18px 0 0 26px; }
+  .lvl b { display: block; font: 700 13.5px 'IBM Plex Sans Condensed', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+  .lvl span { display: block; font-size: 12.5px; line-height: 17px; color: var(--muted); margin-top: 4px; width: 118px; }
+  .lvl.prod b { color: var(--woad); }
+
+  /* Anchors: zero-size points on a track; every label hangs from one and takes no room. */
+  .a { width: 0; height: 0; align-self: start; justify-self: center; position: relative; }
+  .a.l { justify-self: start; } .a.r { justify-self: end; }
+  .lab { position: absolute; bottom: 20px; left: 0; translate: -50% 0; width: max-content; max-width: 160px; text-align: center; font-size: 15px; line-height: 19px; font-weight: 600; }
+  .lab small { display: block; font: 500 12.5px 'IBM Plex Mono', monospace; line-height: 18px; color: var(--muted); }
+  .lab.leftof { translate: -100% 0; left: -16px; text-align: right; }
+  .br { position: absolute; width: max-content; font: 600 12.5px 'IBM Plex Mono', monospace; }
+  .br.rust { color: var(--rust); } .br.grey { color: var(--muted); } .br.woad { color: var(--woad); }
+
+  /* the undo, written on the drop itself */
+  .undo { position: absolute; width: max-content; text-align: right; translate: -100% -50%; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--rust); }
+  .n { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--rust); color: var(--card); font: 700 11px/18px 'IBM Plex Mono', monospace; text-align: center; margin-right: 7px; vertical-align: 1px; }
+
+  /* quiet stops end where they are */
+  .stop { position: absolute; left: 24px; top: 0; translate: 0 -50%; width: max-content; max-width: 230px; }
+  .stop b { display: block; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--ink); }
+  .stop span { display: block; font-size: 12.5px; line-height: 17px; color: var(--muted); }
+
+  .end { width: 0; height: 0; align-self: start; justify-self: start; position: relative; grid-column: ends; }
+  .end .txt { position: absolute; left: 54px; top: 0; translate: 0 -50%; width: 180px; }
+  .end .txt b { display: block; font-size: 16px; line-height: 20px; font-weight: 700; }
+  .end .txt span { display: block; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .end.page b { color: var(--rust); }
+  .end.done b { color: var(--woad); }
+  .hd { grid-row: h; align-self: start; width: max-content; font: 600 11.5px 'IBM Plex Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .endhead { grid-column: ends; grid-row: h; align-self: start; padding: 0 0 0 54px; font: 700 13.5px 'IBM Plex Sans Condensed', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  .untouched { position: absolute; bottom: 12px; left: 4px; width: max-content; font-size: 15px; font-weight: 500; color: var(--muted); }
+  .untouched b { font-weight: 600; color: var(--ink); }
+
+  .foot { display: flex; gap: 34px; align-items: center; padding-top: 22px; font-size: 13.5px; color: var(--muted); }
+  .foot .k { display: flex; gap: 10px; align-items: center; }
+  .foot svg { width: 46px; height: 24px; overflow: visible; }
+  .note { padding-top: 10px; font-size: 12.5px; line-height: 17px; color: var(--muted); }
 </style>
-<div class="grid grid-cols-[repeat(14,auto)] grid-rows-[auto_auto_auto] justify-between items-center gap-x-12 gap-y-12">
-  <!-- The happy path -->
-  <div class="ev row-[2] col-[1]"><i shape=start id=merge></i>Merge to main</div>
-  <div shape=task class="row-[2] col-[2]" id=build>Build image<small>unit tests</small></div>
-  <div class="gw row-[2] col-[3]"><i shape="gateway exclusive" id=unit></i>Unit tests pass?</div>
-  <div shape=task class="row-[2] col-[4]" id=push><icon name=acr></icon>Push image<small>registry</small></div>
-  <div shape=task class="row-[2] col-[5]" id=deploy><icon name="app service"></icon>Deploy to staging<small>App Service slot</small></div>
-  <div shape=task class="row-[2] col-[6]" id=smoke>Run smoke tests<small>against staging</small></div>
-  <div class="gw row-[2] col-[7]"><i shape="gateway exclusive" id=smokeok></i>Smoke tests pass?</div>
-  <div shape=task class="row-[2] col-[8]" id=approve><icon name=user></icon>Manual approval<small>sign-off</small>
-    <i shape="event timer" class="absolute -bottom-[18px] right-[14px]" id=expire></i></div>
-  <div shape=task class="row-[2] col-[9] ml-12" id=swap><icon name="app service"></icon>Swap staging and production slots</div>
-  <div shape=task class="row-[2] col-[10]" id=watch>Watch error rate<small>15 minutes</small></div>
-  <div class="gw row-[2] col-[11]"><i shape="gateway exclusive" id=err></i>Error rate above 2%?</div>
-  <div class="ev row-[2] col-[12]"><i shape=end id=done></i>Release done</div>
-  <!-- Failures -->
-  <div shape=task class="row-[1] col-[4]" id=notify><icon name=user></icon>Notify author<small>pipeline stops</small></div>
-  <div class="ev row-[1] col-[5]"><i shape=end id=stopped></i>Stopped</div>
-  <div shape=task class="row-[1] col-[8]" id=rollback><icon name="app service"></icon>Roll back staging<small>previous image</small></div>
-  <div shape=task class="row-[1] col-[9] ml-12" id=page1><icon name=user></icon>Page on-call engineer</div>
-  <div class="ev row-[1] col-[10]"><i shape=end id=rolledback></i>Rolled back</div>
-  <div class="ev row-[3] col-[9]"><i shape=end id=expired></i>Expired, stopped</div>
-  <div shape=task class="row-[1] col-[12]" id=swapback><icon name="app service"></icon>Swap back to previous</div>
-  <div shape=task class="row-[1] col-[13]" id=page2><icon name=user></icon>Page on-call engineer</div>
-  <div class="ev row-[1] col-[14]"><i shape=end id=rolledprod></i>Rolled back in production</div>
+
+<div class=head>
+  <div class=kicker>Orders service · release pipeline · on-call guide</div>
+  <h1>When the pipeline pages you, <em>it has already undone its change</em></h1>
+  <div class=lead>Height is how far the new image has reached. <b>Two of the five endings page on-call</b>, and both sit at the end of a drop: the automatic undo comes first, the page second. Production changes only at the swap.</div>
 </div>
-<script type="application/json">
-[
-  ["merge", "build"], ["build", "unit"],
-  ["unit", "push", "yes"], { "from": "unit", "to": "notify", "label": "no", "out": "top" }, ["notify", "stopped"],
-  ["push", "deploy"], ["deploy", "smoke"], ["smoke", "smokeok"],
-  ["smokeok", "approve", "yes"], { "from": "smokeok", "to": "rollback", "label": "no", "out": "top" }, ["rollback", "page1"], ["page1", "rolledback"],
-  ["approve", "swap", "approved"], { "from": "expire", "to": "expired", "label": "24 h", "out": "bottom" },
-  ["swap", "watch"], ["watch", "err"],
-  { "from": "err", "to": "swapback", "label": "above 2%", "out": "top" }, ["swapback", "page2"], ["page2", "rolledprod"],
-  ["err", "done", "no"]
-]
+
+<div class=map>
+  <i class="stratum prod"></i><i class="stratum stag"></i><i class="stratum none"></i>
+
+  <div class="lvl prod" style="grid-row: p"><b>Production</b><span>the new image serves production</span></div>
+  <div class=lvl style="grid-row: s"><b>Staging slot</b><span>the new image runs in staging only</span></div>
+  <div class=lvl style="grid-row: b"><b>Not deployed</b><span>the new image runs in no slot</span></div>
+  <div class=endhead>How it ends</div>
+  <i class=a id=axTop style="grid-column: gut; grid-row: h; justify-self: start"></i>
+  <i class=a id=axBot style="grid-column: gut; grid-row: z; justify-self: start"></i>
+  <div class=hd style="grid-column: gut; padding-left: 26px">Height: how far the new image has reached</div>
+
+  <!-- production is untouched until the swap -->
+  <i class="a l" id=prodStart style="grid-column: c1; grid-row: p-t"><span class=untouched><b>Production is untouched</b> until the swap: it keeps the image it already had</span></i>
+
+  <!-- not deployed -->
+  <i class=a id=merge style="grid-column: c1; grid-row: b-t"><span class=lab>Merge<small>to main</small></span></i>
+  <i class=a id=build style="grid-column: c2; grid-row: b-t"><span class=lab>Build<small>container image</small></span></i>
+  <i class=a id=unit style="grid-column: c3; grid-row: b-t"><span class=lab>Run unit tests<small>pass?</small></span><span class="br grey" style="left: 20px; top: 40px">fail</span></i>
+  <i class=a id=push style="grid-column: c4; grid-row: b-t"><span class=lab>Push image<small>to the registry</small></span></i>
+  <i class="a l" id=dep0 style="grid-column: c5; grid-row: b-t"></i>
+  <i class="a r" id=dep1 style="grid-column: c5; grid-row: s-t"><span class="lab leftof" style="bottom: 16px">Deploy<small>to the staging slot</small></span></i>
+  <i class=a id=unitSub style="grid-column: c4; grid-row: b-s"><span class=stop><b>Pipeline stops</b><span>the author is notified</span></span></i>
+
+  <!-- staging -->
+  <i class=a id=smoke style="grid-column: c6; grid-row: s-t"><span class=lab>Smoke tests<small>pass?</small></span><span class="br rust" style="left: 56px; top: 34px">fail</span></i>
+  <i class=a id=appr style="grid-column: c7; grid-row: s-t"><span class=lab>Manual approval<small>within 24 h?</small></span></i>
+  <i class="a l" id=sw0 style="grid-column: c8; grid-row: s-t"></i>
+  <i class="a r" id=sw1 style="grid-column: c8; grid-row: p-t"><span class="lab leftof" style="bottom: 16px; max-width: 220px">Swap the slots<small>staging and production</small></span></i>
+  <i class=a id=apprSub style="grid-column: c8; grid-row: s-s"><span class=stop><b>Approval expired</b><span>after 24 h: stops, nobody is told, the image stays in staging</span></span></i>
+  <i class=a id=rbLand style="grid-column: c7; grid-row: b-t"><span class=undo style="left: -60px; top: -34px"><i class=n>1</i>Staging rolled back</span></i>
+
+  <!-- production -->
+  <i class=a id=watch style="grid-column: c9; grid-row: p-t"><span class=lab>Watch error rate<small>15 min · above 2%?</small></span><span class="br rust" style="left: 52px; top: 34px">above 2%</span></i>
+  <i class=a id=sbLand style="grid-column: c10; grid-row: s-t"><span class=undo style="left: -46px; top: -32px"><i class=n>1</i>Slots swapped back</span></i>
+
+  <!-- the endings that concern on-call -->
+  <i class="end done" id=eDone style="grid-row: p-t"><span class=txt><b>Release done</b><span>the new image stays in production</span></span></i>
+  <i class="end page" id=eSb style="grid-row: s-t"><span class=txt><b><i class=n>2</i>On-call paged</b><span>production is already back on the previous image</span></span></i>
+  <i class="end page" id=eRb style="grid-row: b-t"><span class=txt><b><i class=n>2</i>On-call paged</b><span>staging is already back on the previous image; production was never touched</span></span></i>
+</div>
+
+<div class=foot>
+  <span class=k><svg viewBox="0 0 46 24"><path d="M2 20 H14 C23 20 23 4 32 4 H44" fill="none" stroke="var(--woad)" stroke-width="6" stroke-linecap="round"/></svg>the release climbs a level</span>
+  <span class=k><svg viewBox="0 0 46 24"><path d="M2 4 H14 C23 4 23 20 32 20 H44" fill="none" stroke="var(--rust)" stroke-width="5" stroke-linecap="round"/></svg>a drop: undone first, then on-call paged</span>
+  <span class=k><svg viewBox="0 0 46 24"><path d="M2 6 H14 C21 6 21 18 28 18" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="18" r="5" fill="var(--card)" stroke="var(--line)" stroke-width="2.5"/></svg>stops where it is, no page</span>
+  <span class=k><svg viewBox="0 0 24 24" style="width: 24px"><path d="M12 3 L21 12 L12 21 L3 12 Z" fill="var(--card)" stroke="var(--woad)" stroke-width="2.5"/></svg>a check: the line goes on when it passes</span>
+  <span class=k><svg viewBox="0 0 34 24" style="width: 34px"><rect x="2" y="5" width="30" height="14" rx="7" fill="var(--card)" stroke="var(--woad)" stroke-width="2.5"/></svg>a wait that ends in a check</span>
+</div>
+<div class=note>Failures of the build, push, deploy or swap themselves are not part of this pipeline's description, so they are not drawn.</div>
+
+<script type="graphally">
+const P = id => el(id).center;
+// A level run is a straight line; a change of level is an S-curve.
+function trace(pts, st) {
+  let p = draw.moveTo(pts[0]);
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    if (Math.abs(a.y - b.y) < 0.5) p = p.lineTo(b);
+    else { const mx = (a.x + b.x) / 2; p = p.bezierCurveTo(pt(mx, a.y), pt(mx, b.y), b); }
+  }
+  return p.style(st);
+}
+const endX = el('eDone').center.x + 16;
+const at = (id, y) => pt(endX, P(id).y);
+
+// the height axis
+const ax = el('axTop').center.x + 8;
+draw.moveTo(pt(ax, el('axBot').center.y - 14)).lineTo(pt(ax, el('axTop').center.y + 14)).style({ color: 'line', width: 1.5, head: 'arrow' });
+
+// production keeps what it serves until the swap
+trace([P('prodStart'), P('sw1')], { color: 'line', width: 2, dashed: true });
+
+const main = [P('merge'), P('build'), P('unit'), P('push'), P('dep0'), P('dep1'), P('smoke'), P('appr'), P('sw0'), P('sw1'), P('watch'), at('eDone')];
+const unitSpur = [P('unit'), P('unitSub')];
+const exp = [P('appr'), P('apprSub')];
+const rb = [P('smoke'), P('rbLand'), at('eRb')];
+const sb = [P('watch'), P('sbLand'), at('eSb')];
+
+// casings first, so each line is cut cleanly out of its ground
+for (const [pts, w] of [[unitSpur, 9], [exp, 9], [rb, 12], [sb, 12], [main, 14]]) trace(pts, { color: 'card', width: w });
+trace(unitSpur, { color: 'line', width: 3 });
+trace(exp, { color: 'line', width: 3 });
+trace(rb, { color: 'rust', width: 5 });
+trace(sb, { color: 'rust', width: 5 });
+trace(main, { color: 'woad', width: 7 });
+
+// stations: a dot is a step, a diamond a check, a capsule a wait that ends in a check
+for (const id of ['build', 'push']) shape('circle', P(id), { size: 16, fill: 'card', stroke: 'woad', width: 3 });
+for (const id of ['unit', 'smoke']) shape('diamond', P(id), { size: 22, fill: 'card', stroke: 'woad', width: 3 });
+for (const [id, ic] of [['appr', 'ph:hourglass-medium-bold'], ['watch', 'ph:pulse-bold']]) {
+  shape('stadium', P(id), { w: 46, h: 26, fill: 'card', stroke: 'woad', width: 3 });
+  icon(P(id), ic, { size: 16, color: 'woad' });
+}
+shape('circle', P('merge'), { size: 22, fill: 'woad', stroke: 'card', width: 3 });
+
+// quiet stops
+for (const [id, ic] of [['unitSub', 'ph:user-bold'], ['apprSub', 'ph:bell-slash-bold']]) {
+  shape('circle', P(id), { size: 26, fill: 'card', stroke: 'line', width: 2.5 });
+  icon(P(id), ic, { size: 14, color: 'muted' });
+}
+
+// endings
+const disc = (id, fill, ic, col, halo) => {
+  const c = pt(endX + 6, P(id).y);
+  if (halo) shape('circle', c, { size: 48, fill: 'lane-d', stroke: 'none', width: 0 });
+  shape('circle', c, { size: 34, fill, stroke: 'card', width: 3 });
+  icon(c, ic, { size: 19, color: col });
+  if (halo) { const ring = shape('circle', c, { size: 48, fill: 'none', stroke: 'rust', width: 1.5 }); animate(ring, [{ scale: 0.7, opacity: 0.9 }, { scale: 1.5, opacity: 0 }], { duration: 2200, iterations: Infinity, origin: c, easing: 'ease-out' }); }
+};
+disc('eDone', 'woad', 'ph:check-bold', 'card');
+disc('eSb', 'rust', 'ph:bell-ringing-fill', 'card', true);
+disc('eRb', 'rust', 'ph:bell-ringing-fill', 'card', true);
 </script>
 </diagram>

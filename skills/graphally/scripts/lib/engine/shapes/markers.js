@@ -35,6 +35,11 @@ function cycleArrows({ base, cx, cy, r, ink, line }) {
 // in a double circle. Starting a process, the circle is single; the parallel variant, which also
 // starts one, holds an open cross. Both are the events' own glyphs. Any other gateway shows the
 // glyph of its kind; an event, that of its trigger, filled when it ends or throws.
+// A gateway or an event drawn larger than its BPMN size (44px, 36px) keeps its glyph's strokes in
+// proportion, so an enlarged gateway's cross is not a hairline.
+const BPMN_RADIUS = { gateway: 22, event: 18 };
+const weightOf = (base, r) => Math.max(1, r / (base.gateway ? BPMN_RADIUS.gateway : BPMN_RADIUS.event));
+
 function centralGlyphs({ base, has, marks, cx, cy, r, ink, line }) {
   if (base.gateway && has('event-based')) {
     const parallel = has('parallel'), single = parallel || has('start'), ring = r * 0.5;
@@ -46,11 +51,11 @@ function centralGlyphs({ base, has, marks, cx, cy, r, ink, line }) {
   }
   if (base.gateway) {
     const kinds = marks.filter(mark => GLYPH[`gateway ${mark}`]);
-    return kinds.flatMap(mark => glyph(`gateway ${mark}`, cx, cy, r * 1.07, false, ink));
+    return kinds.flatMap(mark => glyph(`gateway ${mark}`, cx, cy, r * 1.07, false, ink, weightOf(base, r)));
   }
   if (base.event) {
     const filled = base.event === 'end' || has('throw');
-    return marks.filter(mark => GLYPH[mark]).flatMap(mark => glyph(mark, cx, cy, r * 1.05, filled, ink));
+    return marks.filter(mark => GLYPH[mark]).flatMap(mark => glyph(mark, cx, cy, r * 1.05, filled, ink, weightOf(base, r)));
   }
   return [];
 }
@@ -95,26 +100,30 @@ function bottomMarkers({ base, has, marks, box, inset, cx, ink, line }) {
 }
 
 // An intermediate event's second ring, inside the first.
-function eventRing({ base, cx, cy, r, inset, style, line, broken }) {
+function eventRing({ base, cx, cy, r, inset, style, outline, broken }) {
   if (base.event !== 'event') return [];
   const width = Math.min(style.width || 1.5, 1.5);
-  return [line(circlePath(cx, cy, r - inset - 3.5), width, 'none', { 'stroke-dasharray': broken ? '3.4 2.2' : null })];
+  return [outline(circlePath(cx, cy, r - inset - 3.5), width, 'none', { 'stroke-dasharray': broken ? '3.4 2.2' : null })];
 }
 
 // A task's type sits in its top-left corner (BPMN 2.0.2, 10.3.3); send and receive are the
 // message glyph, filled and open, as on a throwing and a catching event.
+// In a task smaller than the 52px a task is at least (a symbol in a key), the marker shrinks with
+// it, down to six tenths of its size, and keeps its place in proportion.
 function taskType({ base, marks, box, inset, ink }) {
   const type = !base.event && !base.gateway && marks.find(mark => TASK_TYPES.includes(mark));
   if (!type) return [];
   const name = type === 'send' || type === 'receive' ? 'message' : type;
-  return glyph(name, box.x + inset + 14, box.y + inset + 14, 16, type === 'send', ink);
+  const scale = Math.min(1, Math.max(0.6, Math.min(box.w, box.h) / 52));
+  const at = inset + 14 * scale;
+  return glyph(name, box.x + at, box.y + at, 16 * scale, type === 'send', ink);
 }
 
 // A transaction (10.3.7) is drawn with a double border.
-function transactionBorder({ base, has, box, inset, style, line }) {
+function transactionBorder({ base, has, box, inset, style, outline }) {
   if (base.event || base.gateway || !has('transaction')) return [];
   const inner = { x: box.x + inset + 3, y: box.y + inset + 3, w: box.w - 2 * inset - 6, h: box.h - 2 * inset - 6 };
-  return [line(roundRect(inner, 7), Math.max(1, style.width || 1.5))];
+  return [outline(roundRect(inner, 7), Math.max(1, style.width || 1.5))];
 }
 
 // A data object (10.4.1) is an input with an open arrow in its corner, an output with a filled
@@ -127,10 +136,11 @@ function dataArrow({ spec, has, box, inset, ink }) {
 const MARKERS = [eventRing, cycleArrows, centralGlyphs, taskType, transactionBorder, dataArrow, bottomMarkers];
 
 // The markers of a shape, in drawing order. line(d, width, fill, extra) draws a stroke in the
-// ink colour.
-export function markersOf({ base, spec, box, inset, style, ink, line, broken }) {
+// markers' colour (ink); outline(…) one in the outline's, for the parts of the outline drawn
+// here: an intermediate event's second ring, a transaction's inner border.
+export function markersOf({ base, spec, box, inset, style, ink, line, outline = line, broken }) {
   const cx = box.x + box.w / 2, cy = box.y + box.h / 2, r = Math.min(box.w, box.h) / 2;
   const has = mark => spec.marks.includes(mark);
-  const shape = { base, spec, has, marks: spec.marks, box, inset, style, cx, cy, r, ink, line, broken };
+  const shape = { base, spec, has, marks: spec.marks, box, inset, style, cx, cy, r, ink, line, outline, broken };
   return MARKERS.flatMap(draw => draw(shape));
 }

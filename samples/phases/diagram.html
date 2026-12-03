@@ -1,70 +1,162 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1240>
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<diagram width=1552 fonts="Barlow Condensed:600,700,800; Barlow:400,500,600">
+<!--
+Design
+1. The point. The steering group should see that the platform is built once and the services then
+   move in repeated waves, each one tested by Security (and fixed and tested again) before it goes
+   live; and what each team does in each phase.
+2. The hero. Candidates: (a) a lane-per-team phase chart, the steering group's own genre;
+   (b) a transit map, one line per team, stations for its work, interchanges where teams hand over;
+   (c) a sea crossing in waves. Chosen: (a) built as (b): each team is a line running through the
+   four phases, and in "Migrate in waves" the application teams' line literally waves, dipping to
+   Security's line for a test at every wave and looping back where a wave is fixed and tested
+   again. The only place two lines meet repeatedly is the hero.
+3. The numbers. None to compare: no dates or durations, so the columns are not drawn to time
+   (said in the note). Counts (4 phases, 3 milestones, 3 teams) are written.
+4. The rest. Milestones as rules on the phase boundaries, the platform hand-off crossing M2,
+   Security's review standing on M2, a key of marks, a note of what is assumed.
+5. The build. One grid (label column + four phase columns) for heads, lanes and a band where the
+   application and Security lines meet; tracks and marks from the drawing script.
+-->
 <style>
-  .fig { display: grid; grid-template-columns: 150px repeat(4, 1fr); gap: 12px 28px }
-  h1 { margin-bottom: 4px } .lede { color: var(--muted); margin-bottom: 20px }
-  .lab { background: var(--wash); border-radius: 8px; padding: 0 14px; display: flex; flex-direction: column; justify-content: center; font-weight: 600 }
-  .lab span { font-weight: 400; font-size: 11.5px; color: var(--muted) }
-  .phase { height: 40px; border: 0; color: #fff; font-weight: 700; font-size: 14px; margin: 0 -8px }
-  #p1 { margin-left: 0 } #p4 { margin-right: 0 }
-  .ms { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; font-size: 11.5px; color: var(--muted) }
-  .ms div { grid-column: span 1; text-align: right; margin-right: -64px; padding-right: 0 }
-  .lane { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; padding: 10px 0; border-radius: 10px }
-  .lane .card:first-child { margin-left: 10px } .lane .card:last-child { margin-right: 10px }
-  .lane .card { border: 0 }
-  .lane .card b { display: block; margin-bottom: 4px }
-  .plat { background: var(--lane-a) } .apps { background: var(--lane-b) } .sec { background: var(--lane-d) }
+  :root { --bg: #f7f6f2; --plat: var(--woad); --app: var(--teal); --sec: var(--purple); --fail: var(--rust); font-family: 'Barlow', sans-serif; --line-label-font: 600 15px 'Barlow', sans-serif; }
+  .page { padding: 18px 16px 6px; }
+  .kicker { font-size: 14px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .head { font: 800 54px/1.02 'Barlow Condensed', sans-serif; margin: 10px 0 14px; max-width: 1180px; color: var(--ink); }
+  .head .app { color: var(--app); }
+  .head .sec { color: var(--sec); }
+  .dek { font-size: 18px; line-height: 26px; color: var(--muted); max-width: 1000px; }
+  .chart { display: grid; grid-template-columns: 150px minmax(0,1fr) minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr); column-gap: 48px; margin-top: 34px; }
+  .phase { display: flex; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+  .phase b { font: 800 34px/1.15 'Barlow Condensed', sans-serif; color: var(--muted); }
+  .phase span { font: 700 26px/1.15 'Barlow Condensed', sans-serif; color: var(--ink); }
+  .msrow { grid-column: 1 / -1; height: 84px; }
+  .lab { display: flex; align-items: center; gap: 10px; font: 700 22px/1.05 'Barlow Condensed', sans-serif; }
+  .lab icon { width: 26px; height: 26px; flex: none; }
+  .lab.plat { color: var(--plat); align-self: start; }
+  .lab.app { color: var(--app); align-self: end; }
+  .lab.sec { color: var(--sec); align-self: start; }
+  .cell { display: flex; flex-direction: column; font-size: 17px; line-height: 22px; font-weight: 500; color: var(--ink); padding-right: 20px; }
+  .cell p { margin: 0; }
+  .stop { display: block; width: 16px; height: 16px; flex: none; }
+  .top .stop { margin-bottom: 12px; }
+  .bot { justify-content: flex-end; }
+  .bot .stop { margin-top: 12px; }
+  .lane-p { padding-bottom: 30px; }
+  .lane-a { padding-top: 22px; }
+  .meet { grid-column: 1 / -1; height: 140px; }
+  .lane-s { padding-bottom: 8px; }
+  .a3 p { margin-left: 46px; }
+  .foot { display: flex; gap: 40px; align-items: flex-start; margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink); }
+  .grp { display: flex; flex-direction: column; gap: 8px; }
+  .grp > b { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .row { display: flex; gap: 22px; align-items: center; }
+  .row span { display: flex; align-items: center; gap: 8px; }
+  .k-ms { width: 12px; height: 12px; background: var(--ink); rotate: 45deg; }
+  .k-test { width: 12px; height: 12px; border: 2px solid var(--sec); background: var(--card); rotate: 45deg; }
+  .k-loop { width: 14px; height: 14px; border: 2.5px solid var(--fail); border-radius: 50%; }
+  .k-hand { width: 26px; height: 0; border-top: 2.5px solid var(--plat); }
+  .k-dash { width: 26px; height: 0; border-top: 4px dashed var(--app); }
+  .note { max-width: 520px; font-size: 14px; line-height: 20px; color: var(--muted); }
 </style>
-<h1>Who does what in the move to AKS</h1>
-<p class="lede">Four phases, three teams. The platform is built once; services move in waves, each tested before it goes live.</p>
-<div class="fig">
-  <div class="lab">Phase<span>and milestone</span></div>
-  <div class="phase" shape=chevron-start style="background: var(--woad)" id=p1>Plan</div>
-  <div class="phase" shape=chevron style="background: #4f6fd6" id=p2>Build the platform</div>
-  <div class="phase" shape=chevron style="background: #12807a" id=p3>Migrate in waves</div>
-  <div class="phase" shape=chevron style="background: var(--ink)" id=p4>Operate</div>
+<div class=page>
+  <div class=kicker>Fabrikam · logistics services to Azure Kubernetes Service · for the steering group</div>
+  <div class=head>The platform is built once; the services then move <span class=app>in&nbsp;waves</span>, each <span class=sec>tested by Security</span> before it goes live</div>
+  <div class=dek>Four phases, three milestones, three teams. Each team's line runs through its work, phase by phase; in Migrate, the application teams' line dips to Security's for a test at every wave.</div>
 
-  <div class="lab">Platform team<span>AKS, network, GitOps</span></div>
-  <div class="lane plat">
-    <div class="card" id=pl1><b>Size it</b>Clusters, node pools and the hub-and-spoke network</div>
-    <div class="card" id=pl2><b>Build it</b>AKS, ingress, GitOps and the delivery pipelines</div>
-    <div class="card" id=pl3><b>Run each wave</b>Namespaces, quotas and on-call during cut-over</div>
-    <div class="card" id=pl4><b>Keep it healthy</b>Patch, scale and keep costs down</div>
+  <div class=chart>
+    <div></div>
+    <div class=phase id=ph1><b>1</b><span>Plan</span></div>
+    <div class=phase id=ph2><b>2</b><span>Build the platform</span></div>
+    <div class=phase id=ph3><b>3</b><span>Migrate in waves</span></div>
+    <div class=phase id=ph4><b>4</b><span>Operate</span></div>
+
+    <div class=msrow id=msrow></div>
+
+    <div class="lab plat"><icon name="ph:stack"></icon>Platform team</div>
+    <div class="cell top lane-p"><i class=stop id=p1></i><p>Size the clusters and the network</p></div>
+    <div class="cell top lane-p"><i class=stop id=p2></i><p>Build AKS, ingress and GitOps</p></div>
+    <div class="cell top lane-p"><i class=stop id=p3></i><p>Run the clusters for each wave</p></div>
+    <div class="cell top lane-p"><i class=stop id=p4></i><p>Patch, scale and keep costs down</p></div>
+
+    <div class="lab app">
+      <icon name="ph:package"></icon>Application teams</div>
+    <div class="cell bot lane-a"><p>Pick the services and their order</p><i class=stop id=a1></i></div>
+    <div class="cell bot lane-a"><p>Containerise the tracking service as the pilot</p><i class=stop id=a2></i></div>
+    <div class="cell bot lane-a a3" id=a3cell><p>Move the remaining services wave by wave</p><i class=stop id=a3></i></div>
+    <div class="cell bot lane-a"><p>Own their services' alerts and releases</p><i class=stop id=a4></i></div>
+
+    <div class=meet id=meet></div>
+
+    <div class="lab sec"><icon name="ph:shield-check"></icon>Security</div>
+    <div class="cell top lane-s"><i class=stop id=s1></i><p>Agree the controls</p></div>
+    <div class="cell top lane-s"><i class=stop id=s2></i><p>Review the platform before M2</p></div>
+    <div class="cell top lane-s"><i class=stop id=s3></i><p>Test each wave before it goes live</p></div>
+    <div class="cell top lane-s" id=s4cell><i class=stop id=s4></i><p>Review access every quarter</p></div>
   </div>
 
-  <div class="lab">Application teams<span>one per service</span></div>
-  <div class="lane apps">
-    <div class="card" id=ap1><b>Choose the order</b>Pick the services and the waves they move in</div>
-    <div class="card" id=ap2><b>Pilot</b>Containerise the tracking service</div>
-    <div class="card" id=ap3><b>Move wave by wave</b>Deploy, cut over traffic, retire the old hosts</div>
-    <div class="card" id=ap4><b>Own the service</b>Alerts, releases and capacity</div>
-  </div>
-
-  <div class="lab">Security<span>controls and tests</span></div>
-  <div class="lane sec">
-    <div class="card" id=se1><b>Agree the controls</b>Policies, identities and network rules</div>
-    <div class="card" id=se2><b>Review the platform</b>Gate for M2</div>
-    <div class="card" id=se3><b>Test each wave</b>Scan, penetration-test, sign off</div>
-    <div class="card" id=se4><b>Review access</b>Every quarter</div>
+  <div class=foot>
+    <div class=grp><b>Marks</b>
+      <div class=row>
+        <span><i class=k-ms></i>milestone</span>
+        <span><i class=k-hand></i>hand-off</span>
+        <span><i class=k-test></i>Security test or review</span>
+        <span><i class=k-loop></i>fails: fixed, tested again</span>
+        <span><i class=k-dash></i>the waves between the first and the last</span>
+      </div>
+    </div>
+    <div class=note>Columns are not drawn to time: the brief gives no dates. It does not say how many waves there are, or who fixes a wave that fails its tests.</div>
   </div>
 </div>
 <script type="graphally">
-  const phases = all('.phase'), cards = all('.lane .card')
-  const bottom = el('se1').bottom.y
-  // Milestones on the phase boundaries, with a dashed line down through the teams
-  ;['M1', 'M2', 'M3'].forEach((m, i) => {
-    const x = mid(phases[i].right, phases[i + 1].left).x
-    draw.moveTo(pt(x, phases[i].bottom.y)).lineTo(pt(x, bottom + 6)).style({ color: 'rust', dashed: true, width: 1.2 })
-    gate(pt(x, phases[i].center.y), m)
-  })
-  // Hand-offs: straight down the column where nothing is in the way, routed where something is
-  arrow(el('pl2').bottom, el('ap2').top, { label: 'cluster and pipelines', color: 'woad', width: 2 })
-  arrow(el('ap3').bottom, el('se3').top, { label: 'each wave', both: true, color: 'rust', width: 2 })
-  connect('se2', 'pl2', { label: 'findings', dashed: true })
-  // Waves repeat until every service has moved
-  shape('cycle', el('ap3').topRight.move(-20, 20), { size: 24, color: 'woad' })
+const yP = el('p1').center.y, yA = el('a1').center.y, yS = el('s1').center.y;
+const b = i => mid(el('ph' + i).right, el('ph' + (i + 1)).left).x;
+const endX = el('ph4').right.x - 14;
+const M = el('a3cell'), x0 = el('a3').center.x, W = M.right.x - x0;
+const bottom = el('s4cell').bottom.y;
+const ms = el('msrow');
+
+// Milestones: a diamond on each phase boundary, its rule down through the lanes.
+const names = ['Landing zone approved', 'Platform ready', 'Last wave live'];
+for (const i of [1, 2, 3]) {
+  const x = b(i), y = ms.y + 14;
+  line([pt(x, y + 58), pt(x, bottom)], { layer: 'back', color: 'line', dashed: true, width: 1.2, arrow: false });
+  shape('diamond', pt(x, y), { size: 18, fill: 'ink', stroke: 'ink' });
+  text(pt(x, y + 26), 'M' + i, { size: 16, weight: 700, font: 'Barlow' });
+  text(pt(x, y + 46), names[i - 1], { size: 15, color: 'muted', font: 'Barlow' });
+}
+
+const ring = (at, color) => ({ at, mark: 'ring', color });
+
+// Platform team.
+track([ring('p1'), ring('p2'), { at: pt(b(2) - 30, yP), mark: 'dot' }, ring('p3'), ring('p4'), pt(endX, yP)], { color: 'woad', width: 5, stations: false, head: 'arrow' });
+
+// Security.
+track([ring('s1'), ring('s2'), { at: pt(b(2), yS), mark: 'diamond', icon: 'ph:shield-check', color: 'purple' }, ring('s3'), ring('s4'), pt(endX, yS)], { color: 'purple', width: 5, stations: false, head: 'arrow' });
+
+// Application teams: level through Plan and Build, then a wave per migration wave.
+const T1 = pt(x0 + W / 6, yS), L1 = pt(x0 + W / 3, yA), Tm = pt(x0 + W / 2, yS), Wn = pt(x0 + 2 * W / 3, yA), Tn = pt(x0 + 5 * W / 6, yS);
+const test = at => ({ at, mark: 'diamond', icon: 'ph:shield-check', color: 'purple' });
+track([ring('a1'), ring('a2'), ring('a3'), test(T1), ring(L1)], { color: 'teal', width: 5, stations: false, dir: 'h' });
+track([L1, { at: Tm, mark: 'diamond', color: 'purple' }, Wn], { color: 'teal', width: 4, dashed: true, stations: false, dir: 'h' });
+track([ring(Wn), test(Tn), { at: pt(b(3), yA), mark: 'ring' }, ring('a4'), pt(endX, yA)], { color: 'teal', width: 5, stations: false, dir: 'h', head: 'arrow' });
+
+// Fix and test again: a loop above each test, back into it.
+for (const t of [T1, Tn]) draw.moveTo(t.move(9, -13)).bezierCurveTo(t.move(46, -64), t.move(-46, -64), t.move(-9, -13)).style({ color: 'rust', width: 2.5, head: 'arrow' });
+
+// Hand-off: the platform's build delivers the cluster and pipelines to the first wave.
+line([{ at: pt(b(2) - 30, yP), dir: 90 }, { at: el('a3').center.left(10), dir: 0 }], { turn: 'smooth', color: 'woad', width: 2.5 });
+
+const lab = (p, s, color, anchor = 'middle') => text(p, s, { size: 15, weight: 600, color, font: 'Barlow', anchor });
+lab(pt(T1.x, yA + 26), 'first wave', 'teal');
+lab(pt(Tm.x, yA + 26), 'more waves', 'teal');
+lab(pt(Tn.x, yA + 26), 'last wave', 'teal');
+lab(pt(b(2) - 14, yS - 22), 'review gates M2', 'purple', 'end');
+lab(pt(b(3) + 22, yS - 62), 'a wave that fails', 'rust', 'start');
+lab(pt(b(3) + 22, yS - 42), 'is fixed and tested again', 'rust', 'start');
+lab(pt(b(2) - 44, mid(el('p2').center, el('a2').center).y + 6), 'cluster and pipelines', 'woad', 'end');
 </script>
 </diagram>

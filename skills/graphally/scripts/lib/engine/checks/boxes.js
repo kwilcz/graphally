@@ -18,16 +18,28 @@ export function checkPageWidth(figure, size) {
   });
 }
 
-const ownerName = owner => owner.id || owner.tagName.toLowerCase();
-
 const overlap = (a, b, start, size) => Math.min(a[start] + a[size], b[start] + b[size]) - Math.max(a[start], b[start]);
 
-// Two lines of text of different elements on top of each other.
+// Two lines of text of different elements on top of each other, judged by the band their glyphs
+// fill, not by their line boxes: display type set tight (a numeral at line-height 1) has line
+// boxes that overlap where its glyphs do not. Capitals, figures and ascenders reach about 0.78 of
+// the size above the baseline, other lower case 0.55; descenders 0.22 below. Accented letters
+// and other scripts count as reaching both.
+const TALL = /[A-Z0-9bdfhiklt!?#$%&'"/\\()[\]{}|@^]|[^\x00-\x7F]/;
+const LOW = /[gjpqyQ,;()[\]{}|/\\_@]|[^\x00-\x7F]/;
+export function inkOf({ text, base, size, sideways, y, h }) {
+  if (sideways) return { y, h };
+  const top = base - (TALL.test(text) ? 0.78 : 0.55) * size, bottom = base + (LOW.test(text) ? 0.22 : 0.02) * size;
+  return { y: top, h: bottom - top };
+}
+const touching = (a, b) => overlap(inkOf(a), inkOf(b), 'y', 'h') <= Math.max(2, Math.min(a.size, b.size) * 0.05);
+const quoted = text => `"${text.length > 28 ? `${text.slice(0, 27).trimEnd()}…` : text}"`;
+
 function textOverlaps(texts, problems) {
   for (const [a, b] of pairsOf(texts)) {
-    if (a.owner === b.owner || overlap(a, b, 'x', 'w') <= 2 || overlap(a, b, 'y', 'h') <= 2) continue;
+    if (a.owner === b.owner || overlap(a, b, 'x', 'w') <= 2 || touching(a, b)) continue;
     problems.push({
-      rule: 'text-overlap', a: ownerName(a.owner), b: ownerName(b.owner),
+      rule: 'text-overlap', a: nameOf(a.owner), b: nameOf(b.owner), texts: `${quoted(a.text)} / ${quoted(b.text)}`,
       hint: 'give the text more room, or move one of them',
     });
   }
@@ -127,9 +139,29 @@ function boxOverflows(boxes, texts, root, problems) {
   }
 }
 
+// A task's label under its type's marker, which sits in the top-left corner, 6 to 22px in.
+const TASK_TYPES = ['user', 'service', 'send', 'receive', 'manual', 'script', 'business-rule'];
+const isTyped = element => {
+  const words = (element.getAttribute('shape') || '').trim().split(/\s+/);
+  return /^(task|activity)$/.test(words[0]) && words.some(word => TASK_TYPES.includes(word));
+};
+function markerOverlaps(boxes, texts, problems) {
+  for (const { element, box } of boxes.filter(entry => isTyped(entry.element))) {
+    const mark = { x: box.x + 6, y: box.y + 6, w: 16, h: 16 };
+    const hit = texts.find(text => text.owner === element && overlap(text, mark, 'x', 'w') > 0
+      && overlap(inkOf(text), mark, 'y', 'h') > 0);
+    if (!hit) continue;
+    problems.push({
+      rule: 'marker-overlap', box: nameOf(element), text: quoted(hit.text),
+      hint: 'the label runs under the task type marker: keep padding-left at 26px, or shorten the label',
+    });
+  }
+}
+
 // Turned boxes and text were read unturned, so the checks leave them out.
 export function checkBoxes(figure) {
   const unturnedTexts = figure.texts.filter(text => !text.turned);
   textOverlaps(unturnedTexts, figure.problems);
+  markerOverlaps(figure.boxes.filter(entry => !entry.turned), unturnedTexts, figure.problems);
   boxOverflows(figure.boxes.filter(entry => !entry.turned), unturnedTexts, figure.root, figure.problems);
 }

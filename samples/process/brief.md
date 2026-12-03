@@ -19,3 +19,20 @@ Participants (lanes): **Employee**, **Line manager**, **Finance**, and the **ERP
    **receives a payment notification**. The process ends (claim paid).
 
 Show messages between participants as message flows. The deliverable is one SVG.
+
+The details:
+
+- **The readers** are Northwind's finance operations team.
+- **All four participants work inside Northwind.**
+- **The start**: the process starts when an expense is incurred.
+- **Corrections**: the request to correct a claim goes back to the employee, who corrects it
+  and submits it again; it is validated again, with no limit on attempts.
+- **The reminder**: one reminder goes to the line manager, 3 days after the review starts;
+  the review carries on.
+- **The amount check** comes after the manager's approval. A claim of exactly £1,000 goes
+  straight to payment ("up to £1,000").
+- **The ends**: a manager's rejection and a Finance rejection each end the process with the
+  claim rejected, and the employee is notified. A scheduled payment ends it with the claim
+  paid, and the employee receives the payment notification.
+- **Not part of this process's description**: a deadline on the Finance review, the payment
+  run's timing, and the bank.

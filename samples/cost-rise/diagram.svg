@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-source="diagram.html" viewBox="0 0 1164 568" width="1164" height="568" role="img" aria-label="Most of the 24k rise is compute that grew with new customers. Monthly cloud bill, from 60k to 84k this year, split by what caused the extra">
+<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-source="diagram.html" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Diagram">
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
-   files embed them. A brand theme redefines the tokens and nothing else. */
+   files embed them. The light theme is a document's: white ground, near-black text, for figures
+   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
-  --ink: #1b2440; --muted: #5d6680; --line: #c8cfdd; --woad: #1f63b6; --rust: #c4391d;
+  --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
-  --wash: #eef2f8; --card: #ffffff; --bg: #f6f7fb; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
+  --wash: #f3f4f6; --card: #ffffff; --bg: #ffffff; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #3a445c; --woad: #7cacf0; --rust: #ff7d61;
+  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
   --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
   --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
   --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
@@ -24,75 +26,73 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<defs><symbol id="pg-g-server" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="7" rx="1.5" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="4" y="13.5" width="16" height="7" rx="1.5" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="4" y="3.5" width="16" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="13.5" width="16" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 7h.01M7.5 17h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs>
-<rect class="g-bg" width="1164" height="568" style="fill: var(--bg)"></rect>
+<defs><clipPath id="pg-clip0"><polygon points="606,70 786,70 786,546 781,554 776,546 771,554 766,546 761,554 756,546 751,554 746,546 741,554 736,546 731,554 726,546 721,554 716,546 711,554 706,546 701,554 696,546 691,554 686,546 681,554 676,546 671,554 666,546 661,554 656,546 651,554 646,546 641,554 636,546 631,554 626,546 621,554 616,546 611,554 606,546"></polygon></clipPath>
+<clipPath id="pg-clip1"><polygon points="916,710 1096,710 1096,738 1091,746 1086,738 1081,746 1076,738 1071,746 1066,738 1061,746 1056,738 1051,746 1046,738 1041,746 1036,738 1031,746 1026,738 1021,746 1016,738 1011,746 1006,738 1001,746 996,738 991,746 986,738 981,746 976,738 971,746 966,738 961,746 956,738 951,746 946,738 941,746 936,738 931,746 926,738 921,746 916,738"></polygon></clipPath></defs>
+<rect class="g-bg" width="1600" height="900" style="fill: var(--bg)"></rect>
 <g>
-<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">Most of the 24k rise is compute that grew with new customers</text>
-<text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Monthly cloud bill, from 60k to 84k this year, split by what caused the extra</text>
-<text x="892.9" y="102.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--ink)">+24k a month</text>
-<text x="850.2" y="122.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">40% more than before: 84k a month now</text>
-<g data-id="s0" data-box="24,145,785.5,60">
-<rect x="24" y="144.9" width="785.7" height="60" rx="6" style="fill: var(--wash)"></rect>
-<text x="42" y="182" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--ink)">60k</text>
-<text x="91.9" y="179.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">a month before</text>
+<text x="64" y="77" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.82px; fill: var(--muted)">FINANCE REVIEW · CLOUD COSTS THIS YEAR</text>
+<text x="64" y="141.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 44px; font-weight: 650; letter-spacing: -0.44px; fill: var(--ink)">The cloud bill grew by</text>
+<text x="64" y="193.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 44px; font-weight: 650; letter-spacing: -0.44px; fill: var(--ink)">24k a month, and</text>
+<text x="438.2" y="193.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 44px; font-weight: 650; letter-spacing: -0.44px; fill: var(--woad)">14k</text>
+<text x="64" y="245.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 44px; font-weight: 650; letter-spacing: -0.44px; fill: var(--woad)">of it came with new</text>
+<text x="64" y="297.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 44px; font-weight: 650; letter-spacing: -0.44px; fill: var(--woad)">customers</text>
+<text x="64" y="349.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 400; fill: var(--ink)">The monthly bill at the start of the year and now,</text>
+<text x="64" y="377.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 400; fill: var(--ink)">printed to one scale. The rest of the rise, 10k, is logs</text>
+<text x="64" y="405.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 400; fill: var(--ink)">we now keep for two years and a test environment</text>
+<text x="64" y="433.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 400; fill: var(--ink)">nobody switched off.</text>
+<line x1="64" y1="758.5" x2="534" y2="758.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="64" y="789" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">Amounts are monthly, in thousands, as the brief gives them; it names</text>
+<text x="64" y="810" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">no currency or source. Of the 24k rise, compute is 58%, storage 25%,</text>
+<text x="64" y="831" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">the test environment 17%.</text>
+<rect x="592" y="64" width="518" height="6" rx="3" style="fill: var(--ink)"></rect>
+<g data-id="oldp" data-box="606,70,180,484">
+<polygon points="606,70 786,70 786,546 781,554 776,546 771,554 766,546 761,554 756,546 751,554 746,546 741,554 736,546 731,554 726,546 721,554 716,546 711,554 706,546 701,554 696,546 691,554 686,546 681,554 676,546 671,554 666,546 661,554 656,546 651,554 646,546 641,554 636,546 631,554 626,546 621,554 616,546 611,554 606,546" style="fill: var(--rule)"></polygon>
+<g clip-path="url(#pg-clip0)">
+<text x="624" y="100" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.68px; fill: var(--ink)">CLOUD BILL</text>
+<line x1="624" y1="140.5" x2="768" y2="140.5" style="stroke: var(--ink)" stroke-width="1" stroke-dasharray="5 4"></line>
+<text x="624" y="122" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 600; fill: var(--ink)">Start of the year</text>
 </g>
-<g data-id="s1" data-box="809.5,145,183.5,60">
-<rect x="809.7" y="144.9" width="183.3" height="60" rx="0" style="fill: var(--woad)"></rect>
-<line x1="810.7" y1="144.9" x2="810.7" y2="204.9" style="stroke: var(--bg)" stroke-width="2"></line>
-<text x="876.3" y="182" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--card)">+14k</text>
 </g>
-<g data-id="s2" data-box="993,145,78.5,60">
-<rect x="993" y="144.9" width="78.6" height="60" rx="0" style="fill: var(--amber)"></rect>
-<line x1="994" y1="144.9" x2="994" y2="204.9" style="stroke: var(--bg)" stroke-width="2"></line>
-<text x="1018.1" y="180.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: var(--card)">+6k</text>
+<text x="654.1" y="604" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 44px; font-weight: 700; fill: var(--ink)">60k</text>
+<text x="667.3" y="627" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">a month</text>
+<text x="810.2" y="640" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 30px; font-weight: 700; fill: var(--ink)">+24k</text>
+<text x="824.3" y="661" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">a month,</text>
+<text x="842.2" y="681" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">+40%</text>
+<g data-id="newp" data-box="916,70,180,676">
+<g data-id="base" data-box="916,70,180,480">
+<rect x="916" y="70" width="180" height="480" rx="0" style="fill: var(--rule)"></rect>
+<text x="934" y="100" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.68px; fill: var(--ink)">CLOUD BILL</text>
+<line x1="934" y1="140.5" x2="1078" y2="140.5" style="stroke: var(--ink)" stroke-width="1" stroke-dasharray="5 4"></line>
+<text x="934" y="122" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 600; fill: var(--ink)">Now</text>
 </g>
-<g data-id="s3" data-box="1071.5,145,52.5,60">
-<rect x="1071.6" y="144.9" width="52.4" height="60" rx="0" style="fill: var(--rust)"></rect>
-<line x1="1072.6" y1="144.9" x2="1072.6" y2="204.9" style="stroke: var(--bg)" stroke-width="2"></line>
-<text x="1083.3" y="180.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: var(--card)">+4k</text>
+<g data-id="compute" data-box="916,550,180,112">
+<rect x="916" y="550" width="180" height="112" rx="0" style="fill: var(--woad)"></rect>
+<text x="965.8" y="618" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 34px; font-weight: 700; fill: var(--card)">+14k</text>
 </g>
-<g data-id="fan" data-box="24,205,1100,84">
-<text x="24" y="238.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">The extra 24k, magnified</text>
-<polygon points="809.7,204.9 993.1,204.9 654,288.9 24,288.9" style="fill: rgb(201, 218, 237)"></polygon>
-<polygon points="993.1,204.9 1071.6,204.9 934,288.9 664,288.9" style="fill: rgb(238, 223, 201)"></polygon>
-<polygon points="1071.6,204.9 1124,204.9 1124,288.9 944,288.9" style="fill: rgb(241, 207, 201)"></polygon>
+<g data-id="storage" data-box="916,662,180,48">
+<rect x="916" y="662" width="180" height="48" rx="0" style="fill: var(--amber)"></rect>
+<text x="985" y="693.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--card)">+6k</text>
 </g>
-<g data-id="b1" data-box="24,289,630,156">
-<rect x="24" y="288.9" width="630" height="156" rx="8" style="fill: var(--woad)"></rect>
-<line x1="24" y1="291.4" x2="654" y2="291.4" style="stroke: var(--woad)" stroke-width="5"></line>
-<text x="40" y="357.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 56px; font-weight: 700; fill: var(--card)">+14k</text>
-<use href="#pg-g-server" x="40" y="377.4" width="24" height="24" style="color: var(--card)"></use>
-<text x="72" y="395.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: var(--card)">Compute</text>
-<text x="40" y="421.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--card)">Grew with new customers</text>
+<g data-id="test" data-box="916,710,180,36">
+<polygon points="916,710 1096,710 1096,738 1091,746 1086,738 1081,746 1076,738 1071,746 1066,738 1061,746 1056,738 1051,746 1046,738 1041,746 1036,738 1031,746 1026,738 1021,746 1016,738 1011,746 1006,738 1001,746 996,738 991,746 986,738 981,746 976,738 971,746 966,738 961,746 956,738 951,746 946,738 941,746 936,738 931,746 926,738 921,746 916,738" style="fill: var(--rust)"></polygon>
+<g clip-path="url(#pg-clip1)">
+<text x="989.5" y="731.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--card)">+4k</text>
 </g>
-<g data-id="b2" data-box="664,289,270,156">
-<rect x="664" y="288.9" width="270" height="156" rx="8" style="fill: var(--lane-d)"></rect>
-<line x1="664" y1="291.4" x2="934" y2="291.4" style="stroke: var(--amber)" stroke-width="5"></line>
-<text x="680" y="340.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 36px; font-weight: 700; fill: var(--amber)">+6k</text>
-<text x="680" y="371.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: var(--ink)">Storage</text>
-<text x="680" y="395.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Logs are now kept for two years</text>
 </g>
-<g data-id="b3" data-box="944,289,180,156">
-<rect x="944" y="288.9" width="180" height="156" rx="8" style="fill: var(--card)"></rect>
-<line x1="944" y1="291.4" x2="1124" y2="291.4" style="stroke: var(--rust)" stroke-width="5"></line>
-<line x1="1123" y1="288.9" x2="1123" y2="444.9" style="stroke: var(--rust)" stroke-width="2" stroke-dasharray="5 4"></line>
-<line x1="944" y1="443.9" x2="1124" y2="443.9" style="stroke: var(--rust)" stroke-width="2" stroke-dasharray="5 4"></line>
-<line x1="945" y1="288.9" x2="945" y2="444.9" style="stroke: var(--rust)" stroke-width="2" stroke-dasharray="5 4"></line>
-<text x="962" y="335.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 30px; font-weight: 700; fill: var(--rust)">+4k</text>
-<text x="962" y="365.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: var(--ink)">Test environment</text>
-<text x="962" y="389.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Nobody switched it off</text>
 </g>
-<text x="171.2" y="502.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 40px; font-weight: 700; fill: var(--woad)">58%</text>
-<text x="276.8" y="484.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">of the rise follows new customers:</text>
-<text x="276.8" y="502.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">the 14k of compute</text>
-<text x="690.6" y="502.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 40px; font-weight: 700; fill: var(--amber)">42%</text>
-<text x="797.4" y="484.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">of the rise follows what we keep: the 10k of logs</text>
-<text x="797.4" y="502.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">and a test environment</text>
-<text x="24" y="540.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">The bar and the cards are drawn to scale: the whole bar is the 84k bill, and each card is as wide as its share of the 24k.</text>
-
-<path d="M809.7,142.9 L809.7,136.9 L1124,136.9 L1124,142.9" style="fill: none; stroke: var(--ink)" stroke-width="1.5"></path>
-<path d="M24,448.9 L24,454.9 L654,454.9 L654,448.9" style="fill: none; stroke: var(--ink)" stroke-width="1.5"></path>
-<path d="M664,448.9 L664,454.9 L1124,454.9 L1124,448.9" style="fill: none; stroke: var(--ink)" stroke-width="1.5"></path>
-
+<text x="964" y="796" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 44px; font-weight: 700; fill: var(--ink)">84k</text>
+<text x="977.3" y="819" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">a month</text>
+<rect x="1124" y="605" width="22" height="2" rx="0" style="fill: var(--woad)"></rect>
+<text x="1158" y="612" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: var(--woad)">Compute</text>
+<text x="1243.5" y="612" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 400; fill: var(--ink)">that grew with new customers</text>
+<rect x="1124" y="685" width="22" height="2" rx="0" style="fill: var(--amber)"></rect>
+<text x="1158" y="692" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: var(--amber)">Storage</text>
+<text x="1226.9" y="692" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 400; fill: var(--ink)">, as we now keep logs for two years</text>
+<rect x="1124" y="725" width="22" height="2" rx="0" style="fill: var(--rust)"></rect>
+<text x="1158" y="732" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 400; fill: var(--ink)">A</text>
+<text x="1175.5" y="732" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: var(--rust)">test environment</text>
+<text x="1330" y="732" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 400; fill: var(--ink)">nobody switched off</text>
+<path d="M790,550 L912,550" style="fill: none; stroke: var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"></path>
+<path d="M908,550 L900,550 L900,742 L908,742" style="fill: none; stroke: var(--ink)" stroke-width="1.5"></path>
 </g>
 </svg>

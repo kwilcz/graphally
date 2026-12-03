@@ -1,9 +1,10 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // Lines on a page: how far a drawing reaches, script errors, routing and bundled lines.
+import fs from 'node:fs';
 import path from 'node:path';
 import { readLayout } from '../../skills/graphally/scripts/lib/snapshot.mjs';
 import {
-  CARD_A, check, checkReported, checkSucceeded, countOf, edgePath, folder, nodeRect, pageDiagram, pointsOf, render,
+  CARD_A, check, checkReported, checkSucceeded, root, countOf, edgePath, folder, nodeRect, pageDiagram, pointsOf, render,
   renderedSvg, svgOf, twoGroups, write,
 } from './helpers.mjs';
 
@@ -99,16 +100,83 @@ async function checkAcrossLanes() {
   check(corners(edgePath(svg, 'a->b')) === 0, 'the line from lane One to lane Three goes round lane Two');
 }
 
-// Lines that share a side split it evenly: three lines into t's left side at a quarter, a
-// half and three quarters of its height, in order.
+// A section's name over a rule across the page: the line between the items above and below
+// crosses the rule straight; only the name's words block it.
+async function checkSectionRule(dir, out) {
+  const page = '<style>.s { display: grid; justify-items: center; row-gap: 40px; width: 600px } ' +
+    '.zone { justify-self: stretch; border-bottom: 1px solid var(--rule); padding-bottom: 6px }</style>' +
+    '<div class=s><div class=card id=a>A</div><div class=zone>Section</div><div class=card id=b>B</div></div>';
+  const svg = await renderedSvg(dir, out, pageDiagram(page, "connect('a', 'b')"), ['--recompute']);
+  check(corners(edgePath(svg, 'a->b')) === 0, `the line from a to b goes round the section rule: ${edgePath(svg, 'a->b')}`);
+}
+
+// A waypoint in line with the stops before and after it is a corner: the line turns on it,
+// rather than stepping beside it. A script's line icon takes the theme's ink.
+async function checkCornerVia(dir, out) {
+  const page = '<style>.g { display: grid; grid-template-columns: 160px 160px; gap: 90px 120px }</style>' +
+    '<div class=g><div class=card id=a>A</div><div></div><div></div><div class=card id=b>B</div></div>';
+  const script = "const p = pt(el('a').center.x, el('b').center.y); connect('a', 'b', { via: [p] }); icon(el('a').right.right(40), 'lock')";
+  const svg = await renderedSvg(dir, out, pageDiagram(page, script), ['--recompute']);
+  const inLine = (p, q, r) => (Math.abs(p.x - q.x) < 0.5 && Math.abs(q.x - r.x) < 0.5) || (Math.abs(p.y - q.y) < 0.5 && Math.abs(q.y - r.y) < 0.5);
+  const all = pointsOf(edgePath(svg, 'a->b')), file = path.join(out, 'diagram.svg');
+  const points = all.filter((point, k) => k === 0 || k === all.length - 1 || !inLine(all[k - 1], point, all[k + 1]));
+  const a = nodeRect(file, 'a'), b = nodeRect(file, 'b'), x = a[0] + a[2] / 2, y = b[1] + b[3] / 2;
+  check(points.length === 3 && Math.abs(points[1].x - x) <= 1 && Math.abs(points[1].y - y) <= 1,
+    `the line turns at ${JSON.stringify(points[1])}, not on the waypoint (${x}, ${y}): ${JSON.stringify(points)}`);
+  check(/href="#pg-g-lock"[^>]*style="color: var\(--ink\)"/.test(svg), 'the script icon is not in the theme ink');
+}
+
+// Of two lines on one side, the one whose other end lies straight across meets it there, even
+// though the other cannot run straight: it turns beside it instead of both stepping.
+async function checkPinnedStraight(dir, out) {
+  const page = '<style>.g { display: grid; grid-template-columns: 160px 160px; gap: 40px 120px; align-items: center } .s { height: 120px }</style>' +
+    '<div class=g><div></div><div class=card id=up>Up</div><div class="card s" id=s>S</div><div class=card id=across>Across</div></div>';
+  const script = "connect('s', 'up', { out: 'right' }); connect('s', 'across')";
+  const svg = await renderedSvg(dir, out, pageDiagram(page, script), ['--recompute']);
+  check(corners(edgePath(svg, 's->across')) === 0, `the line from s to across steps: ${edgePath(svg, 's->across')}`);
+}
+
+// An item that no line, no line to a group holding it, no badge and no drawn arrow reaches is
+// reported; one inside a group a line reaches, and one a badge names, are not.
+async function checkLoneItem(dir, out) {
+  const page = '<style>.g { display: grid; grid-template-columns: repeat(3, 160px); gap: 60px }</style><div class=g>' +
+    '<div class=figure id=a><icon name=kv></icon><span class=badges><span class=badge><icon name=sql></icon></span></span>A</div>' +
+    '<div class=figure id=b><icon name=kv></icon>B</div><div class=figure id=c><icon name=kv></icon>C</div>' +
+    '<div class=group id=box><h4>Box</h4><div class=figure id=inside><icon name=aks></icon>Inside</div></div>' +
+    '<div class=figure id=used><icon name=sql></icon>Used</div><div class=figure id=alone><icon name=redis></icon>Alone</div></div>';
+  const result = await render(write(dir, pageDiagram(page, "connect('a', 'b'); connect('b', 'c'); connect('c', 'box')")), out);
+  checkSucceeded(result);
+  check(/item-alone: item=alone/.test(result.text), `no item-alone for the lone item: ${result.text.slice(-400)}`);
+  check(!/item=(inside|used|a|b|c)\b/.test(result.text), `item-alone for a reached item: ${result.text.slice(-400)}`);
+}
+
+// Lines that share a side and face their other ends across it meet it straight across from
+// them: three lines into t's left side, each at its box's middle, with no bend.
 async function checkSharedSide(dir, out) {
   const script = "connect('a', 't'); connect('b', 't'); connect('c', 't')";
   const svg = await renderedSvg(dir, out, pageDiagram(THREE_AND_TALL, script));
-  const tall = nodeRect(path.join(out, 'diagram.svg'), 't');
+  const file = path.join(out, 'diagram.svg');
   const ends = ['a', 'b', 'c'].map(from => pointsOf(edgePath(svg, `${from}->t`)).at(-1).y);
-  const want = [1, 2, 3].map(quarter => tall[1] + tall[3] * quarter / 4);
+  const want = ['a', 'b', 'c'].map(from => { const box = nodeRect(file, from); return box[1] + box[3] / 2; });
+  const bent = ['a', 'b', 'c'].filter(from => corners(edgePath(svg, `${from}->t`)) > 0);
+  check(ends.every((y, i) => Math.abs(y - want[i]) < 1.5) && !bent.length, `lines into t at ` +
+    `${ends.map(Math.round)}, not straight across from a, b and c (${want.map(Math.round)})`);
+}
+
+// Lines whose other ends do not lie across from the side split it evenly: two lines from
+// boxes below t into its left side at a third and two thirds of its height, in order.
+async function checkSpreadSide(dir, out) {
+  const page = '<style>.g { display: grid; grid-template-columns: 160px 160px 160px; gap: 80px 60px } ' +
+    '.t { grid-column: 3; grid-row: 1; height: 120px }</style><div class=g><div class="card t" id=t>T</div>' +
+    '<div class=card id=a style="grid-row: 2; grid-column: 1">A</div>' +
+    '<div class=card id=b style="grid-row: 2; grid-column: 2">B</div></div>';
+  const script = "connect('a', 't', { in: 'left' }); connect('b', 't', { in: 'left' })";
+  const svg = await renderedSvg(dir, out, pageDiagram(page, script));
+  const tall = nodeRect(path.join(out, 'diagram.svg'), 't');
+  const ends = ['a', 'b'].map(from => pointsOf(edgePath(svg, `${from}->t`)).at(-1).y).sort((x, y) => x - y);
+  const want = [1, 2].map(third => tall[1] + tall[3] * third / 3);
   check(ends.every((y, i) => Math.abs(y - want[i]) < 1.5), `lines into t at ${ends.map(Math.round)}, ` +
-    `not at a quarter, a half and three quarters (${want.map(Math.round)})`);
+    `not at a third and two thirds (${want.map(Math.round)})`);
 }
 
 // A via line passes through its waypoint, far below the straight path.
@@ -134,13 +202,102 @@ async function checkHop(dir, out) {
   check(arcs[0] + arcs[1] === 1, `expected one hop at the crossing, got ${arcs.join(' and ')}`);
 }
 
+const TALL_GAP = '<style>.c { display: grid; justify-items: start; row-gap: 420px } .c .card { width: 320px }</style>' +
+  '<div class=c><div class=card id=a>A</div><div class=card id=b>B</div></div>';
+
+// The y of the line label whose text is given.
+const labelY = (svg, text) => Number(svg.match(new RegExp(`<text[^>]*class="g-edge"[^>]*y="([\\d.]+)"[^>]*>${text}<`))[1]);
+
+// A label near one end of a long line sits by that end, not at the line's middle; a bad end is reported.
+async function checkLabelNear(dir, out) {
+  const svg = await renderedSvg(dir, out, pageDiagram(TALL_GAP,
+    "connect('a', 'b', { label: 'by the end', near: 'to' }); connect('a', 'b', { label: 'by the start', near: 'from' })"));
+  const file = path.join(out, 'diagram.svg'), top = nodeRect(file, 'a'), bottom = nodeRect(file, 'b');
+  const [start, end] = [labelY(svg, 'by the start'), labelY(svg, 'by the end')];
+  check(start < top[1] + top[3] + 60 && end > bottom[1] - 60,
+    `labels near their ends at y=${start} and y=${end}, between ${top[1] + top[3]} and ${bottom[1]}`);
+  const bad = await render(write(dir, pageDiagram(TALL_GAP, "connect('a', 'b', { label: 'x', near: 'middle' })")), out);
+  checkReported(bad, /bad-option: option=near value=middle/, 'bad-option for near');
+}
+
+const ROW = '<style>.r { display: flex; justify-content: space-between; align-items: center }</style>' +
+  '<div class=r><div class=card id=a>A</div><div class=card id=b>B</div></div>';
+
+// A waypoint near one end (a crossing marked on a boundary): the label goes on the long leg,
+// clear of the mark drawn at the waypoint.
+async function checkViaLabel(dir, out) {
+  const svg = await renderedSvg(dir, out, pageDiagram(ROW, "const door = el('b').left.left(40); " +
+    "connect('a', 'b', { via: [door], label: 'crossing' }); shape('circle', door, { size: 12 })"));
+  const door = nodeRect(path.join(out, 'diagram.svg'), 'b')[0] - 40;
+  const x = Number(svg.match(/<text[^>]*class="g-edge"[^>]*x="([\d.]+)"[^>]*>crossing</)[1]);
+  check(x < door - 50, `the label starts at x=${x}, by the mark at x=${door}`);
+}
+
+const FRAMED = '<style>.r { display: flex; gap: 70px; align-items: center }</style>' +
+  '<div class=r><div class="group vnet" id=net><h4>vnet</h4><div class=figure id=pe><icon name="private endpoint"></icon>Endpoint</div></div>' +
+  '<div class=figure id=db><icon name=sql></icon>Database</div></div>';
+
+// A waypoint on a group's border, closer to the line's start than its first run: the line passes
+// straight through it, with no loop back.
+async function checkViaThrough(dir, out) {
+  const svg = await renderedSvg(dir, out, pageDiagram(FRAMED,
+    "connect('pe', 'db', { via: [pt(el('net').right.x, el('pe').center.y)] })"), ['--recompute']);
+  const points = pointsOf(edgePath(svg, 'pe->db'));
+  check(points.length === 2, `the line through the waypoint has ${points.length} points: ${JSON.stringify(points)}`);
+}
+
+const ZONE = '<style>.z { display: grid; grid-template-columns: 1fr 1fr; row-gap: 40px; width: 600px }</style>' +
+  '<div class=z><div class="group vnet col-span-2 grid grid-cols-2 pb-[24px]" id=net><h4 class=col-span-full>vnet</h4>' +
+  '<div class="figure justify-self-center" id=gw><icon name="app gateway"></icon>Gateway</div>' +
+  '<div class="figure justify-self-center" id=api><icon name=aks></icon>API</div></div>' +
+  '<div class="figure justify-self-center" id=db><icon name=sql></icon>Database</div></div>';
+
+// A mark on a waypoint on a group's border: the line crosses the border square on, straight
+// through the whole mark, rather than turning under it, so it does not look broken.
+async function checkThroughMark(dir, out) {
+  const script = "const p = pt(el('db').center.x, el('net').bottom.y); connect('api', 'db', { via: [p] }); " +
+    "shape('circle', p, { size: 28, fill: 'var(--bg)' })";
+  const svg = await renderedSvg(dir, out, pageDiagram(ZONE, script, 'width=700'), ['--recompute']);
+  const points = pointsOf(edgePath(svg, 'api->db')), file = path.join(out, 'diagram.svg');
+  const db = nodeRect(file, 'db'), x = db[0] + db[2] / 2, net = nodeRect(file, 'net'), y = net[1] + net[3];
+  const under = points.filter(point => Math.abs(point.x - x) > 0.5 && Math.abs(point.y - y) < 15);
+  check(!under.length, `the line turns under the mark: ${JSON.stringify(points)}`);
+  // ...and turns close beside it, not an end length out, where it would take its label's room.
+  const turn = points.filter(point => Math.abs(point.x - x) < 0.5 && point.y < y).map(point => point.y);
+  check(turn.length && y - Math.min(...turn) <= 26, `the line turns ${y - Math.min(...turn)}px above the border: ${JSON.stringify(points)}`);
+}
+
+// A network a fresh agent drew (tools/test/fixtures/crossing.html): a private endpoint marked on
+// the spoke's edge, the line to it labelled. The line turns close beside the mark, not an end
+// length out, where it took its label's room and pushed the label onto a name; and what still
+// reads wrong in it is reported.
+async function checkMarkedCrossing(dir, out) {
+  const source = fs.readFileSync(path.join(root, 'tools/test/fixtures/crossing.html'), 'utf8');
+  const result = await render(write(dir, source), out, ['--recompute']);
+  check(!/label-crowded/.test(result.text), `the marked crossing crowds a label: ${result.text.slice(-400)}`);
+  // The same figure's flaws a reader sees, reported: a private endpoint's mark that leaves the
+  // arrowhead into Azure SQL a few pixels of line, and "product data" between two lines.
+  check(/mark-near-end: line=aks->sql end=head/.test(result.text), `no mark-near-end for aks->sql: ${result.text.slice(-400)}`);
+  check(/label-ambiguous: label=product data/.test(result.text), `no label-ambiguous for product data: ${result.text.slice(-400)}`);
+}
+
 export async function pageRouting() {
   const dir = folder('page-routing');
   const out = path.join(dir, 'out');
   await checkLaneBackground(dir, out);
   await checkAcrossLanes();
   await checkSharedSide(dir, out);
+  await checkSpreadSide(dir, out);
+  await checkSectionRule(dir, out);
+  await checkCornerVia(dir, out);
+  await checkPinnedStraight(dir, out);
+  await checkLoneItem(dir, out);
+  await checkLabelNear(dir, out);
   await checkVia(dir, out);
+  await checkViaLabel(dir, out);
+  await checkViaThrough(dir, out);
+  await checkThroughMark(dir, out);
+  await checkMarkedCrossing(dir, out);
   await checkHop(dir, out);
 }
 

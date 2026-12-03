@@ -1,88 +1,160 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1800 title="Logistics move to AKS" subtitle="Migration plan for the steering group, first half of 2026: critical path, parallel work, one blocker">
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<diagram width=1320>
+<!--
+Design
+1. The point: the steering group sees that go-live on 25 May rests on the AKS cluster, in its last
+   week on 2 March, and that the chain after it leaves two weeks spare before the penetration test.
+2. The hero, three candidates: (a) the content's structure: the chain through the cluster drawn as
+   one red path from the hub to go-live, today's line cutting the cluster; (b) the reader's world:
+   a departure board, tasks as departures; (c) the main number: 12 weeks from today to go-live, 2 of
+   them spare. Chosen: (a) on the dated grid, with (c) as a bracket from today to go-live and the
+   spare weeks left as an empty gap.
+3. The numbers: every bar on one day scale; the 12 weeks and the 2 spare weeks written and drawn.
+4. The rest: workstreams as a column and light separators; key at the foot; a note of assumptions.
+5. The build: schedule() and timeline(), subgrid rows, depend() for the dependencies, the drawing
+   script for today's line, the bracket and the spare weeks.
+-->
 <style>
-  /* Each row: the task's name, owner and status in the lead column, its bar on the dates. */
-  .row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; height: 40px; border-bottom: 1px solid var(--line); }
-  .cells { grid-column: lead; display: grid; grid-template-columns: 1fr 120px 86px; align-items: center; padding: 0 14px; font-size: 12.5px; }
-  .cells > span { color: var(--muted); }
-  .lane { grid-column: 1 / -1; display: flex; align-items: center; height: 30px; padding: 0 14px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-  .st { justify-self: start; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-  .st.done { background: var(--wash); color: var(--muted); } .st.track { background: var(--lane-b); color: var(--green); }
-  .st.risk { background: var(--note); color: var(--amber); } .st.blocked { background: var(--lane-d); color: var(--rust); } .st.planned { color: var(--muted); }
-  /* Theme colours only, so the plan reads in the dark theme too. The filled part is done. */
-  .bar { position: relative; height: 20px; overflow: hidden; border: 1.3px solid var(--woad); border-radius: 4px; background: var(--card); }
-  .bar > i { position: absolute; top: 0; bottom: 0; left: 0; background: var(--icon-soft); }
-  .bar.done { border-color: var(--muted); background: var(--line); } .bar.done > i { background: var(--line); }
-  .bar.critical { background: var(--woad); }
-  .bar.blocked { border: 1.5px dashed var(--rust); background: var(--lane-d); }
-  .bar.external { border-style: dashed; border-color: var(--muted); background: none; }
-  .ms { justify-self: start; width: 18px; height: 18px; min-height: 0; padding: 0; border: 0; background: var(--ink); translate: -9px 0; }
-  .month { position: absolute; top: 0; bottom: 0; left: 0; border-left: 1px dashed var(--line); }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 4px 0 0; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); }
+  h1 em { font-style: normal; color: var(--rust); }
+  .lede { margin-top: 6px; font-size: 13px; line-height: 19px; color: var(--muted); max-width: 820px; }
+
+  #plan { position: relative; margin-top: 58px; border-bottom: 1px solid var(--rule); }
+  .row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; height: 38px; }
+  .row.first { border-top: 1px solid var(--rule); }
+  .cells { grid-column: lead; display: grid; grid-template-columns: 100px 1fr 96px; align-items: center; padding-right: 14px; }
+  .ws { font-size: 10.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .task { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 16px; }
+  .task small { display: block; font-size: 11px; line-height: 14px; color: var(--purple); font-weight: 400; }
+  .when { font-size: 12px; color: var(--muted); text-align: right; }
+  .hd { font-size: 10.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+  .bar { position: relative; height: 18px; border-radius: 3px; background: var(--lane-a); border: 1.3px solid var(--woad); font-size: 10.5px; font-style: normal; font-weight: 600; line-height: 16px; padding-left: 7px; }
+  .bar.path { background: var(--lane-d); border-color: var(--rust); }
+  .bar.done { background: var(--line); border-color: var(--line); color: var(--card); }
+  .bar.crit { height: 24px; background: var(--rust); border-color: var(--rust); color: var(--card); line-height: 22px; }
+  .bar.ext { background: var(--lane-c); border: 1.5px dashed var(--purple); }
+  .spare { height: 18px; border: 1.3px dashed var(--rust); border-left: 0; border-radius: 0 3px 3px 0; font-size: 10.5px; font-style: normal; font-weight: 600; line-height: 16px; text-align: center; color: var(--rust); white-space: nowrap; }
+  .ms { justify-self: start; width: 18px; height: 18px; min-height: 0; padding: 0; border: 0; background: var(--rust); translate: -9px 0; }
+
+  .mh { grid-row: 1; padding: 0 0 2px 6px; font-size: 12px; font-weight: 650; color: var(--ink); border-left: 1px solid var(--line); }
+  .wd { grid-row: 2; padding: 0 0 6px 3px; font-size: 10px; color: var(--muted); }
+  .wk { position: absolute; top: 0; bottom: 0; left: 0; border-left: 1px solid var(--rule); }
+  .past { position: absolute; top: 0; bottom: 0; left: 0; right: 0; background: var(--wash); }
   .today { position: absolute; top: 0; bottom: 0; left: 0; width: 0; }
+
+  .legend { display: flex; flex-wrap: wrap; column-gap: 40px; row-gap: 8px; margin-top: 18px; font-size: 11.5px; color: var(--ink); }
+  .lg { display: flex; align-items: center; gap: 16px; }
+  .lg > span { display: flex; align-items: center; gap: 6px; }
+  .lh { font-size: 10.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .sw { width: 22px; height: 10px; border-radius: 2px; background: var(--lane-a); border: 1.3px solid var(--woad); }
+  .sw.done { background: var(--line); border-color: var(--line); }
+  .sw.crit { background: var(--rust); border-color: var(--rust); }
+  .sw.path { background: var(--lane-d); border-color: var(--rust); }
+  .sw.ext { background: var(--lane-c); border: 1.3px dashed var(--purple); }
+  .dia { width: 10px; height: 10px; min-height: 0; padding: 0; border: 0; background: var(--rust); }
+  .ln { width: 22px; height: 0; border-top: 1.5px solid var(--wire); }
+  .ln.red { border-color: var(--rust); }
+  .ln.now { border-top: 2px solid var(--ink); }
+  .note { margin-top: 8px; font-size: 11.5px; line-height: 16px; color: var(--muted); }
 </style>
-<div id=plan class="relative grid border border-line">
-  <div class="row-[1/3] col-[lead] self-stretch grid grid-cols-[1fr_120px_86px] items-end px-[14px] pb-2 text-sm font-semibold text-muted border-b border-line"><span>Task</span><span>Owner</span><span>Status</span></div>
 
-  <div class="lane bg-lane-a">Network</div>
-  <div class=row><div class=cells><b>Hub VNet and site-to-site VPN</b><span>Network team</span><b class="st done">Done</b></div>
-    <i class="bar done" id=hub data-start=2026-01-05 data-end=2026-01-30><i class="w-full"></i></i></div>
-  <div class=row><div class=cells><b>Spoke VNets and peering</b><span>Network team</span><b class="st done">Done</b></div>
-    <i class="bar done" id=spoke data-after=hub data-duration=2w><i class="w-full"></i></i></div>
-  <div class=row><div class=cells><b>Firewall change approval</b><span>Security CAB</span><b class="st blocked">Blocked</b></div>
-    <i class="bar blocked" id=fw data-start=2026-02-16 data-end=2026-03-20></i></div>
+<div class=eyebrow>Fabrikam logistics · move to Azure Kubernetes Service · steering group</div>
+<h1>Go-live on 25 May rests on the <em>AKS cluster</em>, due to finish 6 March</h1>
+<div class=lede>The plan for the first half of 2026 as it stands on Monday 2 March. Every task on the red path waits for the one before it, so a late cluster moves the pilot and the move of the remaining services; after them, two weeks are spare before the penetration test.</div>
 
-  <div class="lane bg-lane-b">Platform</div>
-  <div class=row><div class=cells><b>AKS cluster and ingress</b><span>Platform team</span><b class="st track">On track</b></div>
-    <i class="bar critical" id=aks data-after=spoke data-duration=3w></i></div>
-  <div class=row><div class=cells><b>PostgreSQL and Service Bus</b><span>Platform team</span><b class="st risk">At risk</b></div>
-    <i class=bar id=pg data-start=2026-02-09 data-duration=4w><i class="w-[55%]"></i></i></div>
-  <div class=row><div class=cells><b>Monitoring and alerts</b><span>Platform team</span><b class="st planned">Planned</b></div>
+<div id=plan class=grid>
+  <div class="hd row-[2] col-[lead] grid grid-cols-[100px_1fr_96px] pr-[14px] pb-[6px]"><span>Workstream</span><span>Task</span><span class=text-right>Dates</span></div>
+
+  <div class="row first"><div class=cells><span class=ws>Network</span><span class=task>Hub VNet and site-to-site VPN</span><span class=when></span></div>
+    <i class="bar done" id=hub data-start=2026-01-05 data-duration=4w>done</i></div>
+  <div class=row><div class=cells><span></span><span class=task>Spoke VNets and peering</span><span class=when></span></div>
+    <i class="bar path" id=spokes data-after=hub data-duration=2w></i></div>
+
+  <div class="row first"><div class=cells><span class=ws>Platform</span><span class=task>Monitoring and alerts</span><span class=when></span></div>
     <i class=bar id=mon data-after=aks data-duration=2w></i></div>
+  <div class=row><div class=cells><span></span><span class=task>AKS cluster and ingress</span><span class=when></span></div>
+    <i class="bar crit" id=aks data-after=spokes data-duration=3w>critical</i></div>
+  <div class=row><div class=cells><span></span><span class=task>PostgreSQL and Service Bus</span><span class=when></span></div>
+    <i class=bar id=data data-start=2026-02-09 data-duration=4w></i></div>
 
-  <div class="lane bg-lane-c">Applications</div>
-  <div class=row><div class=cells><b>Pilot: tracking service</b><span>App team A</span><b class="st planned">Planned</b></div>
-    <i class="bar critical" id=pilot data-after="aks fw" data-duration=3w></i></div>
-  <div class=row><div class=cells><b>Data migration rehearsal</b><span>Data team</span><b class="st planned">Planned</b></div>
-    <i class=bar id=rehearse data-after=pg data-duration=3w></i></div>
-  <div class=row><div class=cells><b>Move remaining services</b><span>App teams A, B</span><b class="st planned">Planned</b></div>
-    <i class="bar critical" id=rest data-after="pilot rehearse" data-duration=5w></i></div>
-  <div class=row><div class=cells><b>Go-live</b><span>Steering group</span><b class="st planned">Milestone</b></div>
-    <b shape=diamond class=ms id=live data-after=rest data-duration=0d></b></div>
+  <div class="row first"><div class=cells><span class=ws>Applications</span><span class=task>Pilot: tracking service</span><span class=when></span></div>
+    <i class="bar path" id=pilot data-after="aks data" data-duration=3w></i></div>
+  <div class=row><div class=cells><span></span><span class=task>Move the remaining services</span><span class=when></span></div>
+    <i class="bar path" id=move data-after=pilot data-duration=5w></i>
+    <i class=spare id=spare data-after=move data-end=2026-05-18>2 weeks spare</i></div>
+  <div class=row><div class=cells><span></span><span class="task font-semibold text-rust">Go-live</span><span class=when></span></div>
+    <b shape=diamond class=ms id=golive data-at=2026-05-25 data-duration=0d></b></div>
 
-  <div class="lane bg-lane-d">Operations and security</div>
-  <div class=row><div class=cells><b>Runbooks and on-call training</b><span>Operations</span><b class="st planned">Planned</b></div>
-    <i class=bar id=runbooks data-start=2026-03-20 data-duration=4w></i></div>
-  <div class=row><div class=cells><b>Go / no-go review</b><span>Steering group</span><b class="st planned">Milestone</b></div>
-    <b shape=diamond class=ms id=gonogo data-at=2026-04-24></b></div>
-  <div class=row><div class=cells><b>Load testing</b><span>Platform team</span><b class="st planned">Planned</b></div>
-    <i class=bar id=load data-start=2026-04-10 data-duration=2w></i></div>
-  <div class="row border-b-0"><div class=cells><b>External pen test</b><span>Security vendor</span><b class="st planned">Planned</b></div>
-    <i class="bar external" id=pen data-start=2026-05-04 data-duration=1w></i></div>
-
-  <i class=today id=today data-at=2026-03-02></i>
+  <div class="row first"><div class=cells><span class=ws>Security review</span><span class=task>External penetration test<small>by an outside firm</small></span><span class=when></span></div>
+    <i class="bar ext" id=pentest data-end=2026-05-25 data-duration=1w></i></div>
 </div>
-<div class="key mt-6"><span><i class="swatch box border-solid border-woad bg-woad"></i>critical path</span><span><i class="swatch box border-solid border-woad bg-icon-soft"></i>task, filled part done</span>
-  <span><i class="swatch box border-rust bg-lane-d"></i>blocked</span><span><i class="swatch box"></i>external</span>
-  <span><i class="swatch border-0 h-2" id=k1></i>depends on</span><span><i class="swatch border-0 h-2" id=k2></i>blocks</span></div>
+
+<div class=legend>
+  <div class=lg><span class=lh>Tasks</span>
+    <span><i class="sw done"></i>done</span>
+    <span><i class="sw crit"></i>the critical task</span>
+    <span><i class="sw path"></i>on the critical path</span>
+    <span><i class=sw></i>other work</span>
+    <span><i class="sw ext"></i>outside firm</span>
+    <span><b shape=diamond class=dia></b>go-live</span>
+  </div>
+  <div class=lg><span class=lh>Lines</span>
+    <span><i class="ln red"></i>dependency on the critical path</span>
+    <span><i class=ln></i>other dependency</span>
+    <span><i class="ln now"></i>today</span>
+  </div>
+</div>
+<div class=note>Bars span whole weeks; work runs Monday to Friday. Only the hub VNet and VPN are reported done: the brief gives no progress for the other tasks. Assumed: go-live waits for both the move of the remaining services and the penetration test.</div>
+
 <script type="graphally" before>
 schedule();
-const t = timeline('#plan', { lead: '460px' });
-// Quarters and months above the chart, and a dashed line where each month starts.
+const t = timeline('#plan', { lead: '410px', from: '2026-01-01', to: '2026-06-01' });
 const plan = el('#plan');
-for (const q of t.quarters) plan.append(make('div', { class: 'py-1 px-2 text-sm font-semibold text-muted border-l border-line', style: `grid-row: 1; grid-column: ${q.column}` }, q.label));
-for (const m of t.months) plan.append(make('div', { class: 'py-1 px-2 text-sm bg-wash border-l border-line border-b', style: `grid-row: 2; grid-column: ${m.column}` }, m.label));
-plan.prepend(...t.months.slice(1).map(m => make('i', { class: 'month', style: `grid-column: ${m.column}` })));
+const day = iso => new Date(iso + 'T00:00:00Z');
+const iso = d => d.toISOString().slice(0, 10);
+const plus = (s, n) => { const d = day(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+const dm = s => { const d = day(s); return [d.getUTCDate(), d.toLocaleString('en', { month: 'short', timeZone: 'UTC' })]; };
+
+// Months on top, Monday dates under them, a light line each Monday and a stronger one each month.
+for (const m of t.months) plan.append(make('div', { class: 'mh', style: `grid-column: ${m.column}` }, m.label));
+const lines = [], present = '2026-03-02';
+for (let w = '2026-01-05'; w < '2026-06-01'; w = plus(w, 7)) {
+  plan.append(make('div', { class: 'wd', style: `grid-column: ${t.column(w, plus(w, 7))}` }, String(dm(w)[0])));
+  lines.push(make('i', { class: 'wk', style: `grid-column: ${t.column(w)}` }));
+}
+// What lies behind us is washed grey; today is a line the script draws.
+plan.prepend(make('i', { class: 'past', style: `grid-column: start / ${t.column(present).split(' / ')[0]}` }), ...lines);
+plan.append(make('i', { class: 'today', style: `grid-column: ${t.column(present)}` }));
+
+// Each task's dates in the table: work runs Monday to Friday, so a bar ending on a Monday ends the Friday before.
+for (const row of all('.row')) {
+  const bar = row.querySelector('[data-start]'), when = row.querySelector('.when');
+  const [s, e] = [bar.dataset.start, bar.dataset.end];
+  if (s === e) { when.textContent = dm(s).join(' '); continue; }
+  const [sd, sm] = dm(s), [ed, em] = dm(plus(e, -3));
+  when.textContent = sm === em ? `${sd}–${ed} ${em}` : `${sd} ${sm} – ${ed} ${em}`;
+}
 </script>
+
 <script type="graphally">
-// Each dependency, from the end of the earlier task to the start of the later one.
-for (const b of all('[data-after]')) for (const d of b.el.dataset.after.split(' '))
-  depend(d, b, d === 'fw' ? { color: 'rust', dashed: true } : {});
-const today = el('today');
-draw.moveTo(today.top).lineTo(today.bottom).style({ color: 'rust', width: 2 });
-text(today.bottom.down(14), 'today, 2 March', { size: 11.5, color: 'rust' });
-arrow(el('k1').left, el('k1').right); arrow(el('k2').left, el('k2').right, { color: 'rust', dashed: true });
+const plan = el('#plan'), today = el('.today'), go = el('#golive');
+const top = plan.y - 30;
+// The other dependencies first, so the critical path through the cluster paints over them.
+depend('aks', 'mon'); depend('data', 'pilot'); depend('pentest', 'golive', { color: 'purple' });
+const red = { color: 'rust' };
+depend('hub', 'spokes', red); depend('spokes', 'aks', red); depend('aks', 'pilot', red);
+depend('pilot', 'move', red); depend('move', 'golive', red);
+
+// Today, and the twelve weeks from today to go-live.
+draw.moveTo(pt(today.x, top)).lineTo(pt(today.x, plan.bottom.y)).style({ color: 'ink', width: 2 });
+draw.moveTo(pt(go.center.x, top)).lineTo(go.top).style({ color: 'rust', width: 1.3, dashed: true });
+text(pt(today.x - 8, top + 4), 'Today, 2 March', { anchor: 'end', weight: 700, size: 12.5 });
+arrow(pt(today.x + 2, top), pt(go.center.x - 2, top), { color: 'rust', both: true, width: 1.3 });
+text(pt((today.x + go.center.x) / 2, top - 10), '12 weeks to go-live on 25 May', { weight: 700, size: 12.5, color: 'rust', halo: true });
 </script>
 </diagram>

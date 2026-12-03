@@ -6,6 +6,7 @@ import { DASH_PATTERN, bordersOf, cornerRadiusOf, boxShadows, polygonOf } from '
 import { parseShape, drawShape } from '../shapes/shapes.js';
 import { closestName } from '../shared/messages.js';
 import { gradientFill, shadowOf } from './paints.js';
+import { checkThrowMarker } from '../checks/markers.js';
 
 // The frame the computed style describes. A gradient goes into the defs as it is read.
 function frameOf(figure, style, box) {
@@ -35,15 +36,29 @@ function shapeOf(figure, element) {
   return null;
 }
 
-// The library draws the element's background and border as its shape.
-function drawShapedFrame(figure, shape, frame, box) {
-  const top = frame.border.sides[0];
+// The colour --marker gives the element's markers, computed (rgb), or null when it sets none.
+function markerColorOf(element, style) {
+  if (!style.getPropertyValue('--marker').trim()) return null;
+  const probe = document.createElement('span');
+  probe.style.cssText = 'display: none; color: var(--marker)';
+  element.appendChild(probe);
+  const color = getComputedStyle(probe).color;
+  probe.remove();
+  return color;
+}
+
+// The library draws the element's background and border as its shape, and its markers in the
+// colour --marker gives, else the border's.
+function drawShapedFrame(figure, shape, frame, box, element, style) {
+  const top = frame.border.sides[0], markerColor = markerColorOf(element, style);
   figure.out.push(...drawShape(shape, box, {
     fill: frame.background || 'none',
     stroke: top.width ? figure.paintOf(top.color) || 'var(--ink)' : 'none',
     width: top.width,
     dash: DASH_PATTERN[top.style] || '',
+    marker: markerColor ? figure.paintOf(markerColor) : null,
   }));
+  checkThrowMarker(figure, element, shape, markerColor || (top.width ? top.color : style.color));
   return { round: shape.round, plain: false };
 }
 
@@ -121,7 +136,7 @@ export function drawFrame(figure, element, style, box, parentBox) {
   const shape = shapeOf(figure, element);
   const entry = { element, box, painted: true, parent: parentBox, background: frame.background };
   let ownBox = null;
-  if (shape) ownBox = { ...entry, ...drawShapedFrame(figure, shape, frame, box) };
+  if (shape) ownBox = { ...entry, ...drawShapedFrame(figure, shape, frame, box, element, style) };
   else if (frame.visible) ownBox = { ...entry, ...drawBoxFrame(figure, frame, box) };
   else if (element.id) ownBox = { element, box, painted: false, parent: parentBox };
   if (ownBox) figure.boxes.push(ownBox);
