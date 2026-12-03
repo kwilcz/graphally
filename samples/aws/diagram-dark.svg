@@ -59,7 +59,7 @@
 <use href="#pg-aws-aws-waf" x="376" y="284.4" width="20" height="20" style="color: var(--ink)"></use>
 <text x="326" y="353.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">CloudFront</text>
 <text x="297.8" y="373.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">static content and API,</text>
-<text x="306.4" y="388.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">AWS WAF attached</text>
+<text x="306.3" y="388.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">AWS WAF attached</text>
 </g>
 <g data-id="region" data-box="520,82,718,628">
 <rect x="520.5" y="82.4" width="717" height="627" rx="11.5" style="fill: none; stroke: var(--woad)" stroke-width="1" stroke-dasharray="5 4"></rect>

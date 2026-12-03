@@ -186,7 +186,6 @@
 <text x="110" y="817.8" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">each line is one subscription, in the colour of its branch under Fabrikam</text>
 <line x1="520.3" y1="814.8" x2="548.3" y2="814.8" style="stroke: var(--line)" stroke-width="1" stroke-dasharray="5 4"></line>
 <text x="556.3" y="817.8" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">a group that holds no subscriptions</text>
-
 <path d="M182,469.8 C206,469.8 206,469.8 230,469.8" style="fill: none; stroke: var(--wash)" stroke-width="8"></path>
 <path d="M182,469.8 C206,469.8 206,469.8 230,469.8" style="fill: none; stroke: var(--teal)" stroke-width="5"></path>
 <path d="M380,469.8 C478,469.8 478,292.8 576,292.8" style="fill: none; stroke: var(--wash)" stroke-width="8"></path>
@@ -265,6 +264,5 @@
 <path d="M752,668.8 C902,668.8 902,684.8 1052,684.8" style="fill: none; stroke: var(--amber)" stroke-width="5"></path>
 <path d="M380,557.8 C478,557.8 478,750.8 576,750.8" style="fill: none; stroke: var(--line)" stroke-width="1.5" stroke-dasharray="5 4"></path>
 <path d="M752,750.8 C902,750.8 902,750.8 1052,750.8" style="fill: none; stroke: var(--line)" stroke-width="1.5" stroke-dasharray="5 4"></path>
-
 </g>
 </svg>

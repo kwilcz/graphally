@@ -34,9 +34,9 @@
 <g>
 <text x="24" y="35" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.54px; fill: var(--muted)">NORTHWIND INSURANCE · CLAIMS PLATFORM PROPOSAL · SCOPE</text>
 <text x="24" y="70.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--woad)">Eight capabilities inside the fixed price</text>
-<text x="475.7" y="70.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--ink)">, live in nine months;</text>
-<text x="721.8" y="70.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--amber)">four options</text>
-<text x="869.9" y="70.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--ink)">wait</text>
+<text x="475.6" y="70.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--ink)">, live in nine months;</text>
+<text x="721.7" y="70.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--amber)">four options</text>
+<text x="869.8" y="70.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--ink)">wait</text>
 <text x="24" y="101.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--ink)">for a second phase</text>
 <text x="24" y="131.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">Read from the centre out. Inside the heavy line is the work at a fixed price; the dashed ring holds the options, each priced and planned</text>
 <text x="24" y="151.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">separately; outside lies what is not included. The line falls in the same place in every area: two capabilities in, one option, one left out.</text>
@@ -75,10 +75,10 @@
 <text x="583" y="774.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; text-decoration: line-through; fill: var(--muted)">Data warehouse</text>
 <use href="#pg-ph-database" x="411" y="826.9" width="20" height="20" style="color: var(--ink)"></use>
 <text x="438" y="841.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.82px; fill: var(--ink)">DATA</text>
-<text x="283.9" y="639" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Monitoring</text>
+<text x="284" y="639" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Monitoring</text>
 <text x="284.2" y="655" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">around the</text>
 <text x="301.2" y="671" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">clock</text>
-<text x="228.3" y="583.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Security</text>
+<text x="228.4" y="583.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">Security</text>
 <text x="228.3" y="599.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--card)">baseline</text>
 <text x="168.8" y="702.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">Cost control</text>
 <text x="92.1" y="774.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; text-decoration: line-through; fill: var(--muted)">Office laptops</text>

@@ -248,7 +248,6 @@
 <g data-edge="finok-&gt;schedule" data-sides="top,bottom" data-out="top" data-in="bottom"><path d="M1422,782 L1422,401" style="fill: none; stroke: var(--green)" stroke-width="1.5" marker-end="url(#pg-m3)"></path></g>
 <g data-edge="loop" data-sides="left,right" data-out="left" data-in="right"><path d="M705,213 L372,213" style="fill: none; stroke: var(--amber)" stroke-width="1.5" marker-end="url(#pg-m4)"></path></g>
 <g data-edge="bypass" data-sides="top,left" data-out="top" data-in="left"><path d="M1072,498 L1072,372 Q1072,366 1078,366 L1343,366" style="fill: none; stroke: var(--green)" stroke-width="1.5" marker-end="url(#pg-m3)"></path></g>
-
 <text class="g-edge" x="791" y="621" style="font: 600 12px 'IBM Plex Sans', sans-serif; fill: var(--muted); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">3 days</text>
 <text class="g-edge" x="944" y="607.5" style="font: 600 12px 'IBM Plex Sans', sans-serif; fill: var(--rust); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">no</text>
 <text class="g-edge" x="984" y="536" style="font: 600 12px 'IBM Plex Sans', sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">yes</text>

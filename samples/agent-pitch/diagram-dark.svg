@@ -87,7 +87,7 @@
 <rect x="387" y="383.7" width="64" height="64" rx="32" style="fill: var(--card); stroke: var(--woad)" stroke-width="4"></rect>
 <use href="#pg-ph-code-bold" x="404" y="400.7" width="30" height="30" style="color: var(--woad)"></use>
 <text x="391.1" y="478.7" style="font-family: Sora, sans-serif; font-size: 21px; font-weight: 600; fill: var(--ink)">Build</text>
-<text x="359.5" y="500.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">write the change</text>
+<text x="359.6" y="500.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">write the change</text>
 </g>
 <g data-id="test" data-box="595,381.5,68,68">
 <rect x="597" y="383.7" width="64" height="64" rx="32" style="fill: var(--card); stroke: var(--woad)" stroke-width="4"></rect>
@@ -99,7 +99,7 @@
 <rect x="847" y="383.7" width="64" height="64" rx="32" style="fill: var(--card); stroke: var(--woad)" stroke-width="4"></rect>
 <use href="#pg-ph-shield-check-bold" x="864" y="400.7" width="30" height="30" style="color: var(--woad)"></use>
 <text x="844.4" y="478.7" style="font-family: Sora, sans-serif; font-size: 21px; font-weight: 600; fill: var(--ink)">Check</text>
-<text x="815.8" y="500.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">verify it in staging</text>
+<text x="815.9" y="500.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">verify it in staging</text>
 </g>
 <g data-id="gate" data-box="1078,359.5,112,112">
 <rect x="1068" y="349.7" width="132" height="132" rx="66" style="fill: var(--bg)"></rect>

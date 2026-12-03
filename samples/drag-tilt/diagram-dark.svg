@@ -280,7 +280,7 @@
 <text x="24" y="97.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 650; fill: var(--rust)">third past its aim</text>
 <text x="201.9" y="97.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 650; fill: var(--ink)">, and is still 0.35 s after you stop</text>
 <text x="24" y="129.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">One drag played through the shipped spring:</text>
-<text x="313.4" y="129.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: var(--ink)">0.4 s to the right at 1.6 px/ms, a 0.6 s stop, then 0.6 s</text>
+<text x="313.3" y="129.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: var(--ink)">0.4 s to the right at 1.6 px/ms, a 0.6 s stop, then 0.6 s</text>
 <text x="24" y="149.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: var(--ink)">back at 0.6 px/ms.</text>
 <text x="148.3" y="149.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">Time runs left to right through all three rows; each card stands over its moment,</text>
 <text x="24" y="169.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">at its true angle. Up on the chart is a lean to the right.</text>
@@ -355,7 +355,7 @@
 <rect x="336.3" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
 <rect x="336.3" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
 </g>
-<text x="338.6" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">+3.5°</text>
+<text x="338.7" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">+3.5°</text>
 <rect x="393.4" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <g transform="matrix(0.9998 -0.0176 0.0176 0.9998 -6.3084 7.4452)">
 <rect x="393.4" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
@@ -424,13 +424,13 @@
 <line x1="164" y1="640.5" x2="1010" y2="640.5" style="stroke: var(--rule)" stroke-width="1"></line>
 <line x1="164" y1="731.5" x2="1010" y2="731.5" style="stroke: var(--rule)" stroke-width="1"></line>
 <line x1="164" y1="686" x2="1010" y2="686" style="stroke: var(--gt-17711x7)" stroke-width="1"></line>
-<text x="99.5" y="568.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink)">+4.5° cap</text>
+<text x="99.7" y="568.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink)">+4.5° cap</text>
 <text x="123.9" y="597.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">+3.4°</text>
 <text x="126.8" y="643.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">+1.7°</text>
 <text x="141.5" y="688.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0°</text>
 <text x="126.8" y="734.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">−1.7°</text>
 <text x="123.9" y="779.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">−3.4°</text>
-<text x="99.5" y="809.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink)">−4.5° cap</text>
+<text x="99.7" y="809.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink)">−4.5° cap</text>
 <g data-id="n-peak" data-box="291,701.5,170,67">
 <text x="290.9" y="716.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 650; fill: var(--rust)">4.4° at 0.31 s</text>
 <text x="290.9" y="732.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">0.16 s after the drag starts:</text>
@@ -501,7 +501,7 @@
 <text x="358" y="1001.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">flick. A slower drag leans</text>
 <text x="358" y="1018.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">less.</text>
 <text x="530" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 650; fill: var(--teal)">50</text>
-<text x="559.3" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: var(--muted)">ms</text>
+<text x="558.9" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: var(--muted)">ms</text>
 <text x="530" y="945" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; fill: var(--muted)">SPEED WINDOW</text>
 <text x="530" y="967.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">The last 3 frames: the aim</text>
 <text x="530" y="984.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">drops to upright 50 ms</text>

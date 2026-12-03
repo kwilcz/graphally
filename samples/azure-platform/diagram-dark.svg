@@ -126,7 +126,7 @@
 <text x="452.4" y="467.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.9231px; font-weight: 600; fill: var(--woad)">Private endpoints subnet</text>
 <g data-id="pesql" data-box="364.5,484,128,92.5">
 <use href="#pg-azure-private-endpoint" x="404.7" y="484.1" width="48" height="48" style="color: var(--ink)"></use>
-<text x="375.9" y="551.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.4615px; font-weight: 500; fill: var(--ink)">Private endpoint</text>
+<text x="376" y="551.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.4615px; font-weight: 500; fill: var(--ink)">Private endpoint</text>
 <text x="397.5" y="572.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.3846px; font-weight: 400; fill: var(--muted)">Azure SQL</text>
 </g>
 <g data-id="pecos" data-box="561,484,128,92.5">
@@ -191,7 +191,7 @@
 <text x="1054" y="308.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.9231px; font-weight: 600; fill: var(--muted)">Third party</text>
 <g data-id="sendgrid" data-box="1054.5,324.5,108,92.5">
 <use href="#pg-g-mail" x="1084.5" y="324.6" width="48" height="48" style="color: var(--muted)"></use>
-<text x="1078.4" y="391.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.4615px; font-weight: 500; fill: var(--muted)">SendGrid</text>
+<text x="1078.5" y="391.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.4615px; font-weight: 500; fill: var(--muted)">SendGrid</text>
 <text x="1072.3" y="412.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.3846px; font-weight: 400; fill: var(--muted)">order emails</text>
 </g>
 <rect x="1037.5" y="776.4" width="142" height="148.8" rx="9.5" style="fill: none; stroke: var(--muted)" stroke-width="1" stroke-dasharray="5 4"></rect>
@@ -211,8 +211,8 @@
 <text x="573.1" y="1066.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.3846px; font-weight: 400; fill: var(--muted)">uses Key Vault, Entra ID and Application Insights</text>
 <use href="#pg-azure-private-link" x="879.5" y="1055" width="16" height="16" style="color: var(--muted)"></use>
 <text x="903.5" y="1066.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.3846px; font-weight: 400; fill: var(--muted)">Private Link</text>
-<rect x="996.3" y="1054.5" width="25" height="17" rx="3.5" style="fill: var(--card); stroke: var(--muted)" stroke-width="1" stroke-dasharray="5 4"></rect>
-<text x="1029.8" y="1066.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.3846px; font-weight: 400; fill: var(--muted)">outside our control</text>
+<rect x="996.2" y="1054.5" width="25" height="17" rx="3.5" style="fill: var(--card); stroke: var(--muted)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<text x="1029.7" y="1066.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.3846px; font-weight: 400; fill: var(--muted)">outside our control</text>
 <text x="24" y="1096" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">Assumed: Front Door reaches the internal Application Gateway over Private Link; Functions use VNet integration in the spoke, with on-premises routes pointing at the hub firewall; the spoke is peered to</text>
 <text x="24" y="1112" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">the hub. Not in the brief, so not shown: region, address ranges, DNS, network access to Service Bus and Key Vault.</text>
 <g data-edge="fw-&gt;ergw" data-sides="bottom,top"><path d="M828,773 L828,809" style="fill: none; stroke: var(--purple)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>

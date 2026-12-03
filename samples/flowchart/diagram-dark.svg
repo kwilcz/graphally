@@ -179,7 +179,6 @@
 <svg x="1148.2" y="773" width="34" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 24" style="color: var(--muted)" overflow="visible"><rect x="2" y="5" width="30" height="14" rx="7" fill="var(--card)" stroke="var(--woad)" stroke-width="2.5"/></svg>
 <text x="1192.2" y="789.9" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">a wait that ends in a check</text>
 <text x="24" y="820" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Failures of the build, push, deploy or swap themselves are not part of this pipeline's description, so they are not drawn.</text>
-
 <path d="M32,737 L32,195" style="fill: none; stroke: var(--line)" stroke-width="1.5" marker-end="url(#pg-m0)"></path>
 <path d="M176,295 L1090,295" style="fill: none; stroke: var(--line)" stroke-width="2" stroke-dasharray="5 4"></path>
 <path d="M431,655 C485.5,655 485.5,711 540,711" style="fill: none; stroke: var(--card)" stroke-width="9"></path>
@@ -219,6 +218,5 @@
 <g data-anim="1">
 <path d="M1288.8,655 A23.25,23.25 0 1 1 1335.3,655 A23.25,23.25 0 1 1 1288.8,655 Z" style="fill: none; stroke: var(--rust)" stroke-width="1.5"></path>
 </g>
-
 </g>
 </svg>
