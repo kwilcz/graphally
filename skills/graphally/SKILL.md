@@ -58,8 +58,8 @@ comment in the file:
    that asks one figure to carry several concerns gets a suggestion of one figure per concern
    (design.md, The method); the user decides.
 2. **The hero**: three candidate forms (metaphors a reader already knows), one sentence each,
-   each from a different source, then the one only this content has. A conveyor whose two slow stations stand out; the floors of a
-   building for the layers of a platform; walls in rings around what must be protected.
+   each from a different source, then the one only this content has. A conveyor whose two slow stations stand out; a relay
+   baton passed between the shifts of an on-call rotation; walls in rings around what must be protected.
 3. **The numbers**: what the brief compares (ranges, durations, shares), drawn to scale; counts
    written; nothing drawn that the brief does not measure.
 4. **The rest**: callouts, the key, and a note of what is assumed or left out.

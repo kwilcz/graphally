@@ -1,131 +1,126 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
 <!--
 Design
-1. The point: Northwind's decision-makers, reading the scope section of the proposal, should see at a
-   glance where the line is drawn: eight capabilities, two in each of the four areas, are inside the
-   fixed price and go live in nine months; one option per area waits for phase 2; one item per area
-   is not part of the work.
-2. The hero: three candidates. (1) From the content's structure: certainty as distance from the
-   platform, rings around it, the areas as sectors (a scope target, the form the proposal's readers
-   know). (2) From the reader's world: a fence round a field with one gate per side. (3) From the
-   number: sixteen named items in a 4 x 4 grid with a heavy rule after row two. Chosen: the target,
-   kept from the approved figure. Its own idea: the line itself is drawn, the edge of the fixed price
-   traced in ink and named where it crosses the middle, so the reader finds the boundary first.
-3. The numbers: counts only (8, 4, nine months), written large by the rings they count, not drawn.
-4. Colour: blue is committed (solid ring, solid white items), pale blue with dashed outlines is an
-   option, grey and struck through is out; ink for the platform and the line.
-5. The rest: area names round the rim; the ruler names the rings; a note says how options and
-   exclusions are placed.
-6. The build: semicircle boxes stacked at the base, items placed by angle and distance (or offset)
-   by a before-script, spokes and the line drawn by the script.
+1. The point. Northwind's claims and procurement leads, reading the proposal's scope section,
+   see where the line falls: eight capabilities, two in every area, sit inside the fixed price
+   and go live in nine months; one option per area waits outside the line for phase 2; one
+   thing per area is not part of the work.
+2. The hero. Candidates: (a) from the structure, what is contained: a scope target, rings for
+   how firm each item is, quadrants for the four areas; (b) from the reader's world, an
+   insurance schedule: cover, optional extras, exclusions; (c) from the numbers, sixteen marks
+   in a row with a heavy line after the eighth. Chosen: the target, because the line is a
+   boundary, and its own idea is that the line is one heavy ring drawn through all four areas
+   at the same place: two inside, one option, one out, in every quadrant.
+3. The numbers. 8 in scope, 4 options, 4 out are counts: written large, in their ring's
+   colour, and shown as the items themselves. Nine months and fixed price written by the line.
+4. The rest. The key is the three numerals; a note says which area each option and exclusion
+   is placed in, since the brief lists them in area order without naming the area.
+5. The build. A relative square holding three centred circles, items placed by angle and
+   distance (before-script), spokes in the ground colour, the line drawn last as one ring.
 -->
-<diagram width=1180>
+<diagram width=1060>
 <style>
-  /* Heading: the point as a sentence, the context above it. */
-  .head { margin-bottom: 22px; }
-  .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .head h1 { margin: 6px 0 6px; font-size: 24px; line-height: 30px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
-  .head h1 em { font-style: normal; color: var(--woad); }
+  .head { margin-bottom: 4px; max-width: 900px; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .head h1 { margin: 8px 0 8px; font-size: 24px; line-height: 31px; font-weight: 700; color: var(--ink); }
   .head p { margin: 0; font-size: 13.5px; line-height: 20px; color: var(--muted); }
+  .in-c { color: var(--woad); }
+  .opt-c { color: var(--amber); }
 
-  .fan { position: relative; height: 620px; }
-  .fan > [shape=semicircle] { position: absolute; bottom: 0; left: 50%; translate: -50% 0; border: 0; }
-  .r3 { width: 1150px; height: 575px; background: var(--wash); }
-  .r2 { width: 950px; height: 475px; background: var(--icon-soft); }
-  .r1 { width: 680px; height: 340px; background: var(--woad); }
-  .core { width: 190px; height: 95px; background: var(--ink); color: var(--card); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 22px; font-size: 14px; font-weight: 700; }
+  .layout { display: grid; grid-template-columns: 720px 1fr; column-gap: 40px; align-items: center; }
+  .target { position: relative; width: 720px; height: 720px; }
+  .target > .ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; }
+  .phase2 { width: 580px; height: 580px; background: var(--lane-d); border: 2px dashed var(--amber); }
+  .inscope { width: 400px; height: 400px; background: var(--woad); }
+  .core { width: 124px; height: 124px; background: var(--ink); color: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 13px; font-weight: 700; line-height: 16px; }
+  .core small { font-size: 11px; font-weight: 400; opacity: 0.8; }
 
-  /* Placed by the before-script: data-r is the distance from the centre and data-a the angle
-     (0 right, 90 up); or data-x, data-y, the offset from the centre. */
-  .fan [data-r], .fan [data-x] { position: absolute; translate: -50% -50%; white-space: nowrap; }
-  .item { display: flex; align-items: center; gap: 6px; padding: 5px 12px 5px 8px; border-radius: 999px; background: var(--card); color: var(--ink); font-size: 13px; font-weight: 600; }
-  .item icon { width: 18px; height: 18px; color: var(--woad); }
-  .opt { border: 1.4px dashed var(--woad); font-weight: 500; }
-  .out { background: none; padding: 0; color: var(--muted); font-weight: 400; text-decoration: line-through; }
-  .area { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--ink); }
-  .seal { padding: 4px 12px; border-radius: 999px; background: var(--ink); color: var(--card); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  /* Placed by the before-script: data-r is the distance from the centre, data-a the angle (0 right, 90 up). */
+  .target [data-r] { position: absolute; translate: -50% -50%; text-align: center; }
+  .cap { width: 100px; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--card); }
+  .option { width: 104px; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--ink); }
+  .out { width: 110px; font-size: 13px; line-height: 16px; color: var(--muted); text-decoration: line-through; }
+  .area { display: flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+  .area icon { width: 20px; height: 20px; color: var(--ink); }
 
-  .stat { position: absolute; top: 0; width: 330px; font-size: 13px; line-height: 18px; color: var(--muted); }
-  .stat b { display: block; font-size: 30px; line-height: 36px; font-weight: 700; }
-  .stat.in b { color: var(--woad); }
-  .stat.p2 b { color: var(--ink); }
-
-  .ruler { display: grid; grid-template-columns: 15px 100px 135px 245px 190px 245px 135px 100px 15px; margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: center; }
-  .ruler > span { border-top: 2px solid var(--line); padding-top: 6px; }
-  .ruler > .in { color: var(--woad); border-top-color: var(--woad); }
-  .note { margin-top: 14px; font-size: 12.5px; line-height: 18px; color: var(--muted); text-align: center; }
+  .tally { display: flex; flex-direction: column; gap: 30px; }
+  .row { display: grid; grid-template-columns: 64px 1fr; column-gap: 14px; align-items: start; }
+  .n { font-size: 56px; line-height: 56px; font-weight: 800; letter-spacing: -0.02em; }
+  .row b { display: block; font-size: 15px; line-height: 20px; margin-top: 4px; }
+  .row span { display: block; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .note { font-size: 12px; line-height: 17px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
 </style>
+
 <div class=head>
-  <div class=eyebrow>Northwind Insurance · claims platform proposal · scope</div>
-  <h1><em>Eight capabilities are in the fixed price</em>; four more are options for phase 2</h1>
-  <p>The closer to the platform, the firmer the commitment. The outer ring is not part of this work.</p>
+  <div class=eyebrow>Northwind Insurance · Claims platform proposal · Scope</div>
+  <h1><span class=in-c>Eight capabilities inside the fixed price</span>, live in nine months; <span class=opt-c>four options</span> wait for a second phase</h1>
+  <p>Read from the centre out. Inside the heavy line is the work at a fixed price; the dashed ring holds the options, each priced and planned separately; outside lies what is not included. The line falls in the same place in every area: two capabilities in, one option, one left out.</p>
 </div>
-<div class=fan>
-  <div class=r3 shape=semicircle></div>
-  <div class=r2 shape=semicircle></div>
-  <div class=r1 shape=semicircle id=inring></div>
-  <div class=core shape=semicircle id=core>Claims platform</div>
 
-  <div class="stat in" style="left: 0"><b>8 capabilities</b>in scope, two in each area</div>
-  <div class="stat p2" style="right: 0; text-align: right"><b>4 options</b>for phase 2, each priced and planned separately</div>
+<div class=layout>
+  <div class=target id=target>
+    <div class="ring phase2" id=phase2></div>
+    <div class="ring inscope" id=inscope></div>
+    <div class="ring core" id=core>Claims<br>platform</div>
 
-  <span class=area data-r=595 data-a=157.5>ENGAGE</span>
-  <span class=area data-r=595 data-a=112.5>PROCESS</span>
-  <span class=area data-r=595 data-a=67.5>DATA</span>
-  <span class=area data-r=595 data-a=22.5>RUN</span>
+    <!-- Engage, top left -->
+    <span class=cap data-r=145 data-a=153>Mobile app</span>
+    <span class=cap data-r=145 data-a=117>Customer portal</span>
+    <span class=option data-r=250 data-a=135>Chat assistant</span>
+    <span class=out data-r=352 data-a=135>Broker portal</span>
+    <div class=area data-r=322 data-a=101><icon name="ph:device-mobile"></icon>Engage</div>
 
-  <span class=item data-r=235 data-a=167><icon name=ph:device-mobile></icon>Mobile app</span>
-  <span class=item data-r=250 data-a=152><icon name=ph:browser></icon>Customer portal</span>
-  <span class=item data-x=-78 data-y=188><icon name=ph:tray-arrow-down></icon>Claims intake</span>
-  <span class=item data-x=-90 data-y=244><icon name=ph:arrows-split></icon>Automated triage</span>
-  <span class=item data-x=86 data-y=188><icon name=ph:files></icon>Document store</span>
-  <span class=item data-x=108 data-y=244><icon name=ph:database></icon>Claims data migration</span>
-  <span class=item data-r=250 data-a=28><icon name=ph:heartbeat></icon>24/7 monitoring</span>
-  <span class=item data-r=240 data-a=13><icon name=ph:shield-check></icon>Security baseline</span>
+    <!-- Process, top right -->
+    <span class=cap data-r=145 data-a=63>Claims intake</span>
+    <span class=cap data-r=145 data-a=27>Automated triage</span>
+    <span class=option data-r=250 data-a=45>Fraud scoring</span>
+    <span class=out data-r=352 data-a=45>Underwriting</span>
+    <div class=area data-r=322 data-a=79><icon name="ph:flow-arrow"></icon>Process</div>
 
-  <span class="item opt" data-r=407 data-a=157.5><icon name=ph:chat-circle-dots></icon>Chat assistant</span>
-  <span class="item opt" data-r=407 data-a=112.5><icon name=ph:detective></icon>Fraud scoring</span>
-  <span class="item opt" data-r=407 data-a=67.5><icon name=ph:chart-bar></icon>Management dashboards</span>
-  <span class="item opt" data-r=407 data-a=22.5><icon name=ph:coins></icon>Cost control</span>
+    <!-- Data, bottom right -->
+    <span class=cap data-r=145 data-a=-27>Document store</span>
+    <span class=cap data-r=145 data-a=-63>Claims data migration</span>
+    <span class=option data-r=250 data-a=-45>Management dashboards</span>
+    <span class=out data-r=352 data-a=-45>Data warehouse</span>
+    <div class=area data-r=322 data-a=-79><icon name="ph:database"></icon>Data</div>
 
-  <span class="item out" data-r=525 data-a=157.5>Broker portal</span>
-  <span class="item out" data-r=525 data-a=112.5>Underwriting</span>
-  <span class="item out" data-r=525 data-a=67.5>Data warehouse</span>
-  <span class="item out" data-r=525 data-a=22.5>Office laptops</span>
+    <!-- Run, bottom left -->
+    <span class=cap data-r=145 data-a=-117>Monitoring around the clock</span>
+    <span class=cap data-r=145 data-a=-153>Security baseline</span>
+    <span class=option data-r=250 data-a=-135>Cost control</span>
+    <span class=out data-r=352 data-a=-135>Office laptops</span>
+    <div class=area data-r=322 data-a=-101><icon name="ph:pulse"></icon>Run</div>
+  </div>
 
-  <span class=seal data-r=340 data-a=90>Fixed price · live in nine months</span>
+  <div class=tally>
+    <div class=row><div class="n in-c">8</div><div><b class=in-c>In scope</b><span>capabilities at a fixed price, live in nine months</span></div></div>
+    <div class=row><div class="n opt-c">4</div><div><b class=opt-c>Phase 2 options</b><span>each priced and planned separately</span></div></div>
+    <div class=row><div class="n text-muted">4</div><div><b class=text-muted>Out of scope</b><span>not part of this work</span></div></div>
+    <div class=note>Each option and exclusion is shown in the area it extends, as the brief lists them in the order Engage, Process, Data, Run.</div>
+  </div>
 </div>
-<div class=ruler>
-  <i></i><span>out of scope</span><span>phase 2 option</span><span class=in>in scope</span><span>platform</span><span class=in>in scope</span><span>phase 2 option</span><span>out of scope</span><i></i>
-</div>
-<div class=note>Each option and each exclusion is shown in the area it belongs to.</div>
+
 <script type="graphally" before>
-for (const e of all('.fan [data-r], .fan [data-x]')) {
-  const d = e.dataset, a = d.a * Math.PI / 180;
-  const x = d.x !== undefined ? Number(d.x) : d.r * Math.cos(a);
-  const y = d.y !== undefined ? Number(d.y) : d.r * Math.sin(a);
-  e.style.left = `calc(50% + ${x}px)`;
-  e.style.top = `calc(100% - ${y}px)`;
-  // Area names follow the rim.
-  if (e.matches('.area')) e.style.rotate = `${90 - d.a}deg`;
+for (const e of all('.target [data-r]')) {
+  const r = Number(e.dataset.r), a = e.dataset.a * Math.PI / 180;
+  e.style.left = `calc(50% + ${r * Math.cos(a)}px)`;
+  e.style.top = `calc(50% - ${r * Math.sin(a)}px)`;
 }
 </script>
 <script type="graphally">
-// Spokes between the four areas, from the core to the rim, as gaps in the ground; the middle
-// one stops for the line's name.
-const c = el('core').bottom, seal = el('.seal');
-const at = (a, r) => c.move(r * Math.cos(a * Math.PI / 180), -r * Math.sin(a * Math.PI / 180));
-const gap = { color: 'card', width: 3 };
-draw.moveTo(at(45, 95)).lineTo(at(45, 575)).style(gap);
-draw.moveTo(at(135, 95)).lineTo(at(135, 575)).style(gap);
-draw.moveTo(at(90, 95)).lineTo(pt(c.x, seal.bottom.y)).style(gap);
-draw.moveTo(pt(c.x, seal.top.y)).lineTo(at(90, 575)).style(gap);
-// The line: the edge of the fixed price, traced in ink either side of its name.
-const half = Math.asin((seal.w / 2 + 6) / 340) * 180 / Math.PI;
-draw.arc(c, 340, 180, 270 - half).style({ color: 'ink', width: 3 });
-draw.arc(c, 340, 270 + half, 360).style({ color: 'ink', width: 3 });
+// Spokes in the ground colour part the four areas; the line is drawn last, one ring through all four.
+const c = el('core').center, R2 = 290, R1 = 200, R0 = 62;
+for (const d of [0, 90, 180, 270]) {
+  const a = d * Math.PI / 180;
+  draw.moveTo(pt(c.x + R0 * Math.cos(a), c.y + R0 * Math.sin(a))).lineTo(pt(c.x + (R2 + 3) * Math.cos(a), c.y + (R2 + 3) * Math.sin(a))).style({ color: 'var(--bg)', width: 5 });
+}
+draw.arc(c, R1, 0, 360).style({ color: 'ink', width: 5 });
+// The line carries its own label, a flag resting on its top.
+const t = c.up(R1 + 4), W = 108, H = 12;
+draw.moveTo(t.move(-W, -H)).lineTo(t.move(W, -H)).lineTo(t.move(W, H)).lineTo(t.move(-W, H)).closePath().style({ fill: 'ink', width: 0 });
+text(t, 'FIXED PRICE · LIVE IN 9 MONTHS', { size: 11, weight: 700, color: 'card' });
 </script>
 </diagram>

@@ -77,7 +77,11 @@ Then keep the candidate that shows this content's point best. A form the reader'
 knows (a governance pyramid in a proposal, a scope target, a solution as stacked layers, a Gantt
 for a plan, a lane per role) is a strong candidate: readers bring what they know of a familiar
 form and find their way in it at once (the principle of appropriate knowledge: Kosslyn, *Graph
-Design for the Eye and Mind*, 2006). A figure is generic when its content could be swapped for
+Design for the Eye and Mind*, 2006). Keep such a form and draw the content's idea in its own
+geometry (along its curve, through its depth, across its levels), rather than trading it for
+rows and columns that hold the idea more easily: items under headings read as a table, which
+suits looking up one item, while a form whose shape carries the dimension suits seeing the pattern
+the point is about (cognitive fit: Vessey, *Decision Sciences*, 1991). A figure is generic when its content could be swapped for
 another client's and nothing would change, not because its form is familiar: a known form filled
 with what only this content has (its rhythm, its numbers, its one exception) is this content's
 own. Give the chosen form one idea of its own that a reader remembers: a single element that

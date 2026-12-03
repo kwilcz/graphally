@@ -1,108 +1,197 @@
 <!doctype html>
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
-<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
 <!--
 Design
-1. The point: an executive reading the Northwind claims solution design sees in one look what is
-   being built: five layers on Azure, from the shared landing zone up to what customers use, run
-   and secured across all five from day one. The architects find each layer's services beside it.
-2. The hero. Candidates: (structure) a stack of isometric slabs, one per layer, each resting on
-   the one below; (reader's world) a building whose floors are the layers, with operations as the
-   riser that runs through every floor; (number) five bars and one band crossing all of them.
-   Chosen: the approved stack of slabs, kept. Its own idea: the dark band is the one element that
-   spans every layer, and the integration layer is the one place the platform reaches outside
-   itself, to the policy and payment systems.
-3. The numbers: none to compare; the five layers are counted in the title.
-4. The rest: each layer named in its slab's colour, its job in a line, its services as icon,
-   name and, where the brief names it, the Azure product; no cards. A note for the icons the
-   brief names no product for.
-5. The build: a grid of five 100px rows (an empty .slab cell, the layer, the band spanning all
-   rows); the drawing script draws the slabs bottom-up and a leader from each to its layer.
+1. The point. Readers: an executive who needs one look at what is being built, and the
+   architects who check the services. Point: the claims platform is five layers on Azure, each
+   built on the one below, and operations run through every layer from day one.
+2. The hero. Candidates:
+   - content's structure: layers built on each other, an exploded stack of five plates;
+   - reader's world: a building, floors on foundations, with a service core (lifts, wiring,
+     alarms) that runs up through every floor;
+   - main number: none to compare, counts only (5 layers, 16 services), so no number form.
+   Chosen: the stack of plates, pierced by one teal core that rises from the landing zone up
+   through every layer: the "from day one, across every layer" idea only this brief has.
+   Customers stand above the top plate; integration reaches out to the policy and payment
+   systems, which sit outside what is being built.
+3. Numbers: none compared; nothing drawn to scale.
+4. The rest: layer names in blue with their services listed beside each plate, in the order
+   of the icons on it; the core's five services at its top; key: blue built here, teal across
+   every layer, grey outside. Note: what the brief leaves open.
+5. Build: grid rows per layer, empty .slab cells as anchors, plates and core drawn bottom up
+   by the script, service icons on each plate's top face.
 -->
-<diagram width=1100>
+<diagram width=1000>
 <style>
-  :root { --run: color-mix(in srgb, var(--woad) 42%, var(--ink)); }
-  .head { display: flex; flex-direction: column; gap: 7px; margin-bottom: 34px; max-width: 820px; }
-  .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .head h1 { font-size: 27px; line-height: 33px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
-  .head h1 em { font-style: normal; color: var(--run); }
-  .head p { font-size: 13.5px; line-height: 20px; color: var(--muted); }
+  .head { margin-bottom: 14px; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .head h1 { font-size: 22px; line-height: 29px; font-weight: 700; margin: 5px 0 5px; color: var(--ink); max-width: 820px; }
+  .head p { font-size: 13px; line-height: 18px; color: var(--muted); margin: 0; }
+  .built { color: var(--woad); }
+  .ops { color: var(--teal); }
 
-  .stack { display: grid; grid-template-columns: 262px 1fr 228px; grid-template-rows: repeat(5, 96px); column-gap: 22px; }
-  .slab { grid-column: 1; }
-  .layer { grid-column: 2; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding-left: 2px; }
-  .layer:not(.l1) { border-top: 1px solid var(--rule); margin-right: -22px; }
-  .layer h3 { font-size: 16px; line-height: 20px; font-weight: 700; }
-  .layer h3 span { font-weight: 400; color: var(--muted); font-size: 12.5px; margin-left: 10px; }
-  .svc { display: flex; gap: 20px; align-items: center; }
-  .svc span { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 16px; color: var(--ink); white-space: nowrap; }
-  .svc span span { display: block; }
-  .svc icon { width: 22px; height: 22px; flex: none; }
-  .svc small { display: block; font-size: 11.5px; line-height: 14px; color: var(--muted); }
-  .svc .beyond { display: block; width: 118px; white-space: normal; font-size: 11.5px; line-height: 14px; color: var(--muted); font-style: normal; margin-left: 26px; }
+  .stage { display: grid; grid-template-columns: 180px 340px 225px 1fr; grid-template-rows: 92px repeat(5, 116px); column-gap: 22px; }
+  .slab { grid-column: 2; }
+  .layer { grid-column: 3; align-self: center; justify-self: start; }
+  .layer b { display: block; font-size: 17px; line-height: 22px; color: var(--woad); margin-bottom: 3px; }
+  .svcs { display: grid; grid-template-columns: auto auto; column-gap: 12px; font-size: 13px; line-height: 18px; color: var(--ink); white-space: nowrap; }
+  .svcs small { font-size: 12px; color: var(--muted); }
 
-  .run { grid-column: 3; grid-row: 1 / -1; align-self: stretch; margin: 4px 0; padding: 20px 18px; border-radius: 12px; background: var(--run); color: var(--card); display: flex; flex-direction: column; gap: 15px; }
-  .run h3 { font-size: 16px; line-height: 20px; font-weight: 700; }
-  .run p { font-size: 12.5px; line-height: 16px; opacity: .78; margin-top: 3px; }
-  .duties { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
-  .duties span { display: flex; align-items: center; gap: 12px; font-size: 13px; line-height: 16px; }
-  .run icon { width: 22px; height: 22px; flex: none; color: var(--card); }
-  .run hr { border: 0; border-top: 1px solid color-mix(in srgb, var(--card) 28%, transparent); margin: 2px 0; }
+  .cust { grid-column: 2; grid-row: 1; justify-self: center; align-self: start; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; margin-left: 90px; margin-top: 6px; }
+  .cust icon { width: 28px; height: 28px; }
 
-  .note { margin-top: 28px; font-size: 11.5px; line-height: 15px; color: var(--muted); }
+  .core { grid-column: 1; grid-row: 1 / 4; align-self: start; margin-top: 64px; }
+  .core h3 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); font-weight: 700; line-height: 15px; margin: 0 0 10px; }
+  .op { display: flex; align-items: center; gap: 9px; font-size: 13px; line-height: 16px; color: var(--ink); margin-bottom: 9px; }
+  .op icon { width: 22px; height: 22px; color: var(--teal); flex: none; }
+
+  .outside { grid-column: 4; grid-row: 4; align-self: center; justify-self: end; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 12px 12px; border: 1.3px dashed var(--line); border-radius: 8px; }
+  .outside h5 { white-space: nowrap; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 2px; }
+  .ext { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .ext icon { width: 22px; height: 22px; }
+
+  .foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 17px; color: var(--muted); }
+  .keys { grid-column: 1; grid-row: 5 / 7; align-self: end; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .keys h5 { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 2px; }
+  .keys span { display: flex; gap: 8px; align-items: flex-start; }
+  .sw { flex: none; width: 13px; height: 13px; border-radius: 3px; margin-top: 1px; }
 </style>
+
 <div class=head>
-  <div class=eyebrow>Northwind claims platform · Solution design</div>
-  <h1>Five layers on Azure, <em>run and secured from day one</em></h1>
-  <p>From the shared landing zone up to what customers use: each layer, what it does and the Azure services it is built from. The band on the right runs across all five.</p>
+  <div class=eyebrow>Northwind claims platform · solution design</div>
+  <h1><span class=built>Five layers on Azure</span>, from the landing zone up to what customers use,<br><span class=ops>run and protected from day one</span></h1>
+  <p>Each layer is built on the one below, from the services on its plate. The core runs through every layer.</p>
 </div>
-<div class=stack>
-  <i class="slab row-[1]"></i><div class="layer l1 row-[1]"><h3 class=text-woad>Experience<span>what customers use</span></h3>
-    <div class=svc><span><icon name=mobile></icon>Mobile app</span><span><icon name=browser></icon>Customer portal</span><span><icon name="front door"></icon>Front Door</span><span><icon name="entra id"></icon>Customer sign-in</span></div></div>
-  <i class="slab row-[2]"></i><div class="layer row-[2]"><h3 class=text-purple>Applications<span>claims handling, rules, letters</span></h3>
-    <div class=svc><span><icon name="app service"></icon><span>Claims service<small>App Service</small></span></span><span><icon name="function app"></icon><span>Rules engine<small>Functions</small></span></span><span><icon name="logic app"></icon><span>Letters and emails<small>Logic Apps</small></span></span></div></div>
-  <i class="slab row-[3]"></i><div class="layer row-[3]"><h3 class=text-amber>Integration<span>APIs and events</span></h3>
-    <div class=svc><span><icon name="api management"></icon>API Management</span><span><icon name="service bus"></icon>Service Bus</span><span id=eg><icon name="event grid"></icon>Event Grid</span><i class=beyond id=beyond>to the policy and payment systems</i></div></div>
-  <i class="slab row-[4]"></i><div class="layer row-[4]"><h3 class=text-teal>Data<span>claims, documents, migration</span></h3>
-    <div class=svc><span><icon name="azure sql"></icon><span>Claims database<small>Azure SQL</small></span></span><span><icon name="blob storage"></icon><span>Document store<small>Blob Storage</small></span></span><span><icon name="data factory"></icon><span>Migration pipelines<small>Data Factory</small></span></span></div></div>
-  <i class="slab row-[5]"></i><div class="layer row-[5]"><h3 class=text-muted>Landing zone<span>shared foundation: network, firewall, secrets, policy</span></h3>
-    <div class=svc><span><icon name="virtual network"></icon>Hub-and-spoke network</span><span><icon name="azure firewall"></icon>Firewall</span><span><icon name="key vault"></icon>Key Vault</span><span><icon name="policy"></icon>Policies</span></div></div>
-  <div class=run>
-    <div><h3>Run and secure</h3><p>across every layer,<br>from day one</p></div>
-    <hr>
-    <div class=duties>
-      <span><icon name="ph:heartbeat"></icon>Monitoring, around the clock</span>
-      <span><icon name="ph:list-magnifying-glass"></icon>Central logs</span>
-      <span><icon name="ph:shield-check"></icon>Threat protection</span>
-      <span><icon name="ph:clock-counter-clockwise"></icon>Backup and recovery</span>
-      <span><icon name="ph:headset"></icon>Service desk</span>
+
+<div class=stage>
+  <div class=core id=core>
+    <h3 id=corehead>Across every layer,<br>from day one</h3>
+    <div class=op><icon name="ph:heartbeat"></icon>Monitoring around the clock</div>
+    <div class=op><icon name="ph:scroll"></icon>Central logs</div>
+    <div class=op><icon name="ph:shield-check"></icon>Threat protection</div>
+    <div class=op><icon name="ph:clock-counter-clockwise"></icon>Backup and recovery</div>
+    <div class=op><icon name="ph:headset"></icon>Service desk</div>
+  </div>
+
+  <div class=cust id=cust><icon name=users></icon>Customers</div>
+
+  <i class=slab style="grid-row: 2"></i>
+  <div class=layer style="grid-row: 2"><b>Experience</b>
+    <div class=svcs>
+      <span>Mobile app</span><small></small>
+      <span>Customer portal</span><small></small>
+      <span>Front Door</span><small></small>
+      <span>Customer sign-in</span><small></small>
+    </div>
+  </div>
+
+  <i class=slab style="grid-row: 3"></i>
+  <div class=layer style="grid-row: 3"><b>Applications</b>
+    <div class=svcs>
+      <span>Claims service</span><small>App Service</small>
+      <span>Rules engine</span><small>Functions</small>
+      <span>Letters and emails</span><small>Logic Apps</small>
+    </div>
+  </div>
+
+  <i class=slab style="grid-row: 4"></i>
+  <div class=layer id=integration style="grid-row: 4"><b>Integration</b>
+    <div class=svcs>
+      <span>API Management</span><small></small>
+      <span>Service Bus</span><small></small>
+      <span>Event Grid</span><small></small>
+    </div>
+  </div>
+  <div class=keys>
+    <h5>Key</h5>
+    <span><i class=sw style="background: var(--woad)"></i>Built in this platform</span>
+    <span><i class=sw style="background: var(--teal)"></i>Runs across every layer, from day one</span>
+    <span><i class=sw style="background: var(--bg); border: 1.3px dashed var(--line)"></i>Outside the platform, connected to it</span>
+  </div>
+  <div class=outside id=outside>
+    <h5>Outside the platform</h5>
+    <div class=ext><icon name=server></icon>Policy system</div>
+    <div class=ext><icon name=server></icon>Payment system</div>
+  </div>
+
+  <i class=slab style="grid-row: 5"></i>
+  <div class=layer style="grid-row: 5"><b>Data</b>
+    <div class=svcs>
+      <span>Claims database</span><small>Azure SQL</small>
+      <span>Document store</span><small>Blob Storage</small>
+      <span>Migration pipelines</span><small>Data Factory</small>
+    </div>
+  </div>
+
+  <i class=slab style="grid-row: 6"></i>
+  <div class=layer style="grid-row: 6"><b>Landing zone</b>
+    <div class=svcs>
+      <span>Hub-and-spoke network</span><small></small>
+      <span>Firewall</span><small></small>
+      <span>Key Vault</span><small></small>
+      <span>Policies</span><small></small>
     </div>
   </div>
 </div>
-<p class=note>Customer sign-in, the firewall and the policies are drawn with the Entra ID, Azure Firewall and Azure Policy icons; the brief names no product for them.</p>
+
+<div class=foot>
+  The brief names no Azure service for the mobile app, the portal or customer sign-in, so none is shown; services are listed in the order of the icons on each plate.
+</div>
+
+<script type="application/json">
+[
+  { "from": "integration", "to": "outside", "color": "muted" }
+]
+</script>
+
 <script type="graphally">
-// An isometric slab per layer, drawn from the bottom up so each one sits on the one below.
-const A = 118, B = 44, T = 17;            // half width, half depth, thickness
-const tone = [['woad', 'lane-a'], ['purple', 'lane-c'], ['amber', 'lane-d'], ['teal', 'lane-b'], ['muted', 'wash']];
-const hero = ['mobile', 'app service', 'api management', 'azure sql', 'virtual network'];
+const A = 155, B = 41, T = 15, R = 12, K = 0.5523;
+const slabs = all('.slab'), layers = all('.layer');
+const tops = [16, 26, 38, 52, 68];
+const ICONS = [['mobile', 'browser', 'front door', 'lock'], ['app service', 'functions', 'logic app'], ['apim', 'service bus', 'event grid'], ['sql', 'storage', 'data factory'], ['vnet', 'firewall', 'kv', 'policy']];
 const face = (pts, fill) => {
   let p = draw.moveTo(pts[0]);
   for (const q of pts.slice(1)) p = p.lineTo(q);
   p.closePath().style({ fill, color: 'card', width: 1.2 });
 };
-const slabs = all('.slab'), layers = all('.layer');
+// An ellipse as four bezier quarters.
+const ellipse = (c, rx, ry, fill) => draw.moveTo(c.left(rx))
+  .bezierCurveTo(pt(c.x - rx, c.y - ry * K), pt(c.x - rx * K, c.y - ry), c.up(ry))
+  .bezierCurveTo(pt(c.x + rx * K, c.y - ry), pt(c.x + rx, c.y - ry * K), c.right(rx))
+  .bezierCurveTo(pt(c.x + rx, c.y + ry * K), pt(c.x + rx * K, c.y + ry), c.down(ry))
+  .bezierCurveTo(pt(c.x - rx * K, c.y + ry), pt(c.x - rx, c.y + ry * K), c.left(rx))
+  .closePath().style({ fill, width: 0 });
+const ry = R * B / A;
+// A segment of the core standing on p and rising to height y, its front rim curved.
+const rod = (p, y) => {
+  draw.moveTo(p.left(R)).lineTo(pt(p.x - R, y)).lineTo(pt(p.x + R, y)).lineTo(p.right(R))
+    .bezierCurveTo(pt(p.x + R, p.y + ry * K), pt(p.x + R * K, p.y + ry), p.down(ry))
+    .bezierCurveTo(pt(p.x - R * K, p.y + ry), pt(p.x - R, p.y + ry * K), p.left(R))
+    .closePath().style({ fill: 'var(--teal)', width: 0 });
+  // Shading: a light strip on the left, a dark one on the right.
+  draw.moveTo(pt(p.x - R + 2.5, p.y + ry * 0.55)).lineTo(pt(p.x - R + 2.5, y)).style({ color: 'color-mix(in srgb, var(--teal) 45%, var(--card))', width: 3 });
+  draw.moveTo(pt(p.x + R - 3, p.y + ry * 0.6)).lineTo(pt(p.x + R - 3, y)).style({ color: 'color-mix(in srgb, var(--teal) 72%, #000)', width: 4 });
+};
+
+let base;
 for (let i = slabs.length - 1; i >= 0; i--) {
-  const c = slabs[i].center.move(6, -6), [side, top] = tone[i];
-  face([c.left(A), c.up(B), c.right(A), c.down(B)], `var(--${top})`);
-  face([c.left(A), c.down(B), c.down(B + T), c.left(A).down(T)], `var(--${side})`);
-  face([c.down(B), c.right(A), c.right(A).down(T), c.down(B + T)], `color-mix(in srgb, var(--${side}) 65%, var(--ink))`);
-  icon(c.down(i ? 14 : 0), hero[i], { size: 26 });
-  // A leader in the layer's colour from the slab's right corner to its name.
-  draw.moveTo(c.right(A + 8).down(T / 2)).lineTo(pt(layers[i].x - 6, c.y + T / 2)).style({ color: side, width: 1.3, tail: 'dot' });
+  const c = slabs[i].center, p = tops[i];
+  face([c.left(A), c.up(B), c.right(A), c.down(B)], `color-mix(in srgb, var(--woad) ${p}%, var(--card))`);
+  face([c.left(A), c.down(B), c.down(B + T), c.left(A).down(T)], `color-mix(in srgb, var(--woad) ${p + 30}%, var(--card))`);
+  face([c.down(B), c.right(A), c.right(A).down(T), c.down(B + T)], `color-mix(in srgb, var(--woad) ${64 + p / 3}%, #000)`);
+  ICONS[i].forEach((n, k) => icon(pt(c.x - 0.22 * A + k * 50, c.y - 3), n, { size: 28 }));
+  base = c.left(0.66 * A);
+  ellipse(base, R + 5, (R + 5) * B / A, `color-mix(in srgb, var(--woad) ${p + 40}%, #000)`);
+  rod(base, i > 0 ? slabs[i - 1].center.y : c.y - 74);
+  draw.moveTo(c.right(A + 8).down(T / 2)).lineTo(pt(layers[i].x - 8, c.y + T / 2)).style({ color: 'line', tail: 'dot' });
 }
-// The one place the platform reaches outside itself: a dashed arrow from Event Grid to the systems beyond.
-const b = el('beyond');
-arrow(el('eg').right.right(4), pt(b.x - 4, el('eg').center.y), { color: 'amber', dashed: true });
+// The core's cap, and a leader from its label.
+const capY = slabs[0].center.y - 74;
+ellipse(pt(base.x, capY), R, ry, 'color-mix(in srgb, var(--teal) 55%, var(--card))');
+draw.moveTo(el('corehead').right.right(10)).lineTo(pt(base.x - R - 8, el('corehead').right.y)).style({ color: 'teal', width: 1.5, tail: 'dot' });
+const cu = el('cust');
+draw.moveTo(cu.bottom.down(4)).lineTo(pt(cu.bottom.x, slabs[0].center.y - 22)).style({ color: 'line', dashed: true, head: 'arrow' });
 </script>
 </diagram>

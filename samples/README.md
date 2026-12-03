@@ -26,8 +26,8 @@ weighed and the one kept, what the numbers and colours carry, and how it is buil
 | [Architecture](#architecture) | requests across, events below | [Plan (Gantt)](#plan-gantt) | go-live rests on one cluster |
 | [AWS](#aws) | a request lane and a queue lane | [Phase and role chart](#phase-and-role-chart) | teams as lines through four phases |
 | [Network](#network) | hub, spokes, private endpoints | [Governance pyramid](#governance-pyramid) | split down the middle, meetings as clasps |
-| [Terraform repository](#terraform-repository) | drafted from the code | [Scope target](#scope-target) | the fixed-price line, drawn |
-| [Process (BPMN)](#process-bpmn) | expense approval in four lanes | [Solution stack](#solution-stack) | five slabs, one band through all |
+| [Terraform repository](#terraform-repository) | drafted from the code | [Scope target](#scope-target) | the fixed-price line as one ring |
+| [Process (BPMN)](#process-bpmn) | expense approval in four lanes | [Solution stack](#solution-stack) | five plates, one core through all |
 | [Flowchart](#flowchart) | release pipeline, height as exposure | | |
 | [Sequence](#sequence) | only the webhook marks it paid | | |
 | [Hierarchy](#hierarchy) | a strand per subscription | | |
@@ -199,29 +199,31 @@ drawing script ([`documents.md`](../skills/graphally/references/documents.md)).
 
 ### Scope target
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="scope/diagram-dark.svg"><img alt="Eight capabilities are in the fixed price; four more are options for phase 2" src="scope/diagram.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="scope/diagram-dark.svg"><img alt="Eight capabilities inside the fixed price, live in nine months; four options wait for a second phase" src="scope/diagram.svg"></picture>
 
-Certainty as rings around the platform, with the four areas as sectors: committed work at
-the centre in solid blue, phase-2 options pale and dashed around it, exclusions grey and
-struck through at the rim. The boundary itself is drawn: the edge of the fixed price,
-traced in ink and named where it crosses the middle, so the reader finds it first. The
-counts are written large beside the rings they count.
-**Technique:** the rings are `semicircle` boxes stacked at the base; a before-script places
-each item by angle and distance; the drawing script cuts the spokes and traces the line
-with `draw.arc` ([`documents.md`](../skills/graphally/references/documents.md)).
+Certainty as rings around the platform, with the four areas as quarters: the eight committed
+capabilities on a solid blue disc at the centre, one phase-2 option per area in a pale amber
+ring with a dashed edge, the exclusions struck through outside. The boundary itself is drawn:
+one heavy ring through all four areas at the same place, labelled with the fixed price and
+the nine months, so the reader finds it first. The counts stand beside the target as large
+numerals in their ring's colour.
+**Technique:** three centred circles in one square; a before-script places each item by angle
+and distance; the spokes and the ring are drawn by the drawing script, the ring with
+`draw.arc` ([`documents.md`](../skills/graphally/references/documents.md)).
 [Brief](scope/brief.md) · [source](scope/diagram.html) · [PNG](scope/diagram.png)
 
 ### Solution stack
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="stack/diagram-dark.svg"><img alt="Five layers on Azure, run and secured from day one" src="stack/diagram.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="stack/diagram-dark.svg"><img alt="Five layers on Azure, from the landing zone up to what customers use, run and protected from day one" src="stack/diagram.svg"></picture>
 
-Five isometric slabs, from the shared landing zone at the bottom to what customers use at
-the top. Each layer is named in its slab's colour, with its job in a line and the Azure
-products it is built from; there are no cards. A dark band, the running and securing of the
-platform, is the one element that spans all five, and the integration layer is the one place
-the platform reaches outside itself, to the policy and payment systems.
-**Technique:** a grid of five rows (an empty cell for each slab, the layer, the band spanning
-every row); the drawing script draws the slabs bottom-up and a leader from each to its layer
+Five isometric plates, from the landing zone at the bottom to what customers use at the top,
+each carrying its services' icons on its top face, with a leader to the layer's name and its
+Azure products. One teal core rises from the landing zone through every plate: the running
+and protecting that the brief asks for from day one, in every layer. Customers stand above
+the top plate, and the integration layer reaches out to the policy and payment systems,
+outside what is being built.
+**Technique:** a grid row per layer with an empty cell as each plate's anchor; the drawing
+script draws the plates and the core bottom-up and sets the icons on the top faces
 ([`documents.md`](../skills/graphally/references/documents.md)).
 [Brief](stack/brief.md) · [source](stack/diagram.html) · [PNG](stack/diagram.png)
 
