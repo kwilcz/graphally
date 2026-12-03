@@ -2,71 +2,169 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1300 title="How we work together" subtitle="Governance of the Northwind claims programme: who meets whom, how often, and which way issues travel">
+<!--
+Design
+1. Point: Northwind's executives, reading the proposal, see that every level of theirs has a
+   Contoso counterpart it meets on a fixed rhythm, and that an issue moves up a level within
+   two working days while decisions come down.
+2. Hero: candidates were a ladder (two rails, meetings as rungs), a cadence chart of one quarter
+   (1, 3, 6, 65 meetings), and the governance pyramid split down the middle. Chosen: the split
+   pyramid, Northwind's half on the left, Contoso's on the right, each meeting a clasp across the
+   seam; the seam is a two-way spine: issues up in rust, decisions down in ink.
+3. Numbers: the four cadences compared on one scale, one quarter of 13 weeks, a mark per
+   meeting inside each clasp; two days per level written on the spine; six days to the top
+   (three steps of two) written, not drawn.
+4. The rest: roles hug the slopes in their side's colour; captions by the spine's two ends;
+   a note on what is assumed (where in a period meetings fall; widths show seniority).
+5. Build: flex rows centred on the seam, tier halves cut by clip-path from one slope (before-
+   script), clasps placed absolutely on the seam, ticks and arrows in the drawing script.
+-->
+<diagram width=1192>
 <style>
-  .gov { display: grid; grid-template-columns: 1fr 250px 1fr; grid-template-rows: repeat(4, 92px); row-gap: 8px; margin: 0 36px; }
-  .tier { display: flex; flex-direction: column; justify-content: center; padding: 0 22px; font-size: 12px; line-height: 16px; }
-  .tier b { font-size: 14px; line-height: 19px; }
-  .tier span { opacity: .8; }
-  .client { align-items: flex-end; text-align: right; }
-  .l1 { background: var(--ink); color: var(--card); }
-  .l2 { background: var(--woad); color: var(--card); }
-  .l3 { background: var(--icon-soft); }
-  .l4 { background: var(--lane-a); }
-  /* One pyramid: every tier's slant continues the slant of the tier above it. */
-  .client.l1 { clip-path: polygon(64% 0, 100% 0, 100% 100%, 49% 100%); }
-  .client.l2 { clip-path: polygon(47.7% 0, 100% 0, 100% 100%, 32.7% 100%); }
-  .client.l3 { clip-path: polygon(31.3% 0, 100% 0, 100% 100%, 16.3% 100%); }
-  .client.l4 { clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%); }
-  .partner.l1 { clip-path: polygon(0 0, 36% 0, 51% 100%, 0 100%); }
-  .partner.l2 { clip-path: polygon(0 0, 52.3% 0, 67.3% 100%, 0 100%); }
-  .partner.l3 { clip-path: polygon(0 0, 68.7% 0, 83.7% 100%, 0 100%); }
-  .partner.l4 { clip-path: polygon(0 0, 85% 0, 100% 100%, 0 100%); }
-  .forum { justify-self: center; align-self: center; width: 196px; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1.5px solid var(--line); }
-  .forum icon { width: 24px; height: 24px; flex: none; }
-  .forum b { display: block; font-size: 12.5px; line-height: 16px; }
-  .forum span { font-size: 11.5px; color: var(--woad); font-weight: 600; }
-  .org { grid-row: 1 / 3; align-self: start; max-width: 215px; }
-  .org h3 { font-size: 21px; line-height: 26px; }
-  .org p { margin-top: 4px; font-size: 12px; color: var(--muted); }
-  .rail { grid-column: 2; grid-row: 1 / -1; justify-self: center; width: 2px; background: var(--line); margin: 20px 0; }
+  :root { --nw: var(--teal); --cd: var(--woad); }
+  .eyebrow { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .headline { font-size: 34px; line-height: 42px; font-weight: 600; letter-spacing: -.01em; margin-top: 10px; max-width: 980px; }
+  .headline em { font-style: normal; color: var(--rust); }
+  .lede { font-size: 18px; line-height: 28px; color: var(--muted); margin-top: 14px; max-width: 900px; }
+
+  .gov { position: relative; display: flex; flex-direction: column; gap: 8px; margin-top: 30px; }
+  .lvl { position: relative; display: flex; justify-content: center; height: 150px; }
+  .sides { position: relative; display: flex; justify-content: center; align-items: flex-end; margin-bottom: 6px; }
+  .who { width: 270px; display: flex; flex-direction: column; justify-content: center; font-size: 16px; line-height: 22px; color: var(--muted); }
+  .who b { font-size: 20px; line-height: 27px; font-weight: 600; }
+  .who.nw { text-align: right; margin-right: 22px; }
+  .who.cd { margin-left: 22px; }
+  .who.nw b { color: var(--nw); }
+  .who.cd b { color: var(--cd); }
+  .org { width: 270px; font-size: 15px; line-height: 21px; color: var(--muted); padding-bottom: 4px; }
+  .org b { display: block; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .org.nw { text-align: right; margin-right: 22px; }
+  .org.cd { margin-left: 22px; }
+  .org.nw b { color: var(--nw); }
+  .org.cd b { color: var(--cd); }
+  .half { flex: none; }
+  .seam { flex: none; width: 34px; }
+  .nw.l1 { background: var(--nw); } .cd.l1 { background: var(--cd); }
+  .nw.l2 { background: color-mix(in srgb, var(--nw) 70%, var(--card)); } .cd.l2 { background: color-mix(in srgb, var(--cd) 70%, var(--card)); }
+  .nw.l3 { background: color-mix(in srgb, var(--nw) 42%, var(--card)); } .cd.l3 { background: color-mix(in srgb, var(--cd) 42%, var(--card)); }
+  .nw.l4 { background: color-mix(in srgb, var(--nw) 20%, var(--card)); } .cd.l4 { background: color-mix(in srgb, var(--cd) 20%, var(--card)); }
+
+  .clasp { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 214px; padding: 11px 16px 12px; border-radius: 10px; background: var(--card); text-align: center; box-shadow: 0 1px 0 var(--rule); }
+  .clasp b { display: block; font-size: 17px; line-height: 23px; font-weight: 600; }
+  .clasp span { display: block; font-size: 15px; line-height: 20px; color: var(--muted); }
+  .beat { display: block; width: 182px; height: 14px; margin: 9px auto 0; }
+  .days { position: absolute; left: 50%; translate: calc(-100% - 23px) -50%; padding: 2px 10px; border-radius: 999px; background: var(--rust); color: var(--card); font-size: 14px; line-height: 19px; font-weight: 600; white-space: nowrap; }
+
+  .end { text-align: center; font-size: 17px; line-height: 24px; font-weight: 600; }
+  .end small { display: block; font-size: 15px; line-height: 21px; font-weight: 400; color: var(--muted); }
+  .down { color: var(--ink); margin-top: 26px; }
+  .up { color: var(--rust); margin-top: 58px; }
+  .foot { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--rule); display: flex; gap: 40px; font-size: 15px; line-height: 22px; color: var(--muted); }
+  .foot .legend { display: flex; align-items: center; gap: 12px; flex: none; }
+  .foot .beat { margin: 0; width: 182px; }
 </style>
+
+<div class=eyebrow>Proposal to Northwind Insurance · Claims programme · Governance</div>
+<div class=headline>Each level meets its counterpart, and an issue <em>rises a level within two working days</em></div>
+<div class=lede>Northwind and Contoso Digital, the delivery partner, run the programme as one structure: four levels on each side, the most senior at the top, every level paired with its counterpart in a standing meeting.</div>
+
+<div class="end down" id=dec>Decisions and priorities come down from the top</div>
+
 <div class=gov>
-  <div class=rail></div>
-  <div class="org col-[1] justify-self-start"><h3>Northwind Insurance</h3><p>The client: owns the outcome, the budget and the business decisions.</p></div>
-  <div class="org col-[3] justify-self-end text-right"><h3>Contoso Digital</h3><p>The delivery partner: owns the solution, the plan and the team.</p></div>
+  <div class=sides>
+    <div class="org nw"><b>Northwind Insurance</b>the client</div>
+    <i class="half top"></i><i class=seam></i><i class="half top"></i>
+    <div class="org cd"><b>Contoso Digital</b>the delivery partner</div>
+  </div>
 
-  <div class="tier client l1 col-[1] row-[1]" id=c1><b>Executive sponsor</b><span>Chief Information Officer</span></div>
-  <div class="tier client l2 col-[1] row-[2]" id=c2><b>Programme director</b><span>Head of Claims</span></div>
-  <div class="tier client l3 col-[1] row-[3]" id=c3><b>Product owners</b><span>Claims, Customer, Finance</span></div>
-  <div class="tier client l4 col-[1] row-[4]" id=c4><b>Business and IT teams</b><span>claims handlers, IT operations, testers</span></div>
+  <div class=lvl>
+    <div class="who nw"><b>Executive sponsor</b>the CIO</div>
+    <i class="half nw l1"></i><i class=seam></i><i class="half cd l1"></i>
+    <div class="who cd"><b>Account executive</b>a partner of the insurance practice</div>
+    <div class=clasp id=f1><b>Steering committee</b><span>every quarter</span><i class=beat id=b1></i></div>
+  </div>
+  <div class=lvl>
+    <div class="who nw"><b>Programme director</b>Head of Claims</div>
+    <i class="half nw l2"></i><i class=seam></i><i class="half cd l2"></i>
+    <div class="who cd"><b>Engagement manager</b>plan, budget, risks</div>
+    <div class=clasp id=f2><b>Programme board</b><span>every month</span><i class=beat id=b2></i></div>
+  </div>
+  <div class=lvl>
+    <div class="who nw"><b>Product owners</b>Claims, Customer and Finance</div>
+    <i class="half nw l3"></i><i class=seam></i><i class="half cd l3"></i>
+    <div class="who cd"><b>Delivery lead and architects</b>solution, quality, backlog</div>
+    <div class=clasp id=f3><b>Sprint review</b><span>every two weeks</span><i class=beat id=b3></i></div>
+  </div>
+  <div class=lvl>
+    <div class="who nw"><b>Business and IT teams</b>claims handlers, IT operations, testers</div>
+    <i class="half nw l4"></i><i class=seam></i><i class="half cd l4"></i>
+    <div class="who cd"><b>Engineering squads</b>two squads of six and a platform engineer</div>
+    <div class=clasp id=f4><b>Stand-up</b><span>every day</span><i class=beat id=b4></i></div>
+  </div>
 
-  <div class="forum col-[2] row-[1]" id=f1><icon name=users></icon><div><b>Steering committee</b><span>every quarter</span></div></div>
-  <div class="forum col-[2] row-[2]" id=f2><icon name=file></icon><div><b>Programme board</b><span>every month</span></div></div>
-  <div class="forum col-[2] row-[3]" id=f3><icon name=timer></icon><div><b>Sprint review</b><span>every two weeks</span></div></div>
-  <div class="forum col-[2] row-[4]" id=f4><icon name=message></icon><div><b>Stand-up</b><span>every day</span></div></div>
-
-  <div class="tier partner l1 col-[3] row-[1]" id=p1><b>Account executive</b><span>Partner, insurance practice</span></div>
-  <div class="tier partner l2 col-[3] row-[2]" id=p2><b>Engagement manager</b><span>plan, budget, risks</span></div>
-  <div class="tier partner l3 col-[3] row-[3]" id=p3><b>Delivery lead and architects</b><span>solution, quality, backlog</span></div>
-  <div class="tier partner l4 col-[3] row-[4]" id=p4><b>Engineering squads</b><span>two squads of six, plus a platform engineer</span></div>
+  <div class=days id=d1>2 days</div>
+  <div class=days id=d2>2 days</div>
+  <div class=days id=d3>2 days</div>
 </div>
+
+<div class="end up" id=esc>Issues rise one level at a time, within two working days at each level<small>so an issue raised at a stand-up reaches the top level within six working days</small></div>
+
+<div class=foot>
+  <div class=legend><i class=beat id=bk></i><span>Each strip is one quarter, 13 weeks,<br>with a mark for each meeting</span></div>
+  <div>Meetings are drawn at the end of each period, stand-ups on working days. Six days is three steps of two. The widths of the levels show seniority, not head count.</div>
+</div>
+
+<script type="graphally" before>
+// One slope from the apex to the base: each half's width at any height lies on one line,
+// so the tiers' outer edges step evenly across the gaps between them.
+const T = 110, B = 286, H = 150, G = 8, ALL = 4 * H + 3 * G;
+const width = y => T + (B - T) * y / ALL;
+all('.lvl').forEach((row, k) => {
+  const y0 = k * (H + G), w0 = width(y0), w1 = width(y0 + H), cut = (w1 - w0) / w1 * 100;
+  const [l, r] = row.querySelectorAll('.half');
+  l.style.width = r.style.width = w1 + 'px';
+  l.style.clipPath = `polygon(${cut}% 0, 100% 0, 100% 100%, 0 100%)`;
+  r.style.clipPath = `polygon(0 0, ${100 - cut}% 0, 100% 100%, 0 100%)`;
+});
+for (const h of all('.sides .half')) h.style.width = T + 'px';
+// The "2 days" tags sit on the boundaries between levels, left of the rising lane.
+const head = el('.sides').offsetHeight + 6 + G;
+all('.days').forEach((d, k) => { d.style.top = (head + (k + 1) * (H + G) - G / 2) + 'px'; });
+</script>
+
 <script type="graphally">
-// Each forum joins the two tiers that sit in it.
-for (const n of [1, 2, 3, 4]) {
-  arrow(el('c' + n).right, el('f' + n).left, { head: 'dot', tail: 'dot', color: 'line', width: 2 });
-  arrow(el('f' + n).right, el('p' + n).left, { head: 'dot', tail: 'dot', color: 'line', width: 2 });
+// The beat of each meeting across one quarter (13 weeks): a mark per meeting.
+const weeks = {
+  b1: [12.7],
+  b2: [13 / 3 - 0.3, 26 / 3 - 0.3, 12.7],
+  b3: [1.7, 3.7, 5.7, 7.7, 9.7, 11.7],
+  b4: []
+};
+for (let w = 0; w < 13; w++) for (let d = 0; d < 5; d++) weeks.b4.push(w + (d + 0.5) / 7);
+for (const [id, ws] of Object.entries(weeks)) {
+  const b = el(id);
+  draw.moveTo(b.bottomLeft).lineTo(b.bottomRight).style({ color: 'rule', width: 1 });
+  for (const w of ws) {
+    const x = b.x + w / 13 * b.w;
+    draw.moveTo(pt(x, b.bottom.y)).lineTo(pt(x, b.y)).style({ color: 'ink', width: 1.3 });
+  }
 }
-// Along the outer slants: issues climb the client side, decisions come down the partner side.
-const top = el('c1'), base = el('c4');
-const lo = base.bottomLeft.move(-28, 0), hi = top.topLeft.move(top.w * 0.64 - 28, 0);
-arrow(lerp(lo, hi, 0.06), lerp(lo, hi, 0.7), { color: 'rust', width: 2 });
-text(lerp(lo, hi, 0.7).move(-26, 0), 'Escalation', { anchor: 'end', color: 'rust', weight: 700 });
-text(lerp(lo, hi, 0.7).move(-26, 16), 'two working days per level', { anchor: 'end', color: 'muted', size: 11.5 });
-const ptop = el('p1'), pbase = el('p4');
-const phi = ptop.topLeft.move(ptop.w * 0.36 + 28, 0), plo = pbase.bottomRight.move(28, 0);
-arrow(lerp(phi, plo, 0.3), lerp(phi, plo, 0.94), { color: 'green', width: 2 });
-text(lerp(phi, plo, 0.3).move(26, 0), 'Decisions', { anchor: 'start', color: 'green', weight: 700 });
-text(lerp(phi, plo, 0.3).move(26, 16), 'and priorities, top down', { anchor: 'start', color: 'muted', size: 11.5 });
+// The key: the same strip as a ruler of 13 weeks.
+const k = el('bk');
+draw.moveTo(k.bottomLeft).lineTo(k.bottomRight).style({ color: 'line', width: 1 });
+for (let w = 0; w <= 13; w++) {
+  const x = k.x + w / 13 * k.w;
+  draw.moveTo(pt(x, k.bottom.y)).lineTo(pt(x, k.bottom.y - (w % 13 ? 5 : 10))).style({ color: 'line', width: 1 });
+}
+
+// The spine in the seam: issues rise on the left lane, decisions come down on the right.
+const c = el('f1').center.x, up = c - 8, dn = c + 8;
+for (const k of [1, 2, 3]) {
+  const hi = el('f' + k), lo = el('f' + (k + 1));
+  arrow(pt(up, lo.y), pt(up, hi.bottom.y), { color: 'rust', width: 2.8 });
+  arrow(pt(dn, hi.bottom.y), pt(dn, lo.y), { color: 'ink', width: 2.2 });
+}
+arrow(pt(dn, el('dec').bottom.y + 6), pt(dn, el('f1').y), { color: 'ink', width: 2.2 });
+arrow(pt(up, el('esc').y - 6), pt(up, el('f4').bottom.y), { color: 'rust', width: 2.8 });
 </script>
 </diagram>

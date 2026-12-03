@@ -2,66 +2,95 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1700 icons=aws title="Serverless photo sharing" subtitle="AWS, eu-west-1: request path, async processing, shared services">
+<!--
+Design
+1. The point: engineers reading the team wiki see which parts answer a customer's request,
+   which run afterwards off a queue once a photo lands in S3, and which services every
+   function shares.
+2. The visual metaphor: a loop. The request path leaves the customer and runs left to right
+   along the blue lane until it ends in storage; the asynchronous path turns back along the
+   purple lane and returns to the customer as a push. One frame holds every function, and
+   one line ties it to the shared services below.
+3. The build: one grid shared through subgrid (region, functions frame, shared band), lane
+   tints painted behind the region's rows, lines coloured by path.
+-->
+<diagram width=1300 icons=aws title="Requests end in storage; a queue drives the rest" subtitle="Serverless photo sharing on AWS, eu-west-1: the request path, the asynchronous path, and the services every function shares">
 <style>
-  .map { grid-template-areas: "clients edge api fns store" "identity key . async async" "band band band band band"; }
+  .arch { display: grid; grid-template-columns: 150px 150px repeat(3, 150px); grid-template-rows: auto repeat(3, auto) auto; column-gap: 110px; row-gap: 44px; justify-content: start; }
+  .figure { width: 130px; }
+  .apps { display: flex; gap: 6px; }
+  .apps > icon { width: 40px; height: 40px; }
+  .reg { grid-column: 3 / 6; grid-row: 1 / 6; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; padding: 10px 24px 20px; margin: 0 -24px; justify-items: center; align-items: center; }
+  .reg > h4 { grid-column: 1; grid-row: 1; justify-self: start; align-self: start; margin: 0 0 22px; }
+  .lane { grid-column: 1 / -1; justify-self: stretch; align-self: stretch; margin: -32px -14px -14px; border-radius: 8px; position: relative; }
+  .lane.req { grid-row: 2 / 4; background: var(--lane-a); }
+  .lane.async { grid-row: 4; background: var(--lane-c); margin-top: -28px; }
+  .lane-name { position: absolute; top: 8px; left: 12px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .req .lane-name { color: var(--woad); }
+  .async .lane-name { color: var(--purple); }
+  .fns { grid-column: 2; grid-row: 1 / 5; display: grid; grid-template-rows: subgrid; justify-items: center; align-items: center; align-self: stretch; padding: 8px 8px 0; margin-bottom: -8px; border: 1.4px dashed var(--muted); border-radius: 10px; }
+  .fns > h4 { align-self: start; margin: 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .shared { grid-column: 1 / -1; grid-row: 5; justify-self: stretch; display: grid; grid-template-columns: subgrid; justify-items: center; align-items: center; margin: 0 -14px; padding: 36px 14px 14px; }
+  .shared > h4 { grid-column: 2; grid-row: 1; flex-basis: auto; text-align: center; font-weight: 400; font-size: 11.5px; }
+  .cf { position: relative; }
+  .cf .badge { position: absolute; top: -6px; left: calc(50% + 14px); }
+  .cf .badge > icon { width: 20px; height: 20px; }
+  .legend { grid-column: 1 / 3; grid-row: 5; align-self: end; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .swatch.req { border-top: 2px solid var(--woad); }
+  .swatch.async { border-top: 2px dashed var(--purple); }
+  .swatch.shared-line { border-top: 2px solid var(--muted); }
 </style>
-<div class="map grid justify-between items-start gap-x-20 gap-y-10">
-  <div class="group plain [grid-area:clients]"><h4>Customers</h4>
-    <div class="node external" id=mobile><icon name=mobile></icon>Mobile app<small>customer phone</small></div>
-    <div class="node external" id=web><icon name=browser></icon>Web app<small>customer browser</small></div>
+<div class=arch>
+  <div class="figure external col-[1] row-[3] self-center justify-self-center" id=customers><span class=apps><icon name=mobile></icon><icon name=browser></icon></span>Customers<small>mobile and web apps</small></div>
+
+  <div class="figure cf col-[2] row-[3] self-center justify-self-center" id=cf><icon name=cloudfront></icon><span class="badge"><icon name=waf></icon></span>CloudFront<small>static content and API, AWS WAF attached</small></div>
+
+  <div class="group region reg" id=region><h4><icon name="region"></icon>AWS eu-west-1 <small>Ireland</small></h4>
+    <div class="lane req"><span class=lane-name>Request path &rarr;</span></div>
+    <div class="lane async"><span class=lane-name>&larr; Asynchronous processing</span></div>
+
+    <div class=figure id=cognito style="grid-column: 1; grid-row: 2"><icon name=cognito></icon>Sign-in<small>Amazon Cognito</small></div>
+    <div class=figure id=api style="grid-column: 1; grid-row: 3"><icon name="api gateway"></icon>REST API<small>API Gateway</small></div>
+    <div class=figure id=sns style="grid-column: 1; grid-row: 4"><icon name=sns></icon>Notifications<small>SNS topic, mobile push</small></div>
+
+    <div class=fns id=lambdas><h4>Lambda functions</h4>
+      <div class=figure id=feed><icon name=lambda></icon>Feed<small>reads the feed</small></div>
+      <div class=figure id=upload><icon name=lambda></icon>Upload<small>stores new photos</small></div>
+      <div class=figure id=thumb><icon name=lambda></icon>Thumbnail<small>resizes each photo</small></div>
+    </div>
+
+    <div class=figure id=ddb style="grid-column: 3; grid-row: 2"><icon name=dynamodb></icon>Photo metadata<small>DynamoDB table</small></div>
+    <div class=figure id=s3 style="grid-column: 3; grid-row: 3"><icon name=s3></icon>Photos<small>S3 bucket</small></div>
+    <div class=figure id=sqs style="grid-column: 3; grid-row: 4"><icon name=sqs></icon>Photo events<small>SQS queue</small></div>
+
+    <div class="band shared" id=shared><h4>used by every function</h4>
+      <div class=figure id=cw style="grid-column: 1; grid-row: 1"><icon name=cloudwatch></icon>CloudWatch<small>logs and metrics</small></div>
+      <div class=figure id=sm style="grid-column: 3; grid-row: 1"><icon name="secrets manager"></icon>Secrets Manager<small>secrets</small></div>
+    </div>
   </div>
-  <div class="group [grid-area:edge]" id=edge><h4><icon name=cloudfront></icon>Edge</h4>
-    <div class=node id=cdn><icon name=cloudfront></icon>CloudFront<small>static content and API</small></div>
-    <div class=node id=waf><icon name=waf></icon>AWS WAF<small>attached to CloudFront</small></div>
-  </div>
-  <div class="group [grid-area:api]" id=api><h4>API</h4>
-    <div class=node id=apigw><icon name="api gateway"></icon>API Gateway<small>REST API</small></div>
-  </div>
-  <div class="group [grid-area:fns]" id=fns><h4>Request functions<span class=badges><span class=badge><icon name=cloudwatch></icon></span><span class=badge><icon name="secrets manager"></icon></span></span></h4>
-    <div class=node id=upload><icon name=lambda></icon>Upload<small>Lambda</small></div>
-    <div class=node id=feed><icon name=lambda></icon>Feed<small>Lambda</small></div>
-  </div>
-  <div class="group [grid-area:store]" id=store><h4>Storage</h4>
-    <div class=node id=s3><icon name=s3></icon>Photo bucket<small>S3</small></div>
-    <div class=node id=ddb><icon name=dynamodb></icon>Photo metadata<small>DynamoDB</small></div>
-  </div>
-  <div class="group [grid-area:identity]" id=identity><h4>Identity</h4>
-    <div class=node id=cognito><icon name=cognito></icon>Amazon Cognito<small>customer sign-in</small></div>
-  </div>
-  <div class="key flex-col items-start gap-[10px] [grid-area:key]"><h4>Key</h4>
-    <span><i class="swatch border-0 h-2" id=k1></i>synchronous call</span>
-    <span><i class="swatch border-0 h-2" id=k2></i>asynchronous event</span>
-    <span><i class="swatch box"></i>outside our control</span>
-    <span><span class=badge><icon name=cloudwatch></icon></span>uses the shared service with this icon</span>
-  </div>
-  <div class="group [grid-area:async] grid grid-cols-2 gap-x-20 gap-y-12 justify-between" id=async><h4 class=col-span-full>Async processing<span class=badges><span class=badge><icon name=cloudwatch></icon></span><span class=badge><icon name="secrets manager"></icon></span></span></h4>
-    <div class=node id=queue><icon name=sqs></icon>Photo events<small>SQS</small></div>
-    <div class=node id=thumb><icon name=lambda></icon>Thumbnailer<small>Lambda</small></div>
-    <div class="node external" id=push><icon name=mobile></icon>Push<small>notifications</small></div>
-    <div class=node id=sns><icon name=sns></icon>Photo ready<small>SNS</small></div>
-  </div>
-  <div class="band justify-center gap-x-40 [grid-area:band]"><h4>Shared services</h4>
-    <div class=node id=cw><icon name=cloudwatch></icon>CloudWatch<small>logs and metrics</small></div>
-    <div class=node id=sm><icon name="secrets manager"></icon>Secrets Manager<small>secrets</small></div>
+
+  <div class="key legend">
+    <span><i class="swatch req"></i>request path</span>
+    <span><i class="swatch async"></i>asynchronous processing</span>
+    <span><i class="swatch shared-line"></i>shared services</span>
   </div>
 </div>
 <script type="application/json">
 [
-  { "from": ["mobile", "web"], "to": "cdn", "label": "HTTPS" },
-  { "from": ["mobile", "web"], "to": "cognito", "label": "sign in" },
-  { "from": "cdn", "to": "waf", "arrow": false },
-  ["cdn", "apigw", "API"],
-  ["apigw", "upload", "upload request"], { "from": "apigw", "to": "feed", "label": "feed request", "out": "bottom" },
-  { "from": "upload", "to": "s3", "label": "photo", "near": "to" }, { "from": "upload", "to": "ddb", "label": "metadata", "near": "to" }, ["feed", "ddb", "query"],
-  { "from": "s3", "to": "queue", "label": "photo lands", "dashed": true },
-  { "from": "queue", "to": "thumb", "label": "reads", "dashed": true },
-  ["thumb", "s3", "thumbnails"],
-  { "from": "thumb", "to": "sns", "label": "photo ready", "dashed": true },
-  { "from": "sns", "to": "push", "label": "notify", "dashed": true }
+  { "from": "customers", "to": "cognito", "label": "sign in", "color": "woad" },
+  { "from": "customers", "to": "cf", "label": "HTTPS", "color": "woad" },
+  { "from": "cf", "to": "api", "label": "API calls", "color": "woad" },
+  { "from": "api", "to": "feed", "color": "woad" },
+  { "from": "api", "to": "upload", "color": "woad" },
+  { "from": "feed", "to": "ddb", "label": "reads metadata", "color": "woad" },
+  { "from": "upload", "to": "ddb", "label": "metadata", "color": "woad", "out": "right", "in": "left" },
+  { "from": "upload", "to": "s3", "label": "photo", "color": "woad" },
+  { "from": "s3", "to": "sqs", "label": "photo landed", "color": "purple", "dashed": true, "out": "bottom", "in": "top" },
+  { "from": "sqs", "to": "thumb", "label": "messages", "color": "purple", "dashed": true },
+  { "from": "thumb", "to": "s3", "label": "thumbnails", "color": "purple", "dashed": true, "out": "top", "in": "left" },
+  { "from": "thumb", "to": "sns", "label": "photo ready", "color": "purple", "dashed": true },
+  { "from": "sns", "to": "customers", "label": "push notification", "color": "purple", "dashed": true },
+  { "from": "lambdas", "to": ["cw", "sm"], "color": "muted", "out": "bottom", "in": "top" }
 ]
-</script>
-<script type="graphally">
-arrow(el('k1').left, el('k1').right); arrow(el('k2').left, el('k2').right, { dashed: true });
 </script>
 </diagram>

@@ -21,16 +21,16 @@ Every figure above was drawn by an agent from a brief; the
 
 | | |
 |---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/cost-rise/diagram-dark.png"><img alt="Why the cloud bill grew: the rise magnified to scale" src="samples/cost-rise/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/data-lineage/diagram-dark.png"><img alt="Where customer data comes from: records tidied stage by stage" src="samples/data-lineage/diagram.png"></picture> |
-| **Why the cloud bill grew.** The 24k rise, magnified to scale. | **Where customer data comes from.** The same records, tidied stage by stage. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/migration-waves/diagram-dark.png"><img alt="Three waves to Azure: width for months, height for risk" src="samples/migration-waves/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/release-gates/diagram-dark.png"><img alt="How a change reaches production: waits to scale, users as dots" src="samples/release-gates/diagram.png"></picture> |
-| **Three waves to Azure.** Width for months, height for risk, a square per application. | **How a change reaches production.** Waits to scale; the users who have the change, as dots. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/responsibility-split/diagram-dark.png"><img alt="Who is responsible for what: two territories that overlap" src="samples/responsibility-split/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/data-lake/diagram-dark.png"><img alt="The same data-lineage brief, designed as a lake that clears" src="samples/data-lake/diagram.png"></picture> |
-| **Who is responsible for what.** Two territories that overlap at a weekly round table. | **The same brief, another design.** The lakehouse as water that clears. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/cost-rise/diagram-dark.png"><img alt="Why the cloud bill grew: two bills hung from one slot, length to scale" src="samples/cost-rise/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/data-lineage/diagram-dark.png"><img alt="Where customer data comes from: a metro map, one line per source system" src="samples/data-lineage/diagram.png"></picture> |
+| **Why the cloud bill grew.** The bill printed twice, length to scale; the new paper is the three causes. | **Where customer data comes from.** A metro map, read back from "you are here". |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/migration-waves/diagram-dark.png"><img alt="Three waves to Azure: a square per application, the core apps last" src="samples/migration-waves/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/release-gates/diagram-dark.png"><img alt="How a change reaches production: four gates and one way back" src="samples/release-gates/diagram.png"></picture> |
+| **Three waves to Azure.** A square per application on an 18-month axis; only the core apps are tied to the mainframe. | **How a change reaches production.** Four gates, one red way back, and the users who have the change. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/responsibility-split/diagram-dark.png"><img alt="Who is responsible for what: two fields that overlap" src="samples/responsibility-split/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/data-lake/diagram-dark.png"><img alt="The same data-lineage brief, designed as four strands braided into one ribbon" src="samples/data-lake/diagram.png"></picture> |
+| **Who is responsible for what.** Two fields that overlap; the shared areas and the joint board sit where they cross. | **The same brief, another design.** Four strands, straightened and braided into one ribbon. |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/aws-telemetry/diagram-dark.png"><img alt="Telemetry ingestion on AWS: validated once, split three ways" src="samples/aws-telemetry/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/landing-zone/diagram-dark.png"><img alt="Landing zone network: all spoke egress through the hub firewall" src="samples/landing-zone/diagram.png"></picture> |
 | **Telemetry ingestion on AWS.** Validated once, then split three ways. | **Landing zone network.** Every spoke's egress through the hub firewall. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/claims-process/diagram-dark.png"><img alt="Insurance claim process in BPMN" src="samples/claims-process/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/order-journey/diagram-dark.png"><img alt="An orders topology redrawn for business readers" src="samples/order-journey/diagram.png"></picture> |
-| **Insurance claim process.** BPMN; the four ways a claim ends are the only colour. | **The orders diagram, for business.** An engineer's topology, redrawn around one wall. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/claims-process/diagram-dark.png"><img alt="Insurance claim process in BPMN, the customer as a separate pool" src="samples/claims-process/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/order-journey/diagram-dark.png"><img alt="An order is saved while the shopper waits; the follow-up happens behind the scenes" src="samples/order-journey/diagram.png"></picture> |
+| **Insurance claim process.** BPMN; the four ways a claim ends are the only colour. | **The orders diagram, for business.** What the shopper waits for, and the notice that drops behind the scenes. |
 
 Every diagram comes in a light and a dark theme from the same source: `render --themes`
 writes both, a page shows the one that matches its reader, and a diagram opened in a
@@ -226,11 +226,14 @@ was given and the source it wrote.
   [three waves to Azure](samples/README.md#three-waves-to-azure),
   [how a change reaches production](samples/README.md#how-a-change-reaches-production),
   [who is responsible for what](samples/README.md#who-is-responsible-for-what),
-  [the orders diagram, for business](samples/README.md#the-orders-diagram-for-business);
+  [the orders diagram, for business](samples/README.md#the-orders-diagram-for-business),
+  [a card that tilts as it's dragged](samples/README.md#a-card-that-tilts-as-its-dragged),
+  [agents on your backlog](samples/README.md#agents-on-your-backlog);
   and, in depth, [an Azure platform](samples/README.md#order-platform-on-azure),
   [AWS telemetry ingestion](samples/README.md#telemetry-ingestion-on-aws),
-  [a landing zone network](samples/README.md#landing-zone-network) and
-  [a BPMN claim process](samples/README.md#insurance-claim-process).
+  [a landing zone network](samples/README.md#landing-zone-network),
+  [a BPMN claim process](samples/README.md#insurance-claim-process) and
+  [a retail platform landing zone](samples/README.md#retail-platform-landing-zone).
 
 ## Releases
 

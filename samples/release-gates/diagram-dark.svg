@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-theme="dark" data-source="diagram.html" viewBox="0 0 1248 683" width="1248" height="683" role="img" aria-label="Four checkpoints stand between your code and every customer. How a change reaches production here. If any step fails, the change goes back to the developer.">
+<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-theme="dark" data-source="diagram.html" viewBox="0 0 1248 789" width="1248" height="789" role="img" aria-label="Diagram">
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
-   files embed them. A brand theme redefines the tokens and nothing else. */
+   files embed them. The light theme is a document's: white ground, near-black text, for figures
+   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
-  --ink: #1b2440; --muted: #5d6680; --line: #c8cfdd; --woad: #1f63b6; --rust: #c4391d;
+  --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
-  --wash: #eef2f8; --card: #ffffff; --bg: #f6f7fb; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
+  --wash: #f3f4f6; --card: #ffffff; --bg: #ffffff; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #3a445c; --woad: #7cacf0; --rust: #ff7d61;
+  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
   --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
   --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
   --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
@@ -24,223 +26,118 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<defs><marker id="pg-m0" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><circle cx="5" cy="5" r="3.3" style="fill: var(--rust)"></circle></marker>
-<marker id="pg-m1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--rust)"></path></marker>
-<symbol id="pg-g-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="4" y="5" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 19h20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" style="fill: var(--icon-soft, #dbe6f6)"/><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 20c0-3.8 2.9-6 6.5-6s6.5 2.2 6.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 13.5c2.8.3 4.8 2.3 4.8 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-server" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="7" rx="1.5" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="4" y="13.5" width="16" height="7" rx="1.5" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="4" y="3.5" width="16" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="13.5" width="16" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 7h.01M7.5 17h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" style="fill: var(--icon-soft, #dbe6f6)"/><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" style="fill: var(--icon-soft, #dbe6f6)"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<linearGradient id="pg-grad0" gradientUnits="userSpaceOnUse" x1="824" y1="277.9" x2="1218" y2="277.9"><stop offset="0.25" stop-color="var(--icon-soft)"></stop><stop offset="1" stop-color="var(--green)"></stop></linearGradient>
-<filter id="pg-blur1" filterUnits="userSpaceOnUse" x="105" y="260.9" width="38" height="38"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
-<filter id="pg-blur2" filterUnits="userSpaceOnUse" x="297" y="252.9" width="54" height="54"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
-<filter id="pg-blur3" filterUnits="userSpaceOnUse" x="497" y="252.9" width="54" height="54"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
-<filter id="pg-blur4" filterUnits="userSpaceOnUse" x="697" y="252.9" width="54" height="54"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
-<filter id="pg-blur5" filterUnits="userSpaceOnUse" x="897" y="252.9" width="54" height="54"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
-<filter id="pg-blur6" filterUnits="userSpaceOnUse" x="1095" y="250.9" width="58" height="58"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter></defs>
-<rect class="g-bg" width="1248" height="683" style="fill: var(--bg)"></rect>
+<style>svg.graphally { --gt-1jn8505: rgb(206, 221, 239); } svg.graphally[data-theme="dark"] { --gt-1jn8505: rgb(43, 58, 85); }</style>
+<defs><marker id="pg-m0" viewBox="0 0 10 10" refX="5.65" refY="5" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="11.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--rust)"></path></marker>
+<symbol id="pg-ph-user" viewBox="0 0 256 256"><g fill="currentColor"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></g></symbol>
+<symbol id="pg-ph-users" viewBox="0 0 256 256"><g fill="currentColor"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></g></symbol>
+<symbol id="pg-ph-flask" viewBox="0 0 256 256"><g fill="currentColor"><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.74,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z"/></g></symbol>
+<symbol id="pg-ph-hourglass-medium" viewBox="0 0 256 256"><g fill="currentColor"><path d="M200,75.64V40a16,16,0,0,0-16-16H72A16,16,0,0,0,56,40V76a16.07,16.07,0,0,0,6.4,12.8L114.67,128,62.4,167.2A16.07,16.07,0,0,0,56,180v36a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V180.36a16.09,16.09,0,0,0-6.35-12.77L141.27,128l52.38-39.6A16.05,16.05,0,0,0,200,75.64ZM72,40H184V75.64L178.23,80H77.33L72,76Zm56,78L98.67,96h58.4Zm56,98H72V180l48-36v24a8,8,0,0,0,16,0V144.08l48,36.28Z"/></g></symbol>
+<symbol id="pg-ph-bird" viewBox="0 0 256 256"><g fill="currentColor"><path d="M176,68a12,12,0,1,1-12-12A12,12,0,0,1,176,68Zm64,12a8,8,0,0,1-3.56,6.66L216,100.28V120A104.11,104.11,0,0,1,112,224H24a16,16,0,0,1-12.49-26l.1-.12L96,96.63V76.89C96,43.47,122.79,16.16,155.71,16H156a60,60,0,0,1,57.21,41.86l23.23,15.48A8,8,0,0,1,240,80Zm-22.42,0L201.9,69.54a8,8,0,0,1-3.31-4.64A44,44,0,0,0,156,32h-.22C131.64,32.12,112,52.25,112,76.89V99.52a8,8,0,0,1-1.85,5.13L24,208h26.9l70.94-85.12a8,8,0,1,1,12.29,10.24L71.75,208H112a88.1,88.1,0,0,0,88-88V96a8,8,0,0,1,3.56-6.66Z"/></g></symbol>
+<symbol id="pg-ph-x-bold" viewBox="0 0 256 256"><g fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></g></symbol></defs>
+<rect class="g-bg" width="1248" height="789" style="fill: var(--bg)"></rect>
 <g>
-<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">Four checkpoints stand between your code and every customer</text>
-<text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">How a change reaches production here. If any step fails, the change goes back to the developer.</text>
-<rect x="24" y="81.9" width="800" height="500" rx="14" style="fill: var(--wash)"></rect>
-<rect x="824" y="81.9" width="400" height="500" rx="14" style="fill: var(--lane-b)"></rect>
-<text x="42" y="106.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.88px; fill: var(--muted)">NO CUSTOMER SEES YOUR CHANGE YET</text>
-<text x="842" y="106.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.88px; fill: var(--green)">CUSTOMERS GET YOUR CHANGE</text>
-<g data-id="dev" data-box="39,145,170,90">
-<use href="#pg-g-laptop" x="100" y="144.9" width="48" height="48" style="color: var(--ink)"></use>
-<text x="93.5" y="210.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">Developer</text>
-<text x="68.8" y="230.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">opens a pull request</text>
+<text x="24" y="38" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.56px; fill: var(--muted)">ONBOARDING · HOW A CHANGE REACHES PRODUCTION</text>
+<text x="24" y="80" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 30px; font-weight: 700; fill: var(--ink)">Your change passes</text>
+<text x="327.4" y="80" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 30px; font-weight: 700; fill: var(--woad)">four gates</text>
+<text x="483.9" y="80" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 30px; font-weight: 700; fill: var(--ink)">before everyone gets it,</text>
+<text x="24" y="118" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 30px; font-weight: 700; fill: var(--ink)">and a failure at any of them</text>
+<text x="426.6" y="118" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 30px; font-weight: 700; fill: var(--rust)">sends it back to you</text>
+<text x="24" y="153" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">Read left to right. Green is the share of users who have the change; the red line is the way back.</text>
+<rect x="24" y="195" width="753.5" height="264" rx="14" style="fill: var(--wash)"></rect>
+<rect x="793.5" y="195" width="430.5" height="264" rx="14" style="fill: var(--lane-b)"></rect>
+<text x="40" y="223" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.3px; fill: var(--muted)">BEFORE PRODUCTION</text>
+<text x="209.2" y="223" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">no users see the change</text>
+<text x="809.5" y="223" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.3px; fill: var(--green)">PRODUCTION</text>
+<text x="915.9" y="223" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--green)">real users</text>
+<text x="76.2" y="260" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--ink)">You</text>
+<text x="28.5" y="281" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">open a pull request</text>
+<text x="205.9" y="260" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--woad)">1</text>
+<text x="219.2" y="260" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--ink)">Code review</text>
+<text x="197" y="281" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">2 reviewers approve</text>
+<text x="421.4" y="260" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--woad)">2</text>
+<text x="438.2" y="260" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--ink)">Tests in CI</text>
+<text x="415.2" y="281" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">about 20 minutes</text>
+<text x="640.8" y="260" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--woad)">3</text>
+<text x="657.8" y="260" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--ink)">Staging</text>
+<text x="611" y="281" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">the change sits a day</text>
+<text x="818.3" y="260" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--woad)">4</text>
+<text x="835.8" y="260" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--ink)">Canary release</text>
+<text x="820.6" y="281" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">5% of users, 2 hours</text>
+<text x="1069.7" y="260" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--ink)">Everyone</text>
+<text x="1060.3" y="281" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">the full release</text>
+<g data-id="you" data-box="65,354,54,54">
+<rect x="65" y="354" width="54" height="54" rx="27" style="fill: var(--ink)"></rect>
+<use href="#pg-ph-user" x="78" y="367" width="28" height="28" style="color: var(--card)"></use>
 </g>
-<use href="#pg-g-users" x="300" y="144.9" width="48" height="48" style="color: var(--ink)"></use>
-<text x="286.7" y="210.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">Code review</text>
-<text x="274.6" y="230.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">of the pull request</text>
-<use href="#pg-g-shield" x="500" y="144.9" width="48" height="48" style="color: var(--ink)"></use>
-<text x="507.9" y="210.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">Tests</text>
-<text x="479.7" y="230.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">automated, in CI</text>
-<use href="#pg-g-server" x="700" y="144.9" width="48" height="48" style="color: var(--ink)"></use>
-<text x="701.2" y="210.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">Staging</text>
-<text x="651.5" y="230.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">last stop before customers</text>
-<use href="#pg-g-user" x="900" y="144.9" width="48" height="48" style="color: var(--ink)"></use>
-<text x="878.9" y="210.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">Canary release</text>
-<text x="867.2" y="230.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">a small slice of users</text>
-<use href="#pg-g-globe" x="1100" y="144.9" width="48" height="48" style="color: var(--ink)"></use>
-<text x="1091.4" y="210.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">Production</text>
-<text x="1101.4" y="230.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">all users</text>
-<rect x="124" y="262.9" width="700" height="30" rx="0" style="fill: var(--icon-soft)"></rect>
-<polygon points="824,262.9 1192,262.9 1218,277.9 1192,292.9 824,292.9" style="fill: url(#pg-grad0)"></polygon>
-<g data-id="s0" data-box="114,268,20,20">
-<rect x="114" y="269.9" width="20" height="20" rx="10" style="fill: rgb(16, 24, 40)" fill-opacity="0.22" filter="url(#pg-blur1)"></rect>
-<rect x="111" y="264.9" width="26" height="26" rx="13" style="fill: var(--card)"></rect>
-<rect x="114" y="267.9" width="20" height="20" rx="10" style="fill: var(--ink)"></rect>
+<g data-id="g1" data-box="237.5,337,54,88">
+<rect x="237.3" y="337" width="54" height="88" rx="27" style="fill: var(--woad)"></rect>
+<use href="#pg-ph-users" x="250.3" y="367" width="28" height="28" style="color: var(--card)"></use>
 </g>
-<g data-id="s1" data-box="306,260,36,36">
-<rect x="306" y="261.9" width="36" height="36" rx="18" style="fill: rgb(16, 24, 40)" fill-opacity="0.22" filter="url(#pg-blur2)"></rect>
-<rect x="303" y="256.9" width="42" height="42" rx="21" style="fill: var(--card)"></rect>
-<rect x="306" y="259.9" width="36" height="36" rx="18" style="fill: var(--woad)"></rect>
-<text x="320.3" y="283.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--card)">1</text>
+<g data-id="g2" data-box="446,337,54,88">
+<rect x="445.8" y="337" width="54" height="88" rx="27" style="fill: var(--woad)"></rect>
+<use href="#pg-ph-flask" x="458.8" y="367" width="28" height="28" style="color: var(--card)"></use>
 </g>
-<g data-id="s2" data-box="506,260,36,36">
-<rect x="506" y="261.9" width="36" height="36" rx="18" style="fill: rgb(16, 24, 40)" fill-opacity="0.22" filter="url(#pg-blur3)"></rect>
-<rect x="503" y="256.9" width="42" height="42" rx="21" style="fill: var(--card)"></rect>
-<rect x="506" y="259.9" width="36" height="36" rx="18" style="fill: var(--woad)"></rect>
-<text x="518.6" y="283.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--card)">2</text>
+<g data-id="g3" data-box="654.5,337,54,88">
+<rect x="654.3" y="337" width="54" height="88" rx="27" style="fill: var(--woad)"></rect>
+<use href="#pg-ph-hourglass-medium" x="667.3" y="367" width="28" height="28" style="color: var(--card)"></use>
 </g>
-<g data-id="s3" data-box="706,260,36,36">
-<rect x="706" y="261.9" width="36" height="36" rx="18" style="fill: rgb(16, 24, 40)" fill-opacity="0.22" filter="url(#pg-blur4)"></rect>
-<rect x="703" y="256.9" width="42" height="42" rx="21" style="fill: var(--card)"></rect>
-<rect x="706" y="259.9" width="36" height="36" rx="18" style="fill: var(--woad)"></rect>
-<text x="718.5" y="283.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--card)">3</text>
+<g data-id="g4" data-box="863,337,54,88">
+<rect x="862.8" y="337" width="54" height="88" rx="27" style="fill: var(--woad)"></rect>
+<use href="#pg-ph-bird" x="875.8" y="367" width="28" height="28" style="color: var(--card)"></use>
 </g>
-<g data-id="s4" data-box="906,260,36,36">
-<rect x="906" y="261.9" width="36" height="36" rx="18" style="fill: rgb(16, 24, 40)" fill-opacity="0.22" filter="url(#pg-blur5)"></rect>
-<rect x="903" y="256.9" width="42" height="42" rx="21" style="fill: var(--card)"></rect>
-<rect x="906" y="259.9" width="36" height="36" rx="18" style="fill: var(--woad)"></rect>
-<text x="918.3" y="283.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: var(--card)">4</text>
-<rect x="900.5" y="254.4" width="47" height="47" rx="23.5" style="fill: none; stroke: var(--green)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<g data-id="dest" data-box="1024,311,182,140">
+<rect x="1024" y="311" width="182" height="140" rx="10" style="fill: var(--green)"></rect>
+<text x="1046" y="387" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 44px; font-weight: 700; fill: var(--card)">100%</text>
+<text x="1046" y="410" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--card)">of users</text>
 </g>
-<g data-id="s5" data-box="1104,258,40,40">
-<rect x="1104" y="259.9" width="40" height="40" rx="20" style="fill: rgb(16, 24, 40)" fill-opacity="0.22" filter="url(#pg-blur6)"></rect>
-<rect x="1101" y="254.9" width="46" height="46" rx="23" style="fill: var(--card)"></rect>
-<rect x="1104" y="257.9" width="40" height="40" rx="20" style="fill: var(--green)"></rect>
+<g data-id="lane" data-box="24,459,1200,52">
 </g>
-<g data-id="rail" data-box="382.5,320,283,29">
-<rect x="382.9" y="320.4" width="282.2" height="27.9" rx="13.9" style="fill: var(--card); stroke: var(--rust)" stroke-width="1"></rect>
-<text x="397.4" y="337.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: var(--rust)">Any step fails: back to the developer to fix</text>
-</g>
-<text x="42" y="420.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.66px; fill: var(--muted)">WHAT EACH STEP TAKES</text>
-<text x="42" y="438.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">bar length = time, to scale</text>
-<text x="315.8" y="417.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: var(--woad)">2</text>
-<text x="256.1" y="435.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">reviewers must approve</text>
-<text x="471.9" y="417.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: var(--woad)">~20 min</text>
-<text x="464.2" y="435.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">for CI to run the tests</text>
-<rect x="444" y="449.9" width="2.2" height="8" rx="1.1" style="fill: var(--woad)"></rect>
-<text x="692" y="417.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: var(--woad)">1 day</text>
-<text x="677.5" y="435.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">sitting in staging</text>
-<rect x="644" y="449.9" width="160" height="8" rx="4" style="fill: var(--woad)"></rect>
-<text x="876" y="417.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: var(--woad)">2 hours</text>
-<text x="849.5" y="435.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">before it goes to everyone</text>
-<rect x="844" y="449.9" width="13.3" height="8" rx="4" style="fill: var(--woad)"></rect>
-<text x="1097.8" y="417.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: var(--green)">Live</text>
-<text x="1056.2" y="435.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">your change is released</text>
-<text x="42" y="519.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.66px; fill: var(--muted)">CUSTOMERS WHO HAVE</text>
-<text x="42" y="534" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.66px; fill: var(--muted)">YOUR CHANGE</text>
-<text x="42" y="551.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">each dot is 5% of users</text>
-<text x="305.4" y="513.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--muted)">0%</text>
-<rect x="252" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="267" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="282" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="297" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="312" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="327" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="342" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="357" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="372" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="387" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="252" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="267" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="282" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="297" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="312" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="327" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="342" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="357" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="372" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="387" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<text x="505.4" y="513.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--muted)">0%</text>
-<rect x="452" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="467" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="482" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="497" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="512" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="527" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="542" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="557" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="572" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="587" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="452" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="467" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="482" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="497" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="512" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="527" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="542" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="557" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="572" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="587" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<text x="705.4" y="513.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--muted)">0%</text>
-<rect x="652" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="667" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="682" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="697" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="712" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="727" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="742" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="757" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="772" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="787" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="652" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="667" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="682" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="697" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="712" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="727" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="742" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="757" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="772" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="787" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<text x="906" y="513.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--green)">5%</text>
-<rect x="852" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="867" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="882" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="897" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="912" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="927" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="942" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="957" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="972" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="987" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="852" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="867" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="882" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="897" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="912" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="927" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="942" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="957" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="972" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="987" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<text x="891.6" y="562.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">1 user in 20</text>
-<text x="1093.3" y="513.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--green)">100%</text>
-<rect x="1052" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1067" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1082" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1097" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1112" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1127" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1142" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1157" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1172" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1187" y="526.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1052" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1067" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1082" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1097" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1112" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1127" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1142" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1157" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1172" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="1187" y="541.4" width="9" height="9" rx="4.5" style="fill: var(--green); stroke: var(--green)" stroke-width="1"></rect>
-<rect x="24.5" y="600.4" width="1199" height="57.4" rx="9.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<text x="43" y="636.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: var(--ink)">about 26 hours</text>
-<text x="234.4" y="633.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">from CI starting to everyone having it: 20 minutes of tests, a day in staging, 2 hours in canary. Review time comes on top.</text>
-
-<path d="M324,295.9 L324,307.9" style="fill: none; stroke: var(--rust)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path>
-<path d="M524,295.9 L524,307.9" style="fill: none; stroke: var(--rust)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path>
-<path d="M724,295.9 L724,307.9" style="fill: none; stroke: var(--rust)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path>
-<path d="M924,295.9 L924,307.9" style="fill: none; stroke: var(--rust)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path>
-<path d="M924,307.9 L124,307.9 L124,287.9" style="fill: none; stroke: var(--rust)" stroke-width="2.4" marker-end="url(#pg-m1)"></path>
-
+<text x="24" y="531" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: var(--rust)">Fails at any gate?</text>
+<text x="154.6" y="531" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--rust)">It comes back to you to fix.</text>
+<line x1="24" y1="576.5" x2="1224" y2="576.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="24" y="623" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.3px; fill: var(--muted)">HOW LONG</text>
+<text x="24" y="641" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.3px; fill: var(--muted)">IT TAKES</text>
+<text x="24" y="663" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">lengths to scale</text>
+<rect x="160" y="632" width="10.5" height="34" rx="0" style="fill: var(--gt-1jn8505)"></rect>
+<text x="160" y="621.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--woad)">2</text>
+<text x="173.7" y="621.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">CI</text>
+<text x="191.5" y="621.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">20 min</text>
+<rect x="172.5" y="632" width="756.5" height="34" rx="0" style="fill: var(--gt-1jn8505)"></rect>
+<text x="500.4" y="653.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--woad)">3</text>
+<text x="514.3" y="653.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">Staging</text>
+<text x="569.7" y="653.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">1 day</text>
+<rect x="931" y="632" width="63" height="34" rx="0" style="fill: var(--gt-1jn8505)"></rect>
+<text x="907.9" y="621.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--woad)">4</text>
+<text x="922.2" y="621.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">Canary</text>
+<text x="974.7" y="621.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">2 h</text>
+<text x="1028" y="631" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 34px; font-weight: 700; fill: var(--ink)">about 26 h</text>
+<text x="1028" y="654" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">from approval to everyone,</text>
+<text x="1028" y="673" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">plus the time review takes</text>
+<rect x="24" y="718.2" width="12" height="20" rx="6" style="fill: var(--woad)"></rect>
+<text x="44" y="732" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">a gate the change must pass</text>
+<rect x="264.6" y="724.3" width="30" height="10" rx="0" style="fill: var(--green)"></rect>
+<text x="302.6" y="733.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">share of users who have it, height to scale</text>
+<line x1="611.8" y1="729.3" x2="641.8" y2="729.3" style="stroke: var(--rust)" stroke-width="3"></line>
+<text x="649.8" y="733.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">a failed gate sends it back</text>
+<text x="24" y="760.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Where the brief is silent: review has no set time, so the clock starts at approval; staging serves no users; a fixed change passes every gate again.</text>
+<path d="M916.8,377.5 L1024,377.5 L1024,384.5 L916.8,384.5 Z" style="fill: var(--green); stroke: none" stroke-width="0"></path>
+<text x="970.4" y="370.3" text-anchor="middle" style="font: 700 15px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--green)">5%</text>
+<path d="M119,381 L237.3,381" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M291.3,381 L445.8,381" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M499.8,381 L654.3,381" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M708.3,381 L862.8,381" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M916.8,381 L1024,381" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M889.8,425 L889.8,445 C889.8,465 894.8,485 889.8,485 L92,485 C82.4,485 92,457.5 92,419 L92,413" style="fill: none; stroke: var(--rust)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pg-m0)"></path>
+<path d="M264.3,425 L264.3,445 L264.3,485" style="fill: none; stroke: var(--rust)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M472.8,425 L472.8,445 L472.8,485" style="fill: none; stroke: var(--rust)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M681.3,425 L681.3,445 L681.3,485" style="fill: none; stroke: var(--rust)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M877.3,445 A12.5,12.5 0 1 1 902.3,445 A12.5,12.5 0 1 1 877.3,445 Z" style="fill: var(--rust); stroke: var(--rust)" stroke-width="1"></path>
+<use href="#pg-ph-x-bold" x="882" y="437.2" width="15.6" height="15.6" style="color: var(--card)"></use>
+<path d="M251.8,445 A12.5,12.5 0 1 1 276.8,445 A12.5,12.5 0 1 1 251.8,445 Z" style="fill: var(--rust); stroke: var(--rust)" stroke-width="1"></path>
+<use href="#pg-ph-x-bold" x="256.5" y="437.2" width="15.6" height="15.6" style="color: var(--card)"></use>
+<path d="M460.3,445 A12.5,12.5 0 1 1 485.3,445 A12.5,12.5 0 1 1 460.3,445 Z" style="fill: var(--rust); stroke: var(--rust)" stroke-width="1"></path>
+<use href="#pg-ph-x-bold" x="465" y="437.2" width="15.6" height="15.6" style="color: var(--card)"></use>
+<path d="M668.8,445 A12.5,12.5 0 1 1 693.8,445 A12.5,12.5 0 1 1 668.8,445 Z" style="fill: var(--rust); stroke: var(--rust)" stroke-width="1"></path>
+<use href="#pg-ph-x-bold" x="673.5" y="437.2" width="15.6" height="15.6" style="color: var(--card)"></use>
 </g>
 </svg>

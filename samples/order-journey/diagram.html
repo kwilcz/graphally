@@ -2,95 +2,144 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=1360 title="An order is saved first; the rest follows in the background" subtitle="What happens, step by step, when a customer places an order on our web shop">
 <!--
-DESIGN
-Point: business readers should see in one glance that the customer only waits while the order is
-  being saved; everything after that happens later, in the background.
-Metaphors considered: (a) a shop - door, order desk, order book, ticket rail, back office (reader's
-  world); (b) one time-line cut in two by a "saved" wall (the content's own shape: before and after
-  the customer is released); (c) a relay of hand-overs between teams. Kept (a)+(b): shop names in
-  plain words, laid on one left-to-right line that a wall cuts in two.
-Encoding: position = time (left to right, numbered); tint and border = who is waiting (solid blue
-  zone vs dashed grey zone); size/value = plain name big, tech name small and grey; line style =
-  dashed for "happens afterwards"; green = saved, the only strong fill.
-Focal point: the green "Order saved" seal on the wall.
-Motion (in a browser): the steps appear in their order, the seal with the order book, and the
-  order flows along every line; the still figure, and the PNG, are the whole story without it.
+Design
+1. The point. Readers: business people on the orders system's intranet page. One thing to
+   make obvious: an order is checked, taken and saved while the shopper waits; then a notice
+   carries it on behind the scenes, where nobody waits for the follow-up.
+2. The hero. Candidates:
+   a. From the structure (the order moves, then splits): a journey line with a stop per part,
+      solid while the shopper waits, dashed once it carries on alone.
+   b. From the reader's world: a restaurant (doorman, waiter, order book, ticket rail,
+      kitchen). Rejected: it invents roles the system does not have.
+   c. From the reader's world: a service blueprint's line of visibility, the front stage the
+      customer waits on above it and the back room below.
+   Chosen: a and c together. The journey runs left to right along the top, above a line
+   marked "the shopper waits for everything above"; at the Orders service a notice drops
+   through that line into the shaded back room. The drop through the line is the idea to
+   remember, and the motion plays it: the order travels, then the notice falls through.
+3. The numbers: none to compare. Six stops, numbered in the order the order meets them.
+4. The rest: plain words first, product names small; a key for the two line styles; a note
+   that the dashed lines are read as messages nobody waits for, and that the worker's job is
+   not described in the source diagram.
+5. The build: a grid of five rows (captions, top stops, the line, bottom stops, captions);
+   the back room as a band painted behind; the journey drawn as two lines through the stops;
+   one order token and one notice token moved with animate().
 -->
+<diagram width=1120>
 <style>
-  .story { display: grid; grid-template-columns: repeat(4, 140px) 0 repeat(2, 140px); column-gap: 72px; justify-content: center; }
-  .zone { grid-row: 1 / 4; margin: 0 -16px; border-radius: 14px; }
-  .zone.wait { grid-column: 1 / 5; background: var(--lane-a); }
-  .zone.later { grid-column: 6 / 8; background: var(--wash); border: 2px dashed var(--muted); }
-  .zh { grid-row: 1; display: flex; flex-direction: column; gap: 2px; padding: 16px 0 26px; font-size: 12.5px; line-height: 16px; }
-  .zh .kick { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  .zh b { font-size: 24px; line-height: 30px; font-weight: 700; }
-  .zh.wait { grid-column: 1 / 5; color: var(--woad); }
-  .zh.wait span { color: var(--ink); }
-  .zh.later { grid-column: 6 / 8; color: var(--muted); }
-  .st { grid-row: 2; position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 10px 14px; text-align: center; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; }
-  .st icon { width: 46px; height: 46px; }
-  .st b { font-size: 16px; line-height: 20px; font-weight: 700; }
-  .st .d { font-size: 12.5px; line-height: 17px; color: var(--ink); }
-  .st small { margin-top: auto; padding-top: 6px; font-size: 11.5px; line-height: 14px; color: var(--muted); }
-  .st.saved { border: 2.5px solid var(--green); }
-  .st.bg { border: 1.8px dashed var(--muted); background: var(--card); }
-  .stepno { position: absolute; top: -13px; left: -13px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--woad); color: var(--card); font-size: 14px; font-weight: 700; }
-  .later .stepno, .st.bg .stepno { background: var(--muted); }
-  .seal { grid-row: 2; grid-column: 5; justify-self: center; align-self: center; width: 112px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--green); font-size: 14px; line-height: 17px; font-weight: 700; }
-  .seal i { width: 58px; height: 58px; border-radius: 50%; background: var(--green); }
-  .room { grid-row: 3; grid-column: 1 / -1; height: 78px; }
-  .sum { grid-row: 4; grid-column: 1 / -1; margin-top: 28px; padding: 14px 22px; display: flex; align-items: center; gap: 28px; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; font-size: 14px; line-height: 21px; }
-  .sum b { color: var(--green); }
-  .sum .key { margin-left: auto; flex-direction: column; align-items: flex-start; gap: 6px; flex: none; }
+  :root { --text-size: 14px; }
+  .head { margin-bottom: 22px; }
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .head h1 { margin: 6px 0 10px; font-size: 27px; line-height: 34px; font-weight: 700; color: var(--ink); }
+  .head p { margin: 0; font-size: 14px; line-height: 21px; color: var(--muted); max-width: 760px; }
+  .now { color: var(--woad); }
+  .later { color: var(--purple); }
+
+  .journey { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto 70px auto auto; justify-items: center; }
+  .backroom { grid-row: 3 / 6; grid-column: 1 / -1; justify-self: stretch; margin-top: 35px; }
+  .stop { width: 64px; height: 64px; border-radius: 50%; background: var(--card); border: 3px solid var(--woad); display: flex; align-items: center; justify-content: center; position: relative; }
+  .stop icon { width: 30px; height: 30px; color: var(--woad); }
+  .stop.bg { border-color: var(--purple); }
+  .stop.bg icon { color: var(--purple); }
+  .stop .n { position: absolute; top: -6px; right: -8px; width: 22px; height: 22px; border-radius: 50%; background: var(--woad); color: var(--card); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .stop.bg .n { background: var(--purple); }
+  .top { grid-row: 2; }
+  .low { grid-row: 4; }
+  .cap { width: 244px; text-align: center; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .cap b { display: block; font-size: 15px; line-height: 21px; color: var(--ink); margin-bottom: 2px; }
+  .cap .tech { display: block; margin-top: 6px; font-size: 11.5px; line-height: 15px; color: var(--muted); }
+  .cap.up { grid-row: 1; align-self: end; margin-bottom: 14px; }
+  .cap.down { grid-row: 5; align-self: start; margin-top: 14px; margin-bottom: 22px; }
+  .waitline { grid-row: 3; grid-column: 1 / -1; justify-self: stretch; align-self: center; position: relative; height: 0; }
+  .waitline span { position: absolute; left: 16px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+  .waitline .above { bottom: 7px; color: var(--woad); }
+  .waitline .below { top: 9px; color: var(--purple); }
+  .aside { grid-row: 4 / 6; grid-column: 1 / 3; justify-self: start; align-self: center; width: 380px; margin-left: 16px; margin-top: 16px; font-size: 13.5px; line-height: 20px; color: var(--ink); }
+  .aside b { display: block; font-size: 20px; line-height: 26px; color: var(--purple); margin-bottom: 4px; }
+
+  .key { margin-top: 22px; display: flex; gap: 32px; align-items: center; font-size: 12px; color: var(--muted); }
+  .key .sw { display: inline-block; width: 34px; height: 0; border-top: 5px solid var(--woad); vertical-align: middle; margin-right: 8px; }
+  .key .sw.dash { border-top: 3px dashed var(--purple); }
+  .key .shade { display: inline-block; width: 22px; height: 14px; background: var(--lane-c); border-radius: 3px; vertical-align: middle; margin-right: 8px; }
+  .note { margin-top: 8px; font-size: 12px; line-height: 17px; color: var(--muted); max-width: 980px; }
 </style>
 
-<div class=story>
-  <div class="zone wait"></div>
-  <div class="zone later"></div>
-
-  <div class="zh wait"><span class=kick>While the customer waits</span><b>4 steps</b><span>The customer is waiting on the screen for these.</span></div>
-  <div class="zh later"><span class=kick>Afterwards, in the background</span><b>2 steps</b><span>The customer has their answer; nobody is waiting.</span></div>
-
-  <div class="st col-[1]" id=shopper data-step=1><b class=stepno>1</b><icon name=user></icon>Customer<span class=d>Places an order on our website</span><small>Web browser</small></div>
-  <div class="st col-[2]" id=fd data-step=2><b class=stepno>2</b><icon name="front door"></icon>Front door<span class=d>Checks every request is safe before letting it in</span><small>Azure Front Door + WAF</small></div>
-  <div class="st col-[3]" id=api data-step=3><b class=stepno>3</b><icon name="app service"></icon>Order desk<span class=d>Takes the order and passes it on</span><small>Orders API, App Service</small></div>
-  <div class="st saved col-[4]" id=db data-step=4><b class=stepno>4</b><icon name=sql></icon>Order book<span class=d>Keeps a safe record of every order</span><small>Orders database, Azure SQL</small></div>
-
-  <div class=seal id=seal data-step=4><i id=ck></i>Order saved</div>
-
-  <div class="st bg col-[6]" id=sb data-step=5><b class=stepno>5</b><icon name="service bus"></icon>Ticket rail<span class=d>A &ldquo;new order&rdquo; note waits here in line until it is picked up</span><small>Service Bus, orders topic</small></div>
-  <div class="st bg col-[7]" id=worker data-step=6><b class=stepno>6</b><icon name=functions></icon>Back-office worker<span class=d>Picks up each note and does the follow-up work</span><small>Azure Functions</small></div>
-
-  <div class=room></div>
-
-  <div class=sum>
-    <div><b>In one sentence:</b> the customer gets their answer once the order is safely saved. The rest is queued as notes and done afterwards, so follow-up work never keeps a customer waiting.</div>
-    <div class=key><span><i class=swatch id=k1></i>customer is waiting on this</span><span><i class="swatch dashed" id=k2></i>happens afterwards, in the background</span></div>
-  </div>
+<div class=head>
+  <div class=kicker>The orders system · how one order goes through</div>
+  <h1>An order is <span class=now>saved while the shopper waits</span>;<br>the follow-up happens <span class=later>behind the scenes</span></h1>
+  <p>Follow the order from the shopper's click, left to right. The solid line is what the shopper waits for; at the Orders service a notice drops below the line and carries on without them.</p>
 </div>
 
-<script type="application/json">
-[
-  { "from": "shopper", "to": "fd", "flow": true },
-  { "from": "fd", "to": "api", "flow": true },
-  { "from": "api", "to": "db", "label": "saves it", "flow": true },
-  { "from": "api", "to": "sb", "label": "pins a note: \"new order\"", "dashed": true, "out": "bottom", "in": "bottom", "flow": true },
-  { "from": "sb", "to": "worker", "label": "hands on", "dashed": true, "flow": true }
-]
-</script>
+<div class=journey>
+  <i class=backroom></i>
+  <div class="cap up col-[1]"><b>The shopper places an order</b>in their web browser</div>
+  <div class="cap up col-[2]"><b>The front door checks it</b>turns attacks away, lets real orders in<span class=tech>Azure Front Door with WAF</span></div>
+  <div class="cap up col-[3]"><b>The Orders service takes it</b>saves the order and announces it<span class=tech>Orders API · Azure App Service</span></div>
+  <div class="cap up col-[4]"><b>The order records keep it</b>where every order is stored<span class=tech>Orders DB · Azure SQL</span></div>
+
+  <div class="stop top col-[1]" id=shopper><icon name="ph:shopping-cart"></icon><i class=n>1</i></div>
+  <div class="stop top col-[2]" id=door><icon name="ph:shield-check"></icon><i class=n>2</i></div>
+  <div class="stop top col-[3]" id=api><icon name="ph:clipboard-text"></icon><i class=n>3</i></div>
+  <div class="stop top col-[4]" id=db><icon name="ph:database"></icon><i class=n>4</i></div>
+
+  <div class=waitline id=wl><span class=above>The shopper waits for everything above this line</span></div>
+
+  <div class=aside><b>Behind the scenes</b>Nobody waits for this part. Once the order is saved, a notice about it carries on to a worker, which follows it up in its own time.</div>
+
+  <div class="stop bg low col-[3]" id=topic><icon name="ph:megaphone"></icon><i class=n>5</i></div>
+  <div class="stop bg low col-[4]" id=worker><icon name="ph:gear"></icon><i class=n>6</i></div>
+
+  <div class="cap down col-[3]"><b>"Order placed" is announced</b>a notice for any system that signs up<span class=tech>Orders topic · Azure Service Bus</span></div>
+  <div class="cap down col-[4]"><b>A worker follows it up</b>picks up each notice and does the follow-up work<span class=tech>Worker · Azure Functions</span></div>
+</div>
+
+<div class=key>
+  <span><i class=sw></i>the shopper waits for this</span>
+  <span><i class="sw dash"></i>carries on afterwards; nobody waits</span>
+</div>
+<div class=note>Drawn from the team's topology diagram. Assumed: its dashed lines are messages that do not hold the shopper up, and an order is saved before it is announced. Not shown: what the worker does with each order, which that diagram does not say.</div>
 
 <script type="graphally">
-// The wall: the line between "the customer waits" and "the background", broken by the seal.
-const s = el('seal'), top = el('.zone.wait').top.y, bottom = el('.zone.wait').bottom.y;
-draw.moveTo(pt(s.center.x, top)).lineTo(pt(s.center.x, el('ck').top.y - 6)).style({ color: 'green', width: 3 });
-draw.moveTo(pt(s.center.x, s.bottom.y + 6)).lineTo(pt(s.center.x, bottom)).style({ color: 'green', width: 3 });
-// A white tick on the green disc.
-const c = el('ck').center;
-draw.moveTo(pt(c.x - 14, c.y + 1)).lineTo(pt(c.x - 4, c.y + 11)).lineTo(pt(c.x + 15, c.y - 11)).style({ color: 'card', width: 5 });
-// The key's two sample lines.
-arrow(el('k1').left, el('k1').right);
-arrow(el('k2').left, el('k2').right, { dashed: true });
+const wl = el('wl'), api = el('api'), room = el('.backroom');
+// The back room: everything below the line, shaded, behind the stops and the lines.
+area([room.topLeft, room.topRight, room.bottomRight, room.bottomLeft], { fill: 'lane-c' });
+draw.moveTo(room.topLeft).lineTo(room.topRight).style({ color: 'color-mix(in srgb, var(--purple) 55%, var(--card))', width: 1.5 });
+// The order's way while the shopper waits, and the notice's way behind the scenes.
+line(['shopper', 'door', 'api', 'db'], { width: 5, color: 'woad', layer: 'back', arrow: false, labels: ['sends the order', 'lets it in', 'saves it'] });
+line(['api', 'topic', 'worker'], { width: 3, color: 'purple', dashed: true, layer: 'back', arrow: false, labels: [null, 'hands it on'] });
+// Where the notice drops through the line: the hand-off.
+const cross = pt(api.center.x, wl.y);
+shape('circle', cross, { size: 14, fill: 'card', stroke: 'purple', width: 2.5 });
+text(cross.move(14, 14), 'the "order placed" notice drops through', { anchor: 'start', size: 12, weight: 600, color: 'purple' });
+
+// Motion: one order travels the top line, hidden inside each stop while it is handled there
+// (the tokens lie behind the page, so a stop covers them); then its notice drops through the
+// line and travels to the worker. At rest both sit inside a stop, so the still shows neither.
+const loop = { duration: 9000, iterations: Infinity };
+const c = id => el(id).center;
+// [arrives, leaves] as fractions of the loop, for every stop the order or the notice passes.
+const order = [['shopper', 0, 0.06], ['door', 0.14, 0.21], ['api', 0.29, 0.36], ['db', 0.44, 0.52]];
+const notice = [['api', 0.36, 0.47], ['topic', 0.55, 0.62], ['worker', 0.70, 0.78]];
+function travel(stops, size, fill) {
+  const home = c(stops[0][0]);
+  const frames = [];
+  for (const [id, arrive, leave] of stops) {
+    const p = c(id), translate = [p.x - home.x, p.y - home.y];
+    frames.push({ offset: arrive, translate }, { offset: leave, translate, easing: 'ease-in-out' });
+  }
+  if (frames[0].offset > 0) frames.unshift({ offset: 0, translate: frames[0].translate });
+  frames.push({ offset: 1, translate: frames[frames.length - 1].translate });
+  animate(shape('circle', home, { size, fill, stroke: 'card', width: 2.5, layer: 'back' }), frames, loop);
+}
+travel(order, 18, 'woad');
+travel(notice, 15, 'purple');
+// Each stop swells while the order, or its notice, is inside it.
+for (const [id, arrive, leave] of [...order, ...notice.slice(1)]) {
+  const k = [{ offset: 0, scale: 1 }];
+  if (arrive > 0.02) k.push({ offset: arrive - 0.02, scale: 1 });
+  k.push({ offset: Math.max(arrive, 0.01) + 0.01, scale: 1.16 }, { offset: leave - 0.01, scale: 1.16 }, { offset: leave + 0.01, scale: 1 }, { offset: 1, scale: 1 });
+  animate(id, k, loop);
+}
 </script>
 </diagram>

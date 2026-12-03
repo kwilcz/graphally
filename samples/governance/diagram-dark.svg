@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-theme="dark" data-source="diagram.html" viewBox="0 0 1348 498" width="1348" height="498" role="img" aria-label="How we work together. Governance of the Northwind claims programme: who meets whom, how often, and which way issues travel">
+<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-theme="dark" data-source="diagram.html" viewBox="0 0 1240 1192" width="1240" height="1192" role="img" aria-label="Diagram">
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
-   files embed them. A brand theme redefines the tokens and nothing else. */
+   files embed them. The light theme is a document's: white ground, near-black text, for figures
+   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
-  --ink: #1b2440; --muted: #5d6680; --line: #c8cfdd; --woad: #1f63b6; --rust: #c4391d;
+  --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
-  --wash: #eef2f8; --card: #ffffff; --bg: #f6f7fb; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
+  --wash: #f3f4f6; --card: #ffffff; --bg: #ffffff; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #3a445c; --woad: #7cacf0; --rust: #ff7d61;
+  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
   --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
   --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
   --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
@@ -24,119 +26,206 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<defs><marker id="pg-m0" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><circle cx="5" cy="5" r="3.3" style="fill: var(--line)"></circle></marker>
-<marker id="pg-m1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--rust)"></path></marker>
-<marker id="pg-m2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--green)"></path></marker>
-<symbol id="pg-g-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" style="fill: var(--icon-soft, #dbe6f6)"/><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 20c0-3.8 2.9-6 6.5-6s6.5 2.2 6.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 13.5c2.8.3 4.8 2.3 4.8 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-file" viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M6 2.5h8l4.5 4.5v14.5H6zM14 2.5V7h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" style="fill: var(--icon-soft, #dbe6f6)"/><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v4l2.5 2M10 2.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs>
-<rect class="g-bg" width="1348" height="498" style="fill: var(--bg)"></rect>
+<style>svg.graphally { --gt-vpoldx: rgb(89, 166, 162); --gt-rtgluz: rgb(98, 146, 204); --gt-jv6ybp: rgb(155, 202, 199); --gt-1satyi4: rgb(161, 189, 224); --gt-1cemmni: rgb(208, 230, 228); --gt-btrio2: rgb(210, 224, 240); } svg.graphally[data-theme="dark"] { --gt-vpoldx: rgb(61, 143, 141); --gt-rtgluz: rgb(93, 128, 180); --gt-jv6ybp: rgb(45, 96, 101); --gt-1satyi4: rgb(64, 87, 125); --gt-1cemmni: rgb(32, 59, 70); --gt-btrio2: rgb(41, 55, 81); }</style>
+<defs><marker id="pg-m0" viewBox="0 0 10 10" refX="6.38" refY="5" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="10.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--rust)"></path></marker>
+<marker id="pg-m1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--ink)"></path></marker></defs>
+<rect class="g-bg" width="1240" height="1192" style="fill: var(--bg)"></rect>
 <g>
-<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">How we work together</text>
-<text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Governance of the Northwind claims programme: who meets whom, how often, and which way issues travel</text>
-<rect x="673" y="101.9" width="2" height="352" rx="0" style="fill: var(--line)"></rect>
-<text x="60" y="101.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 600; fill: var(--ink)">Northwind Insurance</text>
-<text x="60" y="123.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">The client: owns the outcome, the</text>
-<text x="60" y="140.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">budget and the business decisions.</text>
-<text x="1132.9" y="101.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 600; fill: var(--ink)">Contoso Digital</text>
-<text x="1114.4" y="123.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">The delivery partner: owns the</text>
-<text x="1110.1" y="140.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">solution, the plan and the team.</text>
-<g data-id="c1" data-box="60,82,489,92">
-<polygon points="373,81.9 549,81.9 549,173.9 299.6,173.9" style="fill: var(--ink)"></polygon>
-<text x="400.5" y="125.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: var(--card)">Executive sponsor</text>
-<g opacity="0.8">
-<text x="386.5" y="141.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--card)">Chief Information Officer</text>
+<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 1.96px; fill: var(--muted)">PROPOSAL TO NORTHWIND INSURANCE · CLAIMS PROGRAMME · GOVERNANCE</text>
+<text x="24" y="87" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.34px; fill: var(--ink)">Each level meets its counterpart, and an issue</text>
+<text x="768.6" y="87" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.34px; fill: var(--rust)">rises a level</text>
+<text x="24" y="129" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.34px; fill: var(--rust)">within two working days</text>
+<text x="24" y="172" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 400; fill: var(--muted)">Northwind and Contoso Digital, the delivery partner, run the programme as one structure: four levels on</text>
+<text x="24" y="200" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 400; fill: var(--muted)">each side, the most senior at the top, every level paired with its counterpart in a standing meeting.</text>
+<g data-id="dec" data-box="24,234,1192,24">
+<text x="421.1" y="252" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 600; fill: var(--ink)">Decisions and priorities come down from the top</text>
+</g>
+<text x="242.3" y="304" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 2.1px; fill: var(--teal)">NORTHWIND INSURANCE</text>
+<text x="405.9" y="325" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">the client</text>
+<text x="769" y="304" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 2.1px; fill: var(--woad)">CONTOSO DIGITAL</text>
+<text x="769" y="325" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">the delivery partner</text>
+<text x="250.4" y="418.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 600; fill: var(--teal)">Executive sponsor</text>
+<text x="372" y="442.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">the CIO</text>
+<polygon points="493,348 603,348 603,498 450.7,498" style="fill: var(--teal)"></polygon>
+<polygon points="637,348 747,348 789.3,498 637,498" style="fill: var(--woad)"></polygon>
+<text x="811.3" y="418.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 600; fill: var(--woad)">Account executive</text>
+<text x="811.3" y="442.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">a partner of the insurance practice</text>
+<g data-id="f1" data-box="513,378.5,214,89">
+<rect x="513" y="379.5" width="214" height="89" rx="10" style="fill: var(--rule)"></rect>
+<rect x="513" y="378.5" width="214" height="89" rx="10" style="fill: var(--card)"></rect>
+<text x="539.8" y="406.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 600; fill: var(--ink)">Steering committee</text>
+<text x="572.3" y="427.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">every quarter</text>
+<g data-id="b1" data-box="529,441.5,182,14">
 </g>
 </g>
-<g data-id="c2" data-box="60,182,489,92">
-<polygon points="293.3,181.9 549,181.9 549,273.9 219.9,273.9" style="fill: var(--woad)"></polygon>
-<text x="390.5" y="225.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: var(--card)">Programme director</text>
-<g opacity="0.8">
-<text x="440.3" y="241.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--card)">Head of Claims</text>
+<text x="191.3" y="576.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 600; fill: var(--teal)">Programme director</text>
+<text x="268.6" y="600.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">Head of Claims</text>
+<polygon points="448.4,506 603,506 603,656 406.1,656" style="fill: var(--gt-vpoldx)"></polygon>
+<polygon points="637,506 791.6,506 833.9,656 637,656" style="fill: var(--gt-rtgluz)"></polygon>
+<text x="855.9" y="576.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 600; fill: var(--woad)">Engagement manager</text>
+<text x="855.9" y="600.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">plan, budget, risks</text>
+<g data-id="f2" data-box="513,536.5,214,89">
+<rect x="513" y="537.5" width="214" height="89" rx="10" style="fill: var(--rule)"></rect>
+<rect x="513" y="536.5" width="214" height="89" rx="10" style="fill: var(--card)"></rect>
+<text x="546.3" y="564.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 600; fill: var(--ink)">Programme board</text>
+<text x="575.7" y="585.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">every month</text>
+<g data-id="b2" data-box="529,599.5,182,14">
 </g>
 </g>
-<g data-id="c3" data-box="60,282,489,92">
-<polygon points="213.1,281.9 549,281.9 549,373.9 139.7,373.9" style="fill: var(--icon-soft)"></polygon>
-<text x="418.9" y="325.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: var(--ink)">Product owners</text>
-<g opacity="0.8">
-<text x="375.9" y="341.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">Claims, Customer, Finance</text>
+<text x="186.9" y="734.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 600; fill: var(--teal)">Product owners</text>
+<text x="109" y="758.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">Claims, Customer and Finance</text>
+<polygon points="403.9,664 603,664 603,814 361.6,814" style="fill: var(--gt-jv6ybp)"></polygon>
+<polygon points="637,664 836.1,664 878.4,814 637,814" style="fill: var(--gt-1satyi4)"></polygon>
+<text x="900.4" y="734.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 600; fill: var(--woad)">Delivery lead and architects</text>
+<text x="900.4" y="758.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">solution, quality, backlog</text>
+<g data-id="f3" data-box="513,694.5,214,89">
+<rect x="513" y="695.5" width="214" height="89" rx="10" style="fill: var(--rule)"></rect>
+<rect x="513" y="694.5" width="214" height="89" rx="10" style="fill: var(--card)"></rect>
+<text x="565.8" y="722.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 600; fill: var(--ink)">Sprint review</text>
+<text x="560.1" y="743.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">every two weeks</text>
+<g data-id="b3" data-box="529,757.5,182,14">
 </g>
 </g>
-<g data-id="c4" data-box="60,382,489,92">
-<polygon points="133.4,381.9 549,381.9 549,473.9 60,473.9" style="fill: var(--lane-a)"></polygon>
-<text x="373.5" y="425.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: var(--ink)">Business and IT teams</text>
-<g opacity="0.8">
-<text x="311.3" y="441.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">claims handlers, IT operations, testers</text>
+<text x="77.9" y="881.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 600; fill: var(--teal)">Business and IT teams</text>
+<text x="63.6" y="905.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">claims handlers, IT operations,</text>
+<text x="243.3" y="927.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">testers</text>
+<polygon points="359.3,822 603,822 603,972 317,972" style="fill: var(--gt-1cemmni)"></polygon>
+<polygon points="637,822 880.7,822 923,972 637,972" style="fill: var(--gt-btrio2)"></polygon>
+<text x="945" y="881.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 600; fill: var(--woad)">Engineering squads</text>
+<text x="945" y="905.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">two squads of six and a platform</text>
+<text x="945" y="927.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">engineer</text>
+<g data-id="f4" data-box="513,852.5,214,89">
+<rect x="513" y="853.5" width="214" height="89" rx="10" style="fill: var(--rule)"></rect>
+<rect x="513" y="852.5" width="214" height="89" rx="10" style="fill: var(--card)"></rect>
+<text x="581.6" y="880.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 600; fill: var(--ink)">Stand-up</text>
+<text x="585.2" y="901.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">every day</text>
+<g data-id="b4" data-box="529,915.5,182,14">
 </g>
 </g>
-<g data-id="f1" data-box="576,102,196,51.5">
-<rect x="576.5" y="102.6" width="195" height="50.5" rx="25.3" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<use href="#pg-g-users" x="591" y="115.9" width="24" height="24" style="color: var(--ink)"></use>
-<text x="625" y="123.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--ink)">Steering committee</text>
-<text x="625" y="140.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--woad)">every quarter</text>
+<g data-id="d1" data-box="532.5,490.5,64.5,23">
+<rect x="532.3" y="490.5" width="64.7" height="23" rx="11.5" style="fill: var(--rust)"></rect>
+<text x="542.3" y="507.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--card)">2 days</text>
 </g>
-<g data-id="f2" data-box="576,202,196,51.5">
-<rect x="576.5" y="202.6" width="195" height="50.5" rx="25.3" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<use href="#pg-g-file" x="591" y="215.9" width="24" height="24" style="color: var(--ink)"></use>
-<text x="625" y="223.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--ink)">Programme board</text>
-<text x="625" y="240.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--woad)">every month</text>
+<g data-id="d2" data-box="532.5,648.5,64.5,23">
+<rect x="532.3" y="648.5" width="64.7" height="23" rx="11.5" style="fill: var(--rust)"></rect>
+<text x="542.3" y="665.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--card)">2 days</text>
 </g>
-<g data-id="f3" data-box="576,302,196,51.5">
-<rect x="576.5" y="302.6" width="195" height="50.5" rx="25.3" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<use href="#pg-g-timer" x="591" y="315.9" width="24" height="24" style="color: var(--ink)"></use>
-<text x="625" y="323.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--ink)">Sprint review</text>
-<text x="625" y="340.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--woad)">every two weeks</text>
+<g data-id="d3" data-box="532.5,806.5,64.5,23">
+<rect x="532.3" y="806.5" width="64.7" height="23" rx="11.5" style="fill: var(--rust)"></rect>
+<text x="542.3" y="823.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--card)">2 days</text>
 </g>
-<g data-id="f4" data-box="576,402,196,51.5">
-<rect x="576.5" y="402.6" width="195" height="50.5" rx="25.3" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<use href="#pg-g-message" x="591" y="415.9" width="24" height="24" style="color: var(--ink)"></use>
-<text x="625" y="423.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: var(--ink)">Stand-up</text>
-<text x="625" y="440.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--woad)">every day</text>
+<g data-id="esc" data-box="24,1030,1192,45">
+<text x="341.9" y="1048" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 600; fill: var(--rust)">Issues rise one level at a time, within two working days at each level</text>
+<text x="346.3" y="1070" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">so an issue raised at a stand-up reaches the top level within six working days</text>
 </g>
-<g data-id="p1" data-box="799,82,489,92">
-<polygon points="799,81.9 975,81.9 1048.4,173.9 799,173.9" style="fill: var(--ink)"></polygon>
-<text x="821" y="125.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: var(--card)">Account executive</text>
-<g opacity="0.8">
-<text x="821" y="141.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--card)">Partner, insurance practice</text>
+<line x1="24" y1="1109.5" x2="1216" y2="1109.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<g data-id="bk" data-box="24,1139,182,14">
 </g>
-</g>
-<g data-id="p2" data-box="799,182,489,92">
-<polygon points="799,181.9 1054.7,181.9 1128.1,273.9 799,273.9" style="fill: var(--woad)"></polygon>
-<text x="821" y="225.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: var(--card)">Engagement manager</text>
-<g opacity="0.8">
-<text x="821" y="241.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--card)">plan, budget, risks</text>
-</g>
-</g>
-<g data-id="p3" data-box="799,282,489,92">
-<polygon points="799,281.9 1134.9,281.9 1208.3,373.9 799,373.9" style="fill: var(--icon-soft)"></polygon>
-<text x="821" y="325.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: var(--ink)">Delivery lead and architects</text>
-<g opacity="0.8">
-<text x="821" y="341.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">solution, quality, backlog</text>
-</g>
-</g>
-<g data-id="p4" data-box="799,382,489,92">
-<polygon points="799,381.9 1214.7,381.9 1288,473.9 799,473.9" style="fill: var(--lane-a)"></polygon>
-<text x="821" y="425.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: var(--ink)">Engineering squads</text>
-<g opacity="0.8">
-<text x="821" y="441.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">two squads of six, plus a platform engineer</text>
-</g>
-</g>
-
-<path d="M549,127.9 L576,127.9" style="fill: none; stroke: var(--line)" stroke-width="2" marker-end="url(#pg-m0)" marker-start="url(#pg-m0)"></path>
-<path d="M772,127.9 L799,127.9" style="fill: none; stroke: var(--line)" stroke-width="2" marker-end="url(#pg-m0)" marker-start="url(#pg-m0)"></path>
-<path d="M549,227.9 L576,227.9" style="fill: none; stroke: var(--line)" stroke-width="2" marker-end="url(#pg-m0)" marker-start="url(#pg-m0)"></path>
-<path d="M772,227.9 L799,227.9" style="fill: none; stroke: var(--line)" stroke-width="2" marker-end="url(#pg-m0)" marker-start="url(#pg-m0)"></path>
-<path d="M549,327.9 L576,327.9" style="fill: none; stroke: var(--line)" stroke-width="2" marker-end="url(#pg-m0)" marker-start="url(#pg-m0)"></path>
-<path d="M772,327.9 L799,327.9" style="fill: none; stroke: var(--line)" stroke-width="2" marker-end="url(#pg-m0)" marker-start="url(#pg-m0)"></path>
-<path d="M549,427.9 L576,427.9" style="fill: none; stroke: var(--line)" stroke-width="2" marker-end="url(#pg-m0)" marker-start="url(#pg-m0)"></path>
-<path d="M772,427.9 L799,427.9" style="fill: none; stroke: var(--line)" stroke-width="2" marker-end="url(#pg-m0)" marker-start="url(#pg-m0)"></path>
-<path d="M50.8,450.4 L251.1,199.5" style="fill: none; stroke: var(--rust)" stroke-width="2" marker-end="url(#pg-m1)"></path>
-<text x="225.1" y="203.7" text-anchor="end" style="font: 700 12px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--rust)">Escalation</text>
-<text x="225.1" y="219.5" text-anchor="end" style="font: 400 11.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">two working days per level</text>
-<path d="M1096.9,199.5 L1297.2,450.4" style="fill: none; stroke: var(--green)" stroke-width="2" marker-end="url(#pg-m2)"></path>
-<text x="1122.9" y="203.7" text-anchor="start" style="font: 700 12px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--green)">Decisions</text>
-<text x="1122.9" y="219.5" text-anchor="start" style="font: 400 11.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">and priorities, top down</text>
-
+<text x="218" y="1140" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">Each strip is one quarter, 13 weeks,</text>
+<text x="218" y="1162" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">with a mark for each meeting</text>
+<text x="508.1" y="1140" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">Meetings are drawn at the end of each period, stand-ups on working days. Six days is three steps</text>
+<text x="508.1" y="1162" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">of two. The widths of the levels show seniority, not head count.</text>
+<path d="M529,455.5 L711,455.5" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<path d="M706.8,455.5 L706.8,441.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M529,613.5 L711,613.5" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<path d="M585.5,613.5 L585.5,599.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M646.1,613.5 L646.1,599.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M706.8,613.5 L706.8,599.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M529,771.5 L711,771.5" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<path d="M552.8,771.5 L552.8,757.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M580.8,771.5 L580.8,757.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M608.8,771.5 L608.8,757.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M636.8,771.5 L636.8,757.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M664.8,771.5 L664.8,757.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M692.8,771.5 L692.8,757.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M529,929.5 L711,929.5" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<path d="M530,929.5 L530,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M532,929.5 L532,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M534,929.5 L534,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M536,929.5 L536,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M538,929.5 L538,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M544,929.5 L544,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M546,929.5 L546,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M548,929.5 L548,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M550,929.5 L550,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M552,929.5 L552,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M558,929.5 L558,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M560,929.5 L560,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M562,929.5 L562,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M564,929.5 L564,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M566,929.5 L566,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M572,929.5 L572,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M574,929.5 L574,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M576,929.5 L576,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M578,929.5 L578,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M580,929.5 L580,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M586,929.5 L586,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M588,929.5 L588,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M590,929.5 L590,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M592,929.5 L592,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M594,929.5 L594,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M600,929.5 L600,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M602,929.5 L602,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M604,929.5 L604,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M606,929.5 L606,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M608,929.5 L608,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M614,929.5 L614,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M616,929.5 L616,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M618,929.5 L618,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M620,929.5 L620,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M622,929.5 L622,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M628,929.5 L628,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M630,929.5 L630,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M632,929.5 L632,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M634,929.5 L634,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M636,929.5 L636,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M642,929.5 L642,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M644,929.5 L644,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M646,929.5 L646,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M648,929.5 L648,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M650,929.5 L650,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M656,929.5 L656,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M658,929.5 L658,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M660,929.5 L660,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M662,929.5 L662,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M664,929.5 L664,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M670,929.5 L670,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M672,929.5 L672,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M674,929.5 L674,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M676,929.5 L676,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M678,929.5 L678,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M684,929.5 L684,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M686,929.5 L686,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M688,929.5 L688,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M690,929.5 L690,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M692,929.5 L692,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M698,929.5 L698,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M700,929.5 L700,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M702,929.5 L702,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M704,929.5 L704,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M706,929.5 L706,915.5" style="fill: none; stroke: var(--ink)" stroke-width="1.3"></path>
+<path d="M24,1153 L206,1153" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M24,1153 L24,1143" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M38,1153 L38,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M52,1153 L52,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M66,1153 L66,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M80,1153 L80,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M94,1153 L94,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M108,1153 L108,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M122,1153 L122,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M136,1153 L136,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M150,1153 L150,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M164,1153 L164,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M178,1153 L178,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M192,1153 L192,1148" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M206,1153 L206,1143" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
+<path d="M612,536.5 L612,471.3" style="fill: none; stroke: var(--rust)" stroke-width="2.8" marker-end="url(#pg-m0)"></path>
+<path d="M628,467.5 L628,536.5" style="fill: none; stroke: var(--ink)" stroke-width="2.2" marker-end="url(#pg-m1)"></path>
+<path d="M612,694.5 L612,629.3" style="fill: none; stroke: var(--rust)" stroke-width="2.8" marker-end="url(#pg-m0)"></path>
+<path d="M628,625.5 L628,694.5" style="fill: none; stroke: var(--ink)" stroke-width="2.2" marker-end="url(#pg-m1)"></path>
+<path d="M612,852.5 L612,787.3" style="fill: none; stroke: var(--rust)" stroke-width="2.8" marker-end="url(#pg-m0)"></path>
+<path d="M628,783.5 L628,852.5" style="fill: none; stroke: var(--ink)" stroke-width="2.2" marker-end="url(#pg-m1)"></path>
+<path d="M628,264 L628,378.5" style="fill: none; stroke: var(--ink)" stroke-width="2.2" marker-end="url(#pg-m1)"></path>
+<path d="M612,1024 L612,945.3" style="fill: none; stroke: var(--rust)" stroke-width="2.8" marker-end="url(#pg-m0)"></path>
 </g>
 </svg>

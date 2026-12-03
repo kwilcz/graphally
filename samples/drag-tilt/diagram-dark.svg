@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-theme="dark" data-source="diagram.html" viewBox="0 0 868 515" width="868" height="515" role="img" aria-label="A dragged card tilts with the pointer's speed, on a spring. Drag right for 300 ms at 1.6 px a millisecond, stop, drag back: the card, and its angle against time, in step">
+<svg xmlns="http://www.w3.org/2000/svg" class="graphally" data-theme="dark" data-source="diagram.html" viewBox="0 0 1048 1192" width="1048" height="1192" role="img" aria-label="Diagram">
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
-   files embed them. A brand theme redefines the tokens and nothing else. */
+   files embed them. The light theme is a document's: white ground, near-black text, for figures
+   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
-  --ink: #1b2440; --muted: #5d6680; --line: #c8cfdd; --woad: #1f63b6; --rust: #c4391d;
+  --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
-  --wash: #eef2f8; --card: #ffffff; --bg: #f6f7fb; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
+  --wash: #f3f4f6; --card: #ffffff; --bg: #ffffff; --icon-soft: #dbe6f6; --vnet: #e8f1fc; --note: #fff8e6;
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #3a445c; --woad: #7cacf0; --rust: #ff7d61;
+  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
   --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
   --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
   --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
@@ -24,485 +26,547 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
+<style>svg.graphally { --gt-p3p27w: rgb(159, 164, 172); --gt-2j58z4: rgb(206, 208, 212); --gt-k2ieuz: rgb(188, 208, 233); --gt-i5vqvk: rgb(245, 246, 248); --gt-1ou9ox7: rgb(181, 184, 191); --gt-17711x7: rgb(124, 124, 124); --gt-x7hx8a: rgb(148, 198, 195); --gt-18amfzj: rgb(234, 235, 236); --gt-e3lgwb: rgb(203, 227, 226); --gt-carva7: rgb(223, 146, 131); } svg.graphally[data-theme="dark"] { --gt-p3p27w: rgb(97, 105, 126); --gt-2j58z4: rgb(60, 67, 85); --gt-k2ieuz: rgb(51, 70, 101); --gt-i5vqvk: rgb(26, 32, 50); --gt-1ou9ox7: rgb(80, 88, 107); --gt-17711x7: rgb(134, 139, 152); --gt-x7hx8a: rgb(47, 101, 105); --gt-18amfzj: rgb(37, 44, 60); --gt-e3lgwb: rgb(33, 63, 72); --gt-carva7: rgb(149, 80, 72); }</style>
 <style>@media (prefers-reduced-motion: no-preference) {
   svg.graphally .g-flow, svg.graphally .g-dot { visibility: visible; }
   svg.graphally .g-flow { stroke-dasharray: 3 9; animation: g-flow 0.9s linear infinite; }
   svg.graphally [data-step] { animation: g-in 0.5s backwards; }
 
-  svg.graphally [data-anim="0"] { transform-box: view-box; transform-origin: 272px 113.719px; animation: pg-a0 2600ms linear 0ms infinite normal none; }
-  svg.graphally [data-anim="1"] { transform-box: view-box; transform-origin: 357px 149.375px; animation: pg-a1 2600ms linear 0ms infinite normal none; }
-  svg.graphally [data-anim="2"] { transform-box: view-box; transform-origin: 68px 348.875px; animation: pg-a2 2600ms linear 0ms infinite normal none; }
-  svg.graphally [data-anim="3"] { transform-box: view-box; transform-origin: 68px 348.875px; animation: pg-a3 2600ms linear 0ms infinite normal none; }
+  svg.graphally [data-anim="0"] { transform-box: view-box; transform-origin: 879px 109px; animation: pg-a0 3400ms linear 0ms infinite normal none; }
+  svg.graphally [data-anim="1"] { transform-box: view-box; transform-origin: 164px 579px; animation: pg-a1 3400ms linear 0ms infinite normal none; }
+  svg.graphally [data-anim="2"] { transform-box: view-box; transform-origin: 164px 685px; animation: pg-a2 3400ms linear 0ms infinite normal none; }
 }
 @keyframes g-flow { to { stroke-dashoffset: -12; } }
 @keyframes g-in { from { opacity: 0; transform: translateY(6px); } }
 @keyframes pg-a0 {
-  0% { translate: 0px 0px; rotate: 0deg; }
-  0.769% { translate: 0px 0px; rotate: 0deg; }
-  1.538% { translate: 0px 0px; rotate: 0deg; }
-  2.308% { translate: 0px 0px; rotate: 0deg; }
-  3.077% { translate: 0px 0px; rotate: 0deg; }
-  3.846% { translate: 0px 0px; rotate: 0deg; }
-  4.615% { translate: 0px 0px; rotate: 0deg; }
-  5.385% { translate: 0px 0px; rotate: 0deg; }
-  6.154% { translate: 0px 0px; rotate: 0deg; }
-  6.923% { translate: 0px 0px; rotate: 0deg; }
-  7.692% { translate: 0px 0px; rotate: 0deg; }
-  8.462% { translate: 0px 0px; rotate: 0deg; }
-  9.231% { translate: 0px 0px; rotate: 0deg; }
-  10% { translate: 0px 0px; rotate: 0deg; }
-  10.769% { translate: 0px 0px; rotate: 0deg; }
-  11.538% { translate: 0.4px 0px; rotate: 0deg; }
-  12.308% { translate: 8.4px 0px; rotate: 0.122deg; }
-  13.077% { translate: 16.4px 0px; rotate: 0.75deg; }
-  13.846% { translate: 24.4px 0px; rotate: 1.897deg; }
-  14.615% { translate: 32.4px 0px; rotate: 3.098deg; }
-  15.385% { translate: 40.4px 0px; rotate: 3.99deg; }
-  16.154% { translate: 48.4px 0px; rotate: 4.417deg; }
-  16.923% { translate: 56.4px 0px; rotate: 4.409deg; }
-  17.692% { translate: 64.4px 0px; rotate: 4.113deg; }
-  18.462% { translate: 72.4px 0px; rotate: 3.709deg; }
-  19.231% { translate: 80.4px 0px; rotate: 3.349deg; }
-  20% { translate: 88.4px 0px; rotate: 3.123deg; }
-  20.769% { translate: 96.4px 0px; rotate: 3.051deg; }
-  21.538% { translate: 104.4px 0px; rotate: 3.104deg; }
-  22.308% { translate: 112.4px 0px; rotate: 3.225deg; }
-  23.077% { translate: 120px 0px; rotate: 3.356deg; }
-  23.846% { translate: 120px 0px; rotate: 3.447deg; }
-  24.615% { translate: 120px 0px; rotate: 3.225deg; }
-  25.385% { translate: 120px 0px; rotate: 2.368deg; }
-  26.154% { translate: 120px 0px; rotate: 1.116deg; }
-  26.923% { translate: 120px 0px; rotate: -0.044deg; }
-  27.692% { translate: 120px 0px; rotate: -0.808deg; }
-  28.462% { translate: 120px 0px; rotate: -1.087deg; }
-  29.231% { translate: 120px 0px; rotate: -0.96deg; }
-  30% { translate: 120px 0px; rotate: -0.598deg; }
-  30.769% { translate: 120px 0px; rotate: -0.183deg; }
-  31.538% { translate: 120px 0px; rotate: 0.148deg; }
-  32.308% { translate: 120px 0px; rotate: 0.326deg; }
-  33.077% { translate: 120px 0px; rotate: 0.352deg; }
-  33.846% { translate: 120px 0px; rotate: 0.268deg; }
-  34.615% { translate: 120px 0px; rotate: 0.134deg; }
-  35.385% { translate: 120px 0px; rotate: 0.006deg; }
-  36.154% { translate: 120px 0px; rotate: -0.082deg; }
-  36.923% { translate: 120px 0px; rotate: -0.117deg; }
-  37.692% { translate: 120px 0px; rotate: -0.106deg; }
-  38.462% { translate: 120px 0px; rotate: -0.069deg; }
-  39.231% { translate: 120px 0px; rotate: -0.024deg; }
-  40% { translate: 120px 0px; rotate: 0.013deg; }
-  40.769% { translate: 120px 0px; rotate: 0.034deg; }
-  41.538% { translate: 120px 0px; rotate: 0.038deg; }
-  42.308% { translate: 120px 0px; rotate: 0.03deg; }
-  43.077% { translate: 120px 0px; rotate: 0.016deg; }
-  43.846% { translate: 120px 0px; rotate: 0.002deg; }
-  44.615% { translate: 120px 0px; rotate: -0.008deg; }
-  45.385% { translate: 120px 0px; rotate: -0.012deg; }
-  46.154% { translate: 120px 0px; rotate: -0.012deg; }
-  46.923% { translate: 120px 0px; rotate: -0.008deg; }
-  47.692% { translate: 120px 0px; rotate: -0.003deg; }
-  48.462% { translate: 120px 0px; rotate: 0.001deg; }
-  49.231% { translate: 120px 0px; rotate: 0.004deg; }
-  50% { translate: 120px 0px; rotate: 0.004deg; }
-  50.769% { translate: 120px 0px; rotate: 0.003deg; }
-  51.538% { translate: 120px 0px; rotate: 0.002deg; }
-  52.308% { translate: 120px 0px; rotate: 0deg; }
-  53.077% { translate: 120px 0px; rotate: -0.001deg; }
-  53.846% { translate: 119.6px 0px; rotate: -0.001deg; }
-  54.615% { translate: 111.6px 0px; rotate: -0.123deg; }
-  55.385% { translate: 103.6px 0px; rotate: -0.751deg; }
-  56.154% { translate: 95.6px 0px; rotate: -1.897deg; }
-  56.923% { translate: 87.6px 0px; rotate: -3.098deg; }
-  57.692% { translate: 79.6px 0px; rotate: -3.989deg; }
-  58.462% { translate: 71.6px 0px; rotate: -4.416deg; }
-  59.231% { translate: 63.6px 0px; rotate: -4.409deg; }
-  60% { translate: 55.6px 0px; rotate: -4.113deg; }
-  60.769% { translate: 47.6px 0px; rotate: -3.709deg; }
-  61.538% { translate: 39.6px 0px; rotate: -3.349deg; }
-  62.308% { translate: 31.6px 0px; rotate: -3.123deg; }
-  63.077% { translate: 23.6px 0px; rotate: -3.052deg; }
-  63.846% { translate: 15.6px 0px; rotate: -3.104deg; }
-  64.615% { translate: 7.6px 0px; rotate: -3.225deg; }
-  65.385% { translate: 0px 0px; rotate: -3.356deg; }
-  66.154% { translate: 0px 0px; rotate: -3.447deg; }
-  66.923% { translate: 0px 0px; rotate: -3.225deg; }
-  67.692% { translate: 0px 0px; rotate: -2.368deg; }
-  68.462% { translate: 0px 0px; rotate: -1.116deg; }
-  69.231% { translate: 0px 0px; rotate: 0.044deg; }
-  70% { translate: 0px 0px; rotate: 0.808deg; }
-  70.769% { translate: 0px 0px; rotate: 1.087deg; }
-  71.538% { translate: 0px 0px; rotate: 0.96deg; }
-  72.308% { translate: 0px 0px; rotate: 0.598deg; }
-  73.077% { translate: 0px 0px; rotate: 0.183deg; }
-  73.846% { translate: 0px 0px; rotate: -0.148deg; }
-  74.615% { translate: 0px 0px; rotate: -0.326deg; }
-  75.385% { translate: 0px 0px; rotate: -0.352deg; }
-  76.154% { translate: 0px 0px; rotate: -0.268deg; }
-  76.923% { translate: 0px 0px; rotate: -0.134deg; }
-  77.692% { translate: 0px 0px; rotate: -0.006deg; }
-  78.462% { translate: 0px 0px; rotate: 0.082deg; }
-  79.231% { translate: 0px 0px; rotate: 0.117deg; }
-  80% { translate: 0px 0px; rotate: 0.106deg; }
-  80.769% { translate: 0px 0px; rotate: 0.069deg; }
-  81.538% { translate: 0px 0px; rotate: 0.024deg; }
-  82.308% { translate: 0px 0px; rotate: -0.013deg; }
-  83.077% { translate: 0px 0px; rotate: -0.034deg; }
-  83.846% { translate: 0px 0px; rotate: -0.038deg; }
-  84.615% { translate: 0px 0px; rotate: -0.03deg; }
-  85.385% { translate: 0px 0px; rotate: -0.016deg; }
-  86.154% { translate: 0px 0px; rotate: -0.002deg; }
-  86.923% { translate: 0px 0px; rotate: 0.008deg; }
-  87.692% { translate: 0px 0px; rotate: 0.012deg; }
-  88.462% { translate: 0px 0px; rotate: 0.012deg; }
-  89.231% { translate: 0px 0px; rotate: 0.008deg; }
-  90% { translate: 0px 0px; rotate: 0.003deg; }
-  90.769% { translate: 0px 0px; rotate: -0.001deg; }
-  91.538% { translate: 0px 0px; rotate: -0.004deg; }
-  92.308% { translate: 0px 0px; rotate: -0.004deg; }
-  93.077% { translate: 0px 0px; rotate: -0.003deg; }
-  93.846% { translate: 0px 0px; rotate: -0.002deg; }
-  94.615% { translate: 0px 0px; rotate: 0deg; }
-  95.385% { translate: 0px 0px; rotate: 0.001deg; }
-  96.154% { translate: 0px 0px; rotate: 0.001deg; }
-  96.923% { translate: 0px 0px; rotate: 0.001deg; }
-  97.692% { translate: 0px 0px; rotate: 0.001deg; }
-  98.462% { translate: 0px 0px; rotate: 0deg; }
-  99.231% { translate: 0px 0px; rotate: 0deg; }
-  100% { translate: 0px 0px; rotate: 0deg; }
+  0% { rotate: -3.4deg; }
+  0.588% { rotate: -3.4deg; }
+  1.176% { rotate: -3.4deg; }
+  1.765% { rotate: -3.4deg; }
+  2.353% { rotate: -3.4deg; }
+  2.941% { rotate: -3.4deg; }
+  3.529% { rotate: -3.4deg; }
+  4.118% { rotate: -3.4deg; }
+  4.706% { rotate: -3.399deg; }
+  5.294% { rotate: -3.359deg; }
+  5.882% { rotate: -3.123deg; }
+  6.471% { rotate: -2.476deg; }
+  7.059% { rotate: -1.397deg; }
+  7.647% { rotate: -0.272deg; }
+  8.235% { rotate: 0.56deg; }
+  8.824% { rotate: 0.956deg; }
+  9.412% { rotate: 0.945deg; }
+  10% { rotate: 0.665deg; }
+  10.588% { rotate: 0.286deg; }
+  11.176% { rotate: -0.051deg; }
+  11.765% { rotate: -0.261deg; }
+  12.353% { rotate: -0.327deg; }
+  12.941% { rotate: -0.277deg; }
+  13.529% { rotate: -0.163deg; }
+  14.118% { rotate: -0.04deg; }
+  14.706% { rotate: 0.054deg; }
+  15.294% { rotate: 0.101deg; }
+  15.882% { rotate: 0.091deg; }
+  16.471% { rotate: -0.188deg; }
+  17.059% { rotate: -0.952deg; }
+  17.647% { rotate: -2.074deg; }
+  18.235% { rotate: -3.202deg; }
+  18.824% { rotate: -4.015deg; }
+  19.412% { rotate: -4.381deg; }
+  20% { rotate: -4.344deg; }
+  20.588% { rotate: -4.046deg; }
+  21.176% { rotate: -3.661deg; }
+  21.765% { rotate: -3.327deg; }
+  22.353% { rotate: -3.125deg; }
+  22.941% { rotate: -3.069deg; }
+  23.529% { rotate: -3.127deg; }
+  24.118% { rotate: -3.244deg; }
+  24.706% { rotate: -3.368deg; }
+  25.294% { rotate: -3.46deg; }
+  25.882% { rotate: -3.504deg; }
+  26.471% { rotate: -3.504deg; }
+  27.059% { rotate: -3.474deg; }
+  27.647% { rotate: -3.432deg; }
+  28.235% { rotate: -3.395deg; }
+  28.824% { rotate: -3.372deg; }
+  29.412% { rotate: -3.364deg; }
+  30% { rotate: -3.369deg; }
+  30.588% { rotate: -3.382deg; }
+  31.176% { rotate: -3.395deg; }
+  31.765% { rotate: -3.406deg; }
+  32.353% { rotate: -3.411deg; }
+  32.941% { rotate: -3.411deg; }
+  33.529% { rotate: -3.408deg; }
+  34.118% { rotate: -3.404deg; }
+  34.706% { rotate: -3.415deg; }
+  35.294% { rotate: -3.501deg; }
+  35.882% { rotate: -3.743deg; }
+  36.471% { rotate: -4.165deg; }
+  37.059% { rotate: -4.682deg; }
+  37.647% { rotate: -5.146deg; }
+  38.235% { rotate: -5.444deg; }
+  38.824% { rotate: -5.544deg; }
+  39.412% { rotate: -5.483deg; }
+  40% { rotate: -5.332deg; }
+  40.588% { rotate: -5.163deg; }
+  41.176% { rotate: -5.032deg; }
+  41.765% { rotate: -4.964deg; }
+  42.353% { rotate: -4.958deg; }
+  42.941% { rotate: -4.994deg; }
+  43.529% { rotate: -5.049deg; }
+  44.118% { rotate: -5.101deg; }
+  44.706% { rotate: -5.135deg; }
+  45.294% { rotate: -5.148deg; }
+  45.882% { rotate: -5.143deg; }
+  46.471% { rotate: -5.127deg; }
+  47.059% { rotate: -5.108deg; }
+  47.647% { rotate: -5.094deg; }
+  48.235% { rotate: -5.086deg; }
+  48.824% { rotate: -5.084deg; }
+  49.412% { rotate: -5.088deg; }
+  50% { rotate: -5.094deg; }
+  50.588% { rotate: -5.084deg; }
+  51.176% { rotate: -5deg; }
+  51.765% { rotate: -4.759deg; }
+  52.353% { rotate: -4.336deg; }
+  52.941% { rotate: -3.819deg; }
+  53.529% { rotate: -3.354deg; }
+  54.118% { rotate: -3.056deg; }
+  54.706% { rotate: -2.956deg; }
+  55.294% { rotate: -3.017deg; }
+  55.882% { rotate: -3.168deg; }
+  56.471% { rotate: -3.336deg; }
+  57.059% { rotate: -3.467deg; }
+  57.647% { rotate: -3.536deg; }
+  58.235% { rotate: -3.542deg; }
+  58.824% { rotate: -3.506deg; }
+  59.412% { rotate: -3.451deg; }
+  60% { rotate: -3.399deg; }
+  60.588% { rotate: -3.365deg; }
+  61.176% { rotate: -3.352deg; }
+  61.765% { rotate: -3.357deg; }
+  62.353% { rotate: -3.373deg; }
+  62.941% { rotate: -3.391deg; }
+  63.529% { rotate: -3.406deg; }
+  64.118% { rotate: -3.414deg; }
+  64.706% { rotate: -3.416deg; }
+  100% { rotate: -3.4deg; }
 }
 @keyframes pg-a1 {
   0% { translate: 0px 0px; }
-  0.769% { translate: 0px 0px; }
-  1.538% { translate: 0px 0px; }
-  2.308% { translate: 0px 0px; }
-  3.077% { translate: 0px 0px; }
-  3.846% { translate: 0px 0px; }
-  4.615% { translate: 0px 0px; }
-  5.385% { translate: 0px 0px; }
-  6.154% { translate: 0px 0px; }
-  6.923% { translate: 0px 0px; }
-  7.692% { translate: 0px 0px; }
-  8.462% { translate: 0px 0px; }
-  9.231% { translate: 0px 0px; }
-  10% { translate: 0px 0px; }
-  10.769% { translate: 0px 0px; }
-  11.538% { translate: 0.4px 0px; }
-  12.308% { translate: 8.4px 0px; }
-  13.077% { translate: 16.4px 0px; }
-  13.846% { translate: 24.4px 0px; }
-  14.615% { translate: 32.4px 0px; }
-  15.385% { translate: 40.4px 0px; }
-  16.154% { translate: 48.4px 0px; }
-  16.923% { translate: 56.4px 0px; }
-  17.692% { translate: 64.4px 0px; }
-  18.462% { translate: 72.4px 0px; }
-  19.231% { translate: 80.4px 0px; }
-  20% { translate: 88.4px 0px; }
-  20.769% { translate: 96.4px 0px; }
-  21.538% { translate: 104.4px 0px; }
-  22.308% { translate: 112.4px 0px; }
-  23.077% { translate: 120px 0px; }
-  23.846% { translate: 120px 0px; }
-  24.615% { translate: 120px 0px; }
-  25.385% { translate: 120px 0px; }
-  26.154% { translate: 120px 0px; }
-  26.923% { translate: 120px 0px; }
-  27.692% { translate: 120px 0px; }
-  28.462% { translate: 120px 0px; }
-  29.231% { translate: 120px 0px; }
-  30% { translate: 120px 0px; }
-  30.769% { translate: 120px 0px; }
-  31.538% { translate: 120px 0px; }
-  32.308% { translate: 120px 0px; }
-  33.077% { translate: 120px 0px; }
-  33.846% { translate: 120px 0px; }
-  34.615% { translate: 120px 0px; }
-  35.385% { translate: 120px 0px; }
-  36.154% { translate: 120px 0px; }
-  36.923% { translate: 120px 0px; }
-  37.692% { translate: 120px 0px; }
-  38.462% { translate: 120px 0px; }
-  39.231% { translate: 120px 0px; }
-  40% { translate: 120px 0px; }
-  40.769% { translate: 120px 0px; }
-  41.538% { translate: 120px 0px; }
-  42.308% { translate: 120px 0px; }
-  43.077% { translate: 120px 0px; }
-  43.846% { translate: 120px 0px; }
-  44.615% { translate: 120px 0px; }
-  45.385% { translate: 120px 0px; }
-  46.154% { translate: 120px 0px; }
-  46.923% { translate: 120px 0px; }
-  47.692% { translate: 120px 0px; }
-  48.462% { translate: 120px 0px; }
-  49.231% { translate: 120px 0px; }
-  50% { translate: 120px 0px; }
-  50.769% { translate: 120px 0px; }
-  51.538% { translate: 120px 0px; }
-  52.308% { translate: 120px 0px; }
-  53.077% { translate: 120px 0px; }
-  53.846% { translate: 119.6px 0px; }
-  54.615% { translate: 111.6px 0px; }
-  55.385% { translate: 103.6px 0px; }
-  56.154% { translate: 95.6px 0px; }
-  56.923% { translate: 87.6px 0px; }
-  57.692% { translate: 79.6px 0px; }
-  58.462% { translate: 71.6px 0px; }
-  59.231% { translate: 63.6px 0px; }
-  60% { translate: 55.6px 0px; }
-  60.769% { translate: 47.6px 0px; }
-  61.538% { translate: 39.6px 0px; }
-  62.308% { translate: 31.6px 0px; }
-  63.077% { translate: 23.6px 0px; }
-  63.846% { translate: 15.6px 0px; }
-  64.615% { translate: 7.6px 0px; }
-  65.385% { translate: 0px 0px; }
-  66.154% { translate: 0px 0px; }
-  66.923% { translate: 0px 0px; }
-  67.692% { translate: 0px 0px; }
-  68.462% { translate: 0px 0px; }
-  69.231% { translate: 0px 0px; }
-  70% { translate: 0px 0px; }
-  70.769% { translate: 0px 0px; }
-  71.538% { translate: 0px 0px; }
-  72.308% { translate: 0px 0px; }
-  73.077% { translate: 0px 0px; }
-  73.846% { translate: 0px 0px; }
-  74.615% { translate: 0px 0px; }
-  75.385% { translate: 0px 0px; }
-  76.154% { translate: 0px 0px; }
-  76.923% { translate: 0px 0px; }
-  77.692% { translate: 0px 0px; }
-  78.462% { translate: 0px 0px; }
-  79.231% { translate: 0px 0px; }
-  80% { translate: 0px 0px; }
-  80.769% { translate: 0px 0px; }
-  81.538% { translate: 0px 0px; }
-  82.308% { translate: 0px 0px; }
-  83.077% { translate: 0px 0px; }
-  83.846% { translate: 0px 0px; }
-  84.615% { translate: 0px 0px; }
-  85.385% { translate: 0px 0px; }
-  86.154% { translate: 0px 0px; }
-  86.923% { translate: 0px 0px; }
-  87.692% { translate: 0px 0px; }
-  88.462% { translate: 0px 0px; }
-  89.231% { translate: 0px 0px; }
-  90% { translate: 0px 0px; }
-  90.769% { translate: 0px 0px; }
-  91.538% { translate: 0px 0px; }
-  92.308% { translate: 0px 0px; }
-  93.077% { translate: 0px 0px; }
-  93.846% { translate: 0px 0px; }
-  94.615% { translate: 0px 0px; }
-  95.385% { translate: 0px 0px; }
-  96.154% { translate: 0px 0px; }
-  96.923% { translate: 0px 0px; }
-  97.692% { translate: 0px 0px; }
-  98.462% { translate: 0px 0px; }
-  99.231% { translate: 0px 0px; }
-  100% { translate: 0px 0px; }
+  64.706% { translate: 846px 0px; }
+  100% { translate: 846px 0px; }
 }
 @keyframes pg-a2 {
-  0% { translate: 0px; }
-  100% { translate: 746px; }
-}
-@keyframes pg-a3 {
   0% { translate: 0px 0px; }
-  0.769% { translate: 5.738px 0px; }
-  1.538% { translate: 11.477px 0px; }
-  2.308% { translate: 17.215px 0px; }
-  3.077% { translate: 22.954px 0px; }
-  3.846% { translate: 28.692px 0px; }
-  4.615% { translate: 34.431px 0px; }
-  5.385% { translate: 40.169px 0px; }
-  6.154% { translate: 45.908px 0px; }
-  6.923% { translate: 51.646px 0px; }
-  7.692% { translate: 57.385px 0px; }
-  8.462% { translate: 63.123px 0px; }
-  9.231% { translate: 68.862px 0px; }
-  10% { translate: 74.6px 0px; }
-  10.769% { translate: 80.338px 0px; }
-  11.538% { translate: 86.077px -0.001px; }
-  12.308% { translate: 91.815px -2.377px; }
-  13.077% { translate: 97.554px -14.673px; }
-  13.846% { translate: 103.292px -37.089px; }
-  14.615% { translate: 109.031px -60.581px; }
-  15.385% { translate: 114.769px -78.018px; }
-  16.154% { translate: 120.508px -86.368px; }
-  16.923% { translate: 126.246px -86.224px; }
-  17.692% { translate: 131.985px -80.434px; }
-  18.462% { translate: 137.723px -72.534px; }
-  19.231% { translate: 143.462px -65.499px; }
-  20% { translate: 149.2px -61.074px; }
-  20.769% { translate: 154.938px -59.673px; }
-  21.538% { translate: 160.677px -60.701px; }
-  22.308% { translate: 166.415px -63.06px; }
-  23.077% { translate: 172.154px -65.628px; }
-  23.846% { translate: 177.892px -67.403px; }
-  24.615% { translate: 183.631px -63.07px; }
-  25.385% { translate: 189.369px -46.302px; }
-  26.154% { translate: 195.108px -21.823px; }
-  26.923% { translate: 200.846px 0.865px; }
-  27.692% { translate: 206.585px 15.808px; }
-  28.462% { translate: 212.323px 21.255px; }
-  29.231% { translate: 218.062px 18.769px; }
-  30% { translate: 223.8px 11.69px; }
-  30.769% { translate: 229.538px 3.577px; }
-  31.538% { translate: 235.277px -2.888px; }
-  32.308% { translate: 241.015px -6.384px; }
-  33.077% { translate: 246.754px -6.883px; }
-  33.846% { translate: 252.492px -5.232px; }
-  34.615% { translate: 258.231px -2.616px; }
-  35.385% { translate: 263.969px -0.11px; }
-  36.154% { translate: 269.708px 1.6px; }
-  36.923% { translate: 275.446px 2.283px; }
-  37.692% { translate: 281.185px 2.082px; }
-  38.462% { translate: 286.923px 1.347px; }
-  39.231% { translate: 292.662px 0.466px; }
-  40% { translate: 298.4px -0.259px; }
-  40.769% { translate: 304.138px -0.669px; }
-  41.538% { translate: 309.877px -0.751px; }
-  42.308% { translate: 315.615px -0.589px; }
-  43.077% { translate: 321.354px -0.311px; }
-  43.846% { translate: 327.092px -0.035px; }
-  44.615% { translate: 332.831px 0.16px; }
-  45.385% { translate: 338.569px 0.244px; }
-  46.154% { translate: 344.308px 0.23px; }
-  46.923% { translate: 350.046px 0.154px; }
-  47.692% { translate: 355.785px 0.059px; }
-  48.462% { translate: 361.523px -0.022px; }
-  49.231% { translate: 367.262px -0.07px; }
-  50% { translate: 373px -0.082px; }
-  50.769% { translate: 378.738px -0.066px; }
-  51.538% { translate: 384.477px -0.037px; }
-  52.308% { translate: 390.215px -0.006px; }
-  53.077% { translate: 395.954px 0.016px; }
-  53.846% { translate: 401.692px 0.027px; }
-  54.615% { translate: 407.431px 2.403px; }
-  55.385% { translate: 413.169px 14.691px; }
-  56.154% { translate: 418.908px 37.096px; }
-  56.923% { translate: 424.646px 60.58px; }
-  57.692% { translate: 430.385px 78.01px; }
-  58.462% { translate: 436.123px 86.359px; }
-  59.231% { translate: 441.862px 86.217px; }
-  60% { translate: 447.6px 80.43px; }
-  60.769% { translate: 453.338px 72.533px; }
-  61.538% { translate: 459.077px 65.501px; }
-  62.308% { translate: 464.815px 61.077px; }
-  63.077% { translate: 470.554px 59.676px; }
-  63.846% { translate: 476.292px 60.703px; }
-  64.615% { translate: 482.031px 63.06px; }
-  65.385% { translate: 487.769px 65.628px; }
-  66.154% { translate: 493.508px 67.402px; }
-  66.923% { translate: 499.246px 63.069px; }
-  67.692% { translate: 504.985px 46.301px; }
-  68.462% { translate: 510.723px 21.823px; }
-  69.231% { translate: 516.462px -0.865px; }
-  70% { translate: 522.2px -15.808px; }
-  70.769% { translate: 527.938px -21.254px; }
-  71.538% { translate: 533.677px -18.769px; }
-  72.308% { translate: 539.415px -11.69px; }
-  73.077% { translate: 545.154px -3.577px; }
-  73.846% { translate: 550.892px 2.888px; }
-  74.615% { translate: 556.631px 6.384px; }
-  75.385% { translate: 562.369px 6.883px; }
-  76.154% { translate: 568.108px 5.232px; }
-  76.923% { translate: 573.846px 2.616px; }
-  77.692% { translate: 579.585px 0.11px; }
-  78.462% { translate: 585.323px -1.6px; }
-  79.231% { translate: 591.062px -2.283px; }
-  80% { translate: 596.8px -2.082px; }
-  80.769% { translate: 602.538px -1.347px; }
-  81.538% { translate: 608.277px -0.466px; }
-  82.308% { translate: 614.015px 0.259px; }
-  83.077% { translate: 619.754px 0.669px; }
-  83.846% { translate: 625.492px 0.751px; }
-  84.615% { translate: 631.231px 0.589px; }
-  85.385% { translate: 636.969px 0.311px; }
-  86.154% { translate: 642.708px 0.035px; }
-  86.923% { translate: 648.446px -0.16px; }
-  87.692% { translate: 654.185px -0.244px; }
-  88.462% { translate: 659.923px -0.23px; }
-  89.231% { translate: 665.662px -0.154px; }
-  90% { translate: 671.4px -0.059px; }
-  90.769% { translate: 677.138px 0.022px; }
-  91.538% { translate: 682.877px 0.07px; }
-  92.308% { translate: 688.615px 0.082px; }
-  93.077% { translate: 694.354px 0.066px; }
-  93.846% { translate: 700.092px 0.037px; }
-  94.615% { translate: 705.831px 0.006px; }
-  95.385% { translate: 711.569px -0.016px; }
-  96.154% { translate: 717.308px -0.026px; }
-  96.923% { translate: 723.046px -0.025px; }
-  97.692% { translate: 728.785px -0.018px; }
-  98.462% { translate: 734.523px -0.007px; }
-  99.231% { translate: 740.262px 0.002px; }
-  100% { translate: 746px 0.007px; }
+  0.588% { translate: 7.691px 0px; }
+  1.176% { translate: 15.382px 0px; }
+  1.765% { translate: 23.073px 0px; }
+  2.353% { translate: 30.764px 0px; }
+  2.941% { translate: 38.455px 0px; }
+  3.529% { translate: 46.145px 0px; }
+  4.118% { translate: 53.836px 0px; }
+  4.706% { translate: 61.527px -0.027px; }
+  5.294% { translate: 69.218px -1.101px; }
+  5.882% { translate: 76.909px -7.438px; }
+  6.471% { translate: 84.6px -24.811px; }
+  7.059% { translate: 92.291px -53.784px; }
+  7.647% { translate: 99.982px -83.993px; }
+  8.235% { translate: 107.673px -106.333px; }
+  8.824% { translate: 115.364px -116.967px; }
+  9.412% { translate: 123.055px -116.671px; }
+  10% { translate: 130.745px -109.153px; }
+  10.588% { translate: 138.436px -98.976px; }
+  11.176% { translate: 146.127px -89.927px; }
+  11.765% { translate: 153.818px -84.288px; }
+  12.353% { translate: 161.509px -82.516px; }
+  12.941% { translate: 169.2px -83.858px; }
+  13.529% { translate: 176.891px -86.919px; }
+  14.118% { translate: 184.582px -90.222px; }
+  14.706% { translate: 192.273px -92.746px; }
+  15.294% { translate: 199.964px -94.008px; }
+  15.882% { translate: 207.655px -93.74px; }
+  16.471% { translate: 215.345px -86.248px; }
+  17.059% { translate: 223.036px -65.733px; }
+  17.647% { translate: 230.727px -35.606px; }
+  18.235% { translate: 238.418px -5.317px; }
+  18.824% { translate: 246.109px 16.514px; }
+  19.412% { translate: 253.8px 26.342px; }
+  20% { translate: 261.491px 25.348px; }
+  20.588% { translate: 269.182px 17.346px; }
+  21.176% { translate: 276.873px 7.008px; }
+  21.765% { translate: 284.564px -1.96px; }
+  22.353% { translate: 292.255px -7.384px; }
+  22.941% { translate: 299.945px -8.888px; }
+  23.529% { translate: 307.636px -7.331px; }
+  24.118% { translate: 315.327px -4.189px; }
+  24.706% { translate: 323.018px -0.859px; }
+  25.294% { translate: 330.709px 1.611px; }
+  25.882% { translate: 338.4px 2.793px; }
+  26.471% { translate: 346.091px 2.793px; }
+  27.059% { translate: 353.782px 1.987px; }
+  27.647% { translate: 361.473px 0.859px; }
+  28.235% { translate: 369.164px -0.134px; }
+  28.824% { translate: 376.855px -0.752px; }
+  29.412% { translate: 384.545px -0.967px; }
+  30% { translate: 392.236px -0.832px; }
+  30.588% { translate: 399.927px -0.483px; }
+  31.176% { translate: 407.618px -0.134px; }
+  31.765% { translate: 415.309px 0.161px; }
+  32.353% { translate: 423px 0.295px; }
+  32.941% { translate: 430.691px 0.295px; }
+  33.529% { translate: 438.382px 0.215px; }
+  34.118% { translate: 446.073px 0.107px; }
+  34.706% { translate: 453.764px 0.403px; }
+  35.294% { translate: 461.455px 2.712px; }
+  35.882% { translate: 469.145px 9.21px; }
+  36.471% { translate: 476.836px 20.542px; }
+  37.059% { translate: 484.527px 34.424px; }
+  37.647% { translate: 492.218px 46.883px; }
+  38.235% { translate: 499.909px 54.885px; }
+  38.824% { translate: 507.6px 57.57px; }
+  39.412% { translate: 515.291px 55.932px; }
+  40% { translate: 522.982px 51.878px; }
+  40.588% { translate: 530.673px 47.34px; }
+  41.176% { translate: 538.364px 43.822px; }
+  41.765% { translate: 546.055px 41.996px; }
+  42.353% { translate: 553.745px 41.835px; }
+  42.941% { translate: 561.436px 42.802px; }
+  43.529% { translate: 569.127px 44.279px; }
+  44.118% { translate: 576.818px 45.675px; }
+  44.706% { translate: 584.509px 46.588px; }
+  45.294% { translate: 592.2px 46.937px; }
+  45.882% { translate: 599.891px 46.803px; }
+  46.471% { translate: 607.582px 46.373px; }
+  47.059% { translate: 615.273px 45.863px; }
+  47.647% { translate: 622.964px 45.487px; }
+  48.235% { translate: 630.655px 45.272px; }
+  48.824% { translate: 638.345px 45.219px; }
+  49.412% { translate: 646.036px 45.326px; }
+  50% { translate: 653.727px 45.487px; }
+  50.588% { translate: 661.418px 45.219px; }
+  51.176% { translate: 669.109px 42.963px; }
+  51.765% { translate: 676.8px 36.492px; }
+  52.353% { translate: 684.491px 25.133px; }
+  52.941% { translate: 692.182px 11.251px; }
+  53.529% { translate: 699.873px -1.235px; }
+  54.118% { translate: 707.564px -9.237px; }
+  54.706% { translate: 715.255px -11.922px; }
+  55.294% { translate: 722.945px -10.284px; }
+  55.882% { translate: 730.636px -6.23px; }
+  56.471% { translate: 738.327px -1.719px; }
+  57.059% { translate: 746.018px 1.799px; }
+  57.647% { translate: 753.709px 3.652px; }
+  58.235% { translate: 761.4px 3.813px; }
+  58.824% { translate: 769.091px 2.846px; }
+  59.412% { translate: 776.782px 1.369px; }
+  60% { translate: 784.473px -0.027px; }
+  60.588% { translate: 792.164px -0.94px; }
+  61.176% { translate: 799.855px -1.289px; }
+  61.765% { translate: 807.545px -1.155px; }
+  62.353% { translate: 815.236px -0.725px; }
+  62.941% { translate: 822.927px -0.242px; }
+  63.529% { translate: 830.618px 0.161px; }
+  64.118% { translate: 838.309px 0.376px; }
+  64.706% { translate: 846px 0.43px; }
+  100% { translate: 846px 0px; }
 }</style>
-<defs></defs>
-<rect class="g-bg" width="868" height="515" style="fill: var(--bg)"></rect>
+<defs><filter id="pg-blur0" filterUnits="userSpaceOnUse" x="738" y="35" width="282" height="160"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter></defs>
+<rect class="g-bg" width="1048" height="1192" style="fill: var(--bg)"></rect>
 <g>
-<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">A dragged card tilts with the pointer's speed, on a spring</text>
-<text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Drag right for 300 ms at 1.6 px a millisecond, stop, drag back: the card, and its angle against time, in step</text>
+<text x="24" y="35" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.54px; fill: var(--muted)">BOARD · DRAGGING A CARD · TILT SPRING</text>
+<text x="24" y="68.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 650; fill: var(--ink)">A quick drag leans the card fully in 0.12 s; it</text>
+<text x="491.7" y="68.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 650; fill: var(--rust)">swings almost a</text>
+<text x="24" y="97.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 650; fill: var(--rust)">third past its aim</text>
+<text x="201.9" y="97.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 650; fill: var(--ink)">, and is still 0.35 s after you stop</text>
+<text x="24" y="129.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">One drag played through the shipped spring:</text>
+<text x="313.4" y="129.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: var(--ink)">0.4 s to the right at 1.6 px/ms, a 0.6 s stop, then 0.6 s</text>
+<text x="24" y="149.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: var(--ink)">back at 0.6 px/ms.</text>
+<text x="148.3" y="149.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">Time runs left to right through all three rows; each card stands over its moment,</text>
+<text x="24" y="169.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">at its true angle. Up on the chart is a lean to the right.</text>
+<g data-id="bench" data-box="734,24,290,170">
+<rect x="734" y="24" width="290" height="170" rx="10" style="fill: var(--wash)"></rect>
+<rect x="759.5" y="50.5" width="239" height="117" rx="7.5" style="fill: none; stroke: var(--gt-p3p27w)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <g data-anim="0">
-<g data-id="card" data-box="154,100,236,69">
-<rect x="154.5" y="100.4" width="235" height="68.2" rx="8.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="169" y="117" width="10" height="10" rx="5" style="fill: var(--amber)"></rect>
-<text x="187" y="126.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: var(--ink)">Renew the TLS certificate</text>
-<text x="169" y="154.1" style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 400; fill: var(--muted)">OPS-207</text>
+<g transform="matrix(0.9982 0.0593 -0.0593 0.9982 8.0114 -51.9385)">
+<g data-id="live" data-box="759,50,240,118">
+<rect x="759" y="56" width="240" height="118" rx="8" style="fill: rgb(20, 40, 80)" fill-opacity="0.14" filter="url(#pg-blur0)"></rect>
+<rect x="759.5" y="50.5" width="239" height="117" rx="7.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
+<rect x="776" y="65" width="46" height="7" rx="3.5" style="fill: var(--woad)"></rect>
+<rect x="776" y="88" width="170" height="7" rx="3.5" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="776" y="107" width="120" height="7" rx="3.5" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="964" y="135" width="20" height="20" rx="10" style="fill: var(--gt-k2ieuz)"></rect>
 </g>
 </g>
+</g>
+</g>
+<text x="734" y="214" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 650; fill: var(--woad)">3.4°, the full lean, at true size</text>
+<text x="906.5" y="214" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">against the upright</text>
+<text x="734" y="230" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">card (dashed): a 240 px card's corners rise and</text>
+<text x="734" y="246" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">drop 7 px. In a browser this card replays the drag</text>
+<text x="734" y="262" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">below at real speed.</text>
+<g data-id="phases" data-box="164,288,846,542">
+<line x1="164.5" y1="288" x2="164.5" y2="830" style="stroke: var(--rule)" stroke-width="1"></line>
+<rect x="221.7" y="288" width="153.8" height="542" rx="0" style="fill: var(--gt-i5vqvk)"></rect>
+<line x1="222.2" y1="288" x2="222.2" y2="830" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="231.7" y="304" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 650; letter-spacing: 1.1px; fill: var(--ink)">DRAG RIGHT →</text>
+<text x="231.7" y="319" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">1.6 px/ms, 0.4 s</text>
+<line x1="376" y1="288" x2="376" y2="830" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="385.5" y="304" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 650; letter-spacing: 1.1px; fill: var(--ink)">STOP</text>
+<text x="385.5" y="319" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0.6 s</text>
+<rect x="606.2" y="288" width="230.7" height="542" rx="0" style="fill: var(--gt-i5vqvk)"></rect>
+<line x1="606.7" y1="288" x2="606.7" y2="830" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="616.2" y="304" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 650; letter-spacing: 1.1px; fill: var(--ink)">← DRAG BACK</text>
+<text x="616.2" y="319" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0.6 px/ms, 0.6 s</text>
+<line x1="837.4" y1="288" x2="837.4" y2="830" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="846.9" y="304" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 650; letter-spacing: 1.1px; fill: var(--ink)">STOP</text>
+</g>
+<text x="24" y="351" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--ink)">What you see</text>
+<text x="24" y="369" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">the card at each</text>
+<text x="24" y="384" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">moment</text>
+<text x="24" y="451" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--ink)">Pointer</text>
+<text x="24" y="468" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--ink)">speed</text>
+<text x="24" y="486" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">px per ms,</text>
+<text x="24" y="501" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">over the last</text>
+<text x="24" y="516" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">50 ms</text>
+<text x="24" y="563" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--ink)">Tilt</text>
+<text x="24" y="581" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">degrees; up is</text>
+<text x="24" y="596" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">a lean to the</text>
+<text x="24" y="611" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">right</text>
+<g data-id="poses" data-box="164,328,846,100">
+<rect x="174.9" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<rect x="174.9" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
+<rect x="182.4" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
+<rect x="182.4" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="182.4" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<text x="188.9" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">0.0°</text>
+<rect x="255.3" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<g transform="matrix(0.9971 0.0766 -0.0766 0.9971 28.6423 -20.6007)">
+<rect x="255.3" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
+<rect x="262.8" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
+<rect x="262.8" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="262.8" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+</g>
+<text x="264.9" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--rust)">+4.4°</text>
+<rect x="328.8" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<g transform="matrix(0.9982 0.0602 -0.0602 0.9982 22.5171 -20.8044)">
+<rect x="328.8" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
+<rect x="336.3" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
+<rect x="336.3" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="336.3" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+</g>
+<text x="338.6" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">+3.5°</text>
+<rect x="393.4" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<g transform="matrix(0.9998 -0.0176 0.0176 0.9998 -6.3084 7.4452)">
+<rect x="393.4" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
+<rect x="400.9" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
+<rect x="400.9" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="400.9" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+</g>
+<text x="404.3" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--rust)">−1.0°</text>
+<rect x="501.8" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<g transform="matrix(1 -0.0002 0.0002 1 -0.076 0.1109)">
+<rect x="501.8" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
+<rect x="509.3" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
+<rect x="509.3" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="509.3" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+</g>
+<text x="515.8" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">0.0°</text>
+<rect x="644.5" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<g transform="matrix(0.9993 -0.0374 0.0374 0.9993 -13.1099 25.3932)">
+<rect x="644.5" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
+<rect x="652" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
+<rect x="652" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="652" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+</g>
+<text x="656.2" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--rust)">−2.1°</text>
+<rect x="751.8" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<g transform="matrix(0.9996 -0.0298 0.0298 0.9996 -10.4735 23.3878)">
+<rect x="751.8" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
+<rect x="759.3" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
+<rect x="759.3" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="759.3" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+</g>
+<text x="763.3" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">−1.7°</text>
+<rect x="852.1" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<g transform="matrix(1 0.0077 -0.0077 1 2.8393 -6.8055)">
+<rect x="852.1" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
+<rect x="859.6" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
+<rect x="859.6" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="859.6" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+</g>
+<text x="861.7" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--rust)">+0.4°</text>
+<rect x="944" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<g transform="matrix(1 0.0008 -0.0008 1 0.2724 -0.7291)">
+<rect x="944" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
+<rect x="951.5" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
+<rect x="951.5" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="951.5" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+</g>
+<text x="958" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">0.0°</text>
+</g>
+<g data-id="speed" data-box="164,428,846,112">
+<line x1="164" y1="428.5" x2="1010" y2="428.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<line x1="164" y1="485" x2="1010" y2="485" style="stroke: var(--gt-17711x7)" stroke-width="1"></line>
+<line x1="164" y1="449.9" x2="1010" y2="449.9" style="stroke: var(--gt-x7hx8a)" stroke-width="1" stroke-dasharray="5 4"></line>
+<text x="130.6" y="452.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--teal)">+1.2</text>
+<line x1="164" y1="520" x2="1010" y2="520" style="stroke: var(--gt-x7hx8a)" stroke-width="1" stroke-dasharray="5 4"></line>
+<text x="130.6" y="522.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--teal)">−1.2</text>
+<text x="146.7" y="487.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0</text>
+<text x="398.7" y="441.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--teal)">1.2 px/ms or faster aims at the full 3.4°</text>
+</g>
+<g data-id="tilt" data-box="164,540,846,290">
+<line x1="164" y1="540.5" x2="1010" y2="540.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<rect x="164" y="541" width="846" height="24.1" rx="0" style="fill: var(--gt-18amfzj)"></rect>
+<rect x="164" y="805.9" width="846" height="24.1" rx="0" style="fill: var(--gt-18amfzj)"></rect>
+<line x1="164" y1="595" x2="1010" y2="595" style="stroke: var(--rule)" stroke-width="1"></line>
+<line x1="164" y1="777" x2="1010" y2="777" style="stroke: var(--rule)" stroke-width="1"></line>
+<line x1="164" y1="640.5" x2="1010" y2="640.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<line x1="164" y1="731.5" x2="1010" y2="731.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<line x1="164" y1="686" x2="1010" y2="686" style="stroke: var(--gt-17711x7)" stroke-width="1"></line>
+<text x="99.5" y="568.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink)">+4.5° cap</text>
+<text x="123.9" y="597.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">+3.4°</text>
+<text x="126.8" y="643.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">+1.7°</text>
+<text x="141.5" y="688.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0°</text>
+<text x="126.8" y="734.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">−1.7°</text>
+<text x="123.9" y="779.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">−3.4°</text>
+<text x="99.5" y="809.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink)">−4.5° cap</text>
+<g data-id="n-peak" data-box="291,701.5,170,67">
+<text x="290.9" y="716.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 650; fill: var(--rust)">4.4° at 0.31 s</text>
+<text x="290.9" y="732.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">0.16 s after the drag starts:</text>
+<text x="290.9" y="748.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">almost a third past the 3.4°</text>
+<text x="290.9" y="764.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">aim, just under the cap.</text>
+</g>
+<g data-id="n-back" data-box="429.5,589,170,67">
+<text x="429.3" y="604.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 650; fill: var(--rust)">−1.0° at 0.67 s</text>
+<text x="429.3" y="620.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">0.12 s after the stop the card</text>
+<text x="429.3" y="636.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">leans back past upright, then</text>
+<text x="429.3" y="652.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">is within 0.1° of still by 0.9 s.</text>
+</g>
+<g data-id="n-slow" data-box="679.5,589,170,83">
+<text x="679.3" y="604.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 650; fill: var(--rust)">−2.1° at 1.32 s</text>
+<text x="679.3" y="620.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">Half the full-lean speed aims</text>
+<text x="679.3" y="636.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">at half the lean, −1.7°</text>
+<text x="679.3" y="652.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">(assumed rule); the spring</text>
+<text x="679.3" y="668.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">swings past it first.</text>
+</g>
+<g data-id="n-end" data-box="887,701.5,122,67">
+<text x="886.9" y="716.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 650; fill: var(--rust)">+0.4° at 1.86 s</text>
+<text x="886.9" y="732.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">The same swing past</text>
+<text x="886.9" y="748.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">upright, smaller; still</text>
+<text x="886.9" y="764.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">by 2.0 s.</text>
+</g>
+</g>
+<text x="24" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">seconds</text>
+<g data-id="axis" data-box="164,830,846,30">
+<line x1="164" y1="830.5" x2="1010" y2="830.5" style="stroke: var(--ink)" stroke-width="1"></line>
+<line x1="164.5" y1="831" x2="164.5" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="155.4" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0.0</text>
+<line x1="241.4" y1="831" x2="241.4" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="232.3" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0.2</text>
+<line x1="318.3" y1="831" x2="318.3" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="309" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0.4</text>
+<line x1="395.2" y1="831" x2="395.2" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="386.2" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0.6</text>
+<line x1="472.1" y1="831" x2="472.1" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="463.1" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0.8</text>
+<line x1="549" y1="831" x2="549" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="541.1" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">1.0</text>
+<line x1="625.9" y1="831" x2="625.9" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="617.9" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">1.2</text>
+<line x1="702.8" y1="831" x2="702.8" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="694.6" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">1.4</text>
+<line x1="779.8" y1="831" x2="779.8" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="771.8" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">1.6</text>
+<line x1="856.7" y1="831" x2="856.7" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="848.7" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">1.8</text>
+<line x1="933.6" y1="831" x2="933.6" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="924.4" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">2.0</text>
+<line x1="1010.5" y1="831" x2="1010.5" y2="836" style="stroke: var(--ink)" stroke-width="1"></line>
+<text x="1001.3" y="848" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">2.2</text>
+</g>
+<line x1="24" y1="890.5" x2="1024" y2="890.5" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="24" y="918" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--ink)">What the numbers</text>
+<text x="24" y="935" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--ink)">feel like</text>
+<text x="186" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 650; fill: var(--teal)">3.4°</text>
+<text x="186" y="942" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; fill: var(--muted)">FULL LEAN</text>
+<text x="186" y="964.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">The top edge drops 6 px</text>
+<text x="186" y="981.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">for every 100 px of card</text>
+<text x="186" y="998.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">width.</text>
+<text x="358" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 650; fill: var(--teal)">1.2</text>
+<text x="388.9" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: var(--muted)">px/ms</text>
+<text x="358" y="945" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; fill: var(--muted)">SPEED FOR FULL LEAN</text>
+<text x="358" y="967.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">1,200 px a second, 20 px</text>
+<text x="358" y="984.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">a frame at 60 Hz: a brisk</text>
+<text x="358" y="1001.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">flick. A slower drag leans</text>
+<text x="358" y="1018.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">less.</text>
+<text x="530" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 650; fill: var(--teal)">50</text>
+<text x="559.3" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: var(--muted)">ms</text>
+<text x="530" y="945" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; fill: var(--muted)">SPEED WINDOW</text>
+<text x="530" y="967.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">The last 3 frames: the aim</text>
+<text x="530" y="984.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">drops to upright 50 ms</text>
+<text x="530" y="1001.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">after the pointer stops.</text>
+<text x="702" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 650; fill: var(--woad)">900 · 20 · 1</text>
+<text x="702" y="942" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; fill: var(--muted)">STIFFNESS · DAMPING</text>
+<text x="702" y="956.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; fill: var(--muted)">· MASS</text>
+<text x="702" y="979.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">About 4.5 swings a</text>
+<text x="702" y="996.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">second, each a third the</text>
+<text x="702" y="1013.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">size of the one before;</text>
+<text x="702" y="1030.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">still within 0.35 s.</text>
+<text x="874" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 650; fill: var(--ink)">4.5°</text>
+<text x="874" y="942" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; fill: var(--muted)">CAP</text>
+<text x="874" y="964.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">A backstop. This drag</text>
+<text x="874" y="981.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">peaks at 4.4°; a drag that</text>
+<text x="874" y="998.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">turns back without</text>
+<text x="874" y="1015.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">stopping would swing to</text>
+<text x="874" y="1032.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">about 5.5°.</text>
+<line x1="24" y1="1061.3" x2="1024" y2="1061.3" style="stroke: var(--rule)" stroke-width="1"></line>
+<text x="24" y="1085.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; fill: var(--muted)">KEY</text>
+<rect x="164" y="1076.3" width="24" height="11" rx="0" style="fill: var(--gt-e3lgwb)"></rect>
+<line x1="164" y1="1076.8" x2="188" y2="1076.8" style="stroke: var(--teal)" stroke-width="1"></line>
+<text x="195" y="1085.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">pointer speed</text>
+<line x1="295.3" y1="1081.8" x2="319.3" y2="1081.8" style="stroke: var(--teal)" stroke-width="2" stroke-dasharray="5 4"></line>
+<text x="326.3" y="1085.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">the angle aimed at, set by the speed</text>
+<line x1="553.8" y1="1081.8" x2="577.8" y2="1081.8" style="stroke: var(--woad)" stroke-width="2"></line>
+<text x="584.8" y="1085.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">the card's angle, following the aim as a spring</text>
+<rect x="866.6" y="1076.3" width="24" height="11" rx="0" style="fill: var(--gt-carva7)"></rect>
+<text x="897.6" y="1085.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">swing past the aim</text>
+<rect x="164" y="1098.3" width="24" height="11" rx="0" style="fill: var(--gt-18amfzj)"></rect>
+<text x="195" y="1107.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">beyond the 4.5° cap</text>
+<text x="164" y="1131.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">Simulated from the shipped numbers (spring 900 / 20 / 1, a 50 ms speed window, 3.4° at 1.2 px/ms or more, a 4.5° cap); every angle and time written comes</text>
+<text x="164" y="1147.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">from that run. Chosen for the figure: the drag's speeds and times, each move speeding up and slowing down over 60 ms, and an aim that grows in proportion</text>
+<text x="164" y="1163.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">to speed below 1.2 px/ms (the brief says only &quot;less&quot;). The specimen turns about its centre.</text>
+<path d="M164,484 L164,484 L165.9,484 L167.8,484 L169.8,484 L171.7,484 L173.6,484 L175.5,484 L177.5,484 L179.4,484 L181.3,484 L183.2,484 L185.2,484 L187.1,484 L189,484 L190.9,484 L192.8,484 L194.8,484 L196.7,484 L198.6,484 L200.5,484 L202.5,484 L204.4,484 L206.3,484 L208.2,484 L210.1,484 L212.1,484 L214,484 L215.9,484 L217.8,484 L219.8,484 L221.7,484 L223.6,483.8 L225.5,483.2 L227.5,482.3 L229.4,480.9 L231.3,479.1 L233.2,477 L235.1,474.5 L237.1,471.5 L239,468.2 L240.9,464.5 L242.8,460.5 L244.8,456.6 L246.7,452.8 L248.6,449.5 L250.5,446.5 L252.4,444 L254.4,441.8 L256.3,440 L258.2,438.6 L260.1,437.6 L262.1,437 L264,436.8 L265.9,436.8 L267.8,436.8 L269.8,436.8 L271.7,436.8 L273.6,436.8 L275.5,436.8 L277.4,436.8 L279.4,436.8 L281.3,436.8 L283.2,436.8 L285.1,436.8 L287.1,436.8 L289,436.8 L290.9,436.8 L292.8,436.8 L294.7,436.8 L296.7,436.8 L298.6,436.8 L300.5,436.8 L302.4,436.8 L304.4,436.8 L306.3,436.8 L308.2,436.8 L310.1,436.8 L312,436.8 L314,436.8 L315.9,436.8 L317.8,436.8 L319.7,436.8 L321.7,436.8 L323.6,436.8 L325.5,436.8 L327.4,436.8 L329.4,436.8 L331.3,436.8 L333.2,436.8 L335.1,436.8 L337,436.8 L339,436.8 L340.9,436.8 L342.8,436.8 L344.7,436.8 L346.7,436.8 L348.6,436.8 L350.5,436.8 L352.4,436.8 L354.4,437 L356.3,437.6 L358.2,438.6 L360.1,439.9 L362,441.7 L364,443.9 L365.9,446.4 L367.8,449.3 L369.7,452.7 L371.7,456.4 L373.6,460.3 L375.5,464.3 L377.4,468 L379.3,471.4 L381.3,474.3 L383.2,476.9 L385.1,479 L387,480.8 L389,482.2 L390.9,483.2 L392.8,483.8 L394.7,484 L396.7,484 L398.6,484 L400.5,484 L402.4,484 L404.3,484 L406.3,484 L408.2,484 L410.1,484 L412,484 L414,484 L415.9,484 L417.8,484 L419.7,484 L421.6,484 L423.6,484 L425.5,484 L427.4,484 L429.3,484 L431.3,484 L433.2,484 L435.1,484 L437,484 L439,484 L440.9,484 L442.8,484 L444.7,484 L446.6,484 L448.6,484 L450.5,484 L452.4,484 L454.3,484 L456.3,484 L458.2,484 L460.1,484 L462,484 L463.9,484 L465.9,484 L467.8,484 L469.7,484 L471.6,484 L473.6,484 L475.5,484 L477.4,484 L479.3,484 L481.3,484 L483.2,484 L485.1,484 L487,484 L488.9,484 L490.9,484 L492.8,484 L494.7,484 L496.6,484 L498.6,484 L500.5,484 L502.4,484 L504.3,484 L506.2,484 L508.2,484 L510.1,484 L512,484 L513.9,484 L515.9,484 L517.8,484 L519.7,484 L521.6,484 L523.6,484 L525.5,484 L527.4,484 L529.3,484 L531.2,484 L533.2,484 L535.1,484 L537,484 L538.9,484 L540.9,484 L542.8,484 L544.7,484 L546.6,484 L548.5,484 L550.5,484 L552.4,484 L554.3,484 L556.2,484 L558.2,484 L560.1,484 L562,484 L563.9,484 L565.8,484 L567.8,484 L569.7,484 L571.6,484 L573.5,484 L575.5,484 L577.4,484 L579.3,484 L581.2,484 L583.2,484 L585.1,484 L587,484 L588.9,484 L590.8,484 L592.8,484 L594.7,484 L596.6,484 L598.5,484 L600.5,484 L602.4,484 L604.3,484 L606.2,484 L608.2,484.1 L610.1,484.3 L612,484.6 L613.9,485.2 L615.8,485.8 L617.8,486.6 L619.7,487.6 L621.6,488.7 L623.5,489.9 L625.5,491.3 L627.4,492.8 L629.3,494.3 L631.2,495.7 L633.1,496.9 L635.1,498.1 L637,499 L638.9,499.8 L640.8,500.5 L642.8,501 L644.7,501.4 L646.6,501.6 L648.5,501.7 L650.5,501.7 L652.4,501.7 L654.3,501.7 L656.2,501.7 L658.1,501.7 L660.1,501.7 L662,501.7 L663.9,501.7 L665.8,501.7 L667.8,501.7 L669.7,501.7 L671.6,501.7 L673.5,501.7 L675.4,501.7 L677.4,501.7 L679.3,501.7 L681.2,501.7 L683.1,501.7 L685.1,501.7 L687,501.7 L688.9,501.7 L690.8,501.7 L692.8,501.7 L694.7,501.7 L696.6,501.7 L698.5,501.7 L700.4,501.7 L702.4,501.7 L704.3,501.7 L706.2,501.7 L708.1,501.7 L710.1,501.7 L712,501.7 L713.9,501.7 L715.8,501.7 L717.7,501.7 L719.7,501.7 L721.6,501.7 L723.5,501.7 L725.4,501.7 L727.4,501.7 L729.3,501.7 L731.2,501.7 L733.1,501.7 L735.1,501.7 L737,501.7 L738.9,501.7 L740.8,501.7 L742.7,501.7 L744.7,501.7 L746.6,501.7 L748.5,501.7 L750.4,501.7 L752.4,501.7 L754.3,501.7 L756.2,501.7 L758.1,501.7 L760,501.7 L762,501.7 L763.9,501.7 L765.8,501.7 L767.7,501.7 L769.7,501.7 L771.6,501.7 L773.5,501.7 L775.4,501.7 L777.4,501.7 L779.3,501.7 L781.2,501.7 L783.1,501.7 L785,501.7 L787,501.7 L788.9,501.7 L790.8,501.7 L792.7,501.7 L794.7,501.7 L796.6,501.7 L798.5,501.7 L800.4,501.7 L802.3,501.7 L804.3,501.7 L806.2,501.7 L808.1,501.7 L810,501.7 L812,501.7 L813.9,501.7 L815.8,501.6 L817.7,501.4 L819.7,501 L821.6,500.5 L823.5,499.9 L825.4,499.1 L827.3,498.1 L829.3,497 L831.2,495.8 L833.1,494.3 L835,492.9 L837,491.4 L838.9,490 L840.8,488.7 L842.7,487.6 L844.6,486.7 L846.6,485.9 L848.5,485.2 L850.4,484.7 L852.3,484.3 L854.3,484.1 L856.2,484 L858.1,484 L860,484 L862,484 L863.9,484 L865.8,484 L867.7,484 L869.6,484 L871.6,484 L873.5,484 L875.4,484 L877.3,484 L879.3,484 L881.2,484 L883.1,484 L885,484 L886.9,484 L888.9,484 L890.8,484 L892.7,484 L894.6,484 L896.6,484 L898.5,484 L900.4,484 L902.3,484 L904.3,484 L906.2,484 L908.1,484 L910,484 L911.9,484 L913.9,484 L915.8,484 L917.7,484 L919.6,484 L921.6,484 L923.5,484 L925.4,484 L927.3,484 L929.2,484 L931.2,484 L933.1,484 L935,484 L936.9,484 L938.9,484 L940.8,484 L942.7,484 L944.6,484 L946.6,484 L948.5,484 L950.4,484 L952.3,484 L954.2,484 L956.2,484 L958.1,484 L960,484 L961.9,484 L963.9,484 L965.8,484 L967.7,484 L969.6,484 L971.5,484 L973.5,484 L975.4,484 L977.3,484 L979.2,484 L981.2,484 L983.1,484 L985,484 L986.9,484 L988.9,484 L990.8,484 L992.7,484 L994.6,484 L996.5,484 L998.5,484 L1000.4,484 L1002.3,484 L1004.2,484 L1006.2,484 L1008.1,484 L1010,484 L1010,484 Z" style="fill: color-mix(in srgb, var(--teal) 22%, var(--card)); stroke: none" stroke-width="0"></path>
+<path d="M164,484 L164,484 L165.9,484 L167.8,484 L169.8,484 L171.7,484 L173.6,484 L175.5,484 L177.5,484 L179.4,484 L181.3,484 L183.2,484 L185.2,484 L187.1,484 L189,484 L190.9,484 L192.8,484 L194.8,484 L196.7,484 L198.6,484 L200.5,484 L202.5,484 L204.4,484 L206.3,484 L208.2,484 L210.1,484 L212.1,484 L214,484 L215.9,484 L217.8,484 L219.8,484 L221.7,484 L223.6,483.8 L225.5,483.2 L227.5,482.3 L229.4,480.9 L231.3,479.1 L233.2,477 L235.1,474.5 L237.1,471.5 L239,468.2 L240.9,464.5 L242.8,460.5 L244.8,456.6 L246.7,452.8 L248.6,449.5 L250.5,446.5 L252.4,444 L254.4,441.8 L256.3,440 L258.2,438.6 L260.1,437.6 L262.1,437 L264,436.8 L265.9,436.8 L267.8,436.8 L269.8,436.8 L271.7,436.8 L273.6,436.8 L275.5,436.8 L277.4,436.8 L279.4,436.8 L281.3,436.8 L283.2,436.8 L285.1,436.8 L287.1,436.8 L289,436.8 L290.9,436.8 L292.8,436.8 L294.7,436.8 L296.7,436.8 L298.6,436.8 L300.5,436.8 L302.4,436.8 L304.4,436.8 L306.3,436.8 L308.2,436.8 L310.1,436.8 L312,436.8 L314,436.8 L315.9,436.8 L317.8,436.8 L319.7,436.8 L321.7,436.8 L323.6,436.8 L325.5,436.8 L327.4,436.8 L329.4,436.8 L331.3,436.8 L333.2,436.8 L335.1,436.8 L337,436.8 L339,436.8 L340.9,436.8 L342.8,436.8 L344.7,436.8 L346.7,436.8 L348.6,436.8 L350.5,436.8 L352.4,436.8 L354.4,437 L356.3,437.6 L358.2,438.6 L360.1,439.9 L362,441.7 L364,443.9 L365.9,446.4 L367.8,449.3 L369.7,452.7 L371.7,456.4 L373.6,460.3 L375.5,464.3 L377.4,468 L379.3,471.4 L381.3,474.3 L383.2,476.9 L385.1,479 L387,480.8 L389,482.2 L390.9,483.2 L392.8,483.8 L394.7,484 L396.7,484 L398.6,484 L400.5,484 L402.4,484 L404.3,484 L406.3,484 L408.2,484 L410.1,484 L412,484 L414,484 L415.9,484 L417.8,484 L419.7,484 L421.6,484 L423.6,484 L425.5,484 L427.4,484 L429.3,484 L431.3,484 L433.2,484 L435.1,484 L437,484 L439,484 L440.9,484 L442.8,484 L444.7,484 L446.6,484 L448.6,484 L450.5,484 L452.4,484 L454.3,484 L456.3,484 L458.2,484 L460.1,484 L462,484 L463.9,484 L465.9,484 L467.8,484 L469.7,484 L471.6,484 L473.6,484 L475.5,484 L477.4,484 L479.3,484 L481.3,484 L483.2,484 L485.1,484 L487,484 L488.9,484 L490.9,484 L492.8,484 L494.7,484 L496.6,484 L498.6,484 L500.5,484 L502.4,484 L504.3,484 L506.2,484 L508.2,484 L510.1,484 L512,484 L513.9,484 L515.9,484 L517.8,484 L519.7,484 L521.6,484 L523.6,484 L525.5,484 L527.4,484 L529.3,484 L531.2,484 L533.2,484 L535.1,484 L537,484 L538.9,484 L540.9,484 L542.8,484 L544.7,484 L546.6,484 L548.5,484 L550.5,484 L552.4,484 L554.3,484 L556.2,484 L558.2,484 L560.1,484 L562,484 L563.9,484 L565.8,484 L567.8,484 L569.7,484 L571.6,484 L573.5,484 L575.5,484 L577.4,484 L579.3,484 L581.2,484 L583.2,484 L585.1,484 L587,484 L588.9,484 L590.8,484 L592.8,484 L594.7,484 L596.6,484 L598.5,484 L600.5,484 L602.4,484 L604.3,484 L606.2,484 L608.2,484.1 L610.1,484.3 L612,484.6 L613.9,485.2 L615.8,485.8 L617.8,486.6 L619.7,487.6 L621.6,488.7 L623.5,489.9 L625.5,491.3 L627.4,492.8 L629.3,494.3 L631.2,495.7 L633.1,496.9 L635.1,498.1 L637,499 L638.9,499.8 L640.8,500.5 L642.8,501 L644.7,501.4 L646.6,501.6 L648.5,501.7 L650.5,501.7 L652.4,501.7 L654.3,501.7 L656.2,501.7 L658.1,501.7 L660.1,501.7 L662,501.7 L663.9,501.7 L665.8,501.7 L667.8,501.7 L669.7,501.7 L671.6,501.7 L673.5,501.7 L675.4,501.7 L677.4,501.7 L679.3,501.7 L681.2,501.7 L683.1,501.7 L685.1,501.7 L687,501.7 L688.9,501.7 L690.8,501.7 L692.8,501.7 L694.7,501.7 L696.6,501.7 L698.5,501.7 L700.4,501.7 L702.4,501.7 L704.3,501.7 L706.2,501.7 L708.1,501.7 L710.1,501.7 L712,501.7 L713.9,501.7 L715.8,501.7 L717.7,501.7 L719.7,501.7 L721.6,501.7 L723.5,501.7 L725.4,501.7 L727.4,501.7 L729.3,501.7 L731.2,501.7 L733.1,501.7 L735.1,501.7 L737,501.7 L738.9,501.7 L740.8,501.7 L742.7,501.7 L744.7,501.7 L746.6,501.7 L748.5,501.7 L750.4,501.7 L752.4,501.7 L754.3,501.7 L756.2,501.7 L758.1,501.7 L760,501.7 L762,501.7 L763.9,501.7 L765.8,501.7 L767.7,501.7 L769.7,501.7 L771.6,501.7 L773.5,501.7 L775.4,501.7 L777.4,501.7 L779.3,501.7 L781.2,501.7 L783.1,501.7 L785,501.7 L787,501.7 L788.9,501.7 L790.8,501.7 L792.7,501.7 L794.7,501.7 L796.6,501.7 L798.5,501.7 L800.4,501.7 L802.3,501.7 L804.3,501.7 L806.2,501.7 L808.1,501.7 L810,501.7 L812,501.7 L813.9,501.7 L815.8,501.6 L817.7,501.4 L819.7,501 L821.6,500.5 L823.5,499.9 L825.4,499.1 L827.3,498.1 L829.3,497 L831.2,495.8 L833.1,494.3 L835,492.9 L837,491.4 L838.9,490 L840.8,488.7 L842.7,487.6 L844.6,486.7 L846.6,485.9 L848.5,485.2 L850.4,484.7 L852.3,484.3 L854.3,484.1 L856.2,484 L858.1,484 L860,484 L862,484 L863.9,484 L865.8,484 L867.7,484 L869.6,484 L871.6,484 L873.5,484 L875.4,484 L877.3,484 L879.3,484 L881.2,484 L883.1,484 L885,484 L886.9,484 L888.9,484 L890.8,484 L892.7,484 L894.6,484 L896.6,484 L898.5,484 L900.4,484 L902.3,484 L904.3,484 L906.2,484 L908.1,484 L910,484 L911.9,484 L913.9,484 L915.8,484 L917.7,484 L919.6,484 L921.6,484 L923.5,484 L925.4,484 L927.3,484 L929.2,484 L931.2,484 L933.1,484 L935,484 L936.9,484 L938.9,484 L940.8,484 L942.7,484 L944.6,484 L946.6,484 L948.5,484 L950.4,484 L952.3,484 L954.2,484 L956.2,484 L958.1,484 L960,484 L961.9,484 L963.9,484 L965.8,484 L967.7,484 L969.6,484 L971.5,484 L973.5,484 L975.4,484 L977.3,484 L979.2,484 L981.2,484 L983.1,484 L985,484 L986.9,484 L988.9,484 L990.8,484 L992.7,484 L994.6,484 L996.5,484 L998.5,484 L1000.4,484 L1002.3,484 L1004.2,484 L1006.2,484 L1008.1,484 L1010,484" style="fill: none; stroke: var(--teal)" stroke-width="1.5" stroke-linejoin="round"></path>
+<path d="M267.8,588.5 L267.8,588.5 L269.8,583.2 L271.7,578.7 L273.6,574.9 L275.5,571.8 L277.4,569.6 L279.4,568 L281.3,567.2 L283.2,567 L285.1,567.4 L287.1,568.3 L289,569.7 L290.9,571.5 L292.8,573.5 L294.7,575.8 L296.7,578.3 L298.6,580.9 L300.5,583.5 L302.4,586 L304.4,588.5 L306.3,590.9 L308.2,593.1 L308.2,593.7 L306.3,593.7 L304.4,593.7 L302.4,593.7 L300.5,593.7 L298.6,593.7 L296.7,593.7 L294.7,593.7 L292.8,593.7 L290.9,593.7 L289,593.7 L287.1,593.7 L285.1,593.7 L283.2,593.7 L281.3,593.7 L279.4,593.7 L277.4,593.7 L275.5,593.7 L273.6,593.7 L271.7,593.7 L269.8,593.7 L267.8,593.7 Z" style="fill: color-mix(in srgb, var(--rust) 55%, var(--card)); stroke: none" stroke-width="0"></path>
+<path d="M352.4,593.4 L352.4,593.4 L354.4,592.8 L356.3,592.3 L358.2,591.8 L360.1,591.4 L362,591.2 L364,591 L365.9,590.9 L365.9,593.7 L364,593.7 L362,593.7 L360.1,593.7 L358.2,593.7 L356.3,593.7 L354.4,593.7 L352.4,593.7 Z" style="fill: color-mix(in srgb, var(--rust) 55%, var(--card)); stroke: none" stroke-width="0"></path>
+<path d="M404.3,686.2 L404.3,686.2 L406.3,692 L408.2,697.1 L410.1,701.5 L412,705.1 L414,708 L415.9,710 L417.8,711.3 L419.7,712 L421.6,712 L423.6,711.4 L425.5,710.3 L427.4,708.8 L429.3,706.9 L431.3,704.7 L433.2,702.3 L435.1,699.8 L437,697.2 L439,694.6 L440.9,692 L442.8,689.5 L444.7,687.2 L444.7,685 L442.8,685 L440.9,685 L439,685 L437,685 L435.1,685 L433.2,685 L431.3,685 L429.3,685 L427.4,685 L425.5,685 L423.6,685 L421.6,685 L419.7,685 L417.8,685 L415.9,685 L414,685 L412,685 L410.1,685 L408.2,685 L406.3,685 L404.3,685 Z" style="fill: color-mix(in srgb, var(--rust) 55%, var(--card)); stroke: none" stroke-width="0"></path>
+<path d="M490.9,685.5 L490.9,685.5 L492.8,686.1 L494.7,686.6 L496.6,687 L498.6,687.4 L500.5,687.6 L502.4,687.8 L504.3,687.9 L506.2,687.9 L508.2,687.9 L510.1,687.8 L512,687.6 L513.9,687.4 L515.9,687.2 L517.8,687 L519.7,686.7 L521.6,686.4 L523.6,686.2 L525.5,685.9 L527.4,685.6 L529.3,685.3 L529.3,685 L527.4,685 L525.5,685 L523.6,685 L521.6,685 L519.7,685 L517.8,685 L515.9,685 L513.9,685 L512,685 L510.1,685 L508.2,685 L506.2,685 L504.3,685 L502.4,685 L500.5,685 L498.6,685 L496.6,685 L494.7,685 L492.8,685 L490.9,685 Z" style="fill: color-mix(in srgb, var(--rust) 55%, var(--card)); stroke: none" stroke-width="0"></path>
+<path d="M587,685.3 L587,685.3 L588.9,685.3 L590.8,685.3 L592.8,685.3 L594.7,685.3 L596.6,685.3 L596.6,685 L594.7,685 L592.8,685 L590.8,685 L588.9,685 L587,685 Z" style="fill: color-mix(in srgb, var(--rust) 55%, var(--card)); stroke: none" stroke-width="0"></path>
+<path d="M656.2,731.9 L656.2,731.9 L658.1,734.4 L660.1,736.6 L662,738.4 L663.9,739.9 L665.8,741 L667.8,741.9 L669.7,742.4 L671.6,742.6 L673.5,742.5 L675.4,742.2 L677.4,741.7 L679.3,740.9 L681.2,740 L683.1,739.1 L685.1,738 L687,736.9 L688.9,735.7 L690.8,734.6 L692.8,733.4 L694.7,732.3 L696.6,731.3 L696.6,730.6 L694.7,730.6 L692.8,730.6 L690.8,730.6 L688.9,730.6 L687,730.6 L685.1,730.6 L683.1,730.6 L681.2,730.6 L679.3,730.6 L677.4,730.6 L675.4,730.6 L673.5,730.6 L671.6,730.6 L669.7,730.6 L667.8,730.6 L665.8,730.6 L663.9,730.6 L662,730.6 L660.1,730.6 L658.1,730.6 L656.2,730.6 Z" style="fill: color-mix(in srgb, var(--rust) 55%, var(--card)); stroke: none" stroke-width="0"></path>
+<path d="M742.7,730.9 L742.7,730.9 L744.7,731.2 L746.6,731.4 L748.5,731.6 L750.4,731.7 L752.4,731.8 L754.3,731.9 L756.2,731.9 L758.1,731.9 L760,731.9 L762,731.9 L763.9,731.8 L765.8,731.7 L767.7,731.6 L769.7,731.5 L771.6,731.4 L773.5,731.2 L775.4,731.1 L777.4,731 L777.4,730.6 L775.4,730.6 L773.5,730.6 L771.6,730.6 L769.7,730.6 L767.7,730.6 L765.8,730.6 L763.9,730.6 L762,730.6 L760,730.6 L758.1,730.6 L756.2,730.6 L754.3,730.6 L752.4,730.6 L750.4,730.6 L748.5,730.6 L746.6,730.6 L744.7,730.6 L742.7,730.6 Z" style="fill: color-mix(in srgb, var(--rust) 55%, var(--card)); stroke: none" stroke-width="0"></path>
+<path d="M863.9,683.8 L863.9,683.8 L865.8,681.3 L867.7,679.1 L869.6,677.3 L871.6,675.8 L873.5,674.6 L875.4,673.8 L877.3,673.3 L879.3,673.1 L881.2,673.1 L883.1,673.5 L885,674 L886.9,674.7 L888.9,675.6 L890.8,676.6 L892.7,677.6 L894.6,678.8 L896.6,679.9 L898.5,681.1 L900.4,682.2 L902.3,683.3 L904.3,684.3 L904.3,685 L902.3,685 L900.4,685 L898.5,685 L896.6,685 L894.6,685 L892.7,685 L890.8,685 L888.9,685 L886.9,685 L885,685 L883.1,685 L881.2,685 L879.3,685 L877.3,685 L875.4,685 L873.5,685 L871.6,685 L869.6,685 L867.7,685 L865.8,685 L863.9,685 Z" style="fill: color-mix(in srgb, var(--rust) 55%, var(--card)); stroke: none" stroke-width="0"></path>
+<path d="M950.4,684.7 L950.4,684.7 L952.3,684.4 L954.2,684.2 L956.2,684.1 L958.1,683.9 L960,683.8 L961.9,683.7 L963.9,683.7 L965.8,683.7 L967.7,683.7 L969.6,683.8 L971.5,683.8 L973.5,684 L975.4,684 L977.3,684.2 L979.2,684.3 L981.2,684.4 L983.1,684.5 L985,684.7 L985,685 L983.1,685 L981.2,685 L979.2,685 L977.3,685 L975.4,685 L973.5,685 L971.5,685 L969.6,685 L967.7,685 L965.8,685 L963.9,685 L961.9,685 L960,685 L958.1,685 L956.2,685 L954.2,685 L952.3,685 L950.4,685 Z" style="fill: color-mix(in srgb, var(--rust) 55%, var(--card)); stroke: none" stroke-width="0"></path>
+<path d="M164,685 L164,685 L165.9,685 L167.8,685 L169.8,685 L171.7,685 L173.6,685 L175.5,685 L177.5,685 L179.4,685 L181.3,685 L183.2,685 L185.2,685 L187.1,685 L189,685 L190.9,685 L192.8,685 L194.8,685 L196.7,685 L198.6,685 L200.5,685 L202.5,685 L204.4,685 L206.3,685 L208.2,685 L210.1,685 L212.1,685 L214,685 L215.9,685 L217.8,685 L219.8,685 L221.7,685 L223.6,684.5 L225.5,683 L227.5,680.5 L229.4,677 L231.3,672.4 L233.2,666.9 L235.1,660.3 L237.1,652.8 L239,644.1 L240.9,634.5 L242.8,624.4 L244.8,614.2 L246.7,604.6 L248.6,595.9 L250.5,593.7 L252.4,593.7 L254.4,593.7 L256.3,593.7 L258.2,593.7 L260.1,593.7 L262.1,593.7 L264,593.7 L265.9,593.7 L267.8,593.7 L269.8,593.7 L271.7,593.7 L273.6,593.7 L275.5,593.7 L277.4,593.7 L279.4,593.7 L281.3,593.7 L283.2,593.7 L285.1,593.7 L287.1,593.7 L289,593.7 L290.9,593.7 L292.8,593.7 L294.7,593.7 L296.7,593.7 L298.6,593.7 L300.5,593.7 L302.4,593.7 L304.4,593.7 L306.3,593.7 L308.2,593.7 L310.1,593.7 L312,593.7 L314,593.7 L315.9,593.7 L317.8,593.7 L319.7,593.7 L321.7,593.7 L323.6,593.7 L325.5,593.7 L327.4,593.7 L329.4,593.7 L331.3,593.7 L333.2,593.7 L335.1,593.7 L337,593.7 L339,593.7 L340.9,593.7 L342.8,593.7 L344.7,593.7 L346.7,593.7 L348.6,593.7 L350.5,593.7 L352.4,593.7 L354.4,593.7 L356.3,593.7 L358.2,593.7 L360.1,593.7 L362,593.7 L364,593.7 L365.9,593.7 L367.8,595.5 L369.7,604.1 L371.7,613.7 L373.6,623.9 L375.5,634 L377.4,643.7 L379.3,652.3 L381.3,660 L383.2,666.6 L385.1,672.2 L387,676.8 L389,680.4 L390.9,682.9 L392.8,684.5 L394.7,685 L396.7,685 L398.6,685 L400.5,685 L402.4,685 L404.3,685 L406.3,685 L408.2,685 L410.1,685 L412,685 L414,685 L415.9,685 L417.8,685 L419.7,685 L421.6,685 L423.6,685 L425.5,685 L427.4,685 L429.3,685 L431.3,685 L433.2,685 L435.1,685 L437,685 L439,685 L440.9,685 L442.8,685 L444.7,685 L446.6,685 L448.6,685 L450.5,685 L452.4,685 L454.3,685 L456.3,685 L458.2,685 L460.1,685 L462,685 L463.9,685 L465.9,685 L467.8,685 L469.7,685 L471.6,685 L473.6,685 L475.5,685 L477.4,685 L479.3,685 L481.3,685 L483.2,685 L485.1,685 L487,685 L488.9,685 L490.9,685 L492.8,685 L494.7,685 L496.6,685 L498.6,685 L500.5,685 L502.4,685 L504.3,685 L506.2,685 L508.2,685 L510.1,685 L512,685 L513.9,685 L515.9,685 L517.8,685 L519.7,685 L521.6,685 L523.6,685 L525.5,685 L527.4,685 L529.3,685 L531.2,685 L533.2,685 L535.1,685 L537,685 L538.9,685 L540.9,685 L542.8,685 L544.7,685 L546.6,685 L548.5,685 L550.5,685 L552.4,685 L554.3,685 L556.2,685 L558.2,685 L560.1,685 L562,685 L563.9,685 L565.8,685 L567.8,685 L569.7,685 L571.6,685 L573.5,685 L575.5,685 L577.4,685 L579.3,685 L581.2,685 L583.2,685 L585.1,685 L587,685 L588.9,685 L590.8,685 L592.8,685 L594.7,685 L596.6,685 L598.5,685 L600.5,685 L602.4,685 L604.3,685 L606.2,685 L608.2,685.2 L610.1,685.8 L612,686.7 L613.9,688 L615.8,689.7 L617.8,691.8 L619.7,694.3 L621.6,697.1 L623.5,700.3 L625.5,703.9 L627.4,707.7 L629.3,711.5 L631.2,715.2 L633.1,718.4 L635.1,721.3 L637,723.7 L638.9,725.8 L640.8,727.6 L642.8,728.9 L644.7,729.9 L646.6,730.5 L648.5,730.6 L650.5,730.6 L652.4,730.6 L654.3,730.6 L656.2,730.6 L658.1,730.6 L660.1,730.6 L662,730.6 L663.9,730.6 L665.8,730.6 L667.8,730.6 L669.7,730.6 L671.6,730.6 L673.5,730.6 L675.4,730.6 L677.4,730.6 L679.3,730.6 L681.2,730.6 L683.1,730.6 L685.1,730.6 L687,730.6 L688.9,730.6 L690.8,730.6 L692.8,730.6 L694.7,730.6 L696.6,730.6 L698.5,730.6 L700.4,730.6 L702.4,730.6 L704.3,730.6 L706.2,730.6 L708.1,730.6 L710.1,730.6 L712,730.6 L713.9,730.6 L715.8,730.6 L717.7,730.6 L719.7,730.6 L721.6,730.6 L723.5,730.6 L725.4,730.6 L727.4,730.6 L729.3,730.6 L731.2,730.6 L733.1,730.6 L735.1,730.6 L737,730.6 L738.9,730.6 L740.8,730.6 L742.7,730.6 L744.7,730.6 L746.6,730.6 L748.5,730.6 L750.4,730.6 L752.4,730.6 L754.3,730.6 L756.2,730.6 L758.1,730.6 L760,730.6 L762,730.6 L763.9,730.6 L765.8,730.6 L767.7,730.6 L769.7,730.6 L771.6,730.6 L773.5,730.6 L775.4,730.6 L777.4,730.6 L779.3,730.6 L781.2,730.6 L783.1,730.6 L785,730.6 L787,730.6 L788.9,730.6 L790.8,730.6 L792.7,730.6 L794.7,730.6 L796.6,730.6 L798.5,730.6 L800.4,730.6 L802.3,730.6 L804.3,730.6 L806.2,730.6 L808.1,730.6 L810,730.6 L812,730.6 L813.9,730.6 L815.8,730.5 L817.7,729.9 L819.7,729 L821.6,727.6 L823.5,725.9 L825.4,723.9 L827.3,721.4 L829.3,718.6 L831.2,715.3 L833.1,711.7 L835,707.9 L837,704.1 L838.9,700.5 L840.8,697.2 L842.7,694.4 L844.6,691.9 L846.6,689.8 L848.5,688.1 L850.4,686.7 L852.3,685.8 L854.3,685.2 L856.2,685 L858.1,685 L860,685 L862,685 L863.9,685 L865.8,685 L867.7,685 L869.6,685 L871.6,685 L873.5,685 L875.4,685 L877.3,685 L879.3,685 L881.2,685 L883.1,685 L885,685 L886.9,685 L888.9,685 L890.8,685 L892.7,685 L894.6,685 L896.6,685 L898.5,685 L900.4,685 L902.3,685 L904.3,685 L906.2,685 L908.1,685 L910,685 L911.9,685 L913.9,685 L915.8,685 L917.7,685 L919.6,685 L921.6,685 L923.5,685 L925.4,685 L927.3,685 L929.2,685 L931.2,685 L933.1,685 L935,685 L936.9,685 L938.9,685 L940.8,685 L942.7,685 L944.6,685 L946.6,685 L948.5,685 L950.4,685 L952.3,685 L954.2,685 L956.2,685 L958.1,685 L960,685 L961.9,685 L963.9,685 L965.8,685 L967.7,685 L969.6,685 L971.5,685 L973.5,685 L975.4,685 L977.3,685 L979.2,685 L981.2,685 L983.1,685 L985,685 L986.9,685 L988.9,685 L990.8,685 L992.7,685 L994.6,685 L996.5,685 L998.5,685 L1000.4,685 L1002.3,685 L1004.2,685 L1006.2,685 L1008.1,685 L1010,685" style="fill: none; stroke: var(--teal)" stroke-width="1.5" stroke-dasharray="5 4"></path>
+<path d="M164,685 L164,685 L165.9,685 L167.8,685 L169.8,685 L171.7,685 L173.6,685 L175.5,685 L177.5,685 L179.4,685 L181.3,685 L183.2,685 L185.2,685 L187.1,685 L189,685 L190.9,685 L192.8,685 L194.8,685 L196.7,685 L198.6,685 L200.5,685 L202.5,685 L204.4,685 L206.3,685 L208.2,685 L210.1,685 L212.1,685 L214,685 L215.9,685 L217.8,685 L219.8,685 L221.7,685 L223.6,685 L225.5,685 L227.5,684.9 L229.4,684.8 L231.3,684.5 L233.2,683.9 L235.1,683 L237.1,681.8 L239,680 L240.9,677.6 L242.8,674.4 L244.8,670.6 L246.7,665.8 L248.6,660.2 L250.5,653.7 L252.4,646.6 L254.4,639.1 L256.3,631.2 L258.2,623.3 L260.1,615.6 L262.1,608.1 L264,601 L265.9,594.4 L267.8,588.5 L269.8,583.2 L271.7,578.7 L273.6,574.9 L275.5,571.8 L277.4,569.6 L279.4,568 L281.3,567.2 L283.2,567 L285.1,567.4 L287.1,568.3 L289,569.7 L290.9,571.5 L292.8,573.5 L294.7,575.8 L296.7,578.3 L298.6,580.9 L300.5,583.5 L302.4,586 L304.4,588.5 L306.3,590.9 L308.2,593.1 L310.1,595.1 L312,596.8 L314,598.4 L315.9,599.7 L317.8,600.7 L319.7,601.5 L321.7,602.1 L323.6,602.4 L325.5,602.5 L327.4,602.4 L329.4,602.1 L331.3,601.7 L333.2,601.1 L335.1,600.5 L337,599.7 L339,598.9 L340.9,598.1 L342.8,597.2 L344.7,596.4 L346.7,595.6 L348.6,594.8 L350.5,594.1 L352.4,593.4 L354.4,592.8 L356.3,592.3 L358.2,591.8 L360.1,591.4 L362,591.2 L364,591 L365.9,590.9 L367.8,590.8 L369.7,590.9 L371.7,591.3 L373.6,592.1 L375.5,593.5 L377.4,595.7 L379.3,598.8 L381.3,602.6 L383.2,607.4 L385.1,612.9 L387,619.3 L389,626.2 L390.9,633.6 L392.8,641.4 L394.7,649.4 L396.7,657.4 L398.6,665.2 L400.5,672.6 L402.4,679.7 L404.3,686.2 L406.3,692 L408.2,697.1 L410.1,701.5 L412,705.1 L414,708 L415.9,710 L417.8,711.3 L419.7,712 L421.6,712 L423.6,711.4 L425.5,710.3 L427.4,708.8 L429.3,706.9 L431.3,704.7 L433.2,702.3 L435.1,699.8 L437,697.2 L439,694.6 L440.9,692 L442.8,689.5 L444.7,687.2 L446.6,685 L448.6,683 L450.5,681.3 L452.4,679.8 L454.3,678.6 L456.3,677.6 L458.2,676.9 L460.1,676.4 L462,676.1 L463.9,676.1 L465.9,676.3 L467.8,676.6 L469.7,677.1 L471.6,677.7 L473.6,678.4 L475.5,679.1 L477.4,680 L479.3,680.8 L481.3,681.7 L483.2,682.5 L485.1,683.4 L487,684.1 L488.9,684.9 L490.9,685.5 L492.8,686.1 L494.7,686.6 L496.6,687 L498.6,687.4 L500.5,687.6 L502.4,687.8 L504.3,687.9 L506.2,687.9 L508.2,687.9 L510.1,687.8 L512,687.6 L513.9,687.4 L515.9,687.2 L517.8,687 L519.7,686.7 L521.6,686.4 L523.6,686.2 L525.5,685.9 L527.4,685.6 L529.3,685.3 L531.2,685.1 L533.2,684.9 L535.1,684.7 L537,684.5 L538.9,684.4 L540.9,684.2 L542.8,684.1 L544.7,684.1 L546.6,684.1 L548.5,684 L550.5,684 L552.4,684.1 L554.3,684.1 L556.2,684.2 L558.2,684.2 L560.1,684.3 L562,684.4 L563.9,684.5 L565.8,684.6 L567.8,684.7 L569.7,684.8 L571.6,684.9 L573.5,684.9 L575.5,685 L577.4,685.1 L579.3,685.2 L581.2,685.2 L583.2,685.2 L585.1,685.3 L587,685.3 L588.9,685.3 L590.8,685.3 L592.8,685.3 L594.7,685.3 L596.6,685.3 L598.5,685.3 L600.5,685.2 L602.4,685.2 L604.3,685.2 L606.2,685.2 L608.2,685.1 L610.1,685.1 L612,685.1 L613.9,685.1 L615.8,685.2 L617.8,685.4 L619.7,685.7 L621.6,686.2 L623.5,686.8 L625.5,687.7 L627.4,688.9 L629.3,690.3 L631.2,692.1 L633.1,694.2 L635.1,696.6 L637,699.3 L638.9,702.3 L640.8,705.5 L642.8,708.9 L644.7,712.4 L646.6,715.9 L648.5,719.4 L650.5,722.8 L652.4,726.1 L654.3,729.1 L656.2,731.9 L658.1,734.4 L660.1,736.6 L662,738.4 L663.9,739.9 L665.8,741 L667.8,741.9 L669.7,742.4 L671.6,742.6 L673.5,742.5 L675.4,742.2 L677.4,741.7 L679.3,740.9 L681.2,740 L683.1,739.1 L685.1,738 L687,736.9 L688.9,735.7 L690.8,734.6 L692.8,733.4 L694.7,732.3 L696.6,731.3 L698.5,730.4 L700.4,729.6 L702.4,728.8 L704.3,728.2 L706.2,727.7 L708.1,727.3 L710.1,727 L712,726.8 L713.9,726.7 L715.8,726.7 L717.7,726.8 L719.7,727 L721.6,727.2 L723.5,727.5 L725.4,727.8 L727.4,728.2 L729.3,728.5 L731.2,728.9 L733.1,729.3 L735.1,729.7 L737,730 L738.9,730.4 L740.8,730.7 L742.7,730.9 L744.7,731.2 L746.6,731.4 L748.5,731.6 L750.4,731.7 L752.4,731.8 L754.3,731.9 L756.2,731.9 L758.1,731.9 L760,731.9 L762,731.9 L763.9,731.8 L765.8,731.7 L767.7,731.6 L769.7,731.5 L771.6,731.4 L773.5,731.2 L775.4,731.1 L777.4,731 L779.3,730.9 L781.2,730.8 L783.1,730.6 L785,730.6 L787,730.5 L788.9,730.4 L790.8,730.4 L792.7,730.3 L794.7,730.3 L796.6,730.2 L798.5,730.2 L800.4,730.2 L802.3,730.2 L804.3,730.2 L806.2,730.3 L808.1,730.3 L810,730.3 L812,730.4 L813.9,730.4 L815.8,730.4 L817.7,730.5 L819.7,730.5 L821.6,730.5 L823.5,730.4 L825.4,730.2 L827.3,729.9 L829.3,729.5 L831.2,728.8 L833.1,728 L835,726.8 L837,725.4 L838.9,723.6 L840.8,721.5 L842.7,719 L844.6,716.3 L846.6,713.4 L848.5,710.1 L850.4,706.8 L852.3,703.3 L854.3,699.7 L856.2,696.3 L858.1,692.8 L860,689.6 L862,686.6 L863.9,683.8 L865.8,681.3 L867.7,679.1 L869.6,677.3 L871.6,675.8 L873.5,674.6 L875.4,673.8 L877.3,673.3 L879.3,673.1 L881.2,673.1 L883.1,673.5 L885,674 L886.9,674.7 L888.9,675.6 L890.8,676.6 L892.7,677.6 L894.6,678.8 L896.6,679.9 L898.5,681.1 L900.4,682.2 L902.3,683.3 L904.3,684.3 L906.2,685.2 L908.1,686.1 L910,686.8 L911.9,687.4 L913.9,688 L915.8,688.4 L917.7,688.7 L919.6,688.8 L921.6,688.9 L923.5,688.9 L925.4,688.8 L927.3,688.7 L929.2,688.4 L931.2,688.2 L933.1,687.8 L935,687.5 L936.9,687.1 L938.9,686.7 L940.8,686.4 L942.7,686 L944.6,685.6 L946.6,685.3 L948.5,685 L950.4,684.7 L952.3,684.4 L954.2,684.2 L956.2,684.1 L958.1,683.9 L960,683.8 L961.9,683.7 L963.9,683.7 L965.8,683.7 L967.7,683.7 L969.6,683.8 L971.5,683.8 L973.5,684 L975.4,684 L977.3,684.2 L979.2,684.3 L981.2,684.4 L983.1,684.5 L985,684.7 L986.9,684.8 L988.9,684.9 L990.8,685 L992.7,685.1 L994.6,685.2 L996.5,685.2 L998.5,685.3 L1000.4,685.3 L1002.3,685.4 L1004.2,685.4 L1006.2,685.4 L1008.1,685.4 L1010,685.4" style="fill: none; stroke: var(--woad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M205.7,685 L205.7,685 A3.2,3.2 0 0 1 199.3,685 A3.2,3.2 0 0 1 205.7,685" style="fill: var(--card); stroke: var(--woad)" stroke-width="1.5"></path>
+<path d="M286,567 L286,567 A3.2,3.2 0 0 1 279.6,567 A3.2,3.2 0 0 1 286,567" style="fill: var(--card); stroke: var(--woad)" stroke-width="1.5"></path>
+<path d="M359.5,592.3 L359.5,592.3 A3.2,3.2 0 0 1 353.1,592.3 A3.2,3.2 0 0 1 359.5,592.3" style="fill: var(--card); stroke: var(--woad)" stroke-width="1.5"></path>
+<path d="M424.1,712 L424.1,712 A3.2,3.2 0 0 1 417.7,712 A3.2,3.2 0 0 1 424.1,712" style="fill: var(--card); stroke: var(--woad)" stroke-width="1.5"></path>
+<path d="M532.5,685.3 L532.5,685.3 A3.2,3.2 0 0 1 526.1,685.3 A3.2,3.2 0 0 1 532.5,685.3" style="fill: var(--card); stroke: var(--woad)" stroke-width="1.5"></path>
+<path d="M675.2,742.6 L675.2,742.6 A3.2,3.2 0 0 1 668.8,742.6 A3.2,3.2 0 0 1 675.2,742.6" style="fill: var(--card); stroke: var(--woad)" stroke-width="1.5"></path>
+<path d="M782.5,730.9 L782.5,730.9 A3.2,3.2 0 0 1 776.1,730.9 A3.2,3.2 0 0 1 782.5,730.9" style="fill: var(--card); stroke: var(--woad)" stroke-width="1.5"></path>
+<path d="M882.8,673.1 L882.8,673.1 A3.2,3.2 0 0 1 876.4,673.1 A3.2,3.2 0 0 1 882.8,673.1" style="fill: var(--card); stroke: var(--woad)" stroke-width="1.5"></path>
+<path d="M974.7,683.8 L974.7,683.8 A3.2,3.2 0 0 1 968.3,683.8 A3.2,3.2 0 0 1 974.7,683.8" style="fill: var(--card); stroke: var(--woad)" stroke-width="1.5"></path>
+<path d="M282.8,573 L282.8,699.5" style="fill: none; stroke: var(--muted)" stroke-width="1"></path>
+<path d="M420.9,706 L420.9,658.2" style="fill: none; stroke: var(--muted)" stroke-width="1"></path>
+<path d="M672,736.6 L672,674.2" style="fill: none; stroke: var(--muted)" stroke-width="1"></path>
+<path d="M879.6,679.1 L879.6,699.5" style="fill: none; stroke: var(--muted)" stroke-width="1"></path>
 <g data-anim="1">
-<g data-id="cursor" data-box="350,140,14,19">
-<polygon points="350,139.9 350,154.7 353.6,151.1 356.2,157.2 358.7,156 356.2,150.1 361.1,150.1" style="fill: var(--ink)"></polygon>
+<path d="M164,328 L164,830" style="fill: none; stroke: var(--ink)" stroke-width="1"></path>
 </g>
-</g>
-<line x1="134" y1="190.4" x2="804" y2="190.4" style="stroke: var(--line)" stroke-width="1"></line>
-<text x="134" y="206.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">drawn at a quarter of the distance; the card turns about a point half way across and a fifth of the way down</text>
-<g data-id="plot" data-box="68,254,746,190">
-</g>
-
-<path d="M154.1,253.9 L240.2,253.9 L240.2,443.9 L154.1,443.9 Z" style="fill: var(--note); stroke: var(--note)" stroke-width="0.5"></path>
-<text x="197.1" y="248.9" text-anchor="middle" style="font: 400 11.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">drags right</text>
-<path d="M469.7,253.9 L555.8,253.9 L555.8,443.9 L469.7,443.9 Z" style="fill: var(--note); stroke: var(--note)" stroke-width="0.5"></path>
-<text x="512.7" y="248.9" text-anchor="middle" style="font: 400 11.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">drags back</text>
-<path d="M68,260.9 L814,260.9" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
-<text x="59" y="264.7" text-anchor="end" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">+4.5°</text>
-<path d="M68,348.9 L814,348.9" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
-<text x="59" y="352.7" text-anchor="end" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">0°</text>
-<path d="M68,436.9 L814,436.9" style="fill: none; stroke: var(--line)" stroke-width="1"></path>
-<text x="59" y="440.7" text-anchor="end" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">−4.5°</text>
-<path d="M64,282.4 L78,282.4" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-dasharray="5 4"></path>
-<text x="59" y="286.2" text-anchor="end" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">+3.4°</text>
-<path d="M64,415.4 L78,415.4" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-dasharray="5 4"></path>
-<text x="59" y="419.2" text-anchor="end" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">−3.4°</text>
-<text x="68" y="465.7" text-anchor="middle" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">0</text>
-<text x="154.1" y="465.7" text-anchor="middle" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">300</text>
-<text x="240.2" y="465.7" text-anchor="middle" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">600</text>
-<text x="354.9" y="465.7" text-anchor="middle" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">1000</text>
-<text x="469.7" y="465.7" text-anchor="middle" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">1400</text>
-<text x="555.8" y="465.7" text-anchor="middle" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">1700</text>
-<text x="641.8" y="465.7" text-anchor="middle" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">2000</text>
-<text x="814" y="465.7" text-anchor="middle" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">2600</text>
-<text x="814" y="483.7" text-anchor="end" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">milliseconds</text>
-<path d="M68,348.9 L69.4,348.9 L70.9,348.9 L72.3,348.9 L73.7,348.9 L75.2,348.9 L76.6,348.9 L78,348.9 L79.5,348.9 L80.9,348.9 L82.3,348.9 L83.8,348.9 L85.2,348.9 L86.7,348.9 L88.1,348.9 L89.5,348.9 L91,348.9 L92.4,348.9 L93.8,348.9 L95.3,348.9 L96.7,348.9 L98.1,348.9 L99.6,348.9 L101,348.9 L102.4,348.9 L103.9,348.9 L105.3,348.9 L106.7,348.9 L108.2,348.9 L109.6,348.9 L111,348.9 L112.5,348.9 L113.9,348.9 L115.3,348.9 L116.8,348.9 L118.2,348.9 L119.6,348.9 L121.1,348.9 L122.5,348.9 L124,348.9 L125.4,348.9 L126.8,348.9 L128.3,348.9 L129.7,348.9 L131.1,348.9 L132.6,348.9 L134,348.9 L135.4,348.9 L136.9,348.9 L138.3,348.9 L139.7,348.9 L141.2,348.9 L142.6,348.9 L144,348.9 L145.5,348.9 L146.9,348.9 L148.3,348.9 L149.8,348.9 L151.2,348.9 L152.6,348.9 L154.1,347.1 L155.5,338.2 L156.9,329.4 L158.4,320.5 L159.8,311.6 L161.3,302.8 L162.7,293.9 L164.1,285 L165.6,282.4 L167,282.4 L168.4,282.4 L169.9,282.4 L171.3,282.4 L172.7,282.4 L174.2,282.4 L175.6,282.4 L177,282.4 L178.5,282.4 L179.9,282.4 L181.3,282.4 L182.8,282.4 L184.2,282.4 L185.6,282.4 L187.1,282.4 L188.5,282.4 L189.9,282.4 L191.4,282.4 L192.8,282.4 L194.2,282.4 L195.7,282.4 L197.1,282.4 L198.6,282.4 L200,282.4 L201.4,282.4 L202.9,282.4 L204.3,282.4 L205.7,282.4 L207.2,282.4 L208.6,282.4 L210,282.4 L211.5,282.4 L212.9,282.4 L214.3,282.4 L215.8,282.4 L217.2,282.4 L218.6,282.4 L220.1,282.4 L221.5,282.4 L222.9,282.4 L224.4,282.4 L225.8,282.4 L227.2,282.4 L228.7,282.4 L230.1,282.4 L231.5,282.4 L233,282.4 L234.4,282.4 L235.9,282.4 L237.3,282.4 L238.7,282.4 L240.2,282.4 L241.6,282.4 L243,282.4 L244.5,288.6 L245.9,297.5 L247.3,306.3 L248.8,315.2 L250.2,324.1 L251.6,332.9 L253.1,341.8 L254.5,348.9 L255.9,348.9 L257.4,348.9 L258.8,348.9 L260.2,348.9 L261.7,348.9 L263.1,348.9 L264.5,348.9 L266,348.9 L267.4,348.9 L268.8,348.9 L270.3,348.9 L271.7,348.9 L273.2,348.9 L274.6,348.9 L276,348.9 L277.5,348.9 L278.9,348.9 L280.3,348.9 L281.8,348.9 L283.2,348.9 L284.6,348.9 L286.1,348.9 L287.5,348.9 L288.9,348.9 L290.4,348.9 L291.8,348.9 L293.2,348.9 L294.7,348.9 L296.1,348.9 L297.5,348.9 L299,348.9 L300.4,348.9 L301.8,348.9 L303.3,348.9 L304.7,348.9 L306.1,348.9 L307.6,348.9 L309,348.9 L310.5,348.9 L311.9,348.9 L313.3,348.9 L314.8,348.9 L316.2,348.9 L317.6,348.9 L319.1,348.9 L320.5,348.9 L321.9,348.9 L323.4,348.9 L324.8,348.9 L326.2,348.9 L327.7,348.9 L329.1,348.9 L330.5,348.9 L332,348.9 L333.4,348.9 L334.8,348.9 L336.3,348.9 L337.7,348.9 L339.1,348.9 L340.6,348.9 L342,348.9 L343.4,348.9 L344.9,348.9 L346.3,348.9 L347.8,348.9 L349.2,348.9 L350.6,348.9 L352.1,348.9 L353.5,348.9 L354.9,348.9 L356.4,348.9 L357.8,348.9 L359.2,348.9 L360.7,348.9 L362.1,348.9 L363.5,348.9 L365,348.9 L366.4,348.9 L367.8,348.9 L369.3,348.9 L370.7,348.9 L372.1,348.9 L373.6,348.9 L375,348.9 L376.4,348.9 L377.9,348.9 L379.3,348.9 L380.7,348.9 L382.2,348.9 L383.6,348.9 L385.1,348.9 L386.5,348.9 L387.9,348.9 L389.4,348.9 L390.8,348.9 L392.2,348.9 L393.7,348.9 L395.1,348.9 L396.5,348.9 L398,348.9 L399.4,348.9 L400.8,348.9 L402.3,348.9 L403.7,348.9 L405.1,348.9 L406.6,348.9 L408,348.9 L409.4,348.9 L410.9,348.9 L412.3,348.9 L413.7,348.9 L415.2,348.9 L416.6,348.9 L418,348.9 L419.5,348.9 L420.9,348.9 L422.4,348.9 L423.8,348.9 L425.2,348.9 L426.7,348.9 L428.1,348.9 L429.5,348.9 L431,348.9 L432.4,348.9 L433.8,348.9 L435.3,348.9 L436.7,348.9 L438.1,348.9 L439.6,348.9 L441,348.9 L442.4,348.9 L443.9,348.9 L445.3,348.9 L446.7,348.9 L448.2,348.9 L449.6,348.9 L451,348.9 L452.5,348.9 L453.9,348.9 L455.3,348.9 L456.8,348.9 L458.2,348.9 L459.7,348.9 L461.1,348.9 L462.5,348.9 L464,348.9 L465.4,348.9 L466.8,348.9 L468.3,348.9 L469.7,350.6 L471.1,359.5 L472.6,368.4 L474,377.2 L475.4,386.1 L476.9,395 L478.3,403.8 L479.7,412.7 L481.2,415.4 L482.6,415.4 L484,415.4 L485.5,415.4 L486.9,415.4 L488.3,415.4 L489.8,415.4 L491.2,415.4 L492.6,415.4 L494.1,415.4 L495.5,415.4 L497,415.4 L498.4,415.4 L499.8,415.4 L501.3,415.4 L502.7,415.4 L504.1,415.4 L505.6,415.4 L507,415.4 L508.4,415.4 L509.9,415.4 L511.3,415.4 L512.7,415.4 L514.2,415.4 L515.6,415.4 L517,415.4 L518.5,415.4 L519.9,415.4 L521.3,415.4 L522.8,415.4 L524.2,415.4 L525.6,415.4 L527.1,415.4 L528.5,415.4 L529.9,415.4 L531.4,415.4 L532.8,415.4 L534.3,415.4 L535.7,415.4 L537.1,415.4 L538.6,415.4 L540,415.4 L541.4,415.4 L542.9,415.4 L544.3,415.4 L545.7,415.4 L547.2,415.4 L548.6,415.4 L550,415.4 L551.5,415.4 L552.9,415.4 L554.3,415.4 L555.8,415.4 L557.2,415.4 L558.6,415.4 L560.1,409.2 L561.5,400.3 L562.9,391.4 L564.4,382.6 L565.8,373.7 L567.2,364.8 L568.7,356 L570.1,348.9 L571.6,348.9 L573,348.9 L574.4,348.9 L575.9,348.9 L577.3,348.9 L578.7,348.9 L580.2,348.9 L581.6,348.9 L583,348.9 L584.5,348.9 L585.9,348.9 L587.3,348.9 L588.8,348.9 L590.2,348.9 L591.6,348.9 L593.1,348.9 L594.5,348.9 L595.9,348.9 L597.4,348.9 L598.8,348.9 L600.2,348.9 L601.7,348.9 L603.1,348.9 L604.5,348.9 L606,348.9 L607.4,348.9 L608.9,348.9 L610.3,348.9 L611.7,348.9 L613.2,348.9 L614.6,348.9 L616,348.9 L617.5,348.9 L618.9,348.9 L620.3,348.9 L621.8,348.9 L623.2,348.9 L624.6,348.9 L626.1,348.9 L627.5,348.9 L628.9,348.9 L630.4,348.9 L631.8,348.9 L633.2,348.9 L634.7,348.9 L636.1,348.9 L637.5,348.9 L639,348.9 L640.4,348.9 L641.8,348.9 L643.3,348.9 L644.7,348.9 L646.2,348.9 L647.6,348.9 L649,348.9 L650.5,348.9 L651.9,348.9 L653.3,348.9 L654.8,348.9 L656.2,348.9 L657.6,348.9 L659.1,348.9 L660.5,348.9 L661.9,348.9 L663.4,348.9 L664.8,348.9 L666.2,348.9 L667.7,348.9 L669.1,348.9 L670.5,348.9 L672,348.9 L673.4,348.9 L674.8,348.9 L676.3,348.9 L677.7,348.9 L679.1,348.9 L680.6,348.9 L682,348.9 L683.5,348.9 L684.9,348.9 L686.3,348.9 L687.8,348.9 L689.2,348.9 L690.6,348.9 L692.1,348.9 L693.5,348.9 L694.9,348.9 L696.4,348.9 L697.8,348.9 L699.2,348.9 L700.7,348.9 L702.1,348.9 L703.5,348.9 L705,348.9 L706.4,348.9 L707.8,348.9 L709.3,348.9 L710.7,348.9 L712.1,348.9 L713.6,348.9 L715,348.9 L716.4,348.9 L717.9,348.9 L719.3,348.9 L720.8,348.9 L722.2,348.9 L723.6,348.9 L725.1,348.9 L726.5,348.9 L727.9,348.9 L729.4,348.9 L730.8,348.9 L732.2,348.9 L733.7,348.9 L735.1,348.9 L736.5,348.9 L738,348.9 L739.4,348.9 L740.8,348.9 L742.3,348.9 L743.7,348.9 L745.1,348.9 L746.6,348.9 L748,348.9 L749.4,348.9 L750.9,348.9 L752.3,348.9 L753.7,348.9 L755.2,348.9 L756.6,348.9 L758.1,348.9 L759.5,348.9 L760.9,348.9 L762.4,348.9 L763.8,348.9 L765.2,348.9 L766.7,348.9 L768.1,348.9 L769.5,348.9 L771,348.9 L772.4,348.9 L773.8,348.9 L775.3,348.9 L776.7,348.9 L778.1,348.9 L779.6,348.9 L781,348.9 L782.4,348.9 L783.9,348.9 L785.3,348.9 L786.7,348.9 L788.2,348.9 L789.6,348.9 L791,348.9 L792.5,348.9 L793.9,348.9 L795.4,348.9 L796.8,348.9 L798.2,348.9 L799.7,348.9 L801.1,348.9 L802.5,348.9 L804,348.9 L805.4,348.9 L806.8,348.9 L808.3,348.9 L809.7,348.9 L811.1,348.9 L812.6,348.9 L814,348.9" style="fill: none; stroke: var(--ink)" stroke-width="1.4" stroke-dasharray="5 4"></path>
-<path d="M68,348.9 L69.4,348.9 L70.9,348.9 L72.3,348.9 L73.7,348.9 L75.2,348.9 L76.6,348.9 L78,348.9 L79.5,348.9 L80.9,348.9 L82.3,348.9 L83.8,348.9 L85.2,348.9 L86.7,348.9 L88.1,348.9 L89.5,348.9 L91,348.9 L92.4,348.9 L93.8,348.9 L95.3,348.9 L96.7,348.9 L98.1,348.9 L99.6,348.9 L101,348.9 L102.4,348.9 L103.9,348.9 L105.3,348.9 L106.7,348.9 L108.2,348.9 L109.6,348.9 L111,348.9 L112.5,348.9 L113.9,348.9 L115.3,348.9 L116.8,348.9 L118.2,348.9 L119.6,348.9 L121.1,348.9 L122.5,348.9 L124,348.9 L125.4,348.9 L126.8,348.9 L128.3,348.9 L129.7,348.9 L131.1,348.9 L132.6,348.9 L134,348.9 L135.4,348.9 L136.9,348.9 L138.3,348.9 L139.7,348.9 L141.2,348.9 L142.6,348.9 L144,348.9 L145.5,348.9 L146.9,348.9 L148.3,348.9 L149.8,348.9 L151.2,348.9 L152.6,348.9 L154.1,348.9 L155.5,348.8 L156.9,348.5 L158.4,347.8 L159.8,346.5 L161.3,344.6 L162.7,341.9 L164.1,338.5 L165.6,334.2 L167,329.2 L168.4,323.7 L169.9,317.9 L171.3,311.8 L172.7,305.7 L174.2,299.6 L175.6,293.8 L177,288.3 L178.5,283.2 L179.9,278.5 L181.3,274.4 L182.8,270.9 L184.2,267.9 L185.6,265.5 L187.1,263.7 L188.5,262.5 L189.9,261.8 L191.4,261.7 L192.8,262 L194.2,262.7 L195.7,263.7 L197.1,265.1 L198.6,266.7 L200,268.4 L201.4,270.4 L202.9,272.3 L204.3,274.3 L205.7,276.3 L207.2,278.3 L208.6,280.1 L210,281.8 L211.5,283.4 L212.9,284.8 L214.3,286 L215.8,287 L217.2,287.8 L218.6,288.4 L220.1,288.9 L221.5,289.1 L222.9,289.2 L224.4,289.1 L225.8,288.9 L227.2,288.6 L228.7,288.2 L230.1,287.7 L231.5,287.1 L233,286.5 L234.4,285.8 L235.9,285.2 L237.3,284.5 L238.7,283.9 L240.2,283.2 L241.6,282.7 L243,282.2 L244.5,281.7 L245.9,281.5 L247.3,281.6 L248.8,282.3 L250.2,283.7 L251.6,285.8 L253.1,288.8 L254.5,292.6 L255.9,297.2 L257.4,302.6 L258.8,308.4 L260.2,314.5 L261.7,320.8 L263.1,327.1 L264.5,333.2 L266,339.1 L267.4,344.6 L268.8,349.7 L270.3,354.3 L271.7,358.4 L273.2,361.8 L274.6,364.7 L276,366.9 L277.5,368.6 L278.9,369.6 L280.3,370.1 L281.8,370.1 L283.2,369.7 L284.6,368.8 L286.1,367.6 L287.5,366.2 L288.9,364.4 L290.4,362.6 L291.8,360.6 L293.2,358.5 L294.7,356.4 L296.1,354.4 L297.5,352.5 L299,350.6 L300.4,348.9 L301.8,347.4 L303.3,346 L304.7,344.8 L306.1,343.8 L307.6,343.1 L309,342.5 L310.5,342.1 L311.9,341.9 L313.3,341.9 L314.8,342 L316.2,342.2 L317.6,342.6 L319.1,343.1 L320.5,343.6 L321.9,344.3 L323.4,344.9 L324.8,345.6 L326.2,346.3 L327.7,346.9 L329.1,347.6 L330.5,348.2 L332,348.8 L333.4,349.3 L334.8,349.7 L336.3,350.1 L337.7,350.5 L339.1,350.7 L340.6,350.9 L342,351.1 L343.4,351.2 L344.9,351.2 L346.3,351.1 L347.8,351.1 L349.2,351 L350.6,350.8 L352.1,350.6 L353.5,350.4 L354.9,350.2 L356.4,350 L357.8,349.8 L359.2,349.6 L360.7,349.3 L362.1,349.1 L363.5,348.9 L365,348.8 L366.4,348.6 L367.8,348.5 L369.3,348.4 L370.7,348.3 L372.1,348.2 L373.6,348.2 L375,348.1 L376.4,348.1 L377.9,348.1 L379.3,348.1 L380.7,348.2 L382.2,348.2 L383.6,348.3 L385.1,348.3 L386.5,348.4 L387.9,348.5 L389.4,348.6 L390.8,348.6 L392.2,348.7 L393.7,348.8 L395.1,348.8 L396.5,348.9 L398,349 L399.4,349 L400.8,349 L402.3,349.1 L403.7,349.1 L405.1,349.1 L406.6,349.1 L408,349.1 L409.4,349.1 L410.9,349.1 L412.3,349.1 L413.7,349.1 L415.2,349.1 L416.6,349.1 L418,349 L419.5,349 L420.9,349 L422.4,349 L423.8,348.9 L425.2,348.9 L426.7,348.9 L428.1,348.9 L429.5,348.9 L431,348.8 L432.4,348.8 L433.8,348.8 L435.3,348.8 L436.7,348.8 L438.1,348.8 L439.6,348.8 L441,348.8 L442.4,348.8 L443.9,348.8 L445.3,348.8 L446.7,348.8 L448.2,348.8 L449.6,348.8 L451,348.8 L452.5,348.8 L453.9,348.8 L455.3,348.9 L456.8,348.9 L458.2,348.9 L459.7,348.9 L461.1,348.9 L462.5,348.9 L464,348.9 L465.4,348.9 L466.8,348.9 L468.3,348.9 L469.7,348.9 L471.1,349 L472.6,349.3 L474,350 L475.4,351.3 L476.9,353.2 L478.3,355.8 L479.7,359.3 L481.2,363.6 L482.6,368.5 L484,374 L485.5,379.9 L486.9,386 L488.3,392.1 L489.8,398.1 L491.2,403.9 L492.6,409.5 L494.1,414.6 L495.5,419.2 L497,423.3 L498.4,426.9 L499.8,429.9 L501.3,432.2 L502.7,434 L504.1,435.2 L505.6,435.9 L507,436.1 L508.4,435.8 L509.9,435.1 L511.3,434 L512.7,432.7 L514.2,431.1 L515.6,429.3 L517,427.4 L518.5,425.4 L519.9,423.4 L521.3,421.4 L522.8,419.5 L524.2,417.6 L525.6,415.9 L527.1,414.4 L528.5,413 L529.9,411.8 L531.4,410.8 L532.8,410 L534.3,409.3 L535.7,408.9 L537.1,408.6 L538.6,408.6 L540,408.6 L541.4,408.8 L542.9,409.2 L544.3,409.6 L545.7,410.1 L547.2,410.7 L548.6,411.3 L550,411.9 L551.5,412.6 L552.9,413.3 L554.3,413.9 L555.8,414.5 L557.2,415.1 L558.6,415.6 L560.1,416 L561.5,416.3 L562.9,416.1 L564.4,415.4 L565.8,414.1 L567.2,411.9 L568.7,409 L570.1,405.2 L571.6,400.5 L573,395.2 L574.4,389.4 L575.9,383.2 L577.3,377 L578.7,370.7 L580.2,364.6 L581.6,358.7 L583,353.1 L584.5,348 L585.9,343.4 L587.3,339.4 L588.8,335.9 L590.2,333.1 L591.6,330.8 L593.1,329.2 L594.5,328.1 L595.9,327.6 L597.4,327.6 L598.8,328.1 L600.2,328.9 L601.7,330.1 L603.1,331.6 L604.5,333.3 L606,335.2 L607.4,337.2 L608.9,339.2 L610.3,341.3 L611.7,343.3 L613.2,345.3 L614.6,347.1 L616,348.9 L617.5,350.4 L618.9,351.8 L620.3,352.9 L621.8,353.9 L623.2,354.7 L624.6,355.3 L626.1,355.6 L627.5,355.8 L628.9,355.9 L630.4,355.8 L631.8,355.5 L633.2,355.1 L634.7,354.7 L636.1,354.1 L637.5,353.5 L639,352.8 L640.4,352.2 L641.8,351.5 L643.3,350.8 L644.7,350.2 L646.2,349.6 L647.6,349 L649,348.5 L650.5,348 L651.9,347.6 L653.3,347.3 L654.8,347 L656.2,346.8 L657.6,346.7 L659.1,346.6 L660.5,346.6 L661.9,346.6 L663.4,346.7 L664.8,346.8 L666.2,346.9 L667.7,347.1 L669.1,347.3 L670.5,347.5 L672,347.7 L673.4,348 L674.8,348.2 L676.3,348.4 L677.7,348.6 L679.1,348.8 L680.6,349 L682,349.1 L683.5,349.3 L684.9,349.4 L686.3,349.5 L687.8,349.5 L689.2,349.6 L690.6,349.6 L692.1,349.6 L693.5,349.6 L694.9,349.6 L696.4,349.6 L697.8,349.5 L699.2,349.5 L700.7,349.4 L702.1,349.3 L703.5,349.3 L705,349.2 L706.4,349.1 L707.8,349 L709.3,349 L710.7,348.9 L712.1,348.9 L713.6,348.8 L715,348.8 L716.4,348.7 L717.9,348.7 L719.3,348.7 L720.8,348.6 L722.2,348.6 L723.6,348.6 L725.1,348.6 L726.5,348.6 L727.9,348.6 L729.4,348.7 L730.8,348.7 L732.2,348.7 L733.7,348.7 L735.1,348.7 L736.5,348.8 L738,348.8 L739.4,348.8 L740.8,348.8 L742.3,348.9 L743.7,348.9 L745.1,348.9 L746.6,348.9 L748,348.9 L749.4,348.9 L750.9,348.9 L752.3,349 L753.7,349 L755.2,349 L756.6,349 L758.1,349 L759.5,349 L760.9,348.9 L762.4,348.9 L763.8,348.9 L765.2,348.9 L766.7,348.9 L768.1,348.9 L769.5,348.9 L771,348.9 L772.4,348.9 L773.8,348.9 L775.3,348.9 L776.7,348.9 L778.1,348.9 L779.6,348.9 L781,348.9 L782.4,348.9 L783.9,348.9 L785.3,348.8 L786.7,348.8 L788.2,348.8 L789.6,348.8 L791,348.8 L792.5,348.9 L793.9,348.9 L795.4,348.9 L796.8,348.9 L798.2,348.9 L799.7,348.9 L801.1,348.9 L802.5,348.9 L804,348.9 L805.4,348.9 L806.8,348.9 L808.3,348.9 L809.7,348.9 L811.1,348.9 L812.6,348.9 L814,348.9" style="fill: none; stroke: var(--woad)" stroke-width="2.2"></path>
-<path d="M188.8,261.7 A2.25,2.25 0 1 1 193.3,261.7 A2.25,2.25 0 1 1 188.8,261.7 Z" style="fill: var(--woad); stroke: var(--woad)" stroke-width="1.5"></path>
-<text x="200.1" y="259.7" text-anchor="start" style="font: 400 11.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--woad); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">4.5°, past its aim: the most it turns</text>
-<path d="M278.9,370.2 A2.25,2.25 0 1 1 283.4,370.2 A2.25,2.25 0 1 1 278.9,370.2 Z" style="fill: var(--woad); stroke: var(--woad)" stroke-width="1.5"></path>
-<text x="290.2" y="390.2" text-anchor="start" style="font: 400 11.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--woad); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">stopped: back past level, to −1.1°</text>
-<path d="M504.5,436.1 A2.25,2.25 0 1 1 509,436.1 A2.25,2.25 0 1 1 504.5,436.1 Z" style="fill: var(--woad); stroke: var(--woad)" stroke-width="1.5"></path>
-<text x="515.7" y="443.1" text-anchor="start" style="font: 400 11.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--woad); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">the other way, −4.5°</text>
-<path d="M68,479.9 L92,479.9" style="fill: none; stroke: var(--ink)" stroke-width="1.4" stroke-dasharray="5 4"></path>
-<text x="98" y="483.7" text-anchor="start" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">the angle it aims at</text>
-<path d="M228,479.9 L252,479.9" style="fill: none; stroke: var(--woad)" stroke-width="2.2"></path>
-<text x="258" y="483.7" text-anchor="start" style="font: 400 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">the card's angle</text>
 <g data-anim="2">
-<path d="M68,251.9 L68,445.9" style="fill: none; stroke: var(--rust)" stroke-width="1.2"></path>
+<path d="M169,685 L169,685 A5,5 0 0 1 159,685 A5,5 0 0 1 169,685" style="fill: var(--woad); stroke: var(--card)" stroke-width="2"></path>
 </g>
-<g data-anim="3">
-<path d="M64.5,348.9 A3.5,3.5 0 1 1 71.5,348.9 A3.5,3.5 0 1 1 64.5,348.9 Z" style="fill: var(--card); stroke: var(--woad)" stroke-width="2"></path>
-</g>
-
 </g>
 </svg>

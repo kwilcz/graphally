@@ -2,149 +2,147 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<!-- Point (Fabrikam to Contoso's leadership): agents can take tickets from your backlog and carry
-     them to production in hours, inside your environments, and every change waits for one of your
-     people. Form: one path through three environments, agents as stations on it, your approver as
-     the one white station at a control point; outcomes beneath. A 16:9 slide, two colours on navy.
-     Build: the path is inline SVG in the page (made before layout from one curve), so stations,
-     icons and callouts sit on top of it; dots and bars made from their values. -->
-<diagram width=1600 fonts="Barlow Condensed:700,800; Barlow:400,500,600" background="#0d2137">
+<!--
+Design
+1. The point: Contoso's leaders (engineering, risk) reading Fabrikam's proposal should see that
+   agents take routine tickets to production in hours, working only inside Contoso's own
+   environments, and that nothing reaches production except through one of Contoso's engineers.
+2. The hero. Candidates:
+   - structure: a route from three ticket sources into one rail through Contoso's sandbox and
+     staging, stopped by a wall in front of production with a single gate held by a person;
+   - reader's world: a backlog board (to do, in progress, review, done) with agents moving cards
+     and a Contoso engineer owning the review column;
+   - main number: a 6-day bar with the 9-hour journey as a short bright stretch of it.
+   Chosen: the route and the wall. Only this content has it: the agents' reach ends at a wall,
+   and the one way through is a Contoso engineer (the amber gate, the largest mark on the page).
+3. The numbers: 9 hours against 6 days drawn to one time scale; 70% and 100% as shares on one
+   bar length; 12 weeks written (nothing to compare it with).
+4. The rest: column headings in each meaning's colour (ink: tickets, blue: agents, amber: the
+   person); pilot outcomes aligned under the part of the route they measure; a note of the
+   assumption (which step runs in sandbox, which in staging) and the source.
+5. The build: one grid shared by the route and the outcomes; fields as grid areas; the rail a
+   page element behind the stops; ticket shapes cut with clip-path; intake lines drawn.
+-->
+<diagram width=1552 fonts="Sora:600,700">
 <style>
-  .slide { position: relative; height: 904px; color: #ffffff; font-family: 'Barlow', 'Inter', sans-serif; }
-  .eyebrow { position: absolute; left: 64px; top: 34px; font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #7cc6ec; }
-  .title { position: absolute; left: 64px; top: 62px; font-family: 'Barlow Condensed', 'Inter', sans-serif; font-weight: 800; font-size: 62px; line-height: 60px; letter-spacing: .5px; }
-  .title span { color: #ff8a3d; }
-  .lead { position: absolute; left: 64px; top: 196px; width: 720px; font-size: 17px; line-height: 25px; color: #b8c9da; }
-  .field { position: absolute; right: 0; top: 0; width: 560px; height: 240px; }
-  .hero { position: absolute; left: 0; right: 0; top: 256px; height: 460px; }
-  .zone { position: absolute; top: 0; height: 460px; border-radius: 18px; background: rgba(124, 198, 236, .07); border: 1px solid rgba(124, 198, 236, .16); }
-  .zone b { position: absolute; left: 18px; bottom: 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 2.5px; color: #7cc6ec; }
-  .zone small { position: absolute; left: 18px; bottom: 38px; font-size: 12.5px; color: #8aa3bb; }
-  .gate { position: absolute; top: 0; height: 460px; border-left: 2px dashed rgba(255, 255, 255, .45); }
-  .gate b { position: absolute; right: 10px; bottom: 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 2px; white-space: nowrap; color: #ffffff; }
-  .road { position: absolute; left: 0; top: 0; width: 1600px; height: 460px; overflow: visible; }
-  .src { position: absolute; left: 64px; display: grid; grid-template-columns: 34px auto; gap: 10px; align-items: center; width: 200px; }
-  .src icon { width: 30px; height: 30px; color: #7cc6ec; }
-  .src b { display: block; font-size: 16px; font-weight: 600; }
-  .src span { font-size: 13px; color: #8aa3bb; }
-  .backlog { position: absolute; left: 64px; top: 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 2.5px; color: #7cc6ec; }
-  .st { position: absolute; width: 60px; height: 60px; translate: -50% -50%; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #ff8a3d; box-shadow: 0 0 0 6px rgba(255, 138, 61, .18); }
-  .st icon { width: 30px; height: 30px; color: #ffffff; }
-  .st.you { width: 68px; height: 68px; background: #ffffff; border-radius: 18px; rotate: 45deg; box-shadow: 0 0 0 7px rgba(255, 255, 255, .16); }
-  .st.you icon { rotate: -45deg; color: #0d2137; width: 34px; height: 34px; }
-  .st i { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; background: #0d2137; border: 2px solid #ff8a3d; font-style: normal; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  .st.you i { rotate: -45deg; border-color: #ffffff; top: -10px; right: auto; left: -10px; }
-  .co { position: absolute; width: 252px; translate: -50% 0; text-align: center; }
-  .co b { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; line-height: 21px; letter-spacing: .6px; text-transform: uppercase; }
-  .co span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 18px; color: #a9bdd0; }
-  .co.you { background: #0d2137; padding: 6px 2px; } .co.you b { color: #ffffff; } .co.you span { color: #dbe7f1; }
-  .co[data-for="1"] { translate: -38% 0; }
-  .lead-line { position: absolute; width: 0; translate: -0.5px 0; border-left: 1px solid rgba(124, 198, 236, .45); }
-  .outcomes { position: absolute; left: 64px; right: 64px; top: 742px; display: grid; grid-template-columns: 1.15fr 1fr 0.85fr 1.1fr; }
-  .kpi { padding: 0 28px; border-left: 1px solid rgba(124, 198, 236, .25); display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
-  .kpi:first-child { padding-left: 0; border-left: 0; }
-  .kpi .big { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 64px; line-height: 1.2; color: #ff8a3d; white-space: nowrap; }
-  .kpi .big.white { color: #ffffff; }
-  .kpi p { grid-column: 1 / -1; font-size: 14px; line-height: 19px; color: #a9bdd0; }
-  .dots { display: grid; grid-template-columns: repeat(20, 8px); gap: 4px; }
-  .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(124, 198, 236, .22); }
-  .dots i.on { background: #ff8a3d; }
-  .pills { display: grid; gap: 9px; }
-  .lane { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 10px; font-size: 12.5px; color: #a9bdd0; }
-  .lane div { height: 14px; border-radius: 8px; border: 1.5px solid rgba(255, 255, 255, .55); overflow: hidden; }
-  .lane div i { display: block; height: 100%; width: calc(var(--v) / 144 * 100%); background: #7cc6ec; }
-  .lane.now div i { background: #ff8a3d; min-width: 8px; }
-  .ring { width: 58px; height: 58px; border-radius: 50%; border: 6px solid #ffffff; display: flex; align-items: center; justify-content: center; }
-  .ring icon { width: 26px; height: 26px; color: #ffffff; }
-  .weeks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: 240px; }
-  .weeks div { padding-top: 8px; border-top: 6px solid #ff8a3d; font-size: 12px; line-height: 15px; color: #a9bdd0; }
-  .weeks div:nth-child(2) { border-color: #ffb079; } .weeks div:nth-child(3) { border-color: #ffd2b0; }
-  .weeks b { display: block; color: #ffffff; font-size: 12.5px; }
-  .foot { position: absolute; left: 64px; right: 64px; bottom: 6px; display: flex; justify-content: space-between; font-size: 12px; color: #6f8aa3; }
-  .foot b { color: #a9bdd0; font-weight: 600; }
+  /* The page's own palette. Colour mixes use only the theme's tokens left as they are, so the dark copy follows. */
+  :root { --bg: #f5f4ef; --ink: #0f1a2c; --muted: #596173; --woad: #1d4fd6; --amber: #df6410; --lane-a: #e2e8f7; --rule: #dfddd5; }
+  .slide { height: 852px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; color: var(--ink); }
+  .kicker { font-size: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .head { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 50px; line-height: 60px; letter-spacing: -0.02em; margin-top: 10px; max-width: 1340px; }
+  .head .ag { color: var(--woad); }
+  .head .pe { color: var(--amber); }
+  .lede { font-size: 18px; line-height: 27px; color: var(--muted); margin-top: 12px; }
+
+  .board { margin-top: auto; display: grid; grid-template-columns: 250px 210px 210px 290px 220px 292px; grid-template-rows: auto 38px auto 68px 22px auto auto auto auto; }
+  .step { grid-row: 1; padding-bottom: 12px; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .step.agents { color: var(--woad); padding-left: 22px; }
+  .step.person { color: var(--amber); text-align: center; }
+  .step.live { padding-left: 22px; }
+
+  .env { grid-row: 2 / 5; grid-column: 2 / 5; background: var(--lane-a); border-radius: 20px; }
+  .stage-split { grid-row: 2 / 5; grid-column: 4; border-left: 2px dashed var(--card); }
+  .prod { grid-row: 2 / 5; grid-column: 6; background: var(--ink); border-radius: 20px; }
+  .zone { grid-row: 2; align-self: end; padding-left: 22px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--woad); }
+  .zone.dark { color: var(--line); }
+
+  .tickets { grid-row: 3; grid-column: 1; align-self: center; display: flex; flex-direction: column; gap: 12px; }
+  .tkt { width: 172px; height: 42px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding-left: 22px; font-size: 18px; font-weight: 600;
+         background: var(--rule);
+         clip-path: polygon(0 0, 100% 0, 100% 32%, 94% 50%, 100% 68%, 100% 100%, 0 100%, 0 68%, 6% 50%, 0 32%); }
+  .tkt icon { width: 22px; height: 22px; color: var(--muted); }
+
+  .rail { grid-row: 3; grid-column: 2 / 7; align-self: center; height: 10px; margin-right: 146px; border-radius: 5px;
+          background: linear-gradient(90deg, var(--woad) 0 820px, var(--amber) 820px 100%); }
+  .stop { grid-row: 3; align-self: center; justify-self: center; position: relative; width: 68px; height: 68px; box-sizing: border-box; border-radius: 50%;
+          display: flex; align-items: center; justify-content: center; background: var(--card); border: 4px solid var(--woad); }
+  .stop icon { width: 30px; height: 30px; color: var(--woad); }
+  .stop.gate { width: 112px; height: 112px; border: 0; background: var(--amber); box-shadow: 0 0 0 10px var(--bg); }
+  .stop.gate icon { width: 50px; height: 50px; color: var(--card); }
+  .stop.live { border-color: var(--amber); }
+  .stop.live icon { color: var(--amber); }
+  .cap { position: absolute; top: calc(100% + 12px); left: 50%; translate: -50% 0; width: 196px; text-align: center; font-size: 15px; line-height: 20px; color: var(--muted); }
+  .cap b { display: block; font-family: 'Sora', sans-serif; font-size: 21px; line-height: 28px; font-weight: 600; color: var(--ink); }
+  .gate .cap { width: 230px; top: calc(100% + 14px); }
+  .gate .cap b { color: var(--amber); }
+  .live .cap b { color: var(--card); }
+  .live .cap { color: var(--rule); }
+
+  .results { grid-row: 6; grid-column: 1 / -1; border-top: 1.5px solid var(--rule); padding-top: 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .big { grid-row: 7; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 58px; line-height: 64px; letter-spacing: -0.02em; margin-top: 2px; }
+  .big small { font-family: Inter, sans-serif; font-size: 20px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 10px; }
+  .meter { grid-row: 8; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .share { width: 160px; height: 14px; border-radius: 7px; overflow: hidden; background: var(--rule); }
+  .share i { display: block; height: 100%; width: calc(var(--v) * 1%); }
+  .time { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+  .time span { width: 92px; flex: none; }
+  .time i { flex: none; height: 14px; border-radius: 7px; width: calc(var(--h) / 144 * 520px); }
+  .time b { font-weight: 600; color: var(--ink); }
+  .note { grid-row: 9; font-size: 16px; line-height: 22px; color: var(--muted); margin-top: 10px; padding-right: 24px; }
+
+  .foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; font-size: 13px; color: var(--muted); }
+  .mark { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.18em; color: var(--ink); }
 </style>
 <div class=slide>
-  <svg class=field viewBox="0 0 560 240" id=field></svg>
-  <div class=eyebrow>FABRIKAM AGENT WORKS  ·  PROPOSAL FOR CONTOSO INSURANCE</div>
-  <div class=title>YOUR BACKLOG, WORKED BY AGENTS.<br><span>EVERY CHANGE CLEARED BY YOUR PEOPLE.</span></div>
-  <div class=lead>A new ticket starts the work. Agents carry it through your own environments, and nothing reaches production until one of your engineers approves it.</div>
-  <div class=hero id=hero>
-    <div class=zone style="left: 452px; width: 360px"><small>an isolated copy of your systems</small><b>SANDBOX</b></div>
-    <div class=zone style="left: 836px; width: 236px"><small>your rules, checked</small><b>STAGING</b></div>
-    <div class=gate style="left: 1150px"><b>YOUR CONTROL POINT</b></div>
-    <div class=zone style="left: 1240px; width: 296px"><small>in your change window</small><b>PRODUCTION</b></div>
-    <svg class=road id=road viewBox="0 0 1600 460"></svg>
-    <div class=backlog>BACKLOG</div>
-    <div class=src style="top: 92px"><icon name="ph:ticket"></icon><div><b>Jira</b><span>620 tickets a month</span></div></div>
-    <div class=src style="top: 176px"><icon name="ph:headset"></icon><div><b>ServiceNow</b><span>410 a month</span></div></div>
-    <div class=src style="top: 260px"><icon name="ph:git-pull-request"></icon><div><b>GitHub</b><span>210 a month</span></div></div>
-    <div class=st data-x=380 data-n=1 data-up=1><icon name="ph:lightning"></icon><i>1</i></div>
-    <div class=st data-x=556 data-n=2><icon name="ph:code"></icon><i>2</i></div>
-    <div class=st data-x=716 data-n=3 data-up=1><icon name="ph:flask"></icon><i>3</i></div>
-    <div class=st data-x=954 data-n=4><icon name="ph:shield-check"></icon><i>4</i></div>
-    <div class="st you" data-x=1150 data-n=5 data-up=1><icon name="ph:user-check"></icon><i>5</i></div>
-    <div class=st data-x=1330 data-n=6><icon name="ph:rocket-launch"></icon><i>6</i></div>
-    <div class=st data-x=1470 data-n=7 data-up=1><icon name="ph:pulse"></icon><i>7</i></div>
-    <div class=co data-for=1><b>A ticket wakes the pilot</b><span>it reads, sizes and routes the work, and asks a person when unsure</span></div>
-    <div class=co data-for=2><b>A builder writes the change</b><span>the code and its tests</span></div>
-    <div class=co data-for=3><b>A tester proves it</b><span>unit, integration and regression runs</span></div>
-    <div class=co data-for=4><b>An inspector checks it</b><span>security, your policies, performance</span></div>
-    <div class="co you" data-for=5><b>Your engineer approves</b><span>every change, with the agents' evidence attached</span></div>
-    <div class=co data-for=6><b>A release agent ships</b><span>with the rollback ready</span></div>
-    <div class=co data-for=7><b>A watcher stands guard</b><span>rolls back on alarm and logs every action</span></div>
+  <div class=kicker>Fabrikam &nbsp;·&nbsp; Proposal to Contoso &nbsp;·&nbsp; AI agents on your backlog</div>
+  <div class=head>Routine tickets reach production in <span class=ag>9 hours</span>,<br>and <span class=pe>a Contoso engineer approves every change</span></div>
+  <div class=lede>Read left to right: Fabrikam's agents work only inside Contoso's own sandbox and staging; the one way into production is through your engineers.</div>
+
+  <div class=board>
+    <div class="step col-[1]">A ticket starts the work</div>
+    <div class="step agents col-[2/5]">Agents build, test and check each change</div>
+    <div class="step person col-[5]">A person approves</div>
+    <div class="step live col-[6]">The change goes live</div>
+
+    <div class=env></div>
+    <div class=stage-split></div>
+    <div class=prod></div>
+    <div class="zone col-[2/4]">Contoso sandbox</div>
+    <div class="zone col-[4]">Contoso staging</div>
+    <div class="zone dark col-[6]">Contoso production</div>
+
+    <div class=tickets>
+      <div class=tkt id=jira><icon name="ph:ticket-bold"></icon>Jira</div>
+      <div class=tkt id=snow><icon name="ph:ticket-bold"></icon>ServiceNow</div>
+      <div class=tkt id=gh><icon name="ph:ticket-bold"></icon>GitHub</div>
+    </div>
+
+    <i class=rail id=rail></i>
+    <div class="stop col-[2]" id=build><icon name="ph:code-bold"></icon><div class=cap><b>Build</b>write the change</div></div>
+    <div class="stop col-[3]" id=test><icon name="ph:flask-bold"></icon><div class=cap><b>Test</b>run the tests</div></div>
+    <div class="stop col-[4]" id=check><icon name="ph:shield-check-bold"></icon><div class=cap><b>Check</b>verify it in staging</div></div>
+    <div class="stop gate col-[5]" id=gate><icon name="ph:user-check-bold"></icon><div class=cap><b>Contoso engineer</b>approves every change</div></div>
+    <div class="stop live col-[6]" id=live><icon name="ph:rocket-launch-bold"></icon><div class=cap><b>Released</b>approved changes only</div></div>
+
+    <div class=results>From Fabrikam's pilots</div>
+
+    <div class="big col-[1] text-woad">70%</div>
+    <div class="meter col-[1]"><div class=share><i class=bg-woad style="--v: 70"></i></div></div>
+    <div class="note col-[1]">of routine tickets carried end to end by agents</div>
+
+    <div class="big col-[2/5] text-woad">9 hours<small>instead of 6 days</small></div>
+    <div class="meter col-[2/5]">
+      <div class=time><span>with agents</span><i class=bg-woad style="--h: 9"></i><b>9 h</b></div>
+      <div class=time><span>before</span><i style="--h: 144; background: color-mix(in srgb, var(--line) 55%, var(--card))"></i><b>6 days</b></div>
+    </div>
+    <div class="note col-[2/5]">from ticket to production, on one time scale</div>
+
+    <div class="big col-[5] text-amber text-center">100%</div>
+    <div class="meter col-[5] items-center"><div class=share><i class=bg-amber style="--v: 100"></i></div></div>
+    <div class="note col-[5] text-center" style="padding-right: 0">of changes approved<br>by a person</div>
+
+    <div class="big col-[6]" style="padding-left: 22px">12 weeks</div>
+    <div class="note col-[6] row-[8/10]" style="padding-left: 22px">to roll out at Contoso</div>
   </div>
-  <div class=outcomes>
-    <div class=kpi><span class=big>70%</span><div class=dots id=dots data-on=70></div><p>of routine tickets carried end to end by agents, measured in pilots</p></div>
-    <div class=kpi><span class=big>9 h</span><div class=pills>
-      <div class="lane"><span>today</span><div style="--v: 144"><i></i></div></div>
-      <div class="lane now"><span>with agents</span><div style="--v: 9"><i></i></div></div></div>
-      <p>from ticket to production for routine work, down from 6 days</p></div>
-    <div class=kpi><span class="big white">100%</span><span class=ring><icon name="ph:check-bold"></icon></span><p>of changes approved by one of your people</p></div>
-    <div class=kpi><span class=big>12 wk</span><div class=weeks>
-      <div><b>Weeks 1–4</b>sandbox, one team</div><div><b>Weeks 5–8</b>staging, approvers</div><div><b>Weeks 9–12</b>production, watch</div></div>
-      <p>to open the path, one environment at a time</p></div>
+
+  <div class=foot>
+    <span>Outcomes from Fabrikam's pilots. Assumed for the drawing: agents build and test in the sandbox and check in staging.</span>
+    <span class=mark>FABRIKAM</span>
   </div>
-  <div class=foot><span>Pilot figures from Fabrikam engagements with three insurers in 2026. Your results depend on your backlog and your rules.</span><span><b>Fabrikam Agent Works</b>  ·  agents run in your cloud, with only the access you grant</span></div>
 </div>
-<script type="graphally" before>
-// The path: one smooth curve from the backlog to production; stations and callouts follow it.
-const ease = t => t * t * (3 - 2 * t);
-const y = x => 262 - 74 * ease(Math.min(1, Math.max(0, (x - 290) / 1250)));
-const NS = 'http://www.w3.org/2000/svg';
-const road = el('#road');
-const svg = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); road.append(e); return e; };
-let d = `M 290 ${y(290)}`;
-for (let x = 310; x <= 1540; x += 20) d += ` L ${x} ${y(x).toFixed(1)}`;
-// Three tributaries from the sources into the start of the path.
-for (const top of [107, 191, 275]) svg('path', { d: `M 268 ${top} C 300 ${top}, 270 ${y(290)}, 300 ${y(300)}`, fill: 'none', stroke: 'rgba(124, 198, 236, .55)', 'stroke-width': 2.5 });
-svg('path', { d, fill: 'none', stroke: 'rgba(124, 198, 236, .22)', 'stroke-width': 40, 'stroke-linecap': 'round' });
-svg('path', { d, fill: 'none', stroke: 'rgba(255, 255, 255, .55)', 'stroke-width': 2, 'stroke-dasharray': '10 9' });
-// The returned changes: from your control point back over the top to the builder.
-svg('path', { d: `M 1150 ${y(1150) - 44} C 1150 24, 1150 24, 1080 24 L 640 24 C 556 24, 556 24, 556 ${y(556) - 42}`, fill: 'none', stroke: '#ff8a3d', 'stroke-width': 2, 'stroke-dasharray': '7 6' });
-svg('path', { d: `M 548 ${y(556) - 54} L 556 ${y(556) - 40} L 564 ${y(556) - 54}`, fill: 'none', stroke: '#ff8a3d', 'stroke-width': 2 });
-const note = svg('text', { x: 860, y: 16, 'text-anchor': 'middle', fill: '#ff8a3d', 'font-family': 'Barlow Condensed, sans-serif', 'font-weight': 700, 'font-size': 16, 'letter-spacing': 1.5 });
-note.textContent = 'ABOUT 1 IN 8 CHANGES GOES BACK WITH NOTES';
-// Stations on the curve; callouts above or below, joined by a leader.
-for (const st of all('#hero .st')) {
-  const x = Number(st.dataset.x), sy = y(x), up = st.dataset.up, n = st.dataset.n;
-  st.style.left = `${x}px`; st.style.top = `${sy}px`;
-  const co = el(`#hero .co[data-for="${n}"]`), line = make('i', { class: 'lead-line' });
-  co.style.left = `${x}px`;
-  if (up) { co.style.bottom = `${460 - sy + 90}px`; line.style.top = `${sy - 90}px`; line.style.height = '52px'; }
-  else { co.style.top = `${sy + 74}px`; line.style.top = `${sy + 38}px`; line.style.height = '36px'; }
-  line.style.left = `${x}px`;
-  el('#hero').append(line);
-}
-// 100 dots, as many lit as the share.
-const dots = el('#dots');
-for (let i = 0; i < 100; i++) dots.append(make('i', { class: i < Number(dots.dataset.on) ? 'on' : '' }));
-// A faint field of dots behind the title, thinning to the left.
-const field = el('#field');
-for (let gx = 0; gx < 28; gx++) for (let gy = 0; gy < 12; gy++) {
-  const c = document.createElementNS(NS, 'circle');
-  c.setAttribute('cx', 10 + gx * 20); c.setAttribute('cy', 10 + gy * 20); c.setAttribute('r', 2);
-  c.setAttribute('fill', `rgba(124, 198, 236, ${(0.02 + 0.16 * gx / 27).toFixed(3)})`);
-  field.append(c);
-}
+<script type="graphally">
+// Each ticket source runs into the rail where Contoso's environments begin.
+const start = el('rail').left;
+for (const t of all('.tkt')) line([{ at: t.right, dir: 'h' }, { at: start, dir: 'h' }], { turn: 'smooth', color: 'ink', width: 3, arrow: false });
 </script>
 </diagram>

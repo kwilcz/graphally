@@ -3,93 +3,112 @@
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
 <!--
-DESIGN
-Point: the CFO knows the bill went 60k -> 84k a month. The figure must make obvious that 14k of the
-24k extra is compute that follows new customers, and the other 10k is two things we keep around
-(two years of logs, a test environment nobody switched off).
-Metaphors considered: (1) the invoice itself as a strip; (2) a waterfall/staircase from 60k to 84k;
-(3) a zoom: the bill drawn to scale, the extra 24k magnified into its causes.
-Kept: the bill strip + zoom fan-out. Nothing is hidden by a cut axis (the 60k base is drawn at its
-true width), yet the three causes still get room, because the 24k slice fans out into cards.
-Encoding: width = amount (strip and cards, same proportions); hue = what drives it (blue follows
-customers, warm follows what we keep); value = solid for the biggest cause, tint for the rest;
-dashed outline = the test environment that is only still running.
-Focal point: the +14k compute card, the only solid fill and the largest number.
+Design
+1. The point: the CFO, at the finance review, sees that the bill grew by 24k a month and that
+   most of it (14k) came with new customers; the other 10k is a log rule and a forgotten test
+   environment.
+2. The hero, three candidates:
+   - content's structure (the bill accumulates): a bridge climbing from 60k to 84k in three steps.
+   - reader's world (a CFO reads bills): this month's invoice with three new line items on last
+     year's total.
+   - main number (40% more): two bills side by side, the new one 40% longer.
+   Chosen: the bill itself, printed out twice and hung from one slot, length to scale. The bill
+   at the start of the year ends at 60k; today's runs on past it, and the extra paper is the
+   three causes in order of size, the forgotten test environment at the torn-off end.
+3. The numbers: 60k, 84k, +14k, +6k, +4k on one length scale (7.5px per k); +24k and +40%
+   derived; shares in the note.
+4. The rest: each cause labelled beside its piece in its colour; a dashed line where the old bill
+   ended; a bracket for the rise; a note on units and what the brief leaves out.
+5. The build: a 1600 x 900 slide; two grid columns (story, bills); papers cut with clip-path for
+   the torn edge; heights calc(value * k); dashed line and bracket in the drawing script.
 -->
-<diagram width=1116 title="Most of the 24k rise is compute that grew with new customers" subtitle="Monthly cloud bill, from 60k to 84k this year, split by what caused the extra">
+<diagram width=1552>
 <style>
-  .fig { display: flex; flex-direction: column; width: 1100px; }
-  .zone { display: grid; grid-template-columns: 60fr 14fr 6fr 4fr; }
-  .head { grid-column: 2 / 5; text-align: center; align-self: end; padding-bottom: 16px; line-height: 20px; }
-  .head b { display: block; font-size: 22px; line-height: 26px; }
-  .head span { font-size: 12px; color: var(--muted); }
-  .seg { height: 60px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: var(--card); border-left: 2px solid var(--bg); }
-  .base { justify-content: flex-start; padding-left: 18px; border-left: 0; background: var(--wash); color: var(--muted); font-weight: 400; font-size: 13px; border-radius: 6px 0 0 6px; }
-  .base b { font-size: 22px; font-weight: 700; margin-right: 8px; color: var(--ink); }
-  .z1 { background: var(--woad); font-size: 22px; }
-  .z2 { background: var(--amber); }
-  .z3 { background: var(--rust); border-radius: 0 6px 6px 0; }
-  .fan { position: relative; height: 84px; }
-  /* Each ribbon is the slice's footprint on top and its card's footprint at the bottom (strip: 60/14/6/4 of the width; cards: 630, 270 and 180 px with 10px gaps). */
-  .rib { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-  .r1 { background: color-mix(in srgb, var(--woad) 24%, var(--card)); clip-path: polygon(71.43% 0, 88.1% 0, 57.27% 100%, 0 100%); }
-  .r2 { background: color-mix(in srgb, var(--amber) 24%, var(--card)); clip-path: polygon(88.1% 0, 95.24% 0, 82.73% 100%, 58.18% 100%); }
-  .r3 { background: color-mix(in srgb, var(--rust) 24%, var(--card)); clip-path: polygon(95.24% 0, 100% 0, 100% 100%, 83.64% 100%); }
-  .causes { display: grid; grid-template-columns: 14fr 6fr 4fr; column-gap: 10px; }
-  .cause { padding: 16px 16px 18px; border-radius: 8px; border-top: 5px solid; }
-  .cause .big { font-weight: 700; line-height: 1; margin-bottom: 10px; }
-  .cause .ttl { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-  .cause p { margin: 0; font-size: 13px; line-height: 18px; }
-  .c1 { background: var(--woad); border-color: var(--woad); color: var(--card); }
-  .c1 .big { font-size: 56px; }
-  .c1 .ttl { font-size: 20px; }
-  .c1 p { font-size: 15px; line-height: 20px; }
-  .c2 { background: var(--lane-d); border-color: var(--amber); }
-  .c2 .big { font-size: 36px; color: var(--amber); }
-  .c3 { background: var(--card); border: 2px dashed var(--rust); border-top: 5px solid var(--rust); }
-  .c3 .big { font-size: 30px; color: var(--rust); }
-  .keeps { display: grid; grid-template-columns: 14fr 6fr 4fr; column-gap: 10px; padding-top: 22px; }
-  .k { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 13px; line-height: 18px; color: var(--muted); }
-  .k > div { text-align: left; }
-  .k b { font-size: 40px; line-height: 44px; font-weight: 700; }
-  .k1 { grid-column: 1; } .k1 b { color: var(--woad); }
-  .k2 { grid-column: 2 / 4; } .k2 b { color: var(--amber); }
-  .k1 > div { width: 230px; } .k2 > div { width: 300px; }
-  .cap { position: absolute; left: 0; top: 22px; font-size: 12px; color: var(--muted); }
-  .note { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  :root { --k: 8px; }
+  .slide { height: 852px; box-sizing: border-box; padding: 40px; display: grid; grid-template-columns: 470px 1fr; column-gap: 72px; }
+
+  .story { display: flex; flex-direction: column; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 18px; }
+  .story h1 { font-size: 44px; line-height: 52px; font-weight: 650; color: var(--ink); margin: 0 0 22px; letter-spacing: -0.01em; }
+  .story h1 em { font-style: normal; color: var(--woad); }
+  .dek { font-size: 19px; line-height: 28px; color: var(--ink); margin: 0; }
+  .note { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 21px; color: var(--muted); }
+
+  .bills { display: grid; grid-template-columns: 180px 130px 180px 1fr; grid-template-rows: 6px auto; row-gap: 0; }
+  .piece.was { flex-direction: column; justify-content: flex-start; align-items: stretch; padding: 18px 18px 0; color: var(--ink); text-align: left; }
+  .was small { font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+  .was strong { font-size: 18px; line-height: 24px; font-weight: 600; padding-bottom: 12px; border-bottom: 1.5px dashed var(--ink); }
+  .slot { grid-row: 1; grid-column: 1 / 4; margin: 0 -14px; background: var(--ink); border-radius: 3px; }
+
+  .hang { grid-row: 2; position: relative; align-self: start; }
+  .paper { display: flex; flex-direction: column; width: 180px; }
+  /* Each piece is its amount to scale; the last carries 4px more, the torn edge's average. */
+  .piece { flex: none; height: calc(var(--v) * var(--k)); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--card); font-weight: 700; }
+  .piece.end { height: calc(var(--v) * var(--k) + 4px); padding-bottom: 4px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 175px 100%, 170px calc(100% - 8px), 165px 100%, 160px calc(100% - 8px), 155px 100%, 150px calc(100% - 8px), 145px 100%, 140px calc(100% - 8px), 135px 100%, 130px calc(100% - 8px), 125px 100%, 120px calc(100% - 8px), 115px 100%, 110px calc(100% - 8px), 105px 100%, 100px calc(100% - 8px), 95px 100%, 90px calc(100% - 8px), 85px 100%, 80px calc(100% - 8px), 75px 100%, 70px calc(100% - 8px), 65px 100%, 60px calc(100% - 8px), 55px 100%, 50px calc(100% - 8px), 45px 100%, 40px calc(100% - 8px), 35px 100%, 30px calc(100% - 8px), 25px 100%, 20px calc(100% - 8px), 15px 100%, 10px calc(100% - 8px), 5px 100%, 0px calc(100% - 8px)); }
+  .was { background: var(--rule); }
+  .compute { background: var(--woad); font-size: 34px; }
+  .storage { background: var(--amber); font-size: 22px; }
+  .test { background: var(--rust); font-size: 17px; }
+
+  .total { position: absolute; top: calc(100% + 10px); left: 0; right: 0; text-align: center; }
+  .total b { display: block; font-size: 44px; line-height: 48px; font-weight: 700; color: var(--ink); }
+  .total span { font-size: 15px; color: var(--muted); }
+
+  .rise { position: absolute; right: 30px; top: calc(72 * var(--k) - 34px); text-align: right; }
+  .rise b { display: block; font-size: 30px; line-height: 34px; font-weight: 700; color: var(--ink); }
+  .rise span { font-size: 15px; line-height: 20px; color: var(--muted); }
+
+  .whys { grid-row: 2; position: relative; margin-left: 28px; }
+  .why { position: absolute; left: 0; top: calc(var(--at) * var(--k) - 13px); white-space: nowrap; font-size: 18px; line-height: 26px; color: var(--ink); display: flex; align-items: center; gap: 12px; }
+  .why i { flex: none; width: 22px; height: 2px; }
+  .why b { font-weight: 700; }
 </style>
-<div class=fig>
-  <div class=zone>
-    <div class=head><b>+24k a month</b><span>40% more than before: 84k a month now</span></div>
-    <div class="seg base" id=s0><b>60k</b>a month before</div>
-    <div class="seg z1" id=s1>+14k</div>
-    <div class="seg z2" id=s2>+6k</div>
-    <div class="seg z3" id=s3>+4k</div>
+<div class=slide>
+  <div class=story>
+    <p class=eyebrow>Finance review · Cloud costs this year</p>
+    <h1>The cloud bill grew by 24k a month, and <em>14k of it came with new customers</em></h1>
+    <p class=dek>The monthly bill at the start of the year and now, printed to one scale. The rest of the rise, 10k, is logs we now keep for two years and a test environment nobody switched off.</p>
+    <p class=note>Amounts are monthly, in thousands, as the brief gives them; it names no currency or source. Of the 24k rise, compute is 58%, storage 25%, the test environment 17%.</p>
   </div>
-  <div class=fan id=fan><span class=cap>The extra 24k, magnified</span><i class="rib r1"></i><i class="rib r2"></i><i class="rib r3"></i></div>
-  <div class=causes>
-    <div class="cause c1" id=b1><div class=big>+14k</div><div class=ttl><icon name=server></icon>Compute</div><p>Grew with new customers</p></div>
-    <div class="cause c2" id=b2><div class=big>+6k</div><div class=ttl>Storage</div><p>Logs are now kept for two years</p></div>
-    <div class="cause c3" id=b3><div class=big>+4k</div><div class=ttl>Test environment</div><p>Nobody switched it off</p></div>
+
+  <div class=bills>
+    <i class=slot></i>
+
+    <div class=hang style="grid-column: 1">
+      <div class=paper id=oldp>
+        <div class="piece was end" style="--v: 60"><small>Cloud bill</small><strong>Start of the year</strong></div>
+      </div>
+      <div class=total><b>60k</b><span>a month</span></div>
+    </div>
+
+    <div class=hang style="grid-column: 2; height: calc(84 * var(--k))">
+      <div class=rise><b>+24k</b><span>a month,<br>+40%</span></div>
+    </div>
+
+    <div class=hang style="grid-column: 3">
+      <div class=paper id=newp>
+        <div class="piece was" id=base style="--v: 60"><small>Cloud bill</small><strong>Now</strong></div>
+        <div class="piece compute" id=compute style="--v: 14">+14k</div>
+        <div class="piece storage" id=storage style="--v: 6">+6k</div>
+        <div class="piece test end" id=test style="--v: 4">+4k</div>
+      </div>
+      <div class=total><b>84k</b><span>a month</span></div>
+    </div>
+
+    <div class=whys style="grid-column: 4">
+      <div class=why style="--at: 67"><i style="background: var(--woad)"></i><span><b style="color: var(--woad)">Compute</b> that grew with new customers</span></div>
+      <div class=why style="--at: 77"><i style="background: var(--amber)"></i><span><b style="color: var(--amber)">Storage</b>, as we now keep logs for two years</span></div>
+      <div class=why style="--at: 82"><i style="background: var(--rust)"></i><span>A <b style="color: var(--rust)">test environment</b> nobody switched off</span></div>
+    </div>
   </div>
-  <div class=keeps>
-    <div class="k k1"><b>58%</b><div>of the rise follows new customers: the 14k of compute</div></div>
-    <div class="k k2"><b>42%</b><div>of the rise follows what we keep: the 10k of logs and a test environment</div></div>
-  </div>
-  <div class=note>The bar and the cards are drawn to scale: the whole bar is the 84k bill, and each card is as wide as its share of the 24k.</div>
 </div>
 <script type="graphally">
-// A bracket over the three slices: this is the part being explained.
-{
-  const y = el('s1').y - 8, x1 = el('s1').x, x2 = el('s3').right.x;
-  draw.moveTo(pt(x1, y + 6)).lineTo(pt(x1, y)).lineTo(pt(x2, y)).lineTo(pt(x2, y + 6)).style({ color: 'ink', width: 1.5 });
-}
-// Brackets under the cards: which causes follow customers and which follow what we keep.
-const under = (l, r) => {
-  const y = el(l).bottom.y + 10, x1 = el(l).x, x2 = el(r).right.x;
-  draw.moveTo(pt(x1, y - 6)).lineTo(pt(x1, y)).lineTo(pt(x2, y)).lineTo(pt(x2, y - 6)).style({ color: 'ink', width: 1.5 });
-};
-under('b1', 'b1');
-under('b2', 'b3');
+// Where the bill ended at the start of the year, carried across to today's bill.
+const y60 = el('base').bottom.y, y84 = el('test').bottom.y - 4;
+draw.moveTo(pt(el('oldp').right.x + 4, y60)).lineTo(pt(el('newp').left.x - 4, y60)).style({ color: 'muted', dashed: true, width: 1.5 });
+// The rise, bracketed beside the extra paper.
+const bx = el('newp').left.x - 16;
+draw.moveTo(pt(bx + 8, y60)).lineTo(pt(bx, y60)).lineTo(pt(bx, y84)).lineTo(pt(bx + 8, y84)).style({ color: 'ink', width: 1.5 });
 </script>
 </diagram>

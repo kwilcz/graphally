@@ -2,96 +2,297 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@2/skills/graphally/viewer/graphally.min.js"></script>
-<diagram width=820 title="A dragged card tilts with the pointer's speed, on a spring" subtitle="Drag right for 300 ms at 1.6 px a millisecond, stop, drag back: the card, and its angle against time, in step">
+<diagram width=1000>
 <!--
-DESIGN
-Point: designers tuning the drag see the tilt is a spring that follows the pointer's speed: a
-  quick drag swings the card past its aim, a stop swings it back past level, and it never
-  turns more than 4.5°.
-Metaphor: a stage and its trace, played in step. The card is dragged on the stage above; its
-  angle is traced against time below; a playhead and a dot riding the trace join the two, so
-  the reader sees which part of the curve the card is living through. The still is the whole
-  story: the card at rest, and the full trace with its three moments named.
-Build: the stage in HTML (the cursor cut with clip-path); the spring model and its trace in the
-  drawing script; animate() moves the card (sideways and turning), the cursor, the playhead
-  and the dot on one 2.6 s loop, from the same simulation that draws the trace.
+  Design
+  1. The point: designers reviewing the board's drag tilt should feel the shipped numbers: a quick
+     drag leans the card fully in about a tenth of a second, the spring carries it almost a third past
+     its aim (into the drag, then back past upright when you stop), and it is still a third of a second
+     after the stop. The 4.5 degree cap never comes into play in this drag.
+  2. The hero, three candidates: (a) from the content: the angle chasing a moving aim on a time trace,
+     its swings past the aim filled in; (b) from the reader's world: an animator's key poses, the card
+     drawn at its true angle at each moment that matters; (c) from the main number: the card at
+     true size leaning 3.4 degrees against an upright ghost. Chosen: (b) stacked on (a) on one time axis,
+     so every pose stands over its moment on the trace, with (c) as the live specimen in the header.
+     Its own idea: the swings past the aim are the only red on the page.
+  3. The numbers: angles and speeds on scales of their own, time on one shared axis; every angle and
+     time written is computed by the model below from the brief's numbers.
+  4. The rest: the drag's phases as tinted columns; callouts by their marks; a row that says what each
+     engineering number feels like; key and assumptions at the foot.
+  5. The build: a before-script runs the spring and places poses, rules, ticks and callouts by time
+     and angle; the drawing script draws the traces and the swings; the specimen, a playhead and a
+     dot replay the drag in a browser.
 -->
 <style>
-  .stage { position: relative; height: 128px; margin: 4px 0 6px; }
-  .card2 { position: absolute; left: 130px; top: 14px; width: 236px; padding: 12px 14px 11px; border: 1.2px solid var(--line); border-radius: 9px; background: var(--card); }
-  .card2 b { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
-  .card2 b i { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); }
-  .card2 span { display: block; margin-top: 12px; font: 12px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
-  /* The cursor: an arrow cut from a box, in the ink colour. */
-  .cursor { position: absolute; left: 326px; top: 54px; width: 14px; height: 19px; background: var(--ink); clip-path: polygon(0 0, 0 78%, 26% 59%, 44% 91%, 62% 85%, 44% 54%, 79% 54%); }
-  .floor { position: absolute; left: 110px; right: 40px; top: 104px; border-top: 1px solid var(--line); }
-  .stage small { position: absolute; left: 110px; top: 110px; font-size: 11.5px; color: var(--muted); }
-  .plot { height: 190px; margin: 40px 30px 50px 44px; }
+  :root { --text-size: 13px; }
+  .head { display: grid; grid-template-columns: 1fr 290px; gap: 36px; align-items: start; margin-bottom: 22px; }
+  .kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .head h1 { margin: 8px 0 10px; font-size: 22px; line-height: 29px; font-weight: 650; color: var(--ink); }
+  .head h1 em { font-style: normal; color: var(--rust); }
+  .lede { font-size: 13.5px; line-height: 20px; color: var(--muted); max-width: 640px; }
+  .lede b { color: var(--ink); font-weight: 600; }
+
+  /* the specimen: one card at true size, leaning the full 3.4 degrees */
+  .bench { position: relative; height: 170px; border-radius: 10px; background: var(--wash); }
+  .ghost, .live { position: absolute; left: 25px; top: 26px; width: 240px; height: 118px; border-radius: 8px; box-sizing: border-box; }
+  .ghost { border: 1.5px dashed color-mix(in srgb, var(--muted) 55%, var(--wash)); }
+  .live { background: var(--card); border: 1.5px solid var(--woad); box-shadow: 0 6px 14px rgb(20 40 80 / 14%); transform: rotate(3.4deg); padding: 14px 16px; }
+  .live .chip { width: 46px; height: 7px; border-radius: 4px; background: var(--woad); }
+  .live .bar { height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--muted) 30%, var(--card)); margin-top: 12px; }
+  .live .bar.b1 { width: 170px; margin-top: 16px; } .live .bar.b2 { width: 120px; }
+  .live .who { position: absolute; right: 14px; bottom: 12px; width: 20px; height: 20px; border-radius: 50%; background: color-mix(in srgb, var(--woad) 30%, var(--card)); }
+  .bench-cap { margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .bench-cap b { color: var(--woad); font-weight: 650; }
+
+  /* the strip: one time axis for poses, speed and tilt */
+  .strip { display: grid; padding-right: 14px; grid-template-columns: 140px 1fr; grid-template-rows: 40px 100px 112px 290px 30px; }
+  .phases { grid-column: 2; grid-row: 1 / 5; position: relative; }
+  .phase { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--rule); }
+  .phase.moving { background: color-mix(in srgb, var(--wash) 80%, var(--card)); }
+  .phase span { position: absolute; left: 9px; top: 5px; white-space: nowrap; font-size: 11px; line-height: 15px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 650; color: var(--ink); }
+  .phase span small { display: block; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+  .lead { grid-column: 1; padding-right: 60px; padding-top: 10px; font-size: 13px; font-weight: 650; color: var(--ink); line-height: 17px; }
+  .lead small { display: block; font-weight: 400; font-size: 11.5px; line-height: 15px; color: var(--muted); margin-top: 3px; }
+  .plot { grid-column: 2; position: relative; }
+  #poses { grid-row: 2; }
+  #speed { grid-row: 3; border-top: 1px solid var(--rule); }
+  #tilt { grid-row: 4; border-top: 1px solid var(--rule); }
+  #axis { grid-row: 5; border-top: 1px solid var(--ink); }
+
+  .pose { position: absolute; top: 16px; width: 56px; height: 38px; margin-left: -28px; box-sizing: border-box; border-radius: 5px; }
+  .pose.up { border: 1px dashed color-mix(in srgb, var(--muted) 45%, var(--card)); }
+  .pose.card2 { background: var(--card); border: 1.5px solid var(--woad); padding: 6px 7px; }
+  .pose.card2 i { display: block; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--muted) 30%, var(--card)); margin-top: 5px; }
+  .pose.card2 i:first-child { width: 18px; margin-top: 0; background: var(--woad); }
+  .pose.card2 i.s { width: 26px; }
+  .deg { position: absolute; top: 66px; width: 60px; margin-left: -30px; text-align: center; font-size: 13px; font-weight: 650; color: var(--woad); }
+  .deg.past { color: var(--rust); }
+
+  .rule { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--rule); }
+  .rule.zero { border-top-color: color-mix(in srgb, var(--ink) 55%, var(--card)); }
+  .rule.full { border-top: 1px dashed color-mix(in srgb, var(--teal) 45%, var(--card)); }
+  .capzone { position: absolute; left: 0; right: 0; background: color-mix(in srgb, var(--muted) 13%, var(--card)); }
+  .tick { position: absolute; right: 100%; margin-right: 10px; transform: translateY(-50%); white-space: nowrap; font-size: 11.5px; color: var(--muted); }
+  .tick.cap { color: var(--ink); font-weight: 600; }
+  .tick.full { color: var(--teal); font-weight: 600; }
+  .time { position: absolute; top: 6px; transform: translateX(-50%); font-size: 11.5px; color: var(--muted); }
+  .time::before { content: ""; position: absolute; left: 50%; top: -6px; height: 5px; border-left: 1px solid var(--ink); }
+
+  .note { position: absolute; width: 170px; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .note b { display: block; font-size: 15px; line-height: 19px; color: var(--rust); font-weight: 650; }
+  .note b.aim { color: var(--teal); }
+  .note b.capn { color: var(--ink); }
+  .note.narrow { width: 122px; }
+  .speednote { position: absolute; transform: translateY(-100%); margin-top: -3px; white-space: nowrap; font-size: 11.5px; color: var(--teal); }
+
+  /* what the numbers feel like */
+  .feel { display: grid; grid-template-columns: 140px repeat(5, 1fr); gap: 0 22px; margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--rule); }
+  .feel h3 { margin: 0; font-size: 13px; line-height: 17px; font-weight: 650; color: var(--ink); }
+  .feel .n { font-size: 20px; line-height: 24px; font-weight: 650; }
+  .feel .n small { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 3px; }
+  .feel .w { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 2px 0 6px; }
+  .feel p { margin: 0; font-size: 12px; line-height: 17px; color: var(--ink); }
+
+  .foot { display: grid; grid-template-columns: 140px 1fr; margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 11.5px; line-height: 16px; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--ink); font-size: 12px; margin-bottom: 8px; }
+  .legend span { display: flex; align-items: center; gap: 7px; }
+  .sw { display: inline-block; width: 24px; height: 0; }
+  .sw.aim { border-top: 2px dashed var(--teal); }
+  .sw.angle { border-top: 2.5px solid var(--woad); }
+  .sw.past { height: 11px; background: color-mix(in srgb, var(--rust) 55%, var(--card)); }
+  .sw.spd { height: 11px; background: color-mix(in srgb, var(--teal) 22%, var(--card)); border-top: 1.5px solid var(--teal); box-sizing: border-box; }
+  .sw.capz { height: 11px; background: color-mix(in srgb, var(--muted) 13%, var(--card)); }
+  .foot h3 { margin: 0; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 </style>
-<div class=stage>
-  <div class=card2 id=card><b><i></i>Renew the TLS certificate</b><span>OPS-207</span></div>
-  <div class=cursor id=cursor></div>
-  <div class=floor></div>
-  <small>drawn at a quarter of the distance; the card turns about a point half way across and a fifth of the way down</small>
+
+<div class=head>
+  <div>
+    <div class=kicker>Board · dragging a card · tilt spring</div>
+    <h1>A quick drag leans the card fully in 0.12 s; it <em>swings almost a third past its aim</em>, and is still 0.35 s after you stop</h1>
+    <div class=lede>One drag played through the shipped spring: <b>0.4 s to the right at 1.6 px/ms, a 0.6 s stop, then 0.6 s back at 0.6 px/ms.</b> Time runs left to right through all three rows; each card stands over its moment, at its true angle. Up on the chart is a lean to the right.</div>
+  </div>
+  <div>
+    <div class=bench id=bench>
+      <div class=ghost></div>
+      <div class=live id=live><div class=chip></div><div class="bar b1"></div><div class="bar b2"></div><div class=who></div></div>
+    </div>
+    <div class=bench-cap><b>3.4°, the full lean, at true size</b> against the upright card (dashed): a 240 px card's corners rise and drop 7 px. In a browser this card replays the drag below at real speed.</div>
+  </div>
 </div>
-<div class=plot id=plot></div>
+
+<div class=strip>
+  <div class=phases id=phases></div>
+  <div class=lead style="grid-row: 2; padding-right: 12px">What you see<small>the card at each moment</small></div>
+  <div class=lead style="grid-row: 3">Pointer speed<small>px per ms, over the last 50 ms</small></div>
+  <div class=lead style="grid-row: 4">Tilt<small>degrees; up is a lean to the right</small></div>
+  <div class=plot id=poses></div>
+  <div class=plot id=speed></div>
+  <div class=plot id=tilt></div>
+  <div class=lead style="grid-row: 5; padding-top: 6px; font-weight: 400; color: var(--muted); font-size: 11.5px">seconds</div>
+  <div class=plot id=axis></div>
+</div>
+
+<div class=feel>
+  <h3>What the numbers feel like</h3>
+  <div><div class=n style="color: var(--teal)">3.4°</div><div class=w>full lean</div><p>The top edge drops 6 px for every 100 px of card width.</p></div>
+  <div><div class=n style="color: var(--teal)">1.2<small>px/ms</small></div><div class=w>speed for full lean</div><p>1,200 px a second, 20 px a frame at 60 Hz: a brisk flick. A slower drag leans less.</p></div>
+  <div><div class=n style="color: var(--teal)">50<small>ms</small></div><div class=w>speed window</div><p>The last 3 frames: the aim drops to upright 50 ms after the pointer stops.</p></div>
+  <div><div class=n style="color: var(--woad)">900 · 20 · 1</div><div class=w>stiffness · damping · mass</div><p>About 4.5 swings a second, each a third the size of the one before; still within 0.35 s.</p></div>
+  <div><div class=n style="color: var(--ink)">4.5°</div><div class=w>cap</div><p>A backstop. This drag peaks at 4.4°; a drag that turns back without stopping would swing to about 5.5°.</p></div>
+</div>
+
+<div class=foot>
+  <h3>Key</h3>
+  <div>
+    <div class=legend>
+      <span><i class="sw spd"></i>pointer speed</span>
+      <span><i class="sw aim"></i>the angle aimed at, set by the speed</span>
+      <span><i class="sw angle"></i>the card's angle, following the aim as a spring</span>
+      <span><i class="sw past"></i>swing past the aim</span>
+      <span><i class="sw capz"></i>beyond the 4.5° cap</span>
+    </div>
+    Simulated from the shipped numbers (spring 900 / 20 / 1, a 50 ms speed window, 3.4° at 1.2 px/ms or more, a 4.5° cap); every angle and time written comes from that run. Chosen for the figure: the drag's speeds and times, each move speeding up and slowing down over 60 ms, and an aim that grows in proportion to speed below 1.2 px/ms (the brief says only "less"). The specimen turns about its centre.
+  </div>
+</div>
+
+<script type="graphally" before>
+// The model, with the numbers engineering shipped.
+const MODEL = { stiffness: 900, damping: 20, mass: 1, windowMs: 50, fullLean: 3.4, fullSpeed: 1.2, cap: 4.5 };
+// The drag drawn here (chosen): px per ms, signed; each move eases in and out over RAMP ms.
+const DRAG = [{ from: 150, to: 550, speed: 1.6 }, { from: 1150, to: 1750, speed: -0.6 }], RAMP = 60, END = 2200;
+const AMAX = 5.4, VMAX = 1.9;
+
+const speedAt = t => DRAG.reduce((v, d) => t < d.from || t > d.to ? v : v + d.speed * Math.min(1, Math.min(t - d.from, d.to - t) / RAMP), 0);
+const dt = 0.25, xs = [0];
+for (let t = dt; t <= END; t += dt) xs.push(xs[xs.length - 1] + speedAt(t - dt) * dt);
+const xAt = t => xs[Math.max(0, Math.round(t / dt))];
+let th = 0, om = 0; const sim = [];
+for (let i = 0; i * dt <= END; i++) {
+  const t = i * dt, v = (xAt(t) - xAt(t - MODEL.windowMs)) / MODEL.windowMs;
+  const aim = Math.sign(v) * MODEL.fullLean * Math.min(1, Math.abs(v) / MODEL.fullSpeed);
+  const acc = (MODEL.stiffness * (aim - th) - MODEL.damping * om) / MODEL.mass;
+  om += acc * dt / 1000; th += om * dt / 1000;
+  if (Math.abs(th) > MODEL.cap) { th = Math.sign(th) * MODEL.cap; om = 0; }
+  if (i % 20 === 0) sim.push([t, +v.toFixed(3), +aim.toFixed(3), +th.toFixed(3)]);
+}
+const at = t => sim[Math.round(t / 5)];
+el('#tilt').dataset.sim = JSON.stringify({ sim, END, AMAX, VMAX });
+
+const X = t => `${(t / END * 100).toFixed(3)}%`;
+const YA = a => `${((AMAX - a) / (2 * AMAX) * 100).toFixed(3)}%`;
+const YV = v => `${((VMAX - v) / (2 * VMAX) * 100).toFixed(3)}%`;
+const fmt = a => (a < -0.05 ? '−' : a > 0.05 ? '+' : '') + Math.abs(a).toFixed(1) + '°';
+
+// The drag's phases, as columns behind every row.
+const phases = [[0, 150, '', false], [150, 550, 'Drag right → <small>1.6 px/ms, 0.4 s</small>', true], [550, 1150, 'Stop <small>0.6 s</small>', false], [1150, 1750, '← Drag back <small>0.6 px/ms, 0.6 s</small>', true], [1750, END, 'Stop', false]];
+for (const [a, b, label, moving] of phases) {
+  const p = make('div', { class: 'phase' + (moving ? ' moving' : ''), style: `left: ${X(a)}; width: ${X(b - a)}` });
+  if (label) { const s = make('span'); s.innerHTML = label; p.append(s); }
+  el('#phases').append(p);
+}
+
+// Key poses: the card at its true angle, over its moment.
+const poses = [100, 309, 500, 668, 950, 1321, 1600, 1861, 2100];
+const past = new Set([309, 668, 1321, 1861]);
+for (const t of poses) {
+  const a = at(t)[3];
+  el('#poses').append(make('div', { class: 'pose up', style: `left: ${X(t)}` }));
+  const c = make('div', { class: 'pose card2', style: `left: ${X(t)}; transform: rotate(${a}deg)` });
+  c.innerHTML = '<i></i><i></i><i class=s></i>';
+  el('#poses').append(c);
+  el('#poses').append(make('div', { class: 'deg' + (past.has(t) ? ' past' : ''), style: `left: ${X(t)}` }, fmt(a)));
+}
+
+// Speed scale.
+el('#speed').append(make('div', { class: 'rule zero', style: `top: ${YV(0)}` }));
+for (const v of [1.2, -1.2]) {
+  el('#speed').append(make('div', { class: 'rule full', style: `top: ${YV(v)}` }));
+  el('#speed').append(make('div', { class: 'tick full', style: `top: ${YV(v)}` }, (v > 0 ? '+' : '−') + '1.2'));
+}
+el('#speed').append(make('div', { class: 'tick', style: `top: ${YV(0)}` }, '0'));
+el('#speed').append(make('div', { class: 'speednote', style: `left: calc(${X(600)} + 4px); top: ${YV(1.2)}` }, '1.2 px/ms or faster aims at the full 3.4°'));
+
+// Tilt scale: the cap zones, the full lean, upright.
+el('#tilt').append(make('div', { class: 'capzone', style: `top: 0; height: ${YA(MODEL.cap)}` }));
+el('#tilt').append(make('div', { class: 'capzone', style: `top: ${YA(-MODEL.cap)}; bottom: 0` }));
+for (const a of [3.4, -3.4, 1.7, -1.7]) el('#tilt').append(make('div', { class: 'rule', style: `top: ${YA(a)}` }));
+el('#tilt').append(make('div', { class: 'rule zero', style: `top: ${YA(0)}` }));
+for (const [a, cls, label] of [[4.5, 'cap', '+4.5° cap'], [3.4, '', '+3.4°'], [1.7, '', '+1.7°'], [0, '', '0°'], [-1.7, '', '−1.7°'], [-3.4, '', '−3.4°'], [-4.5, 'cap', '−4.5° cap']])
+  el('#tilt').append(make('div', { class: 'tick ' + cls, style: `top: ${YA(a)}` }, label));
+
+// Time axis.
+for (let t = 0; t <= END; t += 200) el('#axis').append(make('div', { class: 'time', style: `left: ${X(t)}` }, (t / 1000).toFixed(1)));
+
+// Callouts, each by the moment it explains.
+const note = (id, t, a, html, cls = '') => { const n = make('div', { class: 'note ' + cls, id, style: `left: ${X(t)}; top: ${YA(a)}` }); n.innerHTML = html; el('#tilt').append(n); };
+note('n-peak', 330, -0.6, '<b>4.4° at 0.31 s</b>0.16 s after the drag starts: almost a third past the 3.4° aim, just under the cap.');
+note('n-back', 690, 3.6, '<b>−1.0° at 0.67 s</b>0.12 s after the stop the card leans back past upright, then is within 0.1° of still by 0.9 s.');
+note('n-slow', 1340, 3.6, '<b>−2.1° at 1.32 s</b>Half the full-lean speed aims at half the lean, −1.7° (assumed rule); the spring swings past it first.');
+note('n-end', 1880, -0.6, '<b>+0.4° at 1.86 s</b>The same swing past upright, smaller; still by 2.0 s.', 'narrow');
+</script>
+
 <script type="graphally">
-// The model, as engineering built it: the pointer's speed over the last 50 ms sets the angle the
-// card aims at (3.4° at 1.2 px/ms or more, less for slower); the angle follows that aim as a
-// spring (stiffness 900, damping 20, mass 1) and never turns past 4.5°.
-const T = 2600, aim = [], ang = [], at = [];
-const speed = t => (t >= 300 && t < 600 ? 1.6 : t >= 1400 && t < 1700 ? -1.6 : 0);
-let a = 0, v = 0, x = 0;
-for (let t = 0; t <= T; t++) {
-  let s = 0; for (let u = Math.max(0, t - 49); u <= t; u++) s += speed(u); s /= 50;
-  const target = Math.sign(s) * 3.4 * Math.min(1, Math.abs(s) / 1.2);
-  for (let k = 0; k < 4; k++) { v += (900 * (target - a) - 20 * v) * 0.00025; a = Math.max(-4.5, Math.min(4.5, a + v * 0.00025)); }
-  x += speed(t);
-  aim.push(target); ang.push(a); at.push(x / 4);   // the stage shows a quarter of the distance
-}
-const P = el('plot'), X = t => P.x + P.w * t / T, Y = d => P.y + P.h / 2 - d * (P.h / 2 - 7) / 4.5;
+const T = el('#tilt'), V = el('#speed'), P = el('#poses');
+const { sim, END, AMAX, VMAX } = JSON.parse(T.el.dataset.sim);
+const X = t => T.x + t / END * T.w;
+const YA = a => T.y + (AMAX - a) / (2 * AMAX) * T.h;
+const YV = v => V.y + (VMAX - v) / (2 * VMAX) * V.h;
 
-// The trace: when the pointer moves, the grid, the aim (dashed) and the card's angle.
-for (const [t0, t1, what] of [[300, 600, 'drags right'], [1400, 1700, 'drags back']]) {
-  draw.moveTo(pt(X(t0), P.y)).lineTo(pt(X(t1), P.y)).lineTo(pt(X(t1), P.bottom.y)).lineTo(pt(X(t0), P.bottom.y)).closePath().style({ fill: 'note', color: 'note', width: 0.5 });
-  text(pt(X((t0 + t1) / 2), P.y - 9), what, { size: 11.5, color: 'muted' });
-}
-for (const [d, lab] of [[4.5, '+4.5°'], [0, '0°'], [-4.5, '−4.5°']]) {
-  draw.moveTo(pt(P.x, Y(d))).lineTo(pt(P.right.x, Y(d))).style({ color: 'line', width: 1 });
-  text(pt(P.x - 9, Y(d)), lab, { size: 11, color: 'muted', anchor: 'end' });
-}
-for (const [d, lab] of [[3.4, '+3.4°'], [-3.4, '−3.4°']]) {
-  draw.moveTo(pt(P.x - 4, Y(d))).lineTo(pt(P.x + 10, Y(d))).style({ color: 'ink', width: 1.2, dashed: true });
-  text(pt(P.x - 9, Y(d)), lab, { size: 11, color: 'muted', anchor: 'end' });
-}
-for (const t of [0, 300, 600, 1000, 1400, 1700, 2000, 2600]) text(pt(X(t), P.bottom.y + 18), String(t), { size: 11, color: 'muted' });
-text(pt(P.right.x, P.bottom.y + 36), 'milliseconds', { size: 11, color: 'muted', anchor: 'end' });
-const trace = (vals, style) => { const p = draw.moveTo(pt(X(0), Y(vals[0]))); for (let t = 5; t <= T; t += 5) p.lineTo(pt(X(t), Y(vals[t]))); p.style(style); };
-trace(aim, { color: 'ink', width: 1.4, dashed: true });
-trace(ang, { color: 'woad', width: 2.2 });
+// Pointer speed: a filled band from zero.
+let sp = draw.moveTo(pt(X(0), YV(0)));
+for (const [t, v] of sim) sp = sp.lineTo(pt(X(t), YV(v)));
+sp.lineTo(pt(X(END), YV(0))).closePath().style({ fill: 'color-mix(in srgb, var(--teal) 22%, var(--card))', width: 0 });
+let sl = draw.moveTo(pt(X(0), YV(0)));
+for (const [t, v] of sim) sl = sl.lineTo(pt(X(t), YV(v)));
+sl.style({ color: 'teal', width: 1.5, join: 'round' });
 
-// The three moments that matter, found in the simulation.
-const find = (from, to, better) => { let b = from; for (let t = from; t <= to; t++) if (better(ang[t], ang[b])) b = t; return b; };
-const deg = d => `${d.toFixed(1).replace('-', '−')}°`;
-const peak = find(300, 900, (p, q) => p > q), back = find(600, 1300, (p, q) => p < q), low = find(1400, 2000, (p, q) => p < q);
-const note = (t, words, dx, dy, anchor) => { shape('circle', pt(X(t), Y(ang[t])), { size: 6, fill: 'woad', stroke: 'woad' }); text(pt(X(t) + dx, Y(ang[t]) + dy), words, { size: 11.5, color: 'woad', anchor, halo: true }); };
-note(peak, `${deg(ang[peak])}, past its aim: the most it turns`, 9, -6, 'start');
-note(back, `stopped: back past level, to ${deg(ang[back])}`, 9, 16, 'start');
-note(low, `the other way, ${deg(ang[low])}`, 9, 3, 'start');
-// The key, under the axis on the left; the playhead and the dot keep time with the card.
-const L = pt(P.x, P.bottom.y + 36);
-draw.moveTo(L).lineTo(L.right(24)).style({ color: 'ink', width: 1.4, dashed: true }); text(L.right(30), 'the angle it aims at', { size: 11, color: 'muted', anchor: 'start' });
-draw.moveTo(L.right(160)).lineTo(L.right(184)).style({ color: 'woad', width: 2.2 }); text(L.right(190), "the card's angle", { size: 11, color: 'muted', anchor: 'start' });
+// Swings past the aim: where the angle has gone beyond the aim, on the far side of its last move.
+let dir = 1, run = [];
+const flush = () => {
+  if (run.length > 2) {
+    let p = draw.moveTo(pt(X(run[0][0]), YA(run[0][3])));
+    for (const s of run) p = p.lineTo(pt(X(s[0]), YA(s[3])));
+    for (const s of [...run].reverse()) p = p.lineTo(pt(X(s[0]), YA(s[2])));
+    p.closePath().style({ fill: 'color-mix(in srgb, var(--rust) 55%, var(--card))', width: 0 });
+  }
+  run = [];
+};
+for (let i = 0; i < sim.length; i++) {
+  const [t, , aim, th] = sim[i];
+  if (i > 0 && Math.abs(aim - sim[i - 1][2]) > 1e-4) dir = Math.sign(aim - sim[i - 1][2]);
+  if ((th - aim) * dir > 0.01) run.push(sim[i]); else flush();
+}
+flush();
 
-// The motion: one 2.6 s loop, from the same simulation. The still is t = 0: the card at rest,
-// the playhead and the dot at the start of the trace.
-const loop = { duration: T, iterations: Infinity };
-const every = f => Array.from({ length: T / 20 + 1 }, (_, i) => ({ offset: i * 20 / T, ...f(i * 20) }));
-animate('card', every(t => ({ translate: [at[t], 0], rotate: ang[t] })), { ...loop, origin: '50% 20%' });
-animate('cursor', every(t => ({ translate: [at[t], 0] })), loop);
-const head = draw.moveTo(pt(X(0), P.y - 2)).lineTo(pt(X(0), P.bottom.y + 2)).style({ color: 'rust', width: 1.2 });
-animate(head, [{ translate: 0 }, { translate: P.w }], loop);
-const dot = shape('circle', pt(X(0), Y(0)), { size: 9, fill: 'card', stroke: 'woad', width: 2 });
-animate(dot, every(t => ({ translate: [X(t) - X(0), Y(ang[t]) - Y(0)] })), loop);
+// The aim, dashed, and the card's angle.
+let ap = draw.moveTo(pt(X(0), YA(0)));
+for (const [t, , aim] of sim) ap = ap.lineTo(pt(X(t), YA(aim)));
+ap.style({ color: 'teal', width: 1.5, dashed: true });
+let tp = draw.moveTo(pt(X(0), YA(0)));
+for (const [t, , , th] of sim) tp = tp.lineTo(pt(X(t), YA(th)));
+tp.style({ color: 'woad', width: 2.5, join: 'round', cap: 'round' });
+
+// Each pose's moment, marked on the trace.
+for (const t of [100, 309, 500, 668, 950, 1321, 1600, 1861, 2100]) {
+  const th = sim[Math.round(t / 5)][3];
+  draw.arc(pt(X(t), YA(th)), 3.2, 0, 360).style({ color: 'woad', width: 1.5, fill: 'var(--card)' });
+}
+
+// Leaders from each callout to its mark.
+const lead = (id, t, a) => { const n = el(id); const y = a > 0 ? n.top.y - 3 : n.bottom.y + 3; draw.moveTo(pt(X(t), YA(a) + (a > 0 ? 6 : -6))).lineTo(pt(X(t), n.y > YA(a) ? n.y - 2 : n.bottom.y + 2)).style({ color: 'muted', width: 1 }); };
+const val = t => sim[Math.round(t / 5)][3];
+lead('#n-peak', 309, val(309));
+lead('#n-back', 668, val(668));
+lead('#n-slow', 1321, val(1321));
+lead('#n-end', 1861, val(1861));
+
+// In a browser: the specimen replays the drag, a playhead crosses the rows, a dot rides the trace.
+const LOOP = 3400, f = t => t / LOOP;
+const frames = sim.filter((s, i) => i % 4 === 0);
+animate('#live', [...frames.map(([t, , , th]) => ({ offset: f(t), rotate: th - 3.4 })), { offset: 1, rotate: -3.4 }], { duration: LOOP, iterations: Infinity, origin: '50% 50%' });
+const head = draw.moveTo(pt(X(0), P.y)).lineTo(pt(X(0), T.bottom.y)).style({ color: 'ink', width: 1 });
+animate(head, [{ offset: 0, translate: [0, 0] }, { offset: f(END), translate: [T.w, 0] }, { offset: 1, translate: [T.w, 0] }], { duration: LOOP, iterations: Infinity });
+const dot = draw.arc(pt(X(0), YA(0)), 5, 0, 360).style({ color: 'card', width: 2, fill: 'var(--woad)' });
+animate(dot, [...frames.map(([t, , , th]) => ({ offset: f(t), translate: [X(t) - X(0), YA(th) - YA(0)] })), { offset: 1, translate: [T.w, 0] }], { duration: LOOP, iterations: Infinity });
 </script>
 </diagram>
