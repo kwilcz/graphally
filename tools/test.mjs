@@ -22,7 +22,7 @@ import { bundles, pageDrawingReach, pageRouting, pageScriptErrors } from './test
 import { pageData, pageProblems } from './test/page-problems.mjs';
 import { pageBeforeAndDates, pageDepend, pageMotion, pageSequence } from './test/page-time.mjs';
 import { viewer } from './test/viewer.mjs';
-import { batch, docExamples, iconPacks, packageAndApi, versionNumbers } from './test/package.mjs';
+import { batch, directoryPlugin, docExamples, iconPacks, packageAndApi, versionNumbers } from './test/package.mjs';
 import { sourceEdits } from './test/source-edits.mjs';
 import { canvas } from './test/canvas.mjs';
 import { entrySkills } from './test/entry-skills.mjs';
@@ -67,6 +67,7 @@ later('page-sequence', pageSequence);
 later('page-depend', pageDepend);
 later('package', packageAndApi);
 later('version', versionNumbers);
+later('directory-plugin', directoryPlugin);
 later('batch', batch);
 later('icon-packs', iconPacks);
 later('doc-examples', docExamples);
