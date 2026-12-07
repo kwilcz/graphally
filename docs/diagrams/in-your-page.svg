@@ -43,7 +43,7 @@
 <text x="554" y="66.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--ink)">get in</text>
 <text x="24" y="92.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Load the viewer once, then write a</text>
 <text x="239.6" y="92.8" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 500; fill: var(--ink)">&lt;diagram&gt;</text>
-<text x="308.1" y="92.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">wherever one should appear.</text>
+<text x="308" y="92.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">wherever one should appear.</text>
 <text x="24" y="112.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Ten on one page can each have a</text>
 <text x="234.8" y="112.8" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 12px; font-weight: 500; fill: var(--ink)">.card</text>
 <text x="274.4" y="112.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">and an</text>
