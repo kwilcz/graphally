@@ -110,6 +110,23 @@ export async function versionNumbers() {
   const labelSets = [[], ['docs'], ['minor'], ['docs minor'], ['minor', 'major']];
   const kinds = (await Promise.all(labelSets.map(labels => runVersion('--kind', ...labels)))).map(kind => kind.text);
   check(kinds.join() === 'build,build,minor,minor,major', `--kind gave ${kinds.join(', ')}`);
+  await checkReleaseDecision();
+}
+
+// A merge releases only what changes the shipped files since the last release; a label releases
+// it anyway. A release tag ships nothing new against itself.
+async function checkReleaseDecision() {
+  const described = await run('git', ['describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*'], { cwd: root });
+  const last = described.code === 0 ? described.text.trim() : '';
+  if (last) {
+    const atTag = await runVersion('--ships', last);
+    check(atTag.text === 'no', `--ships ${last} gave ${atTag.text}, not no`);
+  }
+  const labelled = await runVersion('--release', 'docs minor');
+  check(labelled.text === 'minor', `--release with the label minor gave ${labelled.text}`);
+  const [ships, release] = await Promise.all([runVersion('--ships'), runVersion('--release', 'docs')]);
+  const expected = ships.text === 'yes' ? 'build' : 'none';
+  check(release.text === expected, `--release gave ${release.text} where --ships gave ${ships.text}`);
 }
 
 // The plugin the Claude directory lists is the skills folder, submitted with the plugin path
