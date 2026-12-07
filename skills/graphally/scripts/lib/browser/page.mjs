@@ -92,6 +92,14 @@ class Page {
     throw new Error('timed out waiting for the page');
   }
 
+  // A transparent ground: the page's background left out of the captures that follow, so a figure
+  // with no background of its own comes out as a PNG with an alpha channel. false puts it back.
+  async transparentGround(on) {
+    await this.evaluate(`document.body.style.background = ${on ? "'transparent'" : "''"}`);
+    const color = on ? { color: { r: 0, g: 0, b: 0, a: 0 } } : {};
+    return this.call('Emulation.setDefaultBackgroundColorOverride', color);
+  }
+
   // fast: a quicker PNG encoding, about a third faster and a third larger, for previews.
   async screenshot(clip, { fast = false } = {}) {
     const options = {

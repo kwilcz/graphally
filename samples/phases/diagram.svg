@@ -2,7 +2,10 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
+   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
+   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
+   ground, read as raised in the dark as in the light. A brand theme redefines
    the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
@@ -11,10 +14,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -35,7 +38,6 @@
 <symbol id="pg-ph-stack" viewBox="0 0 256 256"><g fill="currentColor"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></g></symbol>
 <symbol id="pg-ph-package" viewBox="0 0 256 256"><g fill="currentColor"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></g></symbol>
 <symbol id="pg-ph-shield-check" viewBox="0 0 256 256"><g fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></g></symbol></defs>
-<rect class="g-bg" width="1600" height="957" style="fill: var(--bg)"></rect>
 <g>
 <path d="M476.2,404.1 L476.2,832.1" style="fill: none; stroke: var(--line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.9 1.7"></path>
 <path d="M738.4,404.1 L738.4,832.1" style="fill: none; stroke: var(--line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.9 1.7"></path>

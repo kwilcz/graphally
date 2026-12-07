@@ -23,7 +23,7 @@ const DIAGRAM_PAGE_BODY = 'html[data-graphally-page]:not([data-graphally-theme="
 export function addPageStyle(fontBase) {
   const style = document.createElement('style');
   style.textContent = `${fontFaces(fontBase)}\ndiagram { display: none; }
-@media (prefers-color-scheme: dark) { ${DIAGRAM_PAGE_BODY} { background: #0f131e; color: #e3e8f3; } }
+@media (prefers-color-scheme: dark) { ${DIAGRAM_PAGE_BODY} { background: #212830; color: #e3e8f3; } }
 .graphally-view { display: block; margin: 16px auto; width: max-content; max-width: 100%; overflow: auto; }`;
   document.head.append(style);
 }

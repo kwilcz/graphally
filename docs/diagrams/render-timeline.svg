@@ -2,7 +2,10 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
+   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
+   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
+   ground, read as raised in the dark as in the light. A brand theme redefines
    the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
@@ -11,10 +14,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -26,9 +29,8 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<style>svg.graphally { --gt-yjwmu0: rgb(233, 215, 188); --gt-lxy0w: rgb(215, 181, 132); --gt-l18q59: rgb(197, 214, 236); } svg.graphally[data-theme="dark"] { --gt-yjwmu0: rgb(86, 72, 52); --gt-lxy0w: rgb(141, 111, 60); --gt-l18q59: rgb(47, 64, 93); }</style>
+<style>svg.graphally { --gt-1kctbuv: rgb(233, 215, 188); --gt-1wxhzpd: rgb(215, 181, 132); --gt-1epjvun: rgb(197, 214, 236); } svg.graphally[data-theme="dark"] { --gt-1kctbuv: rgb(100, 87, 67); --gt-1wxhzpd: rgb(150, 120, 70); --gt-1epjvun: rgb(63, 80, 110); }</style>
 <defs></defs>
-<rect class="g-bg" width="880" height="501" style="fill: var(--bg)"></rect>
 <g>
 <text x="24" y="35" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.32px; fill: var(--muted)">RENDER TIME · ONE FILE, STAGE BY STAGE</text>
 <text x="24" y="64.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: var(--amber)">Starting the browser</text>
@@ -50,15 +52,15 @@
 <rect x="652.5" y="140.8" width="1" height="112" rx="0" style="fill: var(--rule)"></rect>
 <rect x="745" y="140.8" width="1" height="112" rx="0" style="fill: var(--rule)"></rect>
 <rect x="837.5" y="140.8" width="1" height="112" rx="0" style="fill: var(--rule)"></rect>
-<rect x="190" y="174.8" width="41.6" height="44" rx="0" style="fill: var(--gt-yjwmu0)"></rect>
+<rect x="190" y="174.8" width="41.6" height="44" rx="0" style="fill: var(--gt-1kctbuv)"></rect>
 <text x="190" y="237.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: var(--ink)">Node.js starts</text>
 <text x="277.6" y="237.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">about 45 ms</text>
 <rect x="231.6" y="174.8" width="248.8" height="44" rx="0" style="fill: var(--amber)"></rect>
 <text x="243.6" y="204.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--card)">269 ms</text>
 <text x="231.6" y="163.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: var(--ink)">start the local server and the browser</text>
-<line x1="480.4" y1="196.8" x2="811.6" y2="196.8" style="stroke: var(--gt-lxy0w)" stroke-width="2" stroke-dasharray="5 4"></line>
+<line x1="480.4" y1="196.8" x2="811.6" y2="196.8" style="stroke: var(--gt-1wxhzpd)" stroke-width="2" stroke-dasharray="5 4"></line>
 <text x="513.1" y="217.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">the browser stays open while the files render</text>
-<rect x="811.6" y="174.8" width="42.5" height="44" rx="0" style="fill: var(--gt-yjwmu0)"></rect>
+<rect x="811.6" y="174.8" width="42.5" height="44" rx="0" style="fill: var(--gt-1kctbuv)"></rect>
 <text x="706.3" y="163.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: var(--ink)">close the browser</text>
 <text x="817.3" y="163.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">46 ms</text>
 <text x="24" y="282.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: var(--woad)">For each file</text>
@@ -74,13 +76,13 @@
 <rect x="652.5" y="260.8" width="1" height="112" rx="0" style="fill: var(--rule)"></rect>
 <rect x="745" y="260.8" width="1" height="112" rx="0" style="fill: var(--rule)"></rect>
 <rect x="837.5" y="260.8" width="1" height="112" rx="0" style="fill: var(--rule)"></rect>
-<rect x="480.4" y="294.8" width="36.1" height="44" rx="0" style="fill: var(--gt-l18q59)"></rect>
+<rect x="480.4" y="294.8" width="36.1" height="44" rx="0" style="fill: var(--gt-1epjvun)"></rect>
 <text x="461.3" y="357.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: var(--ink)">open a page</text>
 <text x="480.2" y="373.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">39 ms</text>
 <rect x="516.5" y="294.8" width="239.6" height="44" rx="0" style="fill: var(--woad)"></rect>
 <text x="528.5" y="324.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--card)">259 ms</text>
 <text x="516.5" y="283.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: var(--ink)">load the engine, lay out, route and render the diagram</text>
-<rect x="756.1" y="294.8" width="55.5" height="44" rx="0" style="fill: var(--gt-l18q59)"></rect>
+<rect x="756.1" y="294.8" width="55.5" height="44" rx="0" style="fill: var(--gt-1epjvun)"></rect>
 <text x="716.7" y="357.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: var(--ink)">write the PNG preview</text>
 <text x="765.5" y="373.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">60 ms</text>
 <rect x="190" y="380.8" width="1" height="5" rx="0" style="fill: var(--line)"></rect>
@@ -94,7 +96,7 @@
 <rect x="560" y="380.8" width="1" height="5" rx="0" style="fill: var(--line)"></rect>
 <text x="549.5" y="399.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">400</text>
 <rect x="652.5" y="380.8" width="1" height="5" rx="0" style="fill: var(--line)"></rect>
-<text x="642.3" y="399.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">500</text>
+<text x="642.2" y="399.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">500</text>
 <rect x="745" y="380.8" width="1" height="5" rx="0" style="fill: var(--line)"></rect>
 <text x="734.6" y="399.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">600</text>
 <rect x="837.5" y="380.8" width="1" height="5" rx="0" style="fill: var(--line)"></rect>

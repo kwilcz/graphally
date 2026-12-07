@@ -2,7 +2,10 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
+   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
+   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
+   ground, read as raised in the dark as in the light. A brand theme redefines
    the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
@@ -11,10 +14,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -28,7 +31,6 @@
 </style>
 <defs><clipPath id="pg-clip0"><polygon points="606,70 786,70 786,546 781,554 776,546 771,554 766,546 761,554 756,546 751,554 746,546 741,554 736,546 731,554 726,546 721,554 716,546 711,554 706,546 701,554 696,546 691,554 686,546 681,554 676,546 671,554 666,546 661,554 656,546 651,554 646,546 641,554 636,546 631,554 626,546 621,554 616,546 611,554 606,546"></polygon></clipPath>
 <clipPath id="pg-clip1"><polygon points="916,710 1096,710 1096,738 1091,746 1086,738 1081,746 1076,738 1071,746 1066,738 1061,746 1056,738 1051,746 1046,738 1041,746 1036,738 1031,746 1026,738 1021,746 1016,738 1011,746 1006,738 1001,746 996,738 991,746 986,738 981,746 976,738 971,746 966,738 961,746 956,738 951,746 946,738 941,746 936,738 931,746 926,738 921,746 916,738"></polygon></clipPath></defs>
-<rect class="g-bg" width="1600" height="900" style="fill: var(--bg)"></rect>
 <g>
 <text x="64" y="77" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.82px; fill: var(--muted)">FINANCE REVIEW · CLOUD COSTS THIS YEAR</text>
 <text x="64" y="141.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 44px; font-weight: 650; letter-spacing: -0.44px; fill: var(--ink)">The cloud bill grew by</text>

@@ -2,7 +2,10 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
+   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
+   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
+   ground, read as raised in the dark as in the light. A brand theme redefines
    the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
@@ -11,10 +14,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -29,12 +32,11 @@
 <defs><marker id="pg-m0" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--ink)"></path></marker>
 <marker id="pg-m1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--purple)"></path></marker>
 <marker id="pg-m2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--rust)"></path></marker></defs>
-<rect class="g-bg" width="1368" height="628" style="fill: var(--bg)"></rect>
 <g>
 <text x="24" y="35" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.32px; fill: var(--muted)">FABRIKAM LOGISTICS · MOVE TO AZURE KUBERNETES SERVICE · STEERING GROUP</text>
 <text x="24" y="57.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">Go-live on 25 May rests on the</text>
-<text x="248.8" y="57.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--rust)">AKS cluster</text>
-<text x="332.8" y="57.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">, due to finish 6 March</text>
+<text x="249" y="57.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--rust)">AKS cluster</text>
+<text x="333" y="57.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">, due to finish 6 March</text>
 <text x="24" y="82.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">The plan for the first half of 2026 as it stands on Monday 2 March. Every task on the red path waits for the one before it, so a late</text>
 <text x="24" y="101.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">cluster moves the pilot and the move of the remaining services; after them, two weeks are spare before the penetration test.</text>
 <g data-id="plan" data-box="24,165,1320,381.5">
@@ -67,7 +69,7 @@
 <line x1="24" y1="203.7" x2="1344" y2="203.7" style="stroke: var(--rule)" stroke-width="1"></line>
 <text x="24" y="225.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 650; letter-spacing: 1.05px; fill: var(--muted)">NETWORK</text>
 <text x="124" y="227.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: var(--ink)">Hub VNet and site-to-site VPN</text>
-<text x="367.8" y="226.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">5–30 Jan</text>
+<text x="367.7" y="226.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">5–30 Jan</text>
 <g data-id="hub" data-box="458,213.5,169,18">
 <rect x="458.6" y="214.2" width="167.8" height="17" rx="2.5" style="fill: var(--line); stroke: var(--line)" stroke-width="1"></rect>
 <text x="466.1" y="225.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 600; fill: var(--card)">done</text>
@@ -114,7 +116,7 @@
 <text x="1180.3" y="453.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 600; fill: var(--rust)">2 weeks spare</text>
 </g>
 <text x="124" y="493.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--rust)">Go-live</text>
-<text x="378" y="492.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">25 May</text>
+<text x="377.9" y="492.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">25 May</text>
 <g data-id="golive" data-box="1293,479,18,18">
 <path d="M1301.8,479.2 L1310.8,488.2 L1301.8,497.2 L1292.8,488.2 Z" style="fill: var(--rust); stroke: none" stroke-width="0"></path>
 </g>
@@ -164,21 +166,21 @@
 <text x="108.2" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">done</text>
 <rect x="152.2" y="567.5" width="21" height="9" rx="1.5" style="fill: var(--rust); stroke: var(--rust)" stroke-width="1"></rect>
 <text x="179.7" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">the critical task</text>
-<rect x="278.8" y="567.5" width="21" height="9" rx="1.5" style="fill: var(--lane-d); stroke: var(--rust)" stroke-width="1"></rect>
-<text x="306.3" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">on the critical path</text>
-<rect x="423.9" y="567.5" width="21" height="9" rx="1.5" style="fill: var(--lane-a); stroke: var(--woad)" stroke-width="1"></rect>
-<text x="451.4" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">other work</text>
-<rect x="526.6" y="567.5" width="21" height="9" rx="1.5" style="fill: var(--lane-c); stroke: var(--purple)" stroke-width="1" stroke-dasharray="5 4"></rect>
-<text x="554.1" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">outside firm</text>
-<path d="M639.9,567 L644.9,572 L639.9,577 L634.9,572 Z" style="fill: var(--rust); stroke: none" stroke-width="0"></path>
-<text x="650.9" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">go-live</text>
-<text x="728.7" y="574.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 650; letter-spacing: 1.05px; fill: var(--muted)">LINES</text>
-<line x1="780.1" y1="572" x2="802.1" y2="572" style="stroke: var(--rust)" stroke-width="1"></line>
-<text x="808.1" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">dependency on the critical path</text>
-<line x1="996.1" y1="572" x2="1018.1" y2="572" style="stroke: var(--wire)" stroke-width="1"></line>
-<text x="1024.1" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">other dependency</text>
-<line x1="1139.4" y1="572" x2="1161.4" y2="572" style="stroke: var(--ink)" stroke-width="2"></line>
-<text x="1167.4" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">today</text>
+<rect x="278.9" y="567.5" width="21" height="9" rx="1.5" style="fill: var(--lane-d); stroke: var(--rust)" stroke-width="1"></rect>
+<text x="306.4" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">on the critical path</text>
+<rect x="424.1" y="567.5" width="21" height="9" rx="1.5" style="fill: var(--lane-a); stroke: var(--woad)" stroke-width="1"></rect>
+<text x="451.6" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">other work</text>
+<rect x="526.7" y="567.5" width="21" height="9" rx="1.5" style="fill: var(--lane-c); stroke: var(--purple)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<text x="554.2" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">outside firm</text>
+<path d="M640,567 L645,572 L640,577 L635,572 Z" style="fill: var(--rust); stroke: none" stroke-width="0"></path>
+<text x="651" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">go-live</text>
+<text x="728.8" y="574.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 650; letter-spacing: 1.05px; fill: var(--muted)">LINES</text>
+<line x1="780.2" y1="572" x2="802.2" y2="572" style="stroke: var(--rust)" stroke-width="1"></line>
+<text x="808.2" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">dependency on the critical path</text>
+<line x1="996.3" y1="572" x2="1018.3" y2="572" style="stroke: var(--wire)" stroke-width="1"></line>
+<text x="1024.3" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">other dependency</text>
+<line x1="1139.6" y1="572" x2="1161.6" y2="572" style="stroke: var(--ink)" stroke-width="2"></line>
+<text x="1167.6" y="575.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">today</text>
 <text x="24" y="599.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">Bars span whole weeks; work runs Monday to Friday. Only the hub VNet and VPN are reported done: the brief gives no progress for the other tasks. Assumed: go-live waits for both the move of the remaining services and the penetration test.</text>
 <path d="M837.8,336.2 L853.8,336.2 Q857.8,336.2 857.8,332.2 L857.8,307.7" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path>
 <path d="M837.8,374.2 L853.8,374.2 Q857.8,374.2 857.8,378.2 L857.8,403.7" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path>

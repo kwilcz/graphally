@@ -2,7 +2,10 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
+   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
+   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
+   ground, read as raised in the dark as in the light. A brand theme redefines
    the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
@@ -11,10 +14,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -26,7 +29,7 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<style>svg.graphally { --gt-p3p27w: rgb(159, 164, 172); --gt-2j58z4: rgb(206, 208, 212); --gt-k2ieuz: rgb(188, 208, 233); --gt-i5vqvk: rgb(245, 246, 248); --gt-1ou9ox7: rgb(181, 184, 191); --gt-17711x7: rgb(124, 124, 124); --gt-x7hx8a: rgb(148, 198, 195); --gt-18amfzj: rgb(234, 235, 236); --gt-e3lgwb: rgb(203, 227, 226); --gt-carva7: rgb(223, 146, 131); } svg.graphally[data-theme="dark"] { --gt-p3p27w: rgb(97, 105, 126); --gt-2j58z4: rgb(60, 67, 85); --gt-k2ieuz: rgb(51, 70, 101); --gt-i5vqvk: rgb(26, 32, 50); --gt-1ou9ox7: rgb(80, 88, 107); --gt-17711x7: rgb(134, 139, 152); --gt-x7hx8a: rgb(47, 101, 105); --gt-18amfzj: rgb(37, 44, 60); --gt-e3lgwb: rgb(33, 63, 72); --gt-carva7: rgb(149, 80, 72); }</style>
+<style>svg.graphally { --gt-1qqujcq: rgb(159, 164, 172); --gt-icrb8f: rgb(206, 208, 212); --gt-zuxh5a: rgb(188, 208, 233); --gt-1si49qy: rgb(245, 246, 248); --gt-xnw6us: rgb(181, 184, 191); --gt-1a5oqbh: rgb(124, 124, 124); --gt-z0rjgi: rgb(148, 198, 195); --gt-h6s2sz: rgb(234, 235, 236); --gt-c1ih7d: rgb(203, 227, 226); --gt-4c0rnu: rgb(223, 146, 131); } svg.graphally[data-theme="dark"] { --gt-1qqujcq: rgb(111, 120, 142); --gt-icrb8f: rgb(77, 85, 103); --gt-zuxh5a: rgb(66, 85, 117); --gt-1si49qy: rgb(46, 53, 73); --gt-xnw6us: rgb(95, 104, 123); --gt-1a5oqbh: rgb(143, 149, 162); --gt-z0rjgi: rgb(58, 113, 117); --gt-h6s2sz: rgb(56, 63, 80); --gt-c1ih7d: rgb(49, 79, 90); --gt-4c0rnu: rgb(158, 99, 91); }</style>
 <style>@media (prefers-reduced-motion: no-preference) {
   svg.graphally .g-flow, svg.graphally .g-dot { visibility: visible; }
   svg.graphally .g-flow { stroke-dasharray: 3 9; animation: g-flow 0.9s linear infinite; }
@@ -272,7 +275,6 @@
   100% { translate: 846px 0px; }
 }</style>
 <defs><filter id="pg-blur0" filterUnits="userSpaceOnUse" x="738" y="35" width="282" height="160"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter></defs>
-<rect class="g-bg" width="1048" height="1192" style="fill: var(--bg)"></rect>
 <g>
 <text x="24" y="35" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.54px; fill: var(--muted)">BOARD · DRAGGING A CARD · TILT SPRING</text>
 <text x="24" y="68.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 650; fill: var(--ink)">A quick drag leans the card fully in 0.12 s; it</text>
@@ -280,22 +282,22 @@
 <text x="24" y="97.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 650; fill: var(--rust)">third past its aim</text>
 <text x="201.9" y="97.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 650; fill: var(--ink)">, and is still 0.35 s after you stop</text>
 <text x="24" y="129.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">One drag played through the shipped spring:</text>
-<text x="313.3" y="129.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: var(--ink)">0.4 s to the right at 1.6 px/ms, a 0.6 s stop, then 0.6 s</text>
+<text x="313.4" y="129.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: var(--ink)">0.4 s to the right at 1.6 px/ms, a 0.6 s stop, then 0.6 s</text>
 <text x="24" y="149.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: var(--ink)">back at 0.6 px/ms.</text>
 <text x="148.3" y="149.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">Time runs left to right through all three rows; each card stands over its moment,</text>
 <text x="24" y="169.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">at its true angle. Up on the chart is a lean to the right.</text>
 <g data-id="bench" data-box="734,24,290,170">
 <rect x="734" y="24" width="290" height="170" rx="10" style="fill: var(--wash)"></rect>
-<rect x="759.5" y="50.5" width="239" height="117" rx="7.5" style="fill: none; stroke: var(--gt-p3p27w)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<rect x="759.5" y="50.5" width="239" height="117" rx="7.5" style="fill: none; stroke: var(--gt-1qqujcq)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <g data-anim="0">
 <g transform="matrix(0.9982 0.0593 -0.0593 0.9982 8.0114 -51.9385)">
 <g data-id="live" data-box="759,50,240,118">
 <rect x="759" y="56" width="240" height="118" rx="8" style="fill: rgb(20, 40, 80)" fill-opacity="0.14" filter="url(#pg-blur0)"></rect>
 <rect x="759.5" y="50.5" width="239" height="117" rx="7.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
 <rect x="776" y="65" width="46" height="7" rx="3.5" style="fill: var(--woad)"></rect>
-<rect x="776" y="88" width="170" height="7" rx="3.5" style="fill: var(--gt-2j58z4)"></rect>
-<rect x="776" y="107" width="120" height="7" rx="3.5" style="fill: var(--gt-2j58z4)"></rect>
-<rect x="964" y="135" width="20" height="20" rx="10" style="fill: var(--gt-k2ieuz)"></rect>
+<rect x="776" y="88" width="170" height="7" rx="3.5" style="fill: var(--gt-icrb8f)"></rect>
+<rect x="776" y="107" width="120" height="7" rx="3.5" style="fill: var(--gt-icrb8f)"></rect>
+<rect x="964" y="135" width="20" height="20" rx="10" style="fill: var(--gt-zuxh5a)"></rect>
 </g>
 </g>
 </g>
@@ -307,14 +309,14 @@
 <text x="734" y="262" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">below at real speed.</text>
 <g data-id="phases" data-box="164,288,846,542">
 <line x1="164.5" y1="288" x2="164.5" y2="830" style="stroke: var(--rule)" stroke-width="1"></line>
-<rect x="221.7" y="288" width="153.8" height="542" rx="0" style="fill: var(--gt-i5vqvk)"></rect>
+<rect x="221.7" y="288" width="153.8" height="542" rx="0" style="fill: var(--gt-1si49qy)"></rect>
 <line x1="222.2" y1="288" x2="222.2" y2="830" style="stroke: var(--rule)" stroke-width="1"></line>
 <text x="231.7" y="304" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 650; letter-spacing: 1.1px; fill: var(--ink)">DRAG RIGHT →</text>
 <text x="231.7" y="319" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">1.6 px/ms, 0.4 s</text>
 <line x1="376" y1="288" x2="376" y2="830" style="stroke: var(--rule)" stroke-width="1"></line>
 <text x="385.5" y="304" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 650; letter-spacing: 1.1px; fill: var(--ink)">STOP</text>
 <text x="385.5" y="319" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0.6 s</text>
-<rect x="606.2" y="288" width="230.7" height="542" rx="0" style="fill: var(--gt-i5vqvk)"></rect>
+<rect x="606.2" y="288" width="230.7" height="542" rx="0" style="fill: var(--gt-1si49qy)"></rect>
 <line x1="606.7" y1="288" x2="606.7" y2="830" style="stroke: var(--rule)" stroke-width="1"></line>
 <text x="616.2" y="304" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 650; letter-spacing: 1.1px; fill: var(--ink)">← DRAG BACK</text>
 <text x="616.2" y="319" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0.6 px/ms, 0.6 s</text>
@@ -334,103 +336,103 @@
 <text x="24" y="596" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">a lean to the</text>
 <text x="24" y="611" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">right</text>
 <g data-id="poses" data-box="164,328,846,100">
-<rect x="174.9" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<rect x="174.9" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-xnw6us)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <rect x="174.9" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
 <rect x="182.4" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
-<rect x="182.4" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
-<rect x="182.4" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="182.4" y="360" width="40" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
+<rect x="182.4" y="369" width="26" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
 <text x="188.9" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">0.0°</text>
-<rect x="255.3" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<rect x="255.3" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-xnw6us)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <g transform="matrix(0.9971 0.0766 -0.0766 0.9971 28.6423 -20.6007)">
 <rect x="255.3" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
 <rect x="262.8" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
-<rect x="262.8" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
-<rect x="262.8" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="262.8" y="360" width="40" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
+<rect x="262.8" y="369" width="26" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
 </g>
 <text x="264.9" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--rust)">+4.4°</text>
-<rect x="328.8" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<rect x="328.8" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-xnw6us)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <g transform="matrix(0.9982 0.0602 -0.0602 0.9982 22.5171 -20.8044)">
 <rect x="328.8" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
 <rect x="336.3" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
-<rect x="336.3" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
-<rect x="336.3" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="336.3" y="360" width="40" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
+<rect x="336.3" y="369" width="26" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
 </g>
-<text x="338.7" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">+3.5°</text>
-<rect x="393.4" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<text x="338.6" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">+3.5°</text>
+<rect x="393.4" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-xnw6us)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <g transform="matrix(0.9998 -0.0176 0.0176 0.9998 -6.3084 7.4452)">
 <rect x="393.4" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
 <rect x="400.9" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
-<rect x="400.9" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
-<rect x="400.9" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="400.9" y="360" width="40" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
+<rect x="400.9" y="369" width="26" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
 </g>
 <text x="404.3" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--rust)">−1.0°</text>
-<rect x="501.8" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<rect x="501.8" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-xnw6us)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <g transform="matrix(1 -0.0002 0.0002 1 -0.076 0.1109)">
 <rect x="501.8" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
 <rect x="509.3" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
-<rect x="509.3" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
-<rect x="509.3" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="509.3" y="360" width="40" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
+<rect x="509.3" y="369" width="26" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
 </g>
 <text x="515.8" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">0.0°</text>
-<rect x="644.5" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<rect x="644.5" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-xnw6us)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <g transform="matrix(0.9993 -0.0374 0.0374 0.9993 -13.1099 25.3932)">
 <rect x="644.5" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
 <rect x="652" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
-<rect x="652" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
-<rect x="652" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="652" y="360" width="40" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
+<rect x="652" y="369" width="26" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
 </g>
 <text x="656.2" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--rust)">−2.1°</text>
-<rect x="751.8" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<rect x="751.8" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-xnw6us)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <g transform="matrix(0.9996 -0.0298 0.0298 0.9996 -10.4735 23.3878)">
 <rect x="751.8" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
 <rect x="759.3" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
-<rect x="759.3" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
-<rect x="759.3" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="759.3" y="360" width="40" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
+<rect x="759.3" y="369" width="26" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
 </g>
 <text x="763.3" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">−1.7°</text>
-<rect x="852.1" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<rect x="852.1" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-xnw6us)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <g transform="matrix(1 0.0077 -0.0077 1 2.8393 -6.8055)">
 <rect x="852.1" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
 <rect x="859.6" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
-<rect x="859.6" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
-<rect x="859.6" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="859.6" y="360" width="40" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
+<rect x="859.6" y="369" width="26" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
 </g>
 <text x="861.7" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--rust)">+0.4°</text>
-<rect x="944" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-1ou9ox7)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<rect x="944" y="344.5" width="55" height="37" rx="4.5" style="fill: none; stroke: var(--gt-xnw6us)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <g transform="matrix(1 0.0008 -0.0008 1 0.2724 -0.7291)">
 <rect x="944" y="344.5" width="55" height="37" rx="4.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1"></rect>
 <rect x="951.5" y="351" width="18" height="4" rx="2" style="fill: var(--woad)"></rect>
-<rect x="951.5" y="360" width="40" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
-<rect x="951.5" y="369" width="26" height="4" rx="2" style="fill: var(--gt-2j58z4)"></rect>
+<rect x="951.5" y="360" width="40" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
+<rect x="951.5" y="369" width="26" height="4" rx="2" style="fill: var(--gt-icrb8f)"></rect>
 </g>
 <text x="958" y="407" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 650; fill: var(--woad)">0.0°</text>
 </g>
 <g data-id="speed" data-box="164,428,846,112">
 <line x1="164" y1="428.5" x2="1010" y2="428.5" style="stroke: var(--rule)" stroke-width="1"></line>
-<line x1="164" y1="485" x2="1010" y2="485" style="stroke: var(--gt-17711x7)" stroke-width="1"></line>
-<line x1="164" y1="449.9" x2="1010" y2="449.9" style="stroke: var(--gt-x7hx8a)" stroke-width="1" stroke-dasharray="5 4"></line>
+<line x1="164" y1="485" x2="1010" y2="485" style="stroke: var(--gt-1a5oqbh)" stroke-width="1"></line>
+<line x1="164" y1="449.9" x2="1010" y2="449.9" style="stroke: var(--gt-z0rjgi)" stroke-width="1" stroke-dasharray="5 4"></line>
 <text x="130.6" y="452.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--teal)">+1.2</text>
-<line x1="164" y1="520" x2="1010" y2="520" style="stroke: var(--gt-x7hx8a)" stroke-width="1" stroke-dasharray="5 4"></line>
+<line x1="164" y1="520" x2="1010" y2="520" style="stroke: var(--gt-z0rjgi)" stroke-width="1" stroke-dasharray="5 4"></line>
 <text x="130.6" y="522.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--teal)">−1.2</text>
 <text x="146.7" y="487.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0</text>
 <text x="398.7" y="441.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--teal)">1.2 px/ms or faster aims at the full 3.4°</text>
 </g>
 <g data-id="tilt" data-box="164,540,846,290">
 <line x1="164" y1="540.5" x2="1010" y2="540.5" style="stroke: var(--rule)" stroke-width="1"></line>
-<rect x="164" y="541" width="846" height="24.1" rx="0" style="fill: var(--gt-18amfzj)"></rect>
-<rect x="164" y="805.9" width="846" height="24.1" rx="0" style="fill: var(--gt-18amfzj)"></rect>
+<rect x="164" y="541" width="846" height="24.1" rx="0" style="fill: var(--gt-h6s2sz)"></rect>
+<rect x="164" y="805.9" width="846" height="24.1" rx="0" style="fill: var(--gt-h6s2sz)"></rect>
 <line x1="164" y1="595" x2="1010" y2="595" style="stroke: var(--rule)" stroke-width="1"></line>
 <line x1="164" y1="777" x2="1010" y2="777" style="stroke: var(--rule)" stroke-width="1"></line>
 <line x1="164" y1="640.5" x2="1010" y2="640.5" style="stroke: var(--rule)" stroke-width="1"></line>
 <line x1="164" y1="731.5" x2="1010" y2="731.5" style="stroke: var(--rule)" stroke-width="1"></line>
-<line x1="164" y1="686" x2="1010" y2="686" style="stroke: var(--gt-17711x7)" stroke-width="1"></line>
-<text x="99.7" y="568.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink)">+4.5° cap</text>
+<line x1="164" y1="686" x2="1010" y2="686" style="stroke: var(--gt-1a5oqbh)" stroke-width="1"></line>
+<text x="99.5" y="568.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink)">+4.5° cap</text>
 <text x="123.9" y="597.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">+3.4°</text>
 <text x="126.8" y="643.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">+1.7°</text>
 <text x="141.5" y="688.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">0°</text>
 <text x="126.8" y="734.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">−1.7°</text>
 <text x="123.9" y="779.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">−3.4°</text>
-<text x="99.7" y="809.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink)">−4.5° cap</text>
+<text x="99.5" y="809.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: var(--ink)">−4.5° cap</text>
 <g data-id="n-peak" data-box="291,701.5,170,67">
 <text x="290.9" y="716.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 650; fill: var(--rust)">4.4° at 0.31 s</text>
 <text x="290.9" y="732.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">0.16 s after the drag starts:</text>
@@ -501,7 +503,7 @@
 <text x="358" y="1001.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">flick. A slower drag leans</text>
 <text x="358" y="1018.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">less.</text>
 <text x="530" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 650; fill: var(--teal)">50</text>
-<text x="558.9" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: var(--muted)">ms</text>
+<text x="559.3" y="924" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: var(--muted)">ms</text>
 <text x="530" y="945" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; fill: var(--muted)">SPEED WINDOW</text>
 <text x="530" y="967.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">The last 3 frames: the aim</text>
 <text x="530" y="984.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">drops to upright 50 ms</text>
@@ -522,16 +524,16 @@
 <text x="874" y="1032.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">about 5.5°.</text>
 <line x1="24" y1="1061.3" x2="1024" y2="1061.3" style="stroke: var(--rule)" stroke-width="1"></line>
 <text x="24" y="1085.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.1px; fill: var(--muted)">KEY</text>
-<rect x="164" y="1076.3" width="24" height="11" rx="0" style="fill: var(--gt-e3lgwb)"></rect>
+<rect x="164" y="1076.3" width="24" height="11" rx="0" style="fill: var(--gt-c1ih7d)"></rect>
 <line x1="164" y1="1076.8" x2="188" y2="1076.8" style="stroke: var(--teal)" stroke-width="1"></line>
 <text x="195" y="1085.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">pointer speed</text>
 <line x1="295.3" y1="1081.8" x2="319.3" y2="1081.8" style="stroke: var(--teal)" stroke-width="2" stroke-dasharray="5 4"></line>
 <text x="326.3" y="1085.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">the angle aimed at, set by the speed</text>
 <line x1="553.8" y1="1081.8" x2="577.8" y2="1081.8" style="stroke: var(--woad)" stroke-width="2"></line>
 <text x="584.8" y="1085.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">the card's angle, following the aim as a spring</text>
-<rect x="866.6" y="1076.3" width="24" height="11" rx="0" style="fill: var(--gt-carva7)"></rect>
+<rect x="866.6" y="1076.3" width="24" height="11" rx="0" style="fill: var(--gt-4c0rnu)"></rect>
 <text x="897.6" y="1085.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">swing past the aim</text>
-<rect x="164" y="1098.3" width="24" height="11" rx="0" style="fill: var(--gt-18amfzj)"></rect>
+<rect x="164" y="1098.3" width="24" height="11" rx="0" style="fill: var(--gt-h6s2sz)"></rect>
 <text x="195" y="1107.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">beyond the 4.5° cap</text>
 <text x="164" y="1131.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">Simulated from the shipped numbers (spring 900 / 20 / 1, a 50 ms speed window, 3.4° at 1.2 px/ms or more, a 4.5° cap); every angle and time written comes</text>
 <text x="164" y="1147.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">from that run. Chosen for the figure: the drag's speeds and times, each move speeding up and slowing down over 60 ms, and an aim that grows in proportion</text>

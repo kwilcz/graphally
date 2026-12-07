@@ -2,7 +2,10 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
+   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
+   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
+   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
+   ground, read as raised in the dark as in the light. A brand theme redefines
    the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
@@ -11,10 +14,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -26,7 +29,7 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<style>svg.graphally { --gt-17vl0fo: rgba(18, 128, 122, 0.09); --gt-1yzp86f: rgba(31, 99, 182, 0.08); --gt-i1a65m: rgba(196, 57, 29, 0.08); } svg.graphally[data-theme="dark"] { --gt-17vl0fo: rgba(79, 193, 184, 0.09); --gt-1yzp86f: rgba(124, 172, 240, 0.08); --gt-i1a65m: rgba(255, 125, 97, 0.08); }</style>
+<style>svg.graphally { --gt-17vl0fo: rgba(18, 128, 122, 0.09); --gt-yomecw: rgba(31, 99, 182, 0.08); --gt-1xijm6m: rgba(196, 57, 29, 0.08); } svg.graphally[data-theme="dark"] { --gt-17vl0fo: rgba(79, 193, 184, 0.09); --gt-yomecw: rgba(127, 175, 243, 0.08); --gt-1xijm6m: rgba(255, 142, 113, 0.08); }</style>
 <defs><marker id="pg-m0" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--woad)"></path></marker>
 <marker id="pg-m1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--wire)"></path></marker>
 <marker id="pg-m2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--teal)"></path></marker>
@@ -44,7 +47,6 @@
 <symbol id="pg-aws-aws-glue-data-catalog" viewBox="0 0 48 48"><path fill="#8c4fff" fill-rule="evenodd" d="M21.306 18.375C23.678 18.932 26.68 19 28 19s4.323-.068 6.695-.625L29 29.764V33h-2v-3.236zM28 15c3.95 0 6.573.561 7.617 1-1.044.441-3.667 1-7.617 1-3.949 0-6.571-.559-7.616-1 1.045-.439 3.667-1 7.616-1m3 20v-4.764l6.642-13.284c.226-.278.358-.593.358-.952 0-2.783-7.654-3-10-3s-10 .217-10 3c0 .359.131.674.358.952L25 30.236V35zM4 2h5v2H6v40h3v2H4zm12 40h24v-2H16zm0-4h24v-2H16zm0-26h24v-2H16zm0-4h24V6H16zm-3 36h29V4H13zm-2 2h33V2H11z"/></symbol>
 <symbol id="pg-aws-amazon-simple-queue-service" viewBox="0 0 64 64"><g fill="none" fill-rule="evenodd"><path fill="#e7157b" d="M0 0h64v64H0z"/><path fill="#fff" d="m23.847 35.514 1.999-2.95a.98.98 0 0 0 .002-1.096l-2-2.976-1.665 1.092.96 1.429h-3.127v1.975h3.136l-.967 1.427zm17.996-.002 2-2.964a.98.98 0 0 0 0-1.096l-2-2.962-1.664 1.095.964 1.429h-3.131v1.975h3.13l-.963 1.427zM28.494 32c0 1.485-.232 2.896-.667 4.154a13.4 13.4 0 0 1 4.188-.654c1.44 0 2.879.218 4.188.654-.434-1.258-.667-2.669-.667-4.154 0-1.483.233-2.894.667-4.152-2.62.872-5.755.872-8.376 0 .435 1.258.667 2.669.667 4.152m-4.19 7.62a.98.98 0 0 1 0-1.397c1.372-1.356 2.19-3.682 2.19-6.223 0-2.539-.818-4.865-2.19-6.221a.98.98 0 0 1 0-1.397 1.007 1.007 0 0 1 1.413 0c2.942 2.907 9.654 2.907 12.597 0a1.007 1.007 0 0 1 1.414 0 .98.98 0 0 1 0 1.397c-1.373 1.356-2.193 3.682-2.193 6.221s.82 4.867 2.193 6.223a.98.98 0 0 1 0 1.397 1 1 0 0 1-.707.29 1 1 0 0 1-.707-.29c-2.943-2.907-9.655-2.907-12.597 0a1.007 1.007 0 0 1-1.414 0m26.969-9.357a2.5 2.5 0 0 0-1.764-.722 2.5 2.5 0 0 0-1.763.722 2.43 2.43 0 0 0-.731 1.741c0 .66.26 1.278.73 1.743a2.52 2.52 0 0 0 3.528 0 2.446 2.446 0 0 0 0-3.484m1.413 4.88a4.5 4.5 0 0 1-3.177 1.3 4.5 4.5 0 0 1-3.177-1.3 4.38 4.38 0 0 1-1.317-3.139c0-1.185.468-2.3 1.317-3.139a4.5 4.5 0 0 1 3.177-1.3c1.2 0 2.329.462 3.177 1.301a4.406 4.406 0 0 1 0 6.277M16.254 30.28a2.5 2.5 0 0 0-1.762-.721c-.667 0-1.293.256-1.765.72a2.447 2.447 0 0 0 0 3.486c.942.929 2.586.93 3.527 0a2.447 2.447 0 0 0 0-3.485m1.414 4.881a4.5 4.5 0 0 1-3.176 1.3 4.5 4.5 0 0 1-3.178-1.3 4.407 4.407 0 0 1 0-6.278 4.5 4.5 0 0 1 3.178-1.3c1.2 0 2.328.462 3.176 1.3a4.407 4.407 0 0 1 0 6.278m25.763 8.175c-6.329 6.253-16.627 6.253-22.956 0-1.634-1.614-2.651-3.275-3.513-5.732l-1.89.647c.968 2.762 2.125 4.64 3.99 6.481C22.616 48.245 27.284 50 31.952 50c4.67 0 9.338-1.755 12.892-5.268 1.989-1.964 3.22-3.904 4.111-6.485l-1.891-.64c-.788 2.279-1.874 3.991-3.633 5.729M16.96 26.399l-1.887-.649c.96-2.728 2.153-4.667 3.993-6.484 7.105-7.021 18.667-7.021 25.772 0 1.943 1.919 3.211 3.919 4.114 6.484l-1.887.649c-.81-2.3-1.899-4.016-3.64-5.737-6.327-6.25-16.62-6.25-22.946 0-1.633 1.614-2.653 3.277-3.519 5.737"/></g></symbol>
 <symbol id="pg-aws-amazon-cloud-watch-alarm" viewBox="0 0 48 48"><path fill="#e7157b" fill-rule="evenodd" d="M41.425 40.668h-6.788V19.83c2.185.695 4.602.695 6.788 0zm.57-23.208a9.27 9.27 0 0 1-7.928 0 1 1 0 0 0-1.43.902v23.306a1 1 0 0 0 1 1h8.788a1 1 0 0 0 1-1V18.361a1 1 0 0 0-1.43-.902M38.03 4a5.157 5.157 0 0 1 5.152 5.152 5.16 5.16 0 0 1-5.152 5.152 5.157 5.157 0 0 1-5.151-5.152A5.157 5.157 0 0 1 38.03 4m0 12.304a7.16 7.16 0 0 0 7.152-7.152C45.183 5.209 41.975 2 38.03 2S30.88 5.209 30.88 9.15c0 3.944 3.208 7.153 7.15 7.153M2 46.183h43.94v-2H2zm18.575-5.517h6.788V27.728h-6.788zm-1 2h8.788a1 1 0 0 0 1-1V26.728a1 1 0 0 0-1-1h-8.788a1 1 0 0 0-1 1v14.94a1 1 0 0 0 1 1m-13.06-2h6.788V23.335H6.516zm-1 2h8.788a1 1 0 0 0 1-1V22.335a1 1 0 0 0-1-1H5.516a1 1 0 0 0-1 1v19.333a1 1 0 0 0 1 1"/></symbol></defs>
-<rect class="g-bg" width="1228" height="964" style="fill: var(--bg)"></rect>
 <g>
 <text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">Telemetry ingestion on AWS</text>
 <text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Validated once by one Lambda function, then split three ways: live dashboards, the data lake and analytics, and the failure path</text>
@@ -59,8 +61,8 @@
 <text x="222" y="827.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">across the two availability zones of eu-west-1</text>
 <text x="222" y="845.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">itself, so nothing is deployed per zone.</text>
 <rect x="728" y="130.9" width="458" height="128" rx="8" style="fill: var(--gt-17vl0fo)"></rect>
-<rect x="728" y="264.9" width="458" height="431" rx="8" style="fill: var(--gt-1yzp86f)"></rect>
-<rect x="728" y="701.9" width="458" height="149" rx="8" style="fill: var(--gt-i1a65m)"></rect>
+<rect x="728" y="264.9" width="458" height="431" rx="8" style="fill: var(--gt-yomecw)"></rect>
+<rect x="728" y="701.9" width="458" height="149" rx="8" style="fill: var(--gt-1xijm6m)"></rect>
 <text x="742" y="154" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.32px; fill: var(--teal)">LIVE DASHBOARDS</text>
 <text x="742" y="288" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.32px; fill: var(--woad)">DATA LAKE AND ANALYTICS</text>
 <text x="742" y="725" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.32px; fill: var(--rust)">FAILURE PATH</text>
@@ -131,21 +133,21 @@
 </g>
 <g data-id="dlq" data-box="764,739,108,105">
 <use href="#pg-aws-amazon-simple-queue-service" x="794" y="738.9" width="48" height="48" style="color: var(--ink)"></use>
-<text x="770" y="804.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">SQS dead-letter</text>
+<text x="770.2" y="804.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">SQS dead-letter</text>
 <text x="799.3" y="819.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">queue</text>
 </g>
 <g data-id="alarm" data-box="928,739,108,105">
 <use href="#pg-aws-amazon-cloud-watch-alarm" x="958" y="738.9" width="48" height="48" style="color: var(--ink)"></use>
 <text x="945.5" y="804.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">CloudWatch</text>
 <text x="965.3" y="819.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">alarm</text>
-<text x="932.9" y="839.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">on a queue metric</text>
+<text x="932.8" y="839.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">on a queue metric</text>
 </g>
 <line x1="24" y1="907.6" x2="54" y2="907.6" style="stroke: var(--ink)" stroke-width="1"></line>
 <text x="62" y="910.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">records move</text>
 <line x1="164.5" y1="907.6" x2="194.5" y2="907.6" style="stroke: var(--ink)" stroke-width="1" stroke-dasharray="5 4"></line>
 <text x="202.5" y="910.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">no records move: table definitions, a queue metric</text>
-<rect x="504" y="903.6" width="8" height="8" rx="4" style="fill: none; stroke: var(--rust)" stroke-width="2"></rect>
-<text x="521" y="910.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">enters AWS</text>
+<rect x="504.1" y="903.6" width="8" height="8" rx="4" style="fill: none; stroke: var(--rust)" stroke-width="2"></rect>
+<text x="521.1" y="910.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">enters AWS</text>
 <text x="24" y="935.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">Not shown: the devices' type, number and authentication; who the alarm notifies.</text>
 <g data-edge="curated-&gt;crawler" data-sides="bottom,top"><path d="M818,549 L818,599" style="fill: none; stroke: var(--woad)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="catalog-&gt;athena" data-sides="top,bottom"><path d="M982,599 L982,549" style="fill: none; stroke: var(--woad)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
@@ -164,8 +166,8 @@
 <path d="M191,496.4 A5,5 0 1 1 201,496.4 A5,5 0 1 1 191,496.4 Z" style="fill: var(--card); stroke: var(--rust)" stroke-width="2"></path>
 <text class="g-edge" x="345.7" y="490" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">IoT rule</text>
 <text class="g-edge" x="884.8" y="204" style="fill: var(--ink); paint-order: stroke; stroke: var(--gt-17vl0fo); stroke-width: 4px; stroke-linejoin: round">feeds</text>
-<text class="g-edge" x="883.5" y="638" style="fill: var(--ink); paint-order: stroke; stroke: var(--gt-1yzp86f); stroke-width: 4px; stroke-linejoin: round">writes</text>
-<text class="g-edge" x="882.8" y="785" style="fill: var(--ink); paint-order: stroke; stroke: var(--gt-i1a65m); stroke-width: 4px; stroke-linejoin: round">metric</text>
+<text class="g-edge" x="883.4" y="638" style="fill: var(--ink); paint-order: stroke; stroke: var(--gt-yomecw); stroke-width: 4px; stroke-linejoin: round">writes</text>
+<text class="g-edge" x="882.6" y="785" style="fill: var(--ink); paint-order: stroke; stroke: var(--gt-1xijm6m); stroke-width: 4px; stroke-linejoin: round">metric</text>
 <text class="g-edge" x="710.3" y="490.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">valid</text>
 <text class="g-edge" x="124.2" y="490" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">MQTT</text>
 <text class="g-edge" x="710.3" y="341" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">valid</text>

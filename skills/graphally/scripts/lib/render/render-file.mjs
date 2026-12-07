@@ -32,8 +32,7 @@ async function compileFile(page, job, { options, server }) {
 const UNTHEMED_ROOT = /^<svg ([^>]*?)class="graphally"(?! data-theme)/;
 const darkCopy = svg => svg.replace(UNTHEMED_ROOT, '<svg $1class="graphally" data-theme="dark"');
 
-// The page goes dark too, so a figure with no background of its own (background="none") is shown
-// on the dark ground it was drawn for.
+// The page goes dark too: the dark tokens apply to the whole page, the figure's halos included.
 async function captureDark(page, selector, file, box, fast) {
   await page.evaluate(`${selector}.setAttribute('data-theme', 'dark');`
     + " document.documentElement.dataset.theme = 'dark'");
@@ -81,10 +80,14 @@ async function writePngs(page, job, { scale, dark, options }, result, index, nam
   await page.viewport(width, height, scale);
   const box = await page.evaluate(pageBoxExpression(selector));
   if (box.y + box.height > height) await page.viewport(width, box.y + box.height, scale);
+  // A figure with no background of its own (background="none") is captured on no ground at all.
+  const bare = !result.svg.includes('class="g-bg"');
+  if (bare) await page.transparentGround(true);
   const png = path.join(job.outDir, `${name}.png`);
   fs.writeFileSync(png, await page.screenshot(box, { fast }));
   if (dark) await captureDark(page, selector, path.join(job.outDir, `${name}-dark.png`), box, fast);
   const frames = options.frames?.length ? await writeFrames(page, job, options.frames, selector, box, name, fast) : [];
+  if (bare) await page.transparentGround(false);
   if (options.frames?.length && !frames.length) job.out.push(`  note: --frames: ${name} has no motion to capture`);
   return png;
 }
