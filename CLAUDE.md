@@ -27,3 +27,5 @@ freely, or freely within a notation), that look becomes what the skill does by d
   engine or docs changes, run `node tools/test.mjs`.
 - The installed graphally plugin can be an older release than this repository: test the skill
   from `skills/graphally`.
+- `skills/` is the plugin the Claude directory installs (`skills/.claude-plugin/plugin.json`,
+  submitted with the plugin path `skills`): only skill folders go in it, never samples or docs.

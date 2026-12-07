@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // The skill as something shipped and used: its Node API and npm package, its version, batch
 // renders, the cloud icon packs fetched on demand, and the examples its documents give.
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -110,6 +110,22 @@ export async function versionNumbers() {
   const labelSets = [[], ['docs'], ['minor'], ['docs minor'], ['minor', 'major']];
   const kinds = (await Promise.all(labelSets.map(labels => runVersion('--kind', ...labels)))).map(kind => kind.text);
   check(kinds.join() === 'build,build,minor,minor,major', `--kind gave ${kinds.join(', ')}`);
+}
+
+// The plugin the Claude directory lists is the skills folder, submitted with the plugin path
+// skills: the directory scans that folder whole and installs it whole, so it holds the skill
+// folders and nothing else (no samples, no docs). Its manifest says what the Claude Code manifest
+// at the root says, with the folder itself as the place its skills are.
+export function directoryPlugin() {
+  const manifest = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+  const { skills, ...listed } = manifest('skills/.claude-plugin/plugin.json');
+  check(skills === './', `skills/.claude-plugin/plugin.json names its skills ${JSON.stringify(skills)}, not "./"`);
+  check(JSON.stringify(listed) === JSON.stringify(manifest('.claude-plugin/plugin.json')),
+    'skills/.claude-plugin/plugin.json and .claude-plugin/plugin.json differ beyond skills');
+  const tracked = execFileSync('git', ['ls-files', '-z', 'skills'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+  const stray = [...new Set(tracked.map(file => file.split('/')[1]))]
+    .filter(name => name !== '.claude-plugin' && !tracked.includes(`skills/${name}/SKILL.md`));
+  check(!stray.length, `skills/ holds more than skill folders, and the Claude directory would ship them: ${stray.join(', ')}`);
 }
 
 // Several files in one call print in the order given, whichever finishes first.
