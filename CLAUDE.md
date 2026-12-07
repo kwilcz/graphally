@@ -24,7 +24,7 @@ freely, or freely within a notation), that look becomes what the skill does by d
   which boundary), not drawing instructions.
 - Render samples with the viewer header, `--png2x --themes`, and `--recompute` after a redesign.
   Every sample and docs figure has `background="none"`, so it sits on GitHub's white and dark
-  (`#212830`) pages without a box; check a new one on both grounds.
+  pages (`#0d1117`, `#212830`) without a box; check a new one on all three grounds.
 - After an engine change, rebuild the viewer (`node tools/build-viewer.mjs`); before committing
   engine or docs changes, run `node tools/test.mjs`.
 - The installed graphally plugin can be an older release than this repository: test the skill

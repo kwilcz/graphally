@@ -2,11 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
-   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
-   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
-   ground, read as raised in the dark as in the light. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -247,8 +248,7 @@
 <text x="404.9" y="653.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--card)">the same kind for all eight</text>
 </g>
 <text x="24" y="696.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">In each miniature the tint shows what places the boxes: blue, the grid or the nested groups written in HTML and CSS; orange, the grid a helper makes first. Teal</text>
-<text x="24" y="711.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">marks are the drawing script's.</text>
-<path d="M350.8,202.3 L362.8,202.3" style="fill: none; stroke: var(--wire)" stroke-width="1" marker-end="url(#pg-m0)"></path>
+<text x="24" y="711.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">marks are the drawing script's.</text><path d="M350.8,202.3 L362.8,202.3" style="fill: none; stroke: var(--wire)" stroke-width="1" marker-end="url(#pg-m0)"></path>
 <path d="M381.4,202.3 L402.7,202.3 L402.7,236.8" style="fill: none; stroke: var(--wire)" stroke-width="1" marker-end="url(#pg-m0)"></path>
 <path d="M412,243.8 L429.5,243.8 L429.5,207.8" style="fill: none; stroke: var(--wire)" stroke-width="1" marker-end="url(#pg-m0)"></path>
 <path d="M458.2,201.3 L458.2,217" style="fill: none; stroke: var(--wire)" stroke-width="1" marker-end="url(#pg-m0)"></path>

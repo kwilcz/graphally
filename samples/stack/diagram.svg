@@ -2,11 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
-   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
-   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
-   ground, read as raised in the dark as in the light. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -132,9 +133,7 @@
 <text x="588" y="779.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Key Vault</text>
 <text x="588" y="797.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Policies</text>
 <line x1="24" y1="829.3" x2="1024" y2="829.3" style="stroke: var(--rule)" stroke-width="1"></line>
-<text x="24" y="852.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">The brief names no Azure service for the mobile app, the portal or customer sign-in, so none is shown; services are listed in the order of the icons on each plate.</text>
-<g data-edge="integration-&gt;outside" data-sides="right,left"><path d="M705,520.5 L841,520.5" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<path d="M241,752.8 L396,711.8 L551,752.8 L396,793.8 Z" style="fill: color-mix(in srgb, var(--woad) 68%, var(--card)); stroke: var(--card)" stroke-width="1.2"></path>
+<text x="24" y="852.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">The brief names no Azure service for the mobile app, the portal or customer sign-in, so none is shown; services are listed in the order of the icons on each plate.</text><g data-edge="integration-&gt;outside" data-sides="right,left"><path d="M705,520.5 L841,520.5" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g><path d="M241,752.8 L396,711.8 L551,752.8 L396,793.8 Z" style="fill: color-mix(in srgb, var(--woad) 68%, var(--card)); stroke: var(--card)" stroke-width="1.2"></path>
 <path d="M241,752.8 L396,793.8 L396,808.8 L241,767.8 Z" style="fill: color-mix(in srgb, var(--woad) 98%, var(--card)); stroke: var(--card)" stroke-width="1.2"></path>
 <path d="M396,793.8 L551,752.8 L551,767.8 L396,808.8 Z" style="fill: color-mix(in srgb, var(--woad) 86.66666666666667%, #000); stroke: var(--card)" stroke-width="1.2"></path>
 <use href="#pg-azure-virtual-networks" x="347.9" y="735.8" width="28" height="28" style="color: var(--ink)"></use>

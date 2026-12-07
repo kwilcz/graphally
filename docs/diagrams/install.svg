@@ -2,11 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
-   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
-   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
-   ground, read as raised in the dark as in the light. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -187,12 +188,10 @@
 <text x="353.4" y="1048.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">what readers get</text>
 <line x1="467.4" y1="1045.4" x2="493.4" y2="1045.4" style="stroke: var(--amber)" stroke-width="2" stroke-dasharray="5 4"></line>
 <text x="500.4" y="1048.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">fetched from the internet</text>
-<text x="24" y="1072" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">Commands are shown without their arguments.</text>
-<g data-edge="agent-&gt;skillmd" data-sides="top,bottom" data-out="top" data-in="bottom"><path d="M226,521 L226,475" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<text x="24" y="1072" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">Commands are shown without their arguments.</text><g data-edge="agent-&gt;skillmd" data-sides="top,bottom" data-out="top" data-in="bottom"><path d="M226,521 L226,475" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="render-&gt;svg" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M582.5,634 L582.5,642 Q582.5,648 576.5,648 L517,648 Q511,648 511,654 L511,678" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="render-&gt;png" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M582.5,634 L582.5,642 Q582.5,648 588.5,648 L648,648 Q654,648 654,654 L654,678" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="agent-&gt;render" data-sides="right,left"><path d="M292,577 L446,577" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<path d="M80.5,252.6 C80.5,298.8 440,293.5 440,339.8" style="fill: none; stroke: var(--woad)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+<g data-edge="agent-&gt;render" data-sides="right,left"><path d="M292,577 L446,577" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g><path d="M80.5,252.6 C80.5,298.8 440,293.5 440,339.8" style="fill: none; stroke: var(--woad)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M251.6,252.6 C251.6,296.2 440,296.2 440,339.8" style="fill: none; stroke: var(--woad)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M426,252.6 C426,296.2 440,296.2 440,339.8" style="fill: none; stroke: var(--woad)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M601.8,252.6 C601.8,296.2 440,296.2 440,339.8" style="fill: none; stroke: var(--woad)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -202,8 +201,7 @@
 <path d="M736.3,437.8 A3.7,3.7 0 1 1 743.7,437.8 A3.7,3.7 0 1 1 736.3,437.8 Z" style="fill: var(--card); stroke: var(--amber)" stroke-width="1.6"></path>
 <path d="M226.3,732 C226.3,806 154.7,806 154.7,880" style="fill: none; stroke: var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pg-m3)"></path>
 <path d="M226.3,732 C226.3,806 440,806 440,880" style="fill: none; stroke: var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pg-m3)"></path>
-<path d="M511.3,732 C511.3,806 725.3,806 725.3,880" style="fill: none; stroke: var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pg-m3)"></path>
-<text class="g-edge" x="233" y="502" style="fill: var(--ink); paint-order: stroke; stroke: var(--lane-a); stroke-width: 4px; stroke-linejoin: round">reads</text>
+<path d="M511.3,732 C511.3,806 725.3,806 725.3,880" style="fill: none; stroke: var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pg-m3)"></path><text class="g-edge" x="233" y="502" style="fill: var(--ink); paint-order: stroke; stroke: var(--lane-a); stroke-width: 4px; stroke-linejoin: round">reads</text>
 <text class="g-edge" x="530.2" y="663" style="fill: var(--ink); paint-order: stroke; stroke: var(--lane-a); stroke-width: 4px; stroke-linejoin: round">writes</text>
 <text class="g-edge" x="357" y="571" style="fill: var(--ink); paint-order: stroke; stroke: var(--lane-a); stroke-width: 4px; stroke-linejoin: round">runs</text>
 </g>

@@ -2,11 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
-   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
-   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
-   ground, read as raised in the dark as in the light. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -89,8 +90,7 @@
 <g data-id="e" data-box="1471.5,239.5,36,36">
 <path d="M1473,257.3 A16.5,16.5 0 1 1 1506,257.3 A16.5,16.5 0 1 1 1473,257.3 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="3"></path>
 </g>
-<text x="1456.1" y="290.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">diagram.svg</text>
-<g data-edge="s-&gt;parse" data-sides="right,left"><path d="M258,134 L335,134" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<text x="1456.1" y="290.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">diagram.svg</text><g data-edge="s-&gt;parse" data-sides="right,left"><path d="M258,134 L335,134" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="edit-&gt;e" data-sides="right,left"><path d="M1382,257 L1472,257" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="refs-&gt;place" data-sides="right,left"><path d="M709,143 L783,143" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="fold-&gt;draft" data-sides="right,left"><path d="M1158,143 L1232,143" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>

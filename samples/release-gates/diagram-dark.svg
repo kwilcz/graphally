@@ -2,11 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
-   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
-   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
-   ground, read as raised in the dark as in the light. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -121,8 +122,7 @@
 <text x="302.6" y="733.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">share of users who have it, height to scale</text>
 <line x1="611.8" y1="729.3" x2="641.8" y2="729.3" style="stroke: var(--rust)" stroke-width="3"></line>
 <text x="649.8" y="733.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">a failed gate sends it back</text>
-<text x="24" y="760.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Where the brief is silent: review has no set time, so the clock starts at approval; staging serves no users; a fixed change passes every gate again.</text>
-<path d="M916.8,377.5 L1024,377.5 L1024,384.5 L916.8,384.5 Z" style="fill: var(--green); stroke: none" stroke-width="0"></path>
+<text x="24" y="760.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Where the brief is silent: review has no set time, so the clock starts at approval; staging serves no users; a fixed change passes every gate again.</text><path d="M916.8,377.5 L1024,377.5 L1024,384.5 L916.8,384.5 Z" style="fill: var(--green); stroke: none" stroke-width="0"></path>
 <text x="970.4" y="370.3" text-anchor="middle" style="font: 700 15px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--green)">5%</text>
 <path d="M119,381 L237.3,381" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M291.3,381 L445.8,381" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>

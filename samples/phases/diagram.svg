@@ -2,11 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
-   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
-   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
-   ground, read as raised in the dark as in the light. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -41,8 +42,7 @@
 <g>
 <path d="M476.2,404.1 L476.2,832.1" style="fill: none; stroke: var(--line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.9 1.7"></path>
 <path d="M738.4,404.1 L738.4,832.1" style="fill: none; stroke: var(--line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.9 1.7"></path>
-<path d="M1321.8,404.1 L1321.8,832.1" style="fill: none; stroke: var(--line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.9 1.7"></path>
-<text x="40" y="56" style="font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 2.24px; fill: var(--muted)">FABRIKAM · LOGISTICS SERVICES TO AZURE KUBERNETES SERVICE · FOR THE STEERING GROUP</text>
+<path d="M1321.8,404.1 L1321.8,832.1" style="fill: none; stroke: var(--line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.9 1.7"></path><text x="40" y="56" style="font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 2.24px; fill: var(--muted)">FABRIKAM · LOGISTICS SERVICES TO AZURE KUBERNETES SERVICE · FOR THE STEERING GROUP</text>
 <text x="40" y="119.9" style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 54px; font-weight: 800; fill: var(--ink)">The platform is built once; the services then move</text>
 <text x="40" y="175" style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 54px; font-weight: 800; fill: var(--teal)">in waves</text>
 <text x="215.2" y="175" style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 54px; font-weight: 800; fill: var(--ink)">, each</text>
@@ -147,8 +147,7 @@
 <line x1="644.6" y1="916.1" x2="670.6" y2="916.1" style="stroke: var(--teal)" stroke-width="4" stroke-dasharray="5 4"></line>
 <text x="678.6" y="922" style="font-family: Barlow, sans-serif; font-size: 15px; font-weight: 400; fill: var(--ink)">the waves between the first and the last</text>
 <text x="975" y="896.1" style="font-family: Barlow, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">Columns are not drawn to time: the brief gives no dates. It does not say how many</text>
-<text x="975" y="916.1" style="font-family: Barlow, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">waves there are, or who fixes a wave that fails its tests.</text>
-<path d="M476.2,337.9 L484.4,346.1 L476.2,354.4 L467.9,346.1 Z" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.5"></path>
+<text x="975" y="916.1" style="font-family: Barlow, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">waves there are, or who fixes a wave that fails its tests.</text><path d="M476.2,337.9 L484.4,346.1 L476.2,354.4 L467.9,346.1 Z" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.5"></path>
 <text x="476.2" y="377.7" text-anchor="middle" style="font: 700 16px 'Barlow', Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--ink)">M1</text>
 <text x="476.2" y="397.4" text-anchor="middle" style="font: 400 15px 'Barlow', Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">Landing zone approved</text>
 <path d="M738.4,337.9 L746.6,346.1 L738.4,354.4 L730.1,346.1 Z" style="fill: var(--ink); stroke: var(--ink)" stroke-width="1.5"></path>

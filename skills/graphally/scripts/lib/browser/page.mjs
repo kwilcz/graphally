@@ -100,8 +100,12 @@ class Page {
     return this.call('Emulation.setDefaultBackgroundColorOverride', color);
   }
 
-  // fast: a quicker PNG encoding, about a third faster and a third larger, for previews.
+  // fast: a quicker PNG encoding, about a third faster and a third larger, for previews. Two frames
+  // go by first (half a second at most), so a change just made (the dark theme, a transparent
+  // ground) is painted whole before the capture rather than caught half drawn.
   async screenshot(clip, { fast = false } = {}) {
+    await this.evaluate('new Promise(done => { requestAnimationFrame(() => requestAnimationFrame(done)); '
+      + 'setTimeout(done, 500); })');
     const options = {
       format: 'png', clip: { ...clip, scale: 1 }, captureBeyondViewport: true,
       ...(fast ? { optimizeForSpeed: true } : {}),

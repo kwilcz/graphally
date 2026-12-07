@@ -2,11 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
-   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
-   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
-   ground, read as raised in the dark as in the light. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -230,8 +231,7 @@
 <path d="M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5" transform="matrix(0.8025 0 0 0.8025 1009 933)" style="fill: none; stroke: var(--ink)" stroke-width="3.24" stroke-linecap="round" stroke-linejoin="round"></path>
 <text x="1035.5" y="944" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--ink)">one way out, by the answer</text>
 <text x="110" y="976.4" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">All four participants work inside Northwind, so they are lanes of one pool that hand the claim on by sequence flow. Message flows join separate pools only,</text>
-<text x="110" y="992.4" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">so the notifications are drawn as message events. Not described in this process: a deadline on the Finance review, the payment run's timing, the bank.</text>
-<g data-edge="remind" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M784,588 L784,645" style="fill: none; stroke: var(--line)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<text x="110" y="992.4" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">so the notifications are drawn as message events. Not described in this process: a deadline on the Finance review, the payment run's timing, the bank.</text><g data-edge="remind" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M784,588 L784,645" style="fill: none; stroke: var(--line)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="mgrok-&gt;mgrno" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M937,564 L937,642" style="fill: none; stroke: var(--rust)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
 <g data-edge="start-&gt;submit" data-sides="right,left"><path d="M177,213 L214,213" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m2)"></path></g>
 <g data-edge="mgrok-&gt;amount" data-sides="right,left"><path d="M959,542 L1028,542" style="fill: none; stroke: var(--ink)" stroke-width="1.5" marker-end="url(#pg-m2)"></path></g>
@@ -249,8 +249,7 @@
 <g data-edge="over" data-sides="bottom,left" data-out="bottom" data-in="left"><path d="M1072,586 L1072,798 Q1072,804 1078,804 L1158,804" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m5)"></path></g>
 <g data-edge="finok-&gt;schedule" data-sides="top,bottom" data-out="top" data-in="bottom"><path d="M1422,782 L1422,401" style="fill: none; stroke: var(--green)" stroke-width="1.5" marker-end="url(#pg-m3)"></path></g>
 <g data-edge="loop" data-sides="left,right" data-out="left" data-in="right"><path d="M705,213 L372,213" style="fill: none; stroke: var(--amber)" stroke-width="1.5" marker-end="url(#pg-m4)"></path></g>
-<g data-edge="bypass" data-sides="top,left" data-out="top" data-in="left"><path d="M1072,498 L1072,372 Q1072,366 1078,366 L1343,366" style="fill: none; stroke: var(--green)" stroke-width="1.5" marker-end="url(#pg-m3)"></path></g>
-<text class="g-edge" x="791" y="621" style="font: 600 12px 'IBM Plex Sans', sans-serif; fill: var(--muted); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">3 days</text>
+<g data-edge="bypass" data-sides="top,left" data-out="top" data-in="left"><path d="M1072,498 L1072,372 Q1072,366 1078,366 L1343,366" style="fill: none; stroke: var(--green)" stroke-width="1.5" marker-end="url(#pg-m3)"></path></g><text class="g-edge" x="791" y="621" style="font: 600 12px 'IBM Plex Sans', sans-serif; fill: var(--muted); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">3 days</text>
 <text class="g-edge" x="944" y="607.5" style="font: 600 12px 'IBM Plex Sans', sans-serif; fill: var(--rust); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">no</text>
 <text class="g-edge" x="984" y="536" style="font: 600 12px 'IBM Plex Sans', sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">yes</text>
 <text class="g-edge" x="1485" y="798" style="font: 600 12px 'IBM Plex Sans', sans-serif; fill: var(--rust); paint-order: stroke; stroke: var(--lane-a); stroke-width: 4px; stroke-linejoin: round">no</text>

@@ -2,11 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
-   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
-   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
-   ground, read as raised in the dark as in the light. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -42,9 +43,11 @@
 <clipPath id="pg-clip2"><polygon points="64,448.7 236,448.7 236,462.2 225.7,469.7 236,477.3 236,490.7 64,490.7 64,477.3 74.3,469.7 64,462.2"></polygon></clipPath>
 <linearGradient id="pg-grad3" gradientUnits="userSpaceOnUse" x1="314" y1="415.7" x2="1390" y2="415.7"><stop offset="0" stop-color="var(--woad)"></stop><stop offset="0.7621" stop-color="var(--woad)"></stop><stop offset="0.7621" stop-color="var(--amber)"></stop><stop offset="1" stop-color="var(--amber)"></stop></linearGradient>
 <clipPath id="pg-clip4"><rect x="64" y="696.6" width="160" height="14" rx="7"></rect></clipPath>
-<clipPath id="pg-clip5"><rect x="1054" y="696.6" width="160" height="14" rx="7"></rect></clipPath></defs>
+<clipPath id="pg-clip5"><rect x="1054" y="696.6" width="160" height="14" rx="7"></rect></clipPath>
+<mask id="pg-cut0" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" style="fill: #fff"></rect><use href="#pg-holes1"></use></mask>
+<g id="pg-holes1"><rect x="1068" y="349.7" width="132" height="132" rx="66" style="fill: #000; stroke: none"></rect></g></defs>
 <g>
-<text x="64" y="78" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 2.24px; fill: var(--muted)">FABRIKAM · PROPOSAL TO CONTOSO · AI AGENTS ON YOUR BACKLOG</text>
+<g mask="url(#pg-cut0)"><text x="64" y="78" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 2.24px; fill: var(--muted)">FABRIKAM · PROPOSAL TO CONTOSO · AI AGENTS ON YOUR BACKLOG</text>
 <text x="64" y="139.9" style="font-family: Sora, sans-serif; font-size: 50px; font-weight: 700; letter-spacing: -1px; fill: var(--ink)">Routine tickets reach production in</text>
 <text x="952.7" y="139.9" style="font-family: Sora, sans-serif; font-size: 50px; font-weight: 700; letter-spacing: -1px; fill: var(--woad)">9 hours</text>
 <text x="1137.9" y="139.9" style="font-family: Sora, sans-serif; font-size: 50px; font-weight: 700; letter-spacing: -1px; fill: var(--ink)">,</text>
@@ -102,9 +105,10 @@
 <use href="#pg-ph-shield-check-bold" x="864" y="400.7" width="30" height="30" style="color: var(--woad)"></use>
 <text x="844.4" y="478.7" style="font-family: Sora, sans-serif; font-size: 21px; font-weight: 600; fill: var(--ink)">Check</text>
 <text x="815.8" y="500.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">verify it in staging</text>
-</g>
+</g></g>
+
 <g data-id="gate" data-box="1078,359.5,112,112">
-<rect x="1068" y="349.7" width="132" height="132" rx="66" style="fill: var(--bg)"></rect>
+<rect x="1068" y="349.7" width="132" height="132" rx="66" style="fill: none"></rect>
 <rect x="1078" y="359.7" width="112" height="112" rx="56" style="fill: var(--amber)"></rect>
 <use href="#pg-ph-user-check-bold" x="1109" y="390.7" width="50" height="50" style="color: var(--card)"></use>
 <text x="1036.8" y="506.7" style="font-family: Sora, sans-serif; font-size: 21px; font-weight: 600; fill: var(--amber)">Contoso engineer</text>
@@ -144,8 +148,7 @@
 <text x="1266" y="667.6" style="font-family: Sora, sans-serif; font-size: 58px; font-weight: 700; letter-spacing: -1.16px; fill: var(--ink)">12 weeks</text>
 <text x="1266" y="719.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">to roll out at Contoso</text>
 <text x="64" y="830.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Outcomes from Fabrikam's pilots. Assumed for the drawing: agents build and test in the sandbox and check in staging.</text>
-<text x="1424.2" y="830.4" style="font-family: Sora, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 2.88px; fill: var(--ink)">FABRIKAM</text>
-<path d="M236,361.7 C275,361.7 275,415.7 314,415.7" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="1424.2" y="830.4" style="font-family: Sora, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 2.88px; fill: var(--ink)">FABRIKAM</text><path d="M236,361.7 C275,361.7 275,415.7 314,415.7" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M236,415.7 C275,415.7 275,415.7 314,415.7" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M236,469.7 C275,469.7 275,415.7 314,415.7" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
 </g>

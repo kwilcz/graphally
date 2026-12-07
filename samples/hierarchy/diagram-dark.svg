@@ -2,11 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
-   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
-   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
-   ground, read as raised in the dark as in the light. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -187,8 +188,7 @@
 <rect x="78" y="812.8" width="24" height="4" rx="2" style="fill: var(--amber)"></rect>
 <text x="110" y="817.8" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">each line is one subscription, in the colour of its branch under Fabrikam</text>
 <line x1="520.3" y1="814.8" x2="548.3" y2="814.8" style="stroke: var(--line)" stroke-width="1" stroke-dasharray="5 4"></line>
-<text x="556.3" y="817.8" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">a group that holds no subscriptions</text>
-<path d="M182,469.8 C206,469.8 206,469.8 230,469.8" style="fill: none; stroke: var(--wash)" stroke-width="8"></path>
+<text x="556.3" y="817.8" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">a group that holds no subscriptions</text><path d="M182,469.8 C206,469.8 206,469.8 230,469.8" style="fill: none; stroke: var(--wash)" stroke-width="8"></path>
 <path d="M182,469.8 C206,469.8 206,469.8 230,469.8" style="fill: none; stroke: var(--teal)" stroke-width="5"></path>
 <path d="M380,469.8 C478,469.8 478,292.8 576,292.8" style="fill: none; stroke: var(--wash)" stroke-width="8"></path>
 <path d="M380,469.8 C478,469.8 478,292.8 576,292.8" style="fill: none; stroke: var(--teal)" stroke-width="5"></path>

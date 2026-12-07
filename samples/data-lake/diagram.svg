@@ -2,11 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
-   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
-   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
-   ground, read as raised in the dark as in the light. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -110,8 +111,7 @@
 <text x="1360" y="633" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">predicts which customers</text>
 <text x="1360" y="652" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">may leave</text>
 </g>
-<text x="64" y="840" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Assumed, as the brief does not say: each system's data is kept apart until the business-ready stage, which combines all four, and both uses draw on that combined data.</text>
-<path d="M312,385.5 L323,379.8 L334,377 L345,381.4 L356,380.4 L367,377.6 L378,394.1 L389,378.7 L400,382.6 L411,393.1 L422,389.7 L433,390.6 L444,385.1 L455,381.5 L466,385.5 L477,387.7 L488,394.2 L499,388.9 L510,390.5 L521,392.2 L532,380.9 L543,389.3 L554,382.1 L565,384.9 L576,384.1 L587,382 L598,383 L609,393.3 L628,385.5 L892,385.5 C987,385.5 987,522.8 1082,522.8 L1170,522.8" style="fill: none; stroke: var(--woad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="64" y="840" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Assumed, as the brief does not say: each system's data is kept apart until the business-ready stage, which combines all four, and both uses draw on that combined data.</text><path d="M312,385.5 L323,379.8 L334,377 L345,381.4 L356,380.4 L367,377.6 L378,394.1 L389,378.7 L400,382.6 L411,393.1 L422,389.7 L433,390.6 L444,385.1 L455,381.5 L466,385.5 L477,387.7 L488,394.2 L499,388.9 L510,390.5 L521,392.2 L532,380.9 L543,389.3 L554,382.1 L565,384.9 L576,384.1 L587,382 L598,383 L609,393.3 L628,385.5 L892,385.5 C987,385.5 987,522.8 1082,522.8 L1170,522.8" style="fill: none; stroke: var(--woad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M1170,522.8 C1222,522.8 1220,426.8 1280,426.8" style="fill: none; stroke: var(--woad)" stroke-width="3.5" stroke-linecap="round"></path>
 <path d="M1170,522.8 C1222,522.8 1226,618.8 1286,618.8" style="fill: none; stroke: var(--woad)" stroke-width="3.5" stroke-linecap="round"></path>
 <path d="M312,481.5 L323,485.9 L334,473.9 L345,480.1 L356,487.4 L367,475.3 L378,487.2 L389,474.5 L400,490.1 L411,477.7 L422,486.5 L433,472.7 L444,477.2 L455,484.4 L466,481.6 L477,474.4 L488,478.9 L499,483.6 L510,480.7 L521,480.9 L532,474.7 L543,486.8 L554,488.6 L565,478.5 L576,481.7 L587,483.1 L598,477.5 L609,483.1 L628,481.5 L892,481.5 C987,481.5 987,527.3 1082,527.3 L1170,527.3" style="fill: none; stroke: var(--teal)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>

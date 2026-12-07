@@ -5,8 +5,9 @@
 // then small diagrams written here: the layout each SVG carries, connection sides, blocked,
 // bad and dropped overrides, how far a layout moves when a box is added (a stable re-render
 // against --recompute), shapes, script errors, routing, problems, connections as data, the
-// viewer, utility classes, dates, sequences, dependencies, batches, icon packs on demand, brand
-// fonts and icon sets, the skill's own examples, and the entry skills beside it.
+// viewer, utility classes, figures on no ground, dates, sequences, dependencies, batches, icon
+// packs on demand, brand fonts and icon sets, the skill's own examples, and the entry skills
+// beside it.
 // Works in a fresh folder under os.tmpdir(), removed at the end unless --keep, which prints
 // its path. Exits 1 when a test fails. The tests live in tools/test/, one file per area; this
 // file runs them in order: the samples and their layout first, then the rest a few at a time
@@ -16,7 +17,7 @@ import { layout, samples, stability } from './test/samples.mjs';
 import { badSides, dropped, sides } from './test/sides.mjs';
 import { pageShapes } from './test/page-shapes.mjs';
 import {
-  pageCssPaint, pageImages, pageInlineSvgPaint, pageRepeatingGradient, pageText, pageUtilities,
+  pageCssPaint, pageImages, pageInlineSvgPaint, pageNoGround, pageRepeatingGradient, pageText, pageUtilities,
 } from './test/page-paint.mjs';
 import { bundles, pageDrawingReach, pageRouting, pageScriptErrors } from './test/page-lines.mjs';
 import { pageData, pageProblems } from './test/page-problems.mjs';
@@ -62,6 +63,7 @@ later('page-utilities', pageUtilities);
 later('page-text', pageText);
 later('page-inline-svg-paint', pageInlineSvgPaint);
 later('page-repeating-gradient', pageRepeatingGradient);
+later('page-no-ground', pageNoGround);
 later('page-before-and-dates', pageBeforeAndDates);
 later('page-sequence', pageSequence);
 later('page-depend', pageDepend);

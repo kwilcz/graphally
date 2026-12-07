@@ -2,11 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. Each ground is GitHub's
-   (#ffffff, #212830), so a figure with background="none" sits on a README in either theme: its
-   halos and label plates, painted in --bg, match the page, and its panels, lighter than the
-   ground, read as raised in the dark as in the light. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -50,9 +51,11 @@
 <symbol id="pg-azure-log-analytics-workspaces" viewBox="0 0 16.901033 16.900316"><defs id="pg-azure-log-analytics-workspaces-0"> <linearGradient id="pg-azure-log-analytics-workspaces-1" x1="5.23" y1="17.450001" x2="5.23" y2="8.0900002" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#1988d9" id="pg-azure-log-analytics-workspaces-2" /> <stop offset="0.9" stop-color="#54aef0" id="pg-azure-log-analytics-workspaces-3" /> </linearGradient> <linearGradient id="pg-azure-log-analytics-workspaces-4" x1="11.5" y1="12.45" x2="11.5" y2="0.55000001" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#198ab3" id="pg-azure-log-analytics-workspaces-5" /> <stop offset="0.01" stop-color="#198bb4" id="pg-azure-log-analytics-workspaces-6" /> <stop offset="0.44" stop-color="#27b2d7" id="pg-azure-log-analytics-workspaces-7" /> <stop offset="0.79" stop-color="#2fcbed" id="pg-azure-log-analytics-workspaces-8" /> <stop offset="1" stop-color="#32d4f5" id="pg-azure-log-analytics-workspaces-9" /> </linearGradient> </defs> <path d="m 5.04,12.580316 h 4.32 v 4.32 H 5.04 Z m -4.44,4.32 h 3.72 v -4.32 H 0 v 3.72 a 0.6,0.6 0 0 0 0.6,0.6 z m -0.6,-5 H 4.32 V 7.5403162 H 0 Z" id="pg-azure-log-analytics-workspaces-10" style="fill:url(#pg-azure-log-analytics-workspaces-1)" /> <path d="M 10.95,3.1622647e-4 A 5.89,5.89 0 0 1 16.9,6.0003162 5.89,5.89 0 0 1 10.95,11.950316 H 5 V 5.9503162 A 5.89,5.89 0 0 1 10.95,3.1622647e-4 Z" id="pg-azure-log-analytics-workspaces-11" style="fill:url(#pg-azure-log-analytics-workspaces-4);fill-rule:evenodd" /> <rect x="7.04" y="5.1003165" width="1.36" height="4.0799999" id="pg-azure-log-analytics-workspaces-12" style="fill:#ffffff" /> <rect x="9.7600002" y="6.4603167" width="1.36" height="2.72" id="pg-azure-log-analytics-workspaces-13" style="fill:#ffffff" /> <rect x="12.48" y="3.7403162" width="1.36" height="5.4400001" id="pg-azure-log-analytics-workspaces-14" style="fill:#ffffff" /></symbol>
 <symbol id="pg-g-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" style="fill: var(--icon-soft, #dbe6f6)"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="pg-g-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="pg-g-building" viewBox="0 0 24 24"><path d="M4 21V5.5L12 3v18M12 8.5l8 2.5V21" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M3 21h18M4 21V5.5L12 3v18M12 8.5l8 2.5V21M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs>
+<symbol id="pg-g-building" viewBox="0 0 24 24"><path d="M4 21V5.5L12 3v18M12 8.5l8 2.5V21" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M3 21h18M4 21V5.5L12 3v18M12 8.5l8 2.5V21M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<mask id="pg-cut0" maskUnits="userSpaceOnUse" x="0" y="0" width="1748" height="979"><rect width="1748" height="979" style="fill: #fff"></rect><use href="#pg-holes1"></use></mask>
+<g id="pg-holes1"><text class="g-edge" x="116" y="291.5" style="paint-order: stroke; stroke-width: 4px; stroke-linejoin: round; fill: none; stroke: #000">sign in (OIDC)</text></g></defs>
 <g>
-<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">Requests come in through Front Door; job events go out through Service Bus</text>
+<g mask="url(#pg-cut0)"><text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">Requests come in through Front Door; job events go out through Service Bus</text>
 <text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Contoso Field Service · production on Azure · for engineers joining the team</text>
 <g data-id="idp" data-box="24,100,170,161">
 <rect x="24.5" y="100.3" width="169" height="160.2" rx="9.5" style="fill: none; stroke: var(--muted)" stroke-width="1" stroke-dasharray="5 4"></rect>
@@ -258,8 +261,7 @@
 <text x="1590" y="913.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--muted)">SAP ERP</text>
 <text x="1562.4" y="933.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">the customer's own</text>
 </g>
-</g>
-<g data-edge="ai-&gt;la" data-sides="right,left"><path d="M443,856 L482,856" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+</g><g data-edge="ai-&gt;la" data-sides="right,left"><path d="M443,856 L482,856" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="staging-&gt;prod" data-sides="right,left"><path d="M430,226 L494,226" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)" marker-start="url(#pg-m0)"></path></g>
 <g data-edge="fd-&gt;prod" data-sides="top,bottom"><path d="M558.5,424 L558.5,279" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
 <g data-edge="people-&gt;entra" data-sides="top,bottom"><path d="M109,331 L109,244" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
@@ -274,14 +276,13 @@
 <g data-edge="billing-&gt;sap" data-sides="right,left"><path d="M1300,863 L1550,863" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
 <g data-edge="notify-&gt;twilio" data-sides="right,left"><path d="M1300,751 L1550,751" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
 <g data-edge="people-&gt;fd" data-sides="right,left"><path d="M194,463.5 L492,463.5" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
-<g data-edge="api-&gt;storage" data-sides="top,bottom" data-out="top" data-in="bottom"><path d="M923,410 L923,312 Q923,306 929,306 L1297,306 Q1303,306 1303,300 L1303,258" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
-<path d="M24,670.6 L54,670.6" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path>
+<g data-edge="api-&gt;storage" data-sides="top,bottom" data-out="top" data-in="bottom"><path d="M923,410 L923,312 Q923,306 929,306 L1297,306 Q1303,306 1303,300 L1303,258" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g><path d="M24,670.6 L54,670.6" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path>
 <path d="M24,710.6 L54,710.6" style="fill: none; stroke: var(--purple)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m2)"></path>
-<path d="M24,765.6 L54,765.6" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path>
+<path d="M24,765.6 L54,765.6" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <text class="g-edge" x="451.1" y="850" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">logs</text>
 <text class="g-edge" x="447.5" y="220" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">swap</text>
 <text class="g-edge" x="565.5" y="355.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--vnet); stroke-width: 4px; stroke-linejoin: round">web pages</text>
-<text class="g-edge" x="116" y="291.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">sign in (OIDC)</text>
+<text class="g-edge" x="116" y="291.5" style="fill: var(--ink); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">sign in (OIDC)</text>
 <text class="g-edge" x="1019.6" y="463.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">scheduling requests</text>
 <text class="g-edge" x="929.5" y="639.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--vnet); stroke-width: 4px; stroke-linejoin: round">job events</text>
 <text class="g-edge" x="1051.8" y="813.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">subscriptions</text>
