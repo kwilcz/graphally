@@ -1,0 +1,181 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<!--
+Design
+1. The point: for the maintainer and contributors, a merge into main releases only when it changes a
+   file that ships or carries a release label; the label decides how big the release is.
+2. Hero candidates: (a) from the content: a sieve, the repository's paths cut into a part that ships
+   and a part that stays, each with its own exit; (b) from the reader's world: the repository's file
+   list as the reader browses it, shipped rows marked, beside the version number whose part the label
+   raises; (c) from the main number: x.y.z with each part held by the label that raises it.
+   Chosen: the gate the workflow looks at, cut in three fields - the label on the pull request (amber),
+   the files that ship (blue), the files that stay (grey) - each with its exit: the first two pour into
+   one thick release line, the grey one drops into a dead end. The release line then runs through
+   what a release makes, and its tag is what the next merge is compared with.
+3. Numbers: none to compare; counts written (six places), versions as x.y.z.
+4. The rest: time as three columns (before the merge, the merge, what it releases); the Release check
+   as the forecast at the start; a key of the three colours; a note on what is assumed.
+5. Build: one grid; the gate as three tinted fields; drawn lines for the exits; a track for the
+   release's stations.
+-->
+<diagram width=1160 background="none" fonts="JetBrains Mono:500,600">
+<style>
+  :root { --text-size: 14px; }
+  code, .mono { font-family: 'JetBrains Mono', monospace; font-weight: 500; text-transform: none; letter-spacing: 0; }
+  .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .head h1 { margin: 6px 0 6px; font-size: 25px; line-height: 32px; font-weight: 700; color: var(--ink); }
+  .head p { margin: 0; max-width: 860px; color: var(--muted); line-height: 21px; }
+  .c-ship { color: var(--woad); }
+  .c-label { color: var(--amber); }
+  .c-none { color: var(--muted); }
+
+  .stage { display: grid; grid-template-columns: 196px 112px 344px 96px 1fr; grid-template-rows: auto auto auto auto; margin-top: 30px; }
+  .colhead { padding-bottom: 8px; border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
+
+  /* before the merge */
+  .pr { grid-column: 1; grid-row: 2 / 5; align-self: center; position: relative; }
+  .pr .who { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .pr .who icon { width: 22px; height: 22px; color: var(--ink); }
+  .check { position: absolute; top: 100%; left: 0; right: 0; margin-top: 14px; display: flex; flex-direction: column; gap: 3px; padding-left: 12px; border-left: 2px solid var(--rule); font-size: 13.5px; line-height: 19px; color: var(--muted); }
+  .check b { color: var(--ink); font-weight: 600; }
+  .check .say { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+
+  /* the gate */
+  .gate { grid-column: 3; grid-row: 2 / 5; display: grid; grid-template-rows: subgrid; border-radius: 10px; overflow: hidden; }
+  .field { display: flex; flex-direction: column; gap: 5px; padding: 12px 16px; }
+  .field h5 { margin: 0 0 3px; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .f-label { background: color-mix(in srgb, var(--amber) 16%, var(--card)); }
+  .f-ship { background: color-mix(in srgb, var(--woad) 15%, var(--card)); padding-bottom: 16px; }
+  .f-stay { background: var(--wash); }
+  .path { display: grid; grid-template-columns: 20px auto 1fr; column-gap: 8px; align-items: baseline; line-height: 19px; }
+  .path icon { width: 16px; height: 16px; align-self: center; }
+  .f-ship .path icon { color: var(--woad); }
+  .f-stay .path icon { color: var(--muted); }
+  .path code { font-size: 13.5px; }
+  .f-ship code { color: var(--ink); }
+  .f-stay code { color: var(--muted); }
+  .path small { font-size: 13px; line-height: 18px; color: var(--muted); }
+  .chips { display: flex; gap: 6px; }
+  .chip { font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 12.5px; line-height: 17px; padding: 1px 8px; border-radius: 10px; border: 1.5px solid var(--amber); color: var(--ink); }
+
+  /* nothing released: a dead end under the gate */
+  .none { grid-column: 3; grid-row: 5; justify-self: center; margin-top: 48px; position: relative; }
+  .none span { position: absolute; left: calc(100% + 10px); top: 50%; margin-top: -9px; white-space: nowrap; line-height: 18px; color: var(--muted); font-weight: 600; font-size: 13px; }
+  .ring { display: block; width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid var(--muted); }
+
+  /* the release */
+  .release { grid-column: 4 / 6; grid-row: 3 / 6; display: grid; grid-template-columns: 96px 1fr; row-gap: 20px; align-content: start; }
+  .disc { justify-self: center; width: 44px; height: 44px; margin-top: 18px; border-radius: 50%; background: var(--woad); }
+  .stn { justify-self: center; align-self: start; margin-top: 3px; width: 14px; height: 14px; }
+  .step { line-height: 19px; }
+  .step b { font-weight: 600; }
+  .step small { display: block; font-size: 13.5px; line-height: 19px; color: var(--muted); }
+  .kind .top { display: flex; align-items: center; gap: 22px; }
+  .kind h3 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; color: var(--woad); }
+  .kind small { margin-top: 6px; }
+  .ver { display: flex; align-items: flex-start; gap: 0; }
+  .part { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .part span, .ver .sep { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 34px; line-height: 38px; color: var(--woad); }
+  .part .chip { font-size: 12px; }
+
+  .keyrow { margin-top: 30px; display: flex; gap: 28px; align-items: center; font-size: 13px; color: var(--muted); }
+  .keyrow i { display: inline-block; width: 22px; height: 4px; border-radius: 2px; margin-right: 8px; vertical-align: middle; }
+  .note { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+</style>
+
+<div class=head>
+  <div class=eyebrow>graphally · contributing · releases</div>
+  <h1>A merge into main releases only when it <span class=c-ship>changes what ships</span> or <span class=c-label>carries a release label</span></h1>
+  <p>The release workflow compares main with the last release tag, <code>v&lt;version&gt;</code>. A merge of samples, docs, tools or the README alone, with no label, releases nothing.</p>
+</div>
+
+<div class=stage>
+  <div class="eyebrow colhead col-[1/3]">Before the merge</div>
+  <div class="eyebrow colhead col-[3/4]">The merge, against <span class=mono>v&lt;version&gt;</span></div>
+  <div class="eyebrow colhead col-[4/6]">What it releases</div>
+
+  <div class=pr>
+    <div class=who id=pr><icon name="ph:git-pull-request"></icon>Pull request</div>
+    <div class=check>
+      <b class="flex items-center gap-1"><icon name="ph:check-circle" class="w-[16px] h-[16px] text-green"></icon>Release check</b>
+      its summary says, before you merge:
+      <span class="say c-ship">will release x.y.z</span>
+      <span class="say c-none">or: makes no release</span>
+    </div>
+  </div>
+
+  <div class=gate id=gate>
+    <div class="field f-label" id=flabel>
+      <h5 class=c-label>A label on the pull request</h5>
+      <div class=chips><span class=chip>build</span><span class=chip>minor</span><span class=chip>major</span></div>
+    </div>
+    <div class="field f-ship" id=fship>
+      <h5 class=c-ship>Files that ship</h5>
+      <div class=path><icon name="ph:folder"></icon><code>skills/</code><small>the zip, the npm package, the Claude directory's plugin</small></div>
+      <div class=path><icon name="ph:folder"></icon><code>com.github.copilot/</code><small>canvas extension, GitHub Copilot app</small></div>
+      <div class=path><icon name="ph:folder"></icon><code>.claude-plugin/</code><small>manifests</small></div>
+      <div class=path><icon name="ph:file"></icon><code>plugin.json</code><small>manifest</small></div>
+      <div class=path><icon name="ph:file"></icon><code>LICENSE</code><small></small></div>
+      <div class=path><icon name="ph:file"></icon><code>NOTICE</code><small></small></div>
+    </div>
+    <div class="field f-stay" id=fstay>
+      <h5 class=c-none>Files that stay in the repository</h5>
+      <div class=path><icon name="ph:folder"></icon><code>samples/</code><small></small></div>
+      <div class=path><icon name="ph:folder"></icon><code>docs/</code><small></small></div>
+      <div class=path><icon name="ph:folder"></icon><code>tools/</code><small></small></div>
+      <div class=path><icon name="ph:file"></icon><code>README.md</code><small></small></div>
+    </div>
+  </div>
+
+  <div class=none id=none><i class=ring id=nring></i><span>Nothing released</span></div>
+
+  <div class=release>
+    <i class=disc id=t0></i>
+    <div class="step kind">
+      <div class=top><h3>A release</h3>
+      <div class=ver>
+        <div class=part><span>x</span><em class=chip>major</em></div><b class=sep>.</b>
+        <div class=part><span>y</span><em class=chip>minor</em></div><b class=sep>.</b>
+        <div class=part><span>z</span><em class=chip>build</em></div>
+      </div></div>
+      <small>The label picks the part that rises: <span class=mono>build</span> by default, also with no label; with several labels, the largest.</small>
+    </div>
+    <i class=stn id=t1></i>
+    <div class=step><b>Committed to main as <span class=mono>Release x.y.z</span></b><small>the version written into six places: SKILL.md, the plugin manifests, the skill's package.json</small></div>
+    <i class=stn id=t2></i>
+    <div class=step><b>main tagged <span class=mono>vx.y.z</span></b><small>the tag the next merge is compared with</small></div>
+    <i class=stn id=t3></i>
+    <div class=step><b>GitHub release published</b><small>notes from the merged pull requests, <span class=mono>graphally-skill.zip</span> attached</small></div>
+    <i class=stn id=t4></i>
+    <div class=step><b>npm package <span class=mono>graphally</span> staged at x.y.z</b><small>only when the repository variable <span class=mono>NPM_PUBLISH</span> is <span class=mono>true</span></small></div>
+    <i class=stn id=t5></i>
+    <div class=step><b>Live on npm</b><small>once a maintainer approves it with 2FA</small></div>
+  </div>
+</div>
+
+<div class=keyrow>
+  <span><i style="background: var(--woad)"></i>ships, and what a release makes</span>
+  <span><i style="background: var(--amber)"></i>a person decides: the label, the npm go-live</span>
+  <span><i style="background: var(--muted)"></i>stays in the repository, releases nothing</span>
+</div>
+<div class=note>One changed file that ships is enough to make a release. Which part each label raises follows the order of the version, major.minor.build.</div>
+
+<script type="application/json">
+[
+  { "from": "pr", "to": "gate", "label": "merged into main", "out": "right", "in": "left", "color": "ink" }
+]
+</script>
+<script type="graphally">
+const disc = el('t0'), ship = el('fship'), lab = el('flabel'), stay = el('fstay'), ring = el('nring');
+// The shipped files pour straight into the release; a label joins it from above.
+line([pt(ship.right.x, disc.center.y), disc], { color: 'woad', width: 5, attach: 'edge' });
+line([lab.right, pt(disc.center.x, lab.right.y), disc], { color: 'amber', width: 3, attach: 'edge' });
+// Files that stay drop into the dead end, unless the merge carries a label.
+line([stay.bottom, ring], { color: 'muted', width: 2, attach: 'edge', labels: [{ text: 'with no label', side: 'right' }], labelColor: true });
+// What a release makes, in order; npm only when the variable says so, live only after a person approves.
+track(['t0', 't1', 't2', 't3', { at: 't4', mark: 'diamond' }], { color: 'woad', width: 5, stations: true });
+line(['t4', { at: 't5', mark: 'end', color: 'amber' }], { color: 'amber', width: 3, arrow: false });
+</script>
+</diagram>

@@ -1,0 +1,162 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<!--
+Design
+- The point: an engineer adopting graphally learns that diagram.html is the only place to edit,
+  and the SVG beside it is compiled output: committed, but rebuilt at every render.
+- Candidates: a compiler (source, build, artefact, with the layout read back as a loop); the
+  repository's file tree with each file marked "edit" or "generated"; a cast and its mould, where
+  carving the cast is lost at the next pour. Chosen: the two sides of the render as two fields,
+  yours (blue) and compiled (grey), the render on the boundary, the SVG's layout looping back into
+  it, and one rust mark on the SVG: the edit that will be lost.
+- Numbers: none to compare; counts written.
+- The rest: the hand corrections as highlighted source lines, the repository strip under both
+  fields, the .gitattributes line.
+- Build: a three-column grid, pages cut with clip-path, a stack of output pages in one cell,
+  drawn arrows for the render and its loop.
+-->
+<diagram width=960 background="none" fonts="JetBrains Mono:400,600">
+<style>
+  :root { --text-size: 14px; }
+  .code, .fname, code, .cmd { font-family: 'JetBrains Mono', monospace; }
+  .head { margin-bottom: 26px; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .title { font-size: 25px; font-weight: 700; line-height: 32px; color: var(--ink); margin: 6px 0 6px; }
+  .title em { font-style: normal; color: var(--woad); }
+  .lede { font-size: 14px; line-height: 20px; color: var(--muted); }
+
+  .stage { display: grid; grid-template-columns: 384px 1fr 324px; column-gap: 0; row-gap: 18px; }
+  .field { grid-row: 1; border-radius: 16px; padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .yours { grid-column: 1; background: var(--lane-a); }
+  .built { grid-column: 3; background: var(--wash); }
+  .fhead { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .fhead icon { width: 18px; height: 18px; }
+  .yours .fhead { color: var(--woad); }
+  .built .fhead { color: var(--muted); }
+  .fsub { font-size: 13px; color: var(--muted); margin-top: -8px; }
+
+  .page { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 2px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+  .page::after { content: ""; position: absolute; top: -1px; right: -1px; width: 17px; height: 17px; background: var(--line); clip-path: polygon(0 0, 100% 100%, 0 100%); }
+  .src { border-color: var(--woad); }
+  .src::after { background: color-mix(in srgb, var(--woad) 55%, var(--ink)); }
+  .fname { font-size: 12px; font-weight: 600; padding: 9px 14px 7px; border-bottom: 1px solid var(--rule); }
+  .src .fname { color: var(--card); background: var(--woad); border: 0; }
+  .code { font-size: 11px; line-height: 18px; padding: 8px 14px 12px; color: var(--muted); }
+  .code div { white-space: pre; }
+  .code .hl { color: var(--woad); font-weight: 600; background: color-mix(in srgb, var(--woad) 14%, var(--card)); border-radius: 3px; padding: 1px 2px; }
+  .fixes { display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 18px; }
+  .fixes code { font-size: 12px; font-weight: 600; color: var(--woad); }
+  .survive { font-size: 13px; line-height: 18px; color: var(--ink); }
+
+  .mid { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; align-items: center; padding-top: 112px; }
+  .render { width: 84px; height: 84px; border-radius: 50%; background: var(--card); border: 2.5px solid var(--ink); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-weight: 700; font-size: 14px; }
+  .render icon { width: 24px; height: 24px; color: var(--ink); }
+  .loopnote { margin-top: 96px; width: 196px; font-size: 12.5px; line-height: 17px; color: var(--ink); text-align: center; }
+  .loopnote code { font-size: 11.5px; font-weight: 600; }
+  .fresh { margin-top: 10px; width: 196px; font-size: 12.5px; line-height: 17px; color: var(--muted); text-align: center; }
+
+  .stack { display: grid; margin-top: 4px; }
+  .stack .page { grid-area: 1 / 1; }
+  .stack .fname { color: var(--muted); }
+  .p4 { margin: 0 36px 96px 0; }
+  .p3 { margin: 32px 24px 64px 12px; }
+  .p2 { margin: 64px 12px 32px 24px; }
+  .p1 { margin: 96px 0 0 36px; height: 160px; }
+  .darkcopy { background: #2d333b; border-color: #444c56; }
+  .darkcopy::after { background: #545d68; }
+  .darkcopy .fname { color: #adbac7; border-color: #444c56; }
+  .svgfront .fname { color: var(--ink); }
+  .mini { position: relative; height: 120px; }
+  .mbox { position: absolute; width: 58px; height: 26px; border: 1.5px solid var(--ink); border-radius: 5px; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; background: var(--card); }
+  #m-api { left: 24px; top: 16px; }
+  #m-db { left: 140px; top: 70px; }
+  #m-db-hand { left: 150px; top: 14px; border: 1.5px dashed var(--rust); background: none; color: var(--rust); }
+  .lost { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 18px; color: var(--rust); font-weight: 600; }
+  .lost icon { width: 22px; height: 22px; color: var(--rust); flex: none; }
+
+  .repo { grid-row: 2; grid-column: 1 / -1; display: grid; grid-template-columns: 384px 1fr 324px; border-top: 1px solid var(--rule); padding-top: 14px; }
+  .repo .commit:nth-of-type(3) { padding: 0; }
+  .rhead { grid-column: 1 / -1; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .commit { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 18px; padding: 0 22px; }
+  .commit icon { width: 20px; height: 20px; color: var(--ink); flex: none; }
+  .commit b { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .ga code { display: inline-block; font-size: 11.5px; background: var(--wash); border-radius: 4px; padding: 2px 6px; margin: 4px 0; }
+</style>
+
+<div class=head>
+  <div class=eyebrow>graphally in a repository · what to edit, what to commit</div>
+  <div class=title>Edit <em>diagram.html</em>; every render rebuilds the SVG from it</div>
+  <div class=lede>One source, written by the agent or a person, compiles to every image. Blue is where edits go; grey is output.</div>
+</div>
+
+<div class=stage>
+  <section class="field yours">
+    <div class=fhead><icon name="ph:pencil-simple-line-bold"></icon>The source · edit here</div>
+    <div class=fsub>written by the agent or a person</div>
+    <div class="page src" id=src>
+      <div class=fname>diagram.html</div>
+      <div class=code>
+        <div>&lt;div class=card id=api&gt;API&lt;/div&gt;</div>
+        <div>&lt;div class=card id=db <span class=hl>nudge="0,24"</span>&gt;DB&lt;/div&gt;</div>
+        <div>…</div>
+        <div>{ "from": "api", "to": "db",</div>
+        <div>  <span class=hl>"out": "bottom"</span> }</div>
+      </div>
+    </div>
+    <div class=fixes>
+      <div><code>nudge="0,24"</code> on an element moves it 24px down</div>
+      <div><code>"out": "bottom"</code> on a connection picks the side its line leaves from</div>
+    </div>
+    <div class=survive>Corrections by hand live here: they survive later edits, and a render that cannot keep one says so in a warning.</div>
+  </section>
+
+  <div class=mid>
+    <div class=render id=render><icon name="ph:arrows-clockwise-bold"></icon>render</div>
+    <div class=loopnote id=loopnote>Each render reads the last <code>diagram.svg</code>'s layout: what the edit did not touch stays where it was.</div>
+    <div class=fresh><code>--recompute</code> lays the diagram out afresh.</div>
+  </div>
+
+  <section class="field built" id=built>
+    <div class=fhead><icon name="ph:gear-six-bold"></icon>Compiled output</div>
+    <div class=fsub>rendered from the source</div>
+    <div class=stack>
+      <div class="page p4 darkcopy"><div class=fname>diagram-dark.png</div></div>
+      <div class="page p3"><div class=fname>diagram.png</div></div>
+      <div class="page p2 darkcopy"><div class=fname>diagram-dark.svg</div></div>
+      <div class="page p1 svgfront" id=svg>
+        <div class=fname>diagram.svg</div>
+        <div class=mini>
+          <div class=mbox id=m-api>API</div>
+          <div class=mbox id=m-db>DB</div>
+          <div class=mbox id=m-db-hand>DB</div>
+        </div>
+      </div>
+    </div>
+    <div class=lost><icon name="ph:pencil-simple-slash-bold"></icon>An edit made in the SVG is lost at the next render.</div>
+  </section>
+
+  <div class=repo>
+    <div class=rhead>In the repository</div>
+    <div class=commit><icon name="ph:git-commit-bold"></icon><div><b>diagram.html</b><br>committed: the one source</div></div>
+    <div class="commit ga"><icon name="ph:file-text-bold"></icon><div><b>.gitattributes</b><br><code>*.svg linguist-generated=true</code><br>keeps the SVG out of pull-request diffs</div></div>
+    <div class=commit><icon name="ph:git-commit-bold"></icon><div><b>diagram.svg</b><br>committed, for READMEs and docs</div></div>
+  </div>
+</div>
+
+<script type="graphally">
+const src = el('src'), r = el('render'), svg = el('svg');
+// The render: source in, SVG out.
+arrow(pt(src.right.x + 22, r.center.y), r.left, { color: 'woad', width: 3 });
+arrow(r.right, pt(el('built').x, r.center.y), { color: 'ink', width: 3 });
+// The loop: the last SVG's layout read back into the next render.
+const edge = el('built').x, y = svg.y + 112;
+line([pt(edge, y), pt(r.center.x, y), r.bottom], { color: 'muted', dashed: true, turn: 'round', radius: 14, labels: ['layout read back', null], labelColor: true });
+// The mini figure inside the SVG: the line leaves API from the bottom.
+const a = el('m-api'), d = el('m-db');
+draw.moveTo(a.bottom).lineTo(pt(a.center.x, d.center.y)).lineTo(d.left).style({ color: 'ink', width: 1.5, head: 'arrow' });
+// The hand edit: the box dragged in the SVG.
+draw.moveTo(d.top.right(16)).lineTo(el('m-db-hand').bottom.right(16)).style({ color: 'rust', width: 1.5, head: 'arrow' });
+</script>
+</diagram>
