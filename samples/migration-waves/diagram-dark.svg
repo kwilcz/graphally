@@ -204,7 +204,7 @@
 <line x1="303.3" y1="487.6" x2="356.4" y2="487.6" style="stroke: var(--ink)" stroke-width="1"></line>
 <text x="325.4" y="507.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">4</text>
 <line x1="356.4" y1="487.6" x2="409.5" y2="487.6" style="stroke: var(--ink)" stroke-width="1"></line>
-<text x="378.7" y="507.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">5</text>
+<text x="378.8" y="507.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">5</text>
 <line x1="409.5" y1="487.6" x2="462.7" y2="487.6" style="stroke: var(--ink)" stroke-width="1"></line>
 <line x1="410" y1="487.1" x2="410" y2="517.1" style="stroke: var(--ink)" stroke-width="1"></line>
 <text x="432.3" y="507.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">6</text>
@@ -226,7 +226,7 @@
 <line x1="834.4" y1="487.6" x2="887.5" y2="487.6" style="stroke: var(--ink)" stroke-width="1"></line>
 <text x="853.6" y="507.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">14</text>
 <line x1="887.5" y1="487.6" x2="940.7" y2="487.6" style="stroke: var(--ink)" stroke-width="1"></line>
-<text x="907" y="507.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">15</text>
+<text x="907.1" y="507.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">15</text>
 <line x1="940.7" y1="487.6" x2="993.8" y2="487.6" style="stroke: var(--ink)" stroke-width="1"></line>
 <text x="960" y="507.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">16</text>
 <line x1="993.8" y1="487.6" x2="1046.9" y2="487.6" style="stroke: var(--ink)" stroke-width="1"></line>

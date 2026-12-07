@@ -55,7 +55,7 @@
 <text x="464.9" y="176.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.2692px; font-weight: 400; fill: var(--muted)">any public address</text>
 </g>
 <g data-id="global" data-box="24,109,309,131">
-<rect x="24.5" y="109.3" width="308.1" height="129.9" rx="9.5" style="fill: var(--wash); stroke: var(--line)" stroke-width="1"></rect>
+<rect x="24.5" y="109.3" width="308" height="129.9" rx="9.5" style="fill: var(--wash); stroke: var(--line)" stroke-width="1"></rect>
 <text x="41" y="133.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.8462px; font-weight: 600; fill: var(--muted)">Global</text>
 <text x="89.7" y="133.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.2692px; font-weight: 400; fill: var(--muted)">private DNS zones</text>
 <g data-id="zsql" data-box="41,140.5,275,37">
@@ -175,12 +175,12 @@
 <rect x="24.5" y="996.2" width="21" height="21" rx="3.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
 <use href="#pg-azure-route-tables" x="27" y="998.7" width="16" height="16" style="color: var(--muted)"></use>
 <text x="54" y="1010.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.2692px; font-weight: 400; fill: var(--muted)">route table, its routes written in the subnet</text>
-<rect x="341.9" y="999.7" width="26" height="14" rx="0" style="fill: var(--gt-1y8gfdq)"></rect>
-<text x="375.9" y="1010.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.2692px; font-weight: 400; fill: var(--muted)">VNet peering, gateway transit on</text>
-<rect x="606" y="998.2" width="25" height="17" rx="3.5" style="fill: var(--card); stroke: var(--muted)" stroke-width="1" stroke-dasharray="5 4"></rect>
-<text x="639.5" y="1010.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.2692px; font-weight: 400; fill: var(--muted)">outside our control</text>
-<rect x="782.3" y="1002.7" width="8" height="8" rx="4" style="fill: none; stroke: var(--wire)" stroke-width="2"></rect>
-<text x="799.3" y="1010.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.2692px; font-weight: 400; fill: var(--muted)">crossing the region's edge</text>
+<rect x="342.2" y="999.7" width="26" height="14" rx="0" style="fill: var(--gt-1y8gfdq)"></rect>
+<text x="376.2" y="1010.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.2692px; font-weight: 400; fill: var(--muted)">VNet peering, gateway transit on</text>
+<rect x="606.1" y="998.2" width="25" height="17" rx="3.5" style="fill: var(--card); stroke: var(--muted)" stroke-width="1" stroke-dasharray="5 4"></rect>
+<text x="639.6" y="1010.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.2692px; font-weight: 400; fill: var(--muted)">outside our control</text>
+<rect x="782.5" y="1002.7" width="8" height="8" rx="4" style="fill: none; stroke: var(--wire)" stroke-width="2"></rect>
+<text x="799.5" y="1010.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.2692px; font-weight: 400; fill: var(--muted)">crossing the region's edge</text>
 <text x="24" y="1039.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">Not shown: the Azure SQL and Key Vault resources and their private endpoints, how the spokes resolve the private DNS zones, and the sessions Bastion</text>
 <text x="24" y="1055.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">opens to spoke VMs. No subnet range is decided yet.</text><g data-edge="global-&gt;hub" data-sides="bottom,top"><path d="M302,240 L302,336" style="fill: none; stroke: var(--wire)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="gw-&gt;warsaw" data-sides="top,bottom"><path d="M843,422 L843,223" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)" marker-start="url(#pg-m0)"></path></g>

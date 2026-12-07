@@ -72,7 +72,7 @@
 <text x="784.4" y="275" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">semicircle</text>
 <line x1="35" y1="310.5" x2="539" y2="310.5" style="stroke: var(--rule)" stroke-width="1"></line>
 <text x="35" y="303" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">STORES, DOCUMENTS AND NOTES</text>
-<text x="231" y="303" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">7</text>
+<text x="230.9" y="303" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">7</text>
 <path d="M49.5,325.9 A20.5,5.4 0 0 1 90.5,325.9 V360.1 A20.5,5.4 0 0 1 49.5,360.1 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></path>
 <path d="M49.5,325.9 A20.5,5.4 0 0 0 90.5,325.9" style="fill: none; stroke: var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
 <text x="49.9" y="382" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">cylinder</text>
@@ -186,7 +186,7 @@
 <path d="M788.5,604.5 H831.5 Q841.5,604.5 841.5,614.5 V639.5 Q841.5,649.5 831.5,649.5 H788.5 Q778.5,649.5 778.5,639.5 V614.5 Q778.5,604.5 788.5,604.5 Z" style="fill: var(--card); stroke: var(--ink)" stroke-width="1" stroke-dasharray="1.5 3"></path>
 <path d="M804,632.5 H816 V644.5 H804 Z M806.5,638.5 H813.5 M810,635 V642" style="fill: none; stroke: var(--ink)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
 <text x="780.7" y="666" style="font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 500; fill: var(--ink)">subprocess</text>
-<text x="779.4" y="678" style="font-family: Inter; font-size: 9.5px; font-weight: 400; fill: var(--muted)">dotted border</text>
+<text x="779.2" y="678" style="font-family: Inter; font-size: 9.5px; font-weight: 400; fill: var(--muted)">dotted border</text>
 <text x="770.2" y="690" style="font-family: Inter; font-size: 9.5px; font-weight: 400; font-style: italic; fill: var(--muted)">event subprocess</text>
 <line x1="35" y1="725.5" x2="539" y2="725.5" style="stroke: var(--gt-1begmlo)" stroke-width="1"></line>
 <text x="35" y="718" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">TASK TYPES</text>
@@ -252,11 +252,11 @@
 <text x="35" y="841" style="font-family: Inter; font-size: 9.5px; font-weight: 600; letter-spacing: 0.95px; fill: var(--muted)">EVENTS</text>
 <text x="85.8" y="841" style="font-family: Inter; font-size: 11px; font-weight: 700; fill: var(--ink)">41</text>
 <text x="35" y="867" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">A name is its row's pattern with its column's trigger word: the ringed cell is</text>
-<text x="442.7" y="867" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; fill: var(--ink)">event</text>
-<text x="478.9" y="867" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; fill: var(--woad)">message throw</text>
-<text x="568.8" y="867" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">, written</text>
-<text x="616" y="867" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; fill: var(--ink)">shape=&quot;event message throw&quot;</text>
-<text x="798.7" y="867" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">. A</text>
+<text x="442.8" y="867" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; fill: var(--ink)">event</text>
+<text x="479" y="867" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; fill: var(--woad)">message throw</text>
+<text x="569" y="867" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">, written</text>
+<text x="616.3" y="867" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; fill: var(--ink)">shape=&quot;event message throw&quot;</text>
+<text x="799.1" y="867" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">. A</text>
 <text x="35" y="883" style="font-family: Inter; font-size: 11.5px; font-weight: 400; fill: var(--muted)">blank cell is a combination this sheet does not list.</text>
 <line x1="35" y1="960.5" x2="205" y2="960.5" style="stroke: var(--gt-1begmlo)" stroke-width="1"></line>
 <line x1="205" y1="960.5" x2="254" y2="960.5" style="stroke: var(--gt-1begmlo)" stroke-width="1"></line>
@@ -353,7 +353,7 @@
 <line x1="35" y1="1052.5" x2="205" y2="1052.5" style="stroke: var(--gt-17yn5st)" stroke-width="1"></line>
 <text x="35" y="1027.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--ink)">start</text>
 <text x="62.1" y="1027.5" style="font-family: Inter; font-size: 11px; font-weight: 400; font-style: italic; fill: var(--woad)">trigger</text>
-<text x="99.6" y="1027.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--woad)">non-interrupting</text>
+<text x="99.5" y="1027.5" style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 500; fill: var(--woad)">non-interrupting</text>
 <text x="35" y="1039.5" style="font-family: Inter; font-size: 9.5px; font-weight: 400; fill: var(--muted)">start, non-interrupting · 2</text>
 <line x1="205" y1="1052.5" x2="254" y2="1052.5" style="stroke: var(--gt-17yn5st)" stroke-width="1"></line>
 <line x1="254" y1="1052.5" x2="303" y2="1052.5" style="stroke: var(--gt-17yn5st)" stroke-width="1"></line>

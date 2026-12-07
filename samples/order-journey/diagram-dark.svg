@@ -142,7 +142,7 @@
 <text x="59.4" y="225.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: var(--ink)">The shopper places an order</text>
 <text x="101.3" y="246.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">in their web browser</text>
 <text x="356.6" y="204.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: var(--ink)">The front door checks it</text>
-<text x="329.8" y="225.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">turns attacks away, lets real orders in</text>
+<text x="329.6" y="225.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">turns attacks away, lets real orders in</text>
 <text x="370.3" y="246.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">Azure Front Door with WAF</text>
 <text x="625.6" y="204.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: var(--ink)">The Orders service takes it</text>
 <text x="621.9" y="225.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">saves the order and announces it</text>
@@ -194,7 +194,7 @@
 <rect x="693.5" y="399.7" width="61" height="61" rx="30.5" style="fill: var(--card); stroke: var(--purple)" stroke-width="3"></rect>
 <use href="#pg-ph-megaphone" x="709" y="415.2" width="30" height="30" style="color: var(--purple)"></use>
 <rect x="739" y="395.2" width="22" height="22" rx="11" style="fill: var(--purple)"></rect>
-<text x="746.2" y="410.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; font-style: italic; fill: var(--card)">5</text>
+<text x="746.3" y="410.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; font-style: italic; fill: var(--card)">5</text>
 </g>
 </g>
 <g data-anim="7">

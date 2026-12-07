@@ -285,7 +285,7 @@
 <text class="g-edge" x="116" y="291.5" style="fill: var(--ink); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">sign in (OIDC)</text>
 <text class="g-edge" x="1019.6" y="463.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">scheduling requests</text>
 <text class="g-edge" x="929.5" y="639.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--vnet); stroke-width: 4px; stroke-linejoin: round">job events</text>
-<text class="g-edge" x="1051.8" y="813.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">subscriptions</text>
+<text class="g-edge" x="1051.9" y="813.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">subscriptions</text>
 <text class="g-edge" x="717.3" y="463.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">API calls</text>
 <text class="g-edge" x="826.9" y="321" style="fill: var(--ink); paint-order: stroke; stroke: var(--vnet); stroke-width: 4px; stroke-linejoin: round">reads, writes</text>
 <text class="g-edge" x="1357.7" y="472" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">route requests</text>

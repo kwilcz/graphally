@@ -135,7 +135,7 @@
 <use href="#pg-azure-bastions" x="566" y="455.1" width="48" height="48" style="color: var(--ink)"></use>
 <text x="565.2" y="522.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.9423px; font-weight: 500; fill: var(--ink)">Bastion</text>
 <text x="526.5" y="543.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.8269px; font-weight: 400; fill: var(--muted)">admin RDP/SSH over</text>
-<text x="566.8" y="560.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.8269px; font-weight: 400; fill: var(--muted)">peering</text>
+<text x="566.9" y="560.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.8269px; font-weight: 400; fill: var(--muted)">peering</text>
 </g>
 <rect x="715.5" y="391.2" width="169" height="190.6" rx="9.5" style="fill: var(--card); stroke: var(--woad)" stroke-width="1" stroke-dasharray="5 4"></rect>
 <text x="732" y="415.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.3846px; font-weight: 600; fill: var(--woad)">snet-dns</text>
@@ -207,7 +207,7 @@
 </g>
 <g data-id="pdns" data-box="488,1038.5,136,110">
 <use href="#pg-azure-dns-zones" x="532" y="1038.5" width="48" height="48" style="color: var(--ink)"></use>
-<text x="494.1" y="1105.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.9423px; font-weight: 500; fill: var(--ink)">Private DNS zones</text>
+<text x="494.2" y="1105.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.9423px; font-weight: 500; fill: var(--ink)">Private DNS zones</text>
 <text x="498" y="1127.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.8269px; font-weight: 400; fill: var(--muted)">privatelink.* for the</text>
 <text x="526" y="1143.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.8269px; font-weight: 400; fill: var(--muted)">endpoints</text>
 </g>
@@ -272,10 +272,10 @@
 <text x="436.7" y="1517.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.325px; font-weight: 400; fill: var(--ink)">datacenter</text>
 <text x="502.8" y="1517.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 10.2708px; font-weight: 400; fill: var(--muted)">10.200.0.0/16</text>
 <text x="24" y="1550.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.6px; font-weight: 400; fill: var(--muted)">10.0</text>
-<text x="137.6" y="1550.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.6px; font-weight: 400; fill: var(--muted)">10.64</text>
-<text x="258.6" y="1550.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.6px; font-weight: 400; fill: var(--muted)">10.128</text>
-<text x="383.2" y="1550.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.6px; font-weight: 400; fill: var(--muted)">10.192</text>
-<text x="507.8" y="1550.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.6px; font-weight: 400; fill: var(--muted)">10.255</text>
+<text x="137.7" y="1550.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.6px; font-weight: 400; fill: var(--muted)">10.64</text>
+<text x="258.8" y="1550.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.6px; font-weight: 400; fill: var(--muted)">10.128</text>
+<text x="383.4" y="1550.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.6px; font-weight: 400; fill: var(--muted)">10.192</text>
+<text x="508.1" y="1550.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.6px; font-weight: 400; fill: var(--muted)">10.255</text>
 <text x="600" y="1455.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: var(--ink)">Assumed, or not in the brief</text>
 <circle cx="606.7" cy="1475.7" r="2.3" style="fill: var(--muted)"></circle>
 <text x="616" y="1479.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.34px; font-weight: 400; fill: var(--muted)">Spoke route tables have gateway route propagation off, so traffic to 10.200.0.0/16 also follows</text>
