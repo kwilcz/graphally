@@ -2,8 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -11,10 +15,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -51,7 +55,6 @@
 <symbol id="pg-ph-bell-slash-bold" viewBox="0 0 256 256"><g fill="currentColor"><path d="M216.88,207.93l-160-176A12,12,0,1,0,39.12,48.07l14.8,16.29A83.58,83.58,0,0,0,44,104c0,25.58-4.59,47-13.27,61.93A20.08,20.08,0,0,0,30.68,186,19.75,19.75,0,0,0,48,196H84.19a44,44,0,0,0,87.62,0h1.79l25.52,28.07a12,12,0,0,0,17.76-16.14ZM68,104a59.84,59.84,0,0,1,3.52-20.29L151.78,172H54.68C63.52,154,68,131.14,68,104Zm60,108a20,20,0,0,1-19.6-16h39.2A20,20,0,0,1,128,212ZM88.89,42.35a12,12,0,0,1,6.37-15.73A84,84,0,0,1,212,104c0,18.68,2.38,34.93,7.07,48.28a12,12,0,1,1-22.64,8C190.83,144.32,188,125.4,188,104a60,60,0,0,0-83.38-55.28A12,12,0,0,1,88.89,42.35Z"/></g></symbol>
 <symbol id="pg-ph-check-bold" viewBox="0 0 256 256"><g fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></g></symbol>
 <symbol id="pg-ph-bell-ringing-fill" viewBox="0 0 256 256"><g fill="currentColor"><path d="M224,71.1a8,8,0,0,1-10.78-3.42,94.13,94.13,0,0,0-33.46-36.91,8,8,0,1,1,8.54-13.54,111.46,111.46,0,0,1,39.12,43.09A8,8,0,0,1,224,71.1ZM35.71,72a8,8,0,0,0,7.1-4.32A94.13,94.13,0,0,1,76.27,30.77a8,8,0,1,0-8.54-13.54A111.46,111.46,0,0,0,28.61,60.32,8,8,0,0,0,35.71,72Zm186.1,103.94A16,16,0,0,1,208,200H167.2a40,40,0,0,1-78.4,0H48a16,16,0,0,1-13.79-24.06C43.22,160.39,48,138.28,48,112a80,80,0,0,1,160,0C208,138.27,212.78,160.38,221.81,175.94ZM150.62,200H105.38a24,24,0,0,0,45.24,0Z"/></g></symbol></defs>
-<rect class="g-bg" width="1548" height="848" style="fill: var(--bg)"></rect>
 <g>
 <text x="24" y="40" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; font-weight: 600; letter-spacing: 1.68px; fill: var(--muted)">ORDERS SERVICE · RELEASE PIPELINE · ON-CALL GUIDE</text>
 <text x="24" y="88" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.51px; fill: var(--ink)">When the pipeline pages you,</text>
@@ -178,8 +181,7 @@
 <text x="872.7" y="789.9" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">a check: the line goes on when it passes</text>
 <svg x="1148.2" y="773" width="34" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 24" style="color: var(--muted)" overflow="visible"><rect x="2" y="5" width="30" height="14" rx="7" fill="var(--card)" stroke="var(--woad)" stroke-width="2.5"/></svg>
 <text x="1192.2" y="789.9" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 13.5px; font-weight: 400; fill: var(--muted)">a wait that ends in a check</text>
-<text x="24" y="820" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Failures of the build, push, deploy or swap themselves are not part of this pipeline's description, so they are not drawn.</text>
-<path d="M32,737 L32,195" style="fill: none; stroke: var(--line)" stroke-width="1.5" marker-end="url(#pg-m0)"></path>
+<text x="24" y="820" style="font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Failures of the build, push, deploy or swap themselves are not part of this pipeline's description, so they are not drawn.</text><path d="M32,737 L32,195" style="fill: none; stroke: var(--line)" stroke-width="1.5" marker-end="url(#pg-m0)"></path>
 <path d="M176,295 L1090,295" style="fill: none; stroke: var(--line)" stroke-width="2" stroke-dasharray="5 4"></path>
 <path d="M431,655 C485.5,655 485.5,711 540,711" style="fill: none; stroke: var(--card)" stroke-width="9"></path>
 <path d="M906,475 C967,475 967,531 1028,531" style="fill: none; stroke: var(--card)" stroke-width="9"></path>

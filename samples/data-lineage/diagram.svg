@@ -2,8 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -11,10 +15,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -26,13 +30,12 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<style>svg.graphally { --gt-17efxun: rgba(31, 99, 182, 0.22); } svg.graphally[data-theme="dark"] { --gt-17efxun: rgba(124, 172, 240, 0.22); }</style>
+<style>svg.graphally { --gt-73d414: rgba(31, 99, 182, 0.22); } svg.graphally[data-theme="dark"] { --gt-73d414: rgba(127, 175, 243, 0.22); }</style>
 <defs><symbol id="pg-ph-address-book" viewBox="0 0 256 256"><g fill="currentColor"><path d="M83.19,174.4a8,8,0,0,0,11.21-1.6,52,52,0,0,1,83.2,0,8,8,0,1,0,12.8-9.6A67.88,67.88,0,0,0,163,141.51a40,40,0,1,0-53.94,0A67.88,67.88,0,0,0,81.6,163.2,8,8,0,0,0,83.19,174.4ZM112,112a24,24,0,1,1,24,24A24,24,0,0,1,112,112Zm96-88H64A16,16,0,0,0,48,40V64H32a8,8,0,0,0,0,16H48v40H32a8,8,0,0,0,0,16H48v40H32a8,8,0,0,0,0,16H48v24a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V40A16,16,0,0,0,208,24Zm0,192H64V40H208Z"/></g></symbol>
 <symbol id="pg-ph-cursor-click" viewBox="0 0 256 256"><g fill="currentColor"><path d="M88,24V16a8,8,0,0,1,16,0v8a8,8,0,0,1-16,0ZM16,104h8a8,8,0,0,0,0-16H16a8,8,0,0,0,0,16ZM124.42,39.16a8,8,0,0,0,10.74-3.58l8-16a8,8,0,0,0-14.31-7.16l-8,16A8,8,0,0,0,124.42,39.16Zm-96,81.69-16,8a8,8,0,0,0,7.16,14.31l16-8a8,8,0,1,0-7.16-14.31ZM219.31,184a16,16,0,0,1,0,22.63l-12.68,12.68a16,16,0,0,1-22.63,0L132.7,168,115,214.09c0,.1-.08.21-.13.32a15.83,15.83,0,0,1-14.6,9.59l-.79,0a15.83,15.83,0,0,1-14.41-11L32.8,52.92A16,16,0,0,1,52.92,32.8L213,85.07a16,16,0,0,1,1.41,29.8l-.32.13L168,132.69ZM208,195.31,156.69,144h0a16,16,0,0,1,4.93-26l.32-.14,45.95-17.64L48,48l52.2,159.86,17.65-46c0-.11.08-.22.13-.33a16,16,0,0,1,11.69-9.34,16.72,16.72,0,0,1,3-.28,16,16,0,0,1,11.3,4.69L195.31,208Z"/></g></symbol>
 <symbol id="pg-ph-receipt" viewBox="0 0 256 256"><g fill="currentColor"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></g></symbol>
 <symbol id="pg-ph-lifebuoy" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm39.1,131.79a47.84,47.84,0,0,0,0-55.58l28.5-28.49a87.83,87.83,0,0,1,0,112.56ZM96,128a32,32,0,1,1,32,32A32,32,0,0,1,96,128Zm88.28-67.6L155.79,88.9a47.84,47.84,0,0,0-55.58,0L71.72,60.4a87.83,87.83,0,0,1,112.56,0ZM60.4,71.72l28.5,28.49a47.84,47.84,0,0,0,0,55.58L60.4,184.28a87.83,87.83,0,0,1,0-112.56ZM71.72,195.6l28.49-28.5a47.84,47.84,0,0,0,55.58,0l28.49,28.5a87.83,87.83,0,0,1-112.56,0Z"/></g></symbol>
 <linearGradient id="pg-grad0" gradientUnits="userSpaceOnUse" x1="718.3" y1="85.7" x2="906.8" y2="85.7"><stop offset="0" stop-color="var(--purple)"></stop><stop offset="0.25" stop-color="var(--purple)"></stop><stop offset="0.25" stop-color="var(--teal)"></stop><stop offset="0.5" stop-color="var(--teal)"></stop><stop offset="0.5" stop-color="var(--green)"></stop><stop offset="0.75" stop-color="var(--green)"></stop><stop offset="0.75" stop-color="var(--amber)"></stop><stop offset="1" stop-color="var(--amber)"></stop></linearGradient></defs>
-<rect class="g-bg" width="1248" height="684" style="fill: var(--bg)"></rect>
 <g>
 <text x="24" y="36" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.68px; fill: var(--muted)">CUSTOMER DATA · FOR THE MARKETING TEAM</text>
 <text x="24" y="78.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.3px; fill: var(--ink)">The customer data on your dashboards starts in</text>
@@ -52,7 +55,7 @@
 <line x1="24" y1="227.4" x2="466" y2="227.4" style="stroke: var(--rule)" stroke-width="1"></line>
 <text x="24" y="194.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.68px; fill: var(--muted)">WHERE IT STARTS</text>
 <text x="24" y="214.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">four systems the company runs</text>
-<line x1="472" y1="227.4" x2="868" y2="227.4" style="stroke: var(--gt-17efxun)" stroke-width="1"></line>
+<line x1="472" y1="227.4" x2="868" y2="227.4" style="stroke: var(--gt-73d414)" stroke-width="1"></line>
 <text x="472" y="194.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.68px; fill: var(--woad)">LAKEHOUSE</text>
 <text x="472" y="214.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">our central store for analysis, where the data is cleaned</text>
 <line x1="874" y1="227.4" x2="1224" y2="227.4" style="stroke: var(--rule)" stroke-width="1"></line>
@@ -121,8 +124,7 @@
 <rect x="737.4" y="596.7" width="6" height="17" rx="3" style="fill: var(--card); stroke: var(--rust)" stroke-width="3"></rect>
 <text x="753.9" y="609.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">you are here</text>
 <text x="24" y="637.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Assumed: what each system holds and what each stage does are described in general terms; the brief names them but not their contents. It does not say which</text>
-<text x="24" y="655.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">systems feed which dashboard or the churn model, so all four lines are shown reaching the business-ready stage that both draw on.</text>
-<path d="M295,265.2 L320,265.2 Q330,265.2 337,272.3 L436.9,372.1 Q444,379.2 454,379.2 L806,379.2" style="fill: none; stroke: var(--purple)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="24" y="655.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">systems feed which dashboard or the churn model, so all four lines are shown reaching the business-ready stage that both draw on.</text><path d="M295,265.2 L320,265.2 Q330,265.2 337,272.3 L436.9,372.1 Q444,379.2 454,379.2 L806,379.2" style="fill: none; stroke: var(--purple)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M806,355.2 L874,355.2 Q884,355.2 891.1,348.1 L937,302.3 Q944,295.2 954,295.2 L973,295.2" style="fill: none; stroke: var(--purple)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M806,403.2 L884,403.2 Q894,403.2 901,410.3 L947.2,456.5 Q954,463.2 963.5,463.2 L973,463.2" style="fill: none; stroke: var(--purple)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M289.5,265.2 A5.5,5.5 0 1 1 300.5,265.2 A5.5,5.5 0 1 1 289.5,265.2 Z" style="fill: var(--card); stroke: var(--purple)" stroke-width="3"></path>

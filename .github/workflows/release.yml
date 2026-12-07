@@ -1,5 +1,8 @@
-# Every merge into main is a release, and the merged pull request's label chooses which:
-# "build" (the default, also with no label), "minor" or "major"; with several, the largest.
+# Every merge into main that changes what a release ships (the skill folders, the Copilot
+# extension, the manifests, the licence; tools/version.mjs --ships) is a release, and the merged
+# pull request's label chooses which: "build" (the default, also with no label), "minor" or
+# "major"; with several, the largest. A merge of samples, docs or tools alone releases nothing,
+# unless its pull request carries one of the labels.
 # The version is decided at the merge, from the last tag, so a label changed late or a merge
 # made in a hurry cannot ship the wrong one. The release commits the version to main
 # (SKILL.md, the plugin manifests and package.json, through tools/version.mjs), tags it v<version> and
@@ -42,8 +45,12 @@ jobs:
         env:
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ' ') }}
         run: |
-          kind=$(node tools/version.mjs --kind $LABELS)
-          echo "Merging this pull request releases $(node tools/version.mjs --next "$kind") ($kind). Labels choose: build (the default), minor, major." | tee -a "$GITHUB_STEP_SUMMARY"
+          kind=$(node tools/version.mjs --release $LABELS)
+          if [ "$kind" = none ]; then
+            echo "Merging this pull request releases nothing: it changes no file a release ships (skills/, com.github.copilot/, the manifests, the licence). A label (build, minor or major) releases it anyway." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Merging this pull request releases $(node tools/version.mjs --next "$kind") ($kind). Labels choose: build (the default), minor, major." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
 
   release:
     if: ${{ github.event_name != 'pull_request' }}
@@ -80,6 +87,7 @@ jobs:
           gh label create major --color b60205 --description "Release the next major version: a breaking change" --force
 
       - name: Commit the version, tag it and publish the release
+        id: release
         if: ${{ github.event_name == 'push' }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -90,7 +98,12 @@ jobs:
           pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty')
           labels=""
           if [ -n "$pr" ]; then labels=$(gh pr view "$pr" --json labels --jq '[.labels[].name] | join(" ")'); fi
-          kind=$(node tools/version.mjs --kind $labels)
+          kind=$(node tools/version.mjs --release $labels)
+          if [ "$kind" = none ]; then
+            echo "Nothing to release: ${pr:+#$pr }changes no file a release ships." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "nothing=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           version=$(node tools/version.mjs --next "$kind")
           echo "Releasing v$version ($kind)${pr:+ for #$pr}." | tee -a "$GITHUB_STEP_SUMMARY"
           node tools/version.mjs "$version"
@@ -111,7 +124,7 @@ jobs:
       # (npmjs.com, Staged Packages, or npm stage approve). The repository variable NPM_PUBLISH
       # turns the step on.
       - name: Stage the package on npm
-        if: ${{ github.event_name == 'push' && vars.NPM_PUBLISH == 'true' }}
+        if: ${{ github.event_name == 'push' && vars.NPM_PUBLISH == 'true' && steps.release.outputs.nothing != 'true' }}
         working-directory: skills/graphally
         run: |
           version=$(node ../../tools/version.mjs)

@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
-// How a page's CSS is painted: gradients, shadows and outlines, images, and the utility
-// classes that place them.
+// How a page's CSS is painted: gradients, shadows and outlines, images, the utility classes
+// that place them, and what a figure on no ground paints in the ground's colour.
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -189,4 +189,29 @@ export async function pageRepeatingGradient() {
   const value = name => Number(new RegExp(`${name}="([-\\d.]+)"`).exec(gradient)?.[1]);
   const period = Math.hypot(value('x2') - value('x1'), value('y2') - value('y1'));
   check(gradient && Math.abs(period - 10) < 0.5, `a repeating gradient lost its 10px period: ${gradient}`);
+}
+
+// A figure on no ground (background="none") sits on any page, so what it paints in the ground's
+// colour is cut through to that page instead: a line label's halo, a disc on a line and a casing
+// are holes (masks) in everything painted before them. On a ground of its own it paints them.
+const UNGROUNDED = '<div class="flex justify-between p-[40px]"><div class=card id=a>A</div>' +
+  '<div class=card id=b>B</div></div><script type="application/json">[{ "from": "a", "to": "b", "label": "calls" }]</script>';
+const UNGROUNDED_MARKS = "line([pt(20, 15), pt(280, 15)], { width: 2 }); " +
+  "line([pt(150, 2), pt(150, 28)], { width: 2, casing: 3 }); shape('circle', pt(60, 15), { size: 14, fill: 'var(--bg)' })";
+
+export async function pageNoGround() {
+  const dir = folder('page-no-ground'), out = path.join(dir, 'out');
+  const grounded = await renderedSvg(dir, out, pageDiagram(UNGROUNDED, UNGROUNDED_MARKS, 'width=300'));
+  check(/<text class="g-edge"[^>]*stroke: var\(--bg\)/.test(grounded) && !/<mask /.test(grounded),
+    'a figure on its own ground does not paint its halo in --bg');
+  const svg = await renderedSvg(dir, out, pageDiagram(UNGROUNDED, UNGROUNDED_MARKS, 'width=300 background="none"'));
+  const [defs, drawing = ''] = svg.split('</defs>');
+  check(!/(fill|stroke): var\(--bg\)/.test(drawing), 'a figure on no ground still paints --bg');
+  check(/<text class="g-edge"[^>]*fill: none; stroke: #000">calls</.test(defs), 'the label\'s halo is no hole');
+  check(/stroke-width="8"[^>]* style="fill: none; stroke: #000"/.test(defs), 'the casing is no hole');
+  check(/style="fill: #000; stroke: none"/.test(defs), 'the disc is no hole');
+  // The first line is painted before the casing that crosses it, so the casing's hole cuts it.
+  const first = drawing.indexOf('d="M20,15 L280,15"'), casing = drawing.indexOf('mask="url(#pg-cut1)"');
+  check(/^\s*<g>\s*<g mask="url\(#pg-cut0\)">/.test(drawing) && first > 0 && first < casing,
+    'the line under the casing is not cut by it');
 }

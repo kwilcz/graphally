@@ -2,8 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -11,10 +15,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -31,10 +35,11 @@
 <marker id="pg-m2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--rust)"></path></marker>
 <symbol id="pg-ph-robot" viewBox="0 0 256 256"><g fill="currentColor"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></g></symbol>
 <symbol id="pg-ph-file-html" viewBox="0 0 256 256"><g fill="currentColor"><path d="M216,120V88a8,8,0,0,0-2.34-5.66l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40v80a8,8,0,0,0,16,0V40h88V88a8,8,0,0,0,8,8h48v24a8,8,0,0,0,16,0ZM160,51.31,188.69,80H160ZM68,160v48a8,8,0,0,1-16,0V192H32v16a8,8,0,0,1-16,0V160a8,8,0,0,1,16,0v16H52V160a8,8,0,0,1,16,0Zm56,0a8,8,0,0,1-8,8h-8v40a8,8,0,0,1-16,0V168H84a8,8,0,0,1,0-16h32A8,8,0,0,1,124,160Zm72,0v48a8,8,0,0,1-16,0V184l-9.6,12.8a8,8,0,0,1-12.8,0L148,184v24a8,8,0,0,1-16,0V160a8,8,0,0,1,14.4-4.8L164,178.67l17.6-23.47A8,8,0,0,1,196,160Zm56,48a8,8,0,0,1-8,8H216a8,8,0,0,1-8-8V160a8,8,0,0,1,16,0v40h20A8,8,0,0,1,252,208Z"/></g></symbol>
-<symbol id="pg-ph-file-svg" viewBox="0 0 256 256"><g fill="currentColor"><path d="M87.82,196.31a20.82,20.82,0,0,1-9.19,15.23C73.44,215,67,216,61.14,216A61.23,61.23,0,0,1,46,214a8,8,0,0,1,4.3-15.41c4.38,1.2,14.95,2.7,19.55-.36.88-.59,1.83-1.52,2.14-3.93.35-2.67-.71-4.1-12.78-7.59-9.35-2.7-25-7.23-23-23.11a20.55,20.55,0,0,1,9-14.95c11.84-8,30.72-3.31,32.83-2.76a8,8,0,0,1-4.07,15.48c-4.48-1.17-15.23-2.56-19.83.56a4.54,4.54,0,0,0-2,3.67c-.11.9-.14,1.09,1.12,1.9,2.31,1.49,6.44,2.68,10.45,3.84C73.5,174.17,90.06,179,87.82,196.31ZM216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,1,1-16,0V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.65,2.34l56,56A8,8,0,0,1,216,88Zm-56-8h28.69L160,51.31Zm-13.3,64.47a8,8,0,0,0-10.23,4.84L124,184.21l-12.47-34.9a8,8,0,1,0-15.06,5.38l20,56a8,8,0,0,0,15.07,0l20-56A8,8,0,0,0,146.7,144.47ZM208,176h-8a8,8,0,0,0,0,16v5.29a13.38,13.38,0,0,1-8,2.71c-8.82,0-16-9-16-20s7.18-20,16-20a13.27,13.27,0,0,1,7.53,2.38,8,8,0,0,0,8.95-13.26A29.38,29.38,0,0,0,192,144c-17.64,0-32,16.15-32,36s14.36,36,32,36a30.06,30.06,0,0,0,21.78-9.6,8,8,0,0,0,2.22-5.53V184A8,8,0,0,0,208,176Z"/></g></symbol></defs>
-<rect class="g-bg" width="880" height="898" style="fill: var(--bg)"></rect>
+<symbol id="pg-ph-file-svg" viewBox="0 0 256 256"><g fill="currentColor"><path d="M87.82,196.31a20.82,20.82,0,0,1-9.19,15.23C73.44,215,67,216,61.14,216A61.23,61.23,0,0,1,46,214a8,8,0,0,1,4.3-15.41c4.38,1.2,14.95,2.7,19.55-.36.88-.59,1.83-1.52,2.14-3.93.35-2.67-.71-4.1-12.78-7.59-9.35-2.7-25-7.23-23-23.11a20.55,20.55,0,0,1,9-14.95c11.84-8,30.72-3.31,32.83-2.76a8,8,0,0,1-4.07,15.48c-4.48-1.17-15.23-2.56-19.83.56a4.54,4.54,0,0,0-2,3.67c-.11.9-.14,1.09,1.12,1.9,2.31,1.49,6.44,2.68,10.45,3.84C73.5,174.17,90.06,179,87.82,196.31ZM216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,1,1-16,0V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.65,2.34l56,56A8,8,0,0,1,216,88Zm-56-8h28.69L160,51.31Zm-13.3,64.47a8,8,0,0,0-10.23,4.84L124,184.21l-12.47-34.9a8,8,0,1,0-15.06,5.38l20,56a8,8,0,0,0,15.07,0l20-56A8,8,0,0,0,146.7,144.47ZM208,176h-8a8,8,0,0,0,0,16v5.29a13.38,13.38,0,0,1-8,2.71c-8.82,0-16-9-16-20s7.18-20,16-20a13.27,13.27,0,0,1,7.53,2.38,8,8,0,0,0,8.95-13.26A29.38,29.38,0,0,0,192,144c-17.64,0-32,16.15-32,36s14.36,36,32,36a30.06,30.06,0,0,0,21.78-9.6,8,8,0,0,0,2.22-5.53V184A8,8,0,0,0,208,176Z"/></g></symbol>
+<mask id="pg-cut0" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="898"><rect width="880" height="898" style="fill: #fff"></rect><use href="#pg-holes1"></use></mask>
+<g id="pg-holes1"><text class="g-edge" x="201.5" y="777.9" text-anchor="start" style="paint-order: stroke; stroke-width: 4px; stroke-linejoin: round; fill: none; stroke: #000">none</text><text class="g-edge" x="123.5" y="155.8" text-anchor="middle" style="paint-order: stroke; stroke-width: 4px; stroke-linejoin: round; fill: none; stroke: #000">edits</text></g></defs>
 <g>
-<text x="24" y="35" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.54px; fill: var(--muted)">GRAPHALLY · THE PIPELINE</text>
+<g mask="url(#pg-cut0)"><text x="24" y="35" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.54px; fill: var(--muted)">GRAPHALLY · THE PIPELINE</text>
 <text x="24" y="65.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 700; fill: var(--ink)">Eight stages in one browser, and</text>
 <text x="360.9" y="65.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 700; fill: var(--rust)">problems go back to the agent</text>
 <text x="24" y="92.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">A render turns diagram.html into diagram.svg inside a headless browser, so text is measured with the font</text>
@@ -131,8 +136,7 @@
 <rect x="241.8" y="858.4" width="14" height="14" rx="7" style="fill: var(--woad)"></rect>
 <text x="262.8" y="869.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">the browser, by itself</text>
 <rect x="404.2" y="860.4" width="10" height="10" rx="5" style="fill: var(--card); stroke: var(--purple)" stroke-width="2" stroke-dasharray="5 4"></rect>
-<text x="422.2" y="869.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">the diagram's own script, only when it has one</text>
-<path d="M194,179.8 L194,289.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
+<text x="422.2" y="869.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">the diagram's own script, only when it has one</text><path d="M194,179.8 L194,289.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
 <path d="M194,311.3 L194,345.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
 <path d="M194,371.3 L194,403.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
 <path d="M194,429.3 L194,461.3" style="fill: none; stroke: var(--ink)" stroke-width="3"></path>
@@ -143,8 +147,8 @@
 <path d="M194,729.8 L194,782.3" style="fill: none; stroke: var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pg-m0)"></path>
 <path d="M175,710.8 L64,710.8 Q46,710.8 46,692.8 L46,209.4" style="fill: none; stroke: var(--rust)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pg-m1)"></path>
 <text x="110.5" y="703.8" text-anchor="middle" style="font: 600 11.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--rust)">problems</text>
-<path d="M68,160.8 L179,160.8" style="fill: none; stroke: var(--rust)" stroke-width="2.5" marker-end="url(#pg-m2)"></path>
-<text class="g-edge" x="201.5" y="777.9" text-anchor="start" style="fill: var(--green); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">none</text>
-<text class="g-edge" x="123.5" y="155.8" text-anchor="middle" style="fill: var(--rust); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">edits</text>
+<path d="M68,160.8 L179,160.8" style="fill: none; stroke: var(--rust)" stroke-width="2.5" marker-end="url(#pg-m2)"></path></g>
+<text class="g-edge" x="201.5" y="777.9" text-anchor="start" style="fill: var(--green); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">none</text>
+<text class="g-edge" x="123.5" y="155.8" text-anchor="middle" style="fill: var(--rust); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">edits</text>
 </g>
 </svg>

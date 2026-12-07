@@ -2,8 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -11,10 +15,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -42,10 +46,117 @@
 <symbol id="pg-g-building" viewBox="0 0 24 24"><path d="M4 21V5.5L12 3v18M12 8.5l8 2.5V21" style="fill: var(--icon-soft, #dbe6f6)"/><path d="M3 21h18M4 21V5.5L12 3v18M12 8.5l8 2.5V21M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="pg-azure-server-farm" viewBox="0 0 16.886375 17.000626"><defs id="pg-azure-server-farm-0"> <linearGradient id="pg-azure-server-farm-1" x1="5.7589998" y1="0.5" x2="5.7589998" y2="16.523001" gradientUnits="userSpaceOnUse" gradientTransform="translate(0.56,0.49937382)"> <stop offset="0" stop-color="#b3b2b3" id="pg-azure-server-farm-2" /> <stop offset="0.375" stop-color="#afaeaf" id="pg-azure-server-farm-3" /> <stop offset="0.763" stop-color="#a2a2a2" id="pg-azure-server-farm-4" /> <stop offset="1" stop-color="#979797" id="pg-azure-server-farm-5" /> </linearGradient> <linearGradient id="pg-azure-server-farm-6" x1="11.676" y1="17.5" x2="11.676" y2="8.901" gradientUnits="userSpaceOnUse" gradientTransform="translate(0.56,0.49937382)"> <stop offset="0" stop-color="#0078d4" id="pg-azure-server-farm-7" /> <stop offset="0.156" stop-color="#1380da" id="pg-azure-server-farm-8" /> <stop offset="0.528" stop-color="#3c91e5" id="pg-azure-server-farm-9" /> <stop offset="0.822" stop-color="#559cec" id="pg-azure-server-farm-10" /> <stop offset="1" stop-color="#5ea0ef" id="pg-azure-server-farm-11" /> </linearGradient> </defs> <g id="pg-azure-server-farm-12" transform="translate(-0.56,-0.49937382)"> <g id="pg-azure-server-farm-13"> <path d="m 10.96,15.98 a 0.574,0.574 0 0 1 -0.6,0.543 H 1.16 A 0.574,0.574 0 0 1 0.56,15.98 V 1.043 A 0.574,0.574 0 0 1 1.158,0.5 h 9.2 a 0.574,0.574 0 0 1 0.6,0.543 z" id="pg-azure-server-farm-14" style="fill:url(#pg-azure-server-farm-1)" /> <path d="M 2.086,7.35 A 1.193,1.193 0 0 1 3.217,6.1 h 5.177 a 1.193,1.193 0 0 1 1.131,1.25 v 0 A 1.193,1.193 0 0 1 8.394,8.6 H 3.217 A 1.193,1.193 0 0 1 2.086,7.35 Z" id="pg-azure-server-farm-15" style="fill:#003067" /> <path d="M 2.086,3.649 A 1.193,1.193 0 0 1 3.217,2.4 h 5.177 a 1.193,1.193 0 0 1 1.131,1.249 v 0 A 1.193,1.193 0 0 1 8.394,4.895 H 3.217 A 1.193,1.193 0 0 1 2.086,3.649 Z" id="pg-azure-server-farm-16" style="fill:#003067" /> <circle cx="3.5420001" cy="3.6489999" r="0.83600003" id="pg-azure-server-farm-17" style="fill:#50e6ff" /> <circle cx="3.5420001" cy="7.3499999" r="0.83600003" id="pg-azure-server-farm-18" style="fill:#50e6ff" /> <path d="M 14.849,10.484 11.676,8.9 l -3.288,1.584 -1.2,2.35 v 4.381 A 0.286,0.286 0 0 0 7.474,17.5 h 8.405 a 0.286,0.286 0 0 0 0.286,-0.285 v -4.381 z" id="pg-azure-server-farm-19" style="fill:url(#pg-azure-server-farm-6)" /> <path d="m 6.481,14.1 a 0.438,0.438 0 0 1 -0.4,-0.62 l 1.41,-3.08 a 0.439,0.439 0 0 1 0.191,-0.2 l 3.854,-2.073 a 0.438,0.438 0 0 1 0.42,0 l 3.721,2.073 a 0.434,0.434 0 0 1 0.178,0.187 l 1.545,3.078 a 0.43737513,0.43737513 0 1 1 -0.782,0.392 L 15.133,10.9 11.739,9.01 8.226,10.9 6.879,13.843 A 0.438,0.438 0 0 1 6.481,14.1 Z" id="pg-azure-server-farm-20" style="fill:#50e6ff" /> <rect x="10.742" y="11.41" width="1.7869999" height="1.8710001" rx="0.285" id="pg-azure-server-farm-21" style="fill:#005ba1" /> <g id="pg-azure-server-farm-22"> <path d="m 11.635,15.94 1.728,-1.157 a 0.283,0.283 0 0 0 -0.16,-0.049 h -3.136 a 0.285,0.285 0 0 0 -0.16,0.049 z" id="pg-azure-server-farm-23" style="fill:#005ba1" /> <polygon points="11.899,16.117 13.488,17.18 13.488,15.053 " id="pg-azure-server-farm-24" style="fill:#005ba1" /> <polygon points="9.782,17.18 11.371,16.117 9.782,15.053 " id="pg-azure-server-farm-25" style="fill:#005ba1" /> <polygon points="13.488,17.479 13.475,17.5 13.488,17.5 " id="pg-azure-server-farm-26" style="fill:#005ba1" /> <polygon points="9.796,17.5 9.782,17.479 9.782,17.5 " id="pg-azure-server-farm-27" style="fill:#005ba1" /> <polygon points="11.635,16.294 9.833,17.5 13.437,17.5 " id="pg-azure-server-farm-28" style="fill:#005ba1" /> </g> </g> </g></symbol>
 <symbol id="pg-azure-web-environment" viewBox="0 0 16.999149 17.675854"><defs id="pg-azure-web-environment-0"> <radialGradient id="pg-azure-web-environment-1" cx="4649.5151" cy="3578.3569" r="48.597" gradientTransform="matrix(0.15,0,0,0.15,-689.14015,-529.13385)" gradientUnits="userSpaceOnUse"> <stop offset="0.183" stop-color="#5ea0ef" id="pg-azure-web-environment-2" /> <stop offset="1" stop-color="#0078d4" id="pg-azure-web-environment-3" /> </radialGradient> <linearGradient id="pg-azure-web-environment-4" x1="3.8440001" y1="9.5609999" x2="3.8169999" y2="6.165" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#ccc" id="pg-azure-web-environment-5" /> <stop offset="0.123" stop-color="#d7d7d7" id="pg-azure-web-environment-6" /> <stop offset="1" stop-color="#fcfcfc" id="pg-azure-web-environment-7" /> </linearGradient> <linearGradient id="pg-azure-web-environment-8" x1="8.7629995" y1="12.958" x2="8.7629995" y2="9.9130001" gradientUnits="userSpaceOnUse" gradientTransform="translate(0.50085128,0.19214651)"> <stop offset="0" stop-color="#ccc" id="pg-azure-web-environment-9" /> <stop offset="0.123" stop-color="#d7d7d7" id="pg-azure-web-environment-10" /> <stop offset="1" stop-color="#fcfcfc" id="pg-azure-web-environment-11" /> </linearGradient> <linearGradient id="pg-azure-web-environment-12" x1="-105.292" y1="373.01099" x2="-105.292" y2="364.16501" gradientTransform="matrix(0.949,-0.314,0.314,0.949,-2.2131487,-371.30385)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#32bedd" id="pg-azure-web-environment-13" /> <stop offset="0.576" stop-color="#32ceef" id="pg-azure-web-environment-14" /> <stop offset="1" stop-color="#32d4f5" id="pg-azure-web-environment-15" /> </linearGradient> <linearGradient href="#pg-azure-web-environment-4" id="pg-azure-web-environment-16" gradientUnits="userSpaceOnUse" x1="3.8440001" y1="9.5609999" x2="3.8169999" y2="6.165" gradientTransform="translate(0.50085128,0.19214651)" /> <linearGradient href="#pg-azure-web-environment-4" id="pg-azure-web-environment-17" gradientUnits="userSpaceOnUse" x1="3.8440001" y1="9.5609999" x2="3.8169999" y2="6.165" gradientTransform="translate(0.50085128,0.19214651)" /> </defs> <g id="pg-azure-web-environment-18" transform="translate(-0.50085128,-0.19214651)"> <g id="pg-azure-web-environment-19"> <path id="pg-azure-web-environment-20" data-name="Path 1237" d="M 12.257,13.19 A 7.2891487,7.2891487 0 1 1 3.323,1.67 L 3.4,1.614 a 7.289,7.289 0 0 1 8.857,11.576" style="fill:url(#pg-azure-web-environment-1)" /> <g id="pg-azure-web-environment-21"> <path d="M 5.808,5.913 A 11.162,11.162 0 0 1 13.45,2.842 7.185,7.185 0 0 0 12.176,1.6 12.386,12.386 0 0 0 8.15,2.55 10.628,10.628 0 0 0 4.65,4.964 2.348,2.348 0 0 1 5.808,5.913 Z" id="pg-azure-web-environment-22" style="opacity:0.6;fill:#ffffff" /> <path d="m 2.2,8.841 a 16.236,16.236 0 0 0 -0.717,2.25 7.7,7.7 0 0 0 0.534,0.791 6.782,6.782 0 0 0 0.475,0.555 A 15.3,15.3 0 0 1 3.42,9.462 2.332,2.332 0 0 1 2.2,8.841 Z" id="pg-azure-web-environment-23" style="opacity:0.6;fill:#ffffff" /> <path d="M 3.039,4.952 A 10.239,10.239 0 0 1 2.448,2.426 7.277,7.277 0 0 0 1.5,3.676 11.361,11.361 0 0 0 1.991,5.7 2.33,2.33 0 0 1 3.039,4.952 Z" id="pg-azure-web-environment-24" style="opacity:0.55;fill:#f2f2f2" /> <circle cx="3.825" cy="7.1570001" r="2.3429999" id="pg-azure-web-environment-25" style="fill:url(#pg-azure-web-environment-16)" /> <g id="pg-azure-web-environment-26"> <path d="M 7.241,11.435 A 1.515,1.515 0 0 1 7.7,10.347 10.307,10.307 0 0 1 5.535,8.755 a 2.336,2.336 0 0 1 -1.28,0.7 10.213,10.213 0 0 0 1.245,1.1 10.6,10.6 0 0 0 1.755,1.07 1.4,1.4 0 0 1 -0.014,-0.19 z" id="pg-azure-web-environment-27" style="opacity:0.55;fill:#f2f2f2" /> <path d="M 12.642,11.617 A 10.288,10.288 0 0 1 10.28,11.342 c 0,0.031 0.005,0.062 0.005,0.093 a 1.515,1.515 0 0 1 -0.433,1.065 11.879,11.879 0 0 0 2.925,0.209 7.185,7.185 0 0 0 0.987,-1.152 10.517,10.517 0 0 1 -1.122,0.06 z" id="pg-azure-web-environment-28" style="opacity:0.55;fill:#f2f2f2" /> </g> <circle cx="8.7629995" cy="11.435" r="1.522" id="pg-azure-web-environment-29" style="fill:url(#pg-azure-web-environment-8)" /> <path d="M 10.635,7.368 A 1.588,1.588 0 0 1 11.16,6.52 21.663,21.663 0 0 1 7.333,2.962 14.576,14.576 0 0 1 5.632,0.457 7.227,7.227 0 0 0 4.7,0.816 a 15.211,15.211 0 0 0 1.829,2.732 22.61,22.61 0 0 0 4.106,3.82 z" id="pg-azure-web-environment-30" style="opacity:0.7;fill:#f2f2f2" /> <circle cx="12.232" cy="7.6599998" r="1.617" id="pg-azure-web-environment-31" style="fill:#f2f2f2" /> <path d="M 14.948,8.75 C 14.848,8.7 14.768,8.656 14.673,8.605 L 14.647,8.591 C 14.561,8.546 14.477,8.5 14.393,8.454 L 14.346,8.428 14.117,8.3 14.061,8.268 C 13.97,8.217 13.88,8.168 13.791,8.114 a 1.536,1.536 0 0 1 -0.546,0.793 c 0.105,0.062 0.212,0.123 0.321,0.184 l 0.072,0.041 0.3,0.165 0.029,0.016 c 0.241,0.131 0.487,0.262 0.739,0.391 v 0 a 7.107,7.107 0 0 0 0.243,-0.955 z" id="pg-azure-web-environment-32" style="opacity:0.55;fill:#f2f2f2" /> <circle cx="3.825" cy="7.1570001" r="2.3429999" id="pg-azure-web-environment-33" style="fill:url(#pg-azure-web-environment-17)" /> <circle cx="8.7629995" cy="11.435" r="1.522" id="pg-azure-web-environment-34" style="fill:#f2f2f2" /> </g> <path d="M 17.5,10.571 17.183,9.613 h -0.151 -1.136 l -0.485,-0.566 0.154,-1.281 -0.895,-0.45 -0.112,0.112 -0.8,0.8 -0.744,-0.052 -0.8,-1.02 -0.958,0.317 -0.006,0.151 V 8.76 l -0.566,0.485 -1.26,-0.157 -0.449,0.894 0.112,0.112 0.8,0.8 -0.051,0.743 -1.037,0.81 0.317,0.957 0.151,0.006 h 1.136 l 0.485,0.566 -0.154,1.281 0.895,0.449 0.112,-0.112 0.8,-0.8 0.744,0.052 0.8,1.02 0.958,-0.317 0.006,-0.151 v -1.135 l 0.566,-0.486 1.281,0.154 0.45,-0.894 -0.112,-0.113 -0.8,-0.8 0.052,-0.744 z m -3.739,2.779 a 1.941,1.941 0 1 1 1.233,-2.45 1.94,1.94 0 0 1 -1.233,2.45 z" id="pg-azure-web-environment-35" style="fill:url(#pg-azure-web-environment-12)" /> <path d="M 7.613,14.753 V 13.959 L 7.5,13.918 6.65,13.639 6.429,13.1 6.861,12.181 6.3,11.619 6.188,11.675 5.394,12.075 4.851,11.852 4.507,10.9 H 3.713 l -0.042,0.111 -0.278,0.85 -0.544,0.223 -0.905,-0.432 -0.557,0.557 0.055,0.112 0.4,0.794 L 1.62,13.658 0.649,14 v 0.8 l 0.111,0.042 0.85,0.279 0.223,0.543 -0.432,0.919 0.557,0.557 0.111,-0.056 0.794,-0.4 0.543,0.222 0.349,0.962 h 0.794 l 0.041,-0.112 0.279,-0.85 0.543,-0.222 0.92,0.431 0.557,-0.557 -0.056,-0.111 -0.4,-0.794 0.223,-0.543 z m -3.482,1.153 a 1.529,1.529 0 1 1 1.528,-1.529 1.528,1.528 0 0 1 -1.528,1.529 z" id="pg-azure-web-environment-36" style="fill:#50e6ff" /> <circle cx="13.151" cy="11.507" r="1.941" id="pg-azure-web-environment-37" style="fill:#ffffff" /> <circle cx="4.131" cy="14.377" r="1.528" id="pg-azure-web-environment-38" style="fill:#ffffff" /> </g> </g></symbol>
-<symbol id="pg-azure-entra-domain-services" viewBox="0 0 18 18"><defs> <linearGradient id="pg-azure-entra-domain-services-0" x1="7.697" y1="779.107" x2="14.082" y2="786.57" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#225086" /> <stop offset="1" stop-color="#0055c5" /> </linearGradient> <linearGradient id="pg-azure-entra-domain-services-1" x1="6.364" y1="778.103" x2="6.364" y2="794.351" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#6df" /> <stop offset="1" stop-color="#0294e4" /> </linearGradient> <linearGradient id="pg-azure-entra-domain-services-2" x1="9.001" y1="775.895" x2="9.001" y2="794.784" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#44dbf9" /> <stop offset="1" stop-color="#cbf8ff" /> </linearGradient> <linearGradient id="pg-azure-entra-domain-services-3" x1="13.5" y1="774.66" x2="13.5" y2="790.721" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#041642" /> <stop offset="1" stop-color="#041642" stop-opacity=".25" /> </linearGradient> </defs> <g> <path d="m17.647,9.967L10.147,1.506c-.599-.676-1.694-.676-2.294,0L.353,9.967c-.579.654-.428,1.641.323,2.111l7.499,4.688c.5.313,1.148.313,1.648,0l7.499-4.688c.751-.469.902-1.457.323-2.111h0Z" fill="url(#pg-azure-entra-domain-services-0)" stroke-width="0" /> <path d="m10.148,1.506c-.599-.676-1.694-.676-2.294,0L.354,9.967c-.579.654-.428,1.641.323,2.111,0,0,2.776,1.735,3.126,1.954.388.242,1.033.511,1.715.511.621,0,1.197-.18,1.676-.487,0,0,0,0,.002-.001l1.804-1.128-4.364-2.728,4.474-5.047c.55-.627,1.377-1.026,2.302-1.026.472,0,.917.107,1.314.292l-2.579-2.909v-.002Z" fill="url(#pg-azure-entra-domain-services-1)" stroke-width="0" /> <polygon points="4.636 10.199 4.688 10.231 9.001 12.927 9.001 12.927 13.365 10.199 13.366 10.199 13.365 10.199 9.001 5.274 4.636 10.199" fill="url(#pg-azure-entra-domain-services-2)" stroke-width="0" /> <path d="m9.001,17c.287,0,.574-.078.824-.234l7.499-4.688c.751-.469.902-1.457.323-2.111L10.148,1.506c-.3-.338-.723-.507-1.147-.507v16.001Z" fill="url(#pg-azure-entra-domain-services-3)" fill-opacity=".5" isolation="isolate" opacity=".5" stroke-width="0" /> </g> <g> <polygon points="12.925 8.752 8.37 15.131 12.925 16.985 17.48 15.131 12.925 8.752" fill="#773adc" stroke-width="0" /> <polygon points="12.925 8.752 8.37 15.131 12.925 16.985 12.925 8.752" fill="#f9f9f9" isolation="isolate" opacity=".5" stroke-width="0" /> </g></symbol></defs>
-<rect class="g-bg" width="1248" height="608" style="fill: var(--bg)"></rect>
+<symbol id="pg-azure-entra-domain-services" viewBox="0 0 18 18"><defs> <linearGradient id="pg-azure-entra-domain-services-0" x1="7.697" y1="779.107" x2="14.082" y2="786.57" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#225086" /> <stop offset="1" stop-color="#0055c5" /> </linearGradient> <linearGradient id="pg-azure-entra-domain-services-1" x1="6.364" y1="778.103" x2="6.364" y2="794.351" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#6df" /> <stop offset="1" stop-color="#0294e4" /> </linearGradient> <linearGradient id="pg-azure-entra-domain-services-2" x1="9.001" y1="775.895" x2="9.001" y2="794.784" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#44dbf9" /> <stop offset="1" stop-color="#cbf8ff" /> </linearGradient> <linearGradient id="pg-azure-entra-domain-services-3" x1="13.5" y1="774.66" x2="13.5" y2="790.721" gradientTransform="translate(0 791.516) scale(1 -1)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#041642" /> <stop offset="1" stop-color="#041642" stop-opacity=".25" /> </linearGradient> </defs> <g> <path d="m17.647,9.967L10.147,1.506c-.599-.676-1.694-.676-2.294,0L.353,9.967c-.579.654-.428,1.641.323,2.111l7.499,4.688c.5.313,1.148.313,1.648,0l7.499-4.688c.751-.469.902-1.457.323-2.111h0Z" fill="url(#pg-azure-entra-domain-services-0)" stroke-width="0" /> <path d="m10.148,1.506c-.599-.676-1.694-.676-2.294,0L.354,9.967c-.579.654-.428,1.641.323,2.111,0,0,2.776,1.735,3.126,1.954.388.242,1.033.511,1.715.511.621,0,1.197-.18,1.676-.487,0,0,0,0,.002-.001l1.804-1.128-4.364-2.728,4.474-5.047c.55-.627,1.377-1.026,2.302-1.026.472,0,.917.107,1.314.292l-2.579-2.909v-.002Z" fill="url(#pg-azure-entra-domain-services-1)" stroke-width="0" /> <polygon points="4.636 10.199 4.688 10.231 9.001 12.927 9.001 12.927 13.365 10.199 13.366 10.199 13.365 10.199 9.001 5.274 4.636 10.199" fill="url(#pg-azure-entra-domain-services-2)" stroke-width="0" /> <path d="m9.001,17c.287,0,.574-.078.824-.234l7.499-4.688c.751-.469.902-1.457.323-2.111L10.148,1.506c-.3-.338-.723-.507-1.147-.507v16.001Z" fill="url(#pg-azure-entra-domain-services-3)" fill-opacity=".5" isolation="isolate" opacity=".5" stroke-width="0" /> </g> <g> <polygon points="12.925 8.752 8.37 15.131 12.925 16.985 17.48 15.131 12.925 8.752" fill="#773adc" stroke-width="0" /> <polygon points="12.925 8.752 8.37 15.131 12.925 16.985 12.925 8.752" fill="#f9f9f9" isolation="isolate" opacity=".5" stroke-width="0" /> </g></symbol>
+<mask id="pg-cut0" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes1"></use></mask>
+<mask id="pg-cut1" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes2"></use></mask>
+<mask id="pg-cut2" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes3"></use></mask>
+<mask id="pg-cut3" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes4"></use></mask>
+<mask id="pg-cut4" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes5"></use></mask>
+<mask id="pg-cut5" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes6"></use></mask>
+<mask id="pg-cut6" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes7"></use></mask>
+<mask id="pg-cut7" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes8"></use></mask>
+<mask id="pg-cut8" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes9"></use></mask>
+<mask id="pg-cut9" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes10"></use></mask>
+<mask id="pg-cut10" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes11"></use></mask>
+<mask id="pg-cut11" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes12"></use></mask>
+<mask id="pg-cut12" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes13"></use></mask>
+<mask id="pg-cut13" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes14"></use></mask>
+<mask id="pg-cut14" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes15"></use></mask>
+<mask id="pg-cut15" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes16"></use></mask>
+<mask id="pg-cut16" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes17"></use></mask>
+<mask id="pg-cut17" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes18"></use></mask>
+<mask id="pg-cut18" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes19"></use></mask>
+<mask id="pg-cut19" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes20"></use></mask>
+<mask id="pg-cut20" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes21"></use></mask>
+<mask id="pg-cut21" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes22"></use></mask>
+<mask id="pg-cut22" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes23"></use></mask>
+<mask id="pg-cut23" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes24"></use></mask>
+<mask id="pg-cut24" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes25"></use></mask>
+<mask id="pg-cut25" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes26"></use></mask>
+<mask id="pg-cut26" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes27"></use></mask>
+<mask id="pg-cut27" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes28"></use></mask>
+<mask id="pg-cut28" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes29"></use></mask>
+<mask id="pg-cut29" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes30"></use></mask>
+<mask id="pg-cut30" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes31"></use></mask>
+<mask id="pg-cut31" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes32"></use></mask>
+<mask id="pg-cut32" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes33"></use></mask>
+<mask id="pg-cut33" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes34"></use></mask>
+<mask id="pg-cut34" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes35"></use></mask>
+<mask id="pg-cut35" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes36"></use></mask>
+<mask id="pg-cut36" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes37"></use></mask>
+<mask id="pg-cut37" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes38"></use></mask>
+<mask id="pg-cut38" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes39"></use></mask>
+<mask id="pg-cut39" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes40"></use></mask>
+<mask id="pg-cut40" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes41"></use></mask>
+<mask id="pg-cut41" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes42"></use></mask>
+<mask id="pg-cut42" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes43"></use></mask>
+<mask id="pg-cut43" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes44"></use></mask>
+<mask id="pg-cut44" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes45"></use></mask>
+<mask id="pg-cut45" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes46"></use></mask>
+<mask id="pg-cut46" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes47"></use></mask>
+<mask id="pg-cut47" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes48"></use></mask>
+<mask id="pg-cut48" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes49"></use></mask>
+<mask id="pg-cut49" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes50"></use></mask>
+<mask id="pg-cut50" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes51"></use></mask>
+<mask id="pg-cut51" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes52"></use></mask>
+<mask id="pg-cut52" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes53"></use></mask>
+<mask id="pg-cut53" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="608"><rect width="1248" height="608" style="fill: #fff"></rect><use href="#pg-holes54"></use></mask>
+<g id="pg-holes1"><path d="M701.6,252.9 L713.6,252.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes2"></use></g>
+<g id="pg-holes2"><path d="M701.6,261.9 L713.6,261.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes3"></use></g>
+<g id="pg-holes3"><path d="M707.6,261.9 L707.6,270.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes4"></use></g>
+<g id="pg-holes4"><path d="M701.6,270.9 L713.6,270.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes5"></use></g>
+<g id="pg-holes5"><path d="M701.6,279.9 L713.6,279.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes6"></use></g>
+<g id="pg-holes6"><path d="M707.6,279.9 L707.6,288.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes7"></use></g>
+<g id="pg-holes7"><path d="M701.6,288.9 L713.6,288.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes8"></use></g>
+<g id="pg-holes8"><path d="M701.6,297.9 L713.6,297.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes9"></use></g>
+<g id="pg-holes9"><path d="M707.6,297.9 L707.6,306.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes10"></use></g>
+<g id="pg-holes10"><path d="M701.6,306.9 L713.6,306.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes11"></use></g>
+<g id="pg-holes11"><path d="M701.6,315.9 L713.6,315.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes12"></use></g>
+<g id="pg-holes12"><path d="M701.6,324.9 L713.6,324.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes13"></use></g>
+<g id="pg-holes13"><path d="M701.6,333.9 L713.6,333.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes14"></use></g>
+<g id="pg-holes14"><path d="M707.6,333.9 L707.6,342.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes15"></use></g>
+<g id="pg-holes15"><path d="M701.6,342.9 L713.6,342.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes16"></use></g>
+<g id="pg-holes16"><path d="M701.6,351.9 L713.6,351.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes17"></use></g>
+<g id="pg-holes17"><path d="M707.6,351.9 L707.6,360.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes18"></use></g>
+<g id="pg-holes18"><path d="M701.6,360.9 L713.6,360.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes19"></use></g>
+<g id="pg-holes19"><path d="M701.6,369.9 L713.6,369.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes20"></use></g>
+<g id="pg-holes20"><path d="M707.6,369.9 L707.6,378.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes21"></use></g>
+<g id="pg-holes21"><path d="M701.6,378.9 L713.6,378.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes22"></use></g>
+<g id="pg-holes22"><path d="M701.6,387.9 L713.6,387.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes23"></use></g>
+<g id="pg-holes23"><path d="M707.6,387.9 L707.6,396.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes24"></use></g>
+<g id="pg-holes24"><path d="M701.6,396.9 L713.6,396.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes25"></use></g>
+<g id="pg-holes25"><path d="M701.6,405.9 L713.6,405.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes26"></use></g>
+<g id="pg-holes26"><path d="M707.6,405.9 L707.6,414.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes27"></use></g>
+<g id="pg-holes27"><path d="M701.6,414.9 L713.6,414.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes28"></use></g>
+<g id="pg-holes28"><path d="M701.6,423.9 L713.6,423.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes29"></use></g>
+<g id="pg-holes29"><path d="M707.6,423.9 L707.6,432.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes30"></use></g>
+<g id="pg-holes30"><path d="M701.6,432.9 L713.6,432.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes31"></use></g>
+<g id="pg-holes31"><path d="M701.6,441.9 L713.6,441.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes32"></use></g>
+<g id="pg-holes32"><path d="M707.6,441.9 L707.6,450.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes33"></use></g>
+<g id="pg-holes33"><path d="M701.6,450.9 L713.6,450.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes34"></use></g>
+<g id="pg-holes34"><path d="M701.6,459.9 L713.6,459.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes35"></use></g>
+<g id="pg-holes35"><path d="M707.6,459.9 L707.6,468.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes36"></use></g>
+<g id="pg-holes36"><path d="M701.6,468.9 L713.6,468.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes37"></use></g>
+<g id="pg-holes37"><path d="M701.6,477.9 L713.6,477.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes38"></use></g>
+<g id="pg-holes38"><path d="M707.6,477.9 L707.6,486.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes39"></use></g>
+<g id="pg-holes39"><path d="M701.6,486.9 L713.6,486.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes40"></use></g>
+<g id="pg-holes40"><path d="M701.6,495.9 L713.6,495.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes41"></use></g>
+<g id="pg-holes41"><path d="M707.6,495.9 L707.6,504.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes42"></use></g>
+<g id="pg-holes42"><path d="M701.6,504.9 L713.6,504.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes43"></use></g>
+<g id="pg-holes43"><path d="M701.6,513.9 L713.6,513.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes44"></use></g>
+<g id="pg-holes44"><path d="M707.6,513.9 L707.6,522.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes45"></use></g>
+<g id="pg-holes45"><path d="M701.6,522.9 L713.6,522.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes46"></use></g>
+<g id="pg-holes46"><path d="M701.6,531.9 L713.6,531.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes47"></use></g>
+<g id="pg-holes47"><path d="M707.6,531.9 L707.6,540.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes48"></use></g>
+<g id="pg-holes48"><path d="M701.6,540.9 L713.6,540.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes49"></use></g>
+<g id="pg-holes49"><path d="M701.6,549.9 L713.6,549.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes50"></use></g>
+<g id="pg-holes50"><path d="M707.6,549.9 L707.6,558.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes51"></use></g>
+<g id="pg-holes51"><path d="M701.6,558.9 L713.6,558.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes52"></use></g>
+<g id="pg-holes52"><path d="M701.6,567.9 L713.6,567.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes53"></use></g>
+<g id="pg-holes53"><path d="M707.6,567.9 L707.6,576.9" stroke-width="1.6" style="fill: none; stroke: #000"></path><use href="#pg-holes54"></use></g>
+<g id="pg-holes54"><path d="M701.6,576.9 L713.6,576.9" stroke-width="1.6" style="fill: none; stroke: #000"></path></g></defs>
 <g>
-<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">Microsoft Entra application proxy</text>
+<g mask="url(#pg-cut0)"><text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">Microsoft Entra application proxy</text>
 <text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Remote access to on-premises web apps without opening inbound ports</text>
 <rect x="292.9" y="91.9" width="238" height="323" rx="28" style="fill: var(--lane-a)"></rect>
 <text x="310.9" y="115.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: var(--woad)">Azure</text>
@@ -96,13 +207,11 @@
 <text x="776.2" y="534.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 500; fill: var(--ink)">Active Directory</text>
 <text x="780.7" y="554.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">domain controller</text>
 </g>
-</g>
-<g data-edge="connector-&gt;i-ad" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M828,389 L828,453" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+</g><g data-edge="connector-&gt;i-ad" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M828,389 L828,453" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="i-connector-&gt;i-apps" data-sides="right,left"><path d="M860,321 L1081,321" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="i-users-&gt;i-proxy" data-sides="right,left"><path d="M131,320 L380,320" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="i-connector-&gt;i-proxy" data-sides="left,right"><path d="M796,320.5 L448,320.5" style="fill: none; stroke: var(--woad)" stroke-width="3" marker-end="url(#pg-m1)"></path><path class="g-flow" d="M796,320.5 L448,320.5" visibility="hidden" style="fill: none; stroke: var(--bg)" stroke-width="1.5"></path><circle class="g-dot" r="4" visibility="hidden" style="fill: var(--woad); stroke: var(--card)" stroke-width="1.5"><animateMotion dur="5s" repeatCount="indefinite" path="M796,320.5 L448,320.5"></animateMotion></circle></g>
-<g data-edge="i-users-&gt;i-entra" data-sides="top,left" data-out="top" data-in="left"><path d="M99,288 L99,156 Q99,150 105,150 L380,150" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<path d="M203.3,133.9 A10,10 0 1 1 223.3,133.9 A10,10 0 1 1 203.3,133.9 Z" style="fill: var(--ink); stroke: none" stroke-width="1.5"></path>
+<g data-edge="i-users-&gt;i-entra" data-sides="top,left" data-out="top" data-in="left"><path d="M99,288 L99,156 Q99,150 105,150 L380,150" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g><path d="M203.3,133.9 A10,10 0 1 1 223.3,133.9 A10,10 0 1 1 203.3,133.9 Z" style="fill: var(--ink); stroke: none" stroke-width="1.5"></path>
 <text x="213.3" y="138.2" text-anchor="middle" style="font: 700 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--card)">1</text>
 <text x="229.3" y="138.3" text-anchor="start" style="font: 500 12.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--ink)">Sign in first</text>
 <path d="M199.3,303.9 A10,10 0 1 1 219.3,303.9 A10,10 0 1 1 199.3,303.9 Z" style="fill: var(--ink); stroke: none" stroke-width="1.5"></path>
@@ -116,61 +225,115 @@
 <text x="971" y="308.3" text-anchor="start" style="font: 500 12.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--ink)">HTTP</text>
 <path d="M829.3,420.9 A10,10 0 1 1 849.3,420.9 A10,10 0 1 1 829.3,420.9 Z" style="fill: var(--ink); stroke: none" stroke-width="1.5"></path>
 <text x="839.3" y="425.2" text-anchor="middle" style="font: 700 11px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--card)">4</text>
-<text x="855.3" y="425.3" text-anchor="start" style="font: 500 12.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--ink)">Kerberos SSO</text>
-<path d="M701.6,252.9 L713.6,252.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,261.9 L713.6,261.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,261.9 L707.6,270.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,270.9 L713.6,270.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,279.9 L713.6,279.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,279.9 L707.6,288.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,288.9 L713.6,288.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,297.9 L713.6,297.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,297.9 L707.6,306.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,306.9 L713.6,306.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,315.9 L713.6,315.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,324.9 L713.6,324.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,333.9 L713.6,333.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,333.9 L707.6,342.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,342.9 L713.6,342.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,351.9 L713.6,351.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,351.9 L707.6,360.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,360.9 L713.6,360.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,369.9 L713.6,369.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,369.9 L707.6,378.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,378.9 L713.6,378.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,387.9 L713.6,387.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,387.9 L707.6,396.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,396.9 L713.6,396.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,405.9 L713.6,405.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,405.9 L707.6,414.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,414.9 L713.6,414.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,423.9 L713.6,423.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,423.9 L707.6,432.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,432.9 L713.6,432.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,441.9 L713.6,441.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,441.9 L707.6,450.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,450.9 L713.6,450.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,459.9 L713.6,459.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,459.9 L707.6,468.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,468.9 L713.6,468.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,477.9 L713.6,477.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,477.9 L707.6,486.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,486.9 L713.6,486.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,495.9 L713.6,495.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,495.9 L707.6,504.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,504.9 L713.6,504.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,513.9 L713.6,513.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,513.9 L707.6,522.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,522.9 L713.6,522.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,531.9 L713.6,531.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,531.9 L707.6,540.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,540.9 L713.6,540.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,549.9 L713.6,549.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,549.9 L707.6,558.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,558.9 L713.6,558.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,567.9 L713.6,567.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M707.6,567.9 L707.6,576.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
-<path d="M701.6,576.9 L713.6,576.9" style="fill: none; stroke: var(--bg)" stroke-width="1.6"></path>
+<text x="855.3" y="425.3" text-anchor="start" style="font: 500 12.5px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--ink)">Kerberos SSO</text></g>
+<g mask="url(#pg-cut1)">
+<path d="M701.6,252.9 L713.6,252.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut2)">
+<path d="M701.6,261.9 L713.6,261.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut3)">
+<path d="M707.6,261.9 L707.6,270.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut4)">
+<path d="M701.6,270.9 L713.6,270.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut5)">
+<path d="M701.6,279.9 L713.6,279.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut6)">
+<path d="M707.6,279.9 L707.6,288.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut7)">
+<path d="M701.6,288.9 L713.6,288.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut8)">
+<path d="M701.6,297.9 L713.6,297.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut9)">
+<path d="M707.6,297.9 L707.6,306.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut10)">
+<path d="M701.6,306.9 L713.6,306.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut11)">
+<path d="M701.6,315.9 L713.6,315.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut12)">
+<path d="M701.6,324.9 L713.6,324.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut13)">
+<path d="M701.6,333.9 L713.6,333.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut14)">
+<path d="M707.6,333.9 L707.6,342.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut15)">
+<path d="M701.6,342.9 L713.6,342.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut16)">
+<path d="M701.6,351.9 L713.6,351.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut17)">
+<path d="M707.6,351.9 L707.6,360.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut18)">
+<path d="M701.6,360.9 L713.6,360.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut19)">
+<path d="M701.6,369.9 L713.6,369.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut20)">
+<path d="M707.6,369.9 L707.6,378.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut21)">
+<path d="M701.6,378.9 L713.6,378.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut22)">
+<path d="M701.6,387.9 L713.6,387.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut23)">
+<path d="M707.6,387.9 L707.6,396.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut24)">
+<path d="M701.6,396.9 L713.6,396.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut25)">
+<path d="M701.6,405.9 L713.6,405.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut26)">
+<path d="M707.6,405.9 L707.6,414.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut27)">
+<path d="M701.6,414.9 L713.6,414.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut28)">
+<path d="M701.6,423.9 L713.6,423.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut29)">
+<path d="M707.6,423.9 L707.6,432.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut30)">
+<path d="M701.6,432.9 L713.6,432.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut31)">
+<path d="M701.6,441.9 L713.6,441.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut32)">
+<path d="M707.6,441.9 L707.6,450.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut33)">
+<path d="M701.6,450.9 L713.6,450.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut34)">
+<path d="M701.6,459.9 L713.6,459.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut35)">
+<path d="M707.6,459.9 L707.6,468.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut36)">
+<path d="M701.6,468.9 L713.6,468.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut37)">
+<path d="M701.6,477.9 L713.6,477.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut38)">
+<path d="M707.6,477.9 L707.6,486.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut39)">
+<path d="M701.6,486.9 L713.6,486.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut40)">
+<path d="M701.6,495.9 L713.6,495.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut41)">
+<path d="M707.6,495.9 L707.6,504.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut42)">
+<path d="M701.6,504.9 L713.6,504.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut43)">
+<path d="M701.6,513.9 L713.6,513.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut44)">
+<path d="M707.6,513.9 L707.6,522.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut45)">
+<path d="M701.6,522.9 L713.6,522.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut46)">
+<path d="M701.6,531.9 L713.6,531.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut47)">
+<path d="M707.6,531.9 L707.6,540.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut48)">
+<path d="M701.6,540.9 L713.6,540.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut49)">
+<path d="M701.6,549.9 L713.6,549.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut50)">
+<path d="M707.6,549.9 L707.6,558.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut51)">
+<path d="M701.6,558.9 L713.6,558.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut52)">
+<path d="M701.6,567.9 L713.6,567.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+<g mask="url(#pg-cut53)">
+<path d="M707.6,567.9 L707.6,576.9" style="fill: none; stroke: none" stroke-width="1.6"></path></g>
+
+<path d="M701.6,576.9 L713.6,576.9" style="fill: none; stroke: none" stroke-width="1.6"></path>
 <path d="M589.6,355.9 L679.6,355.9" style="fill: none; stroke: var(--rust)" stroke-width="1.6" stroke-dasharray="5 4"></path>
 <path d="M685.6,349.9 L697.6,361.9" style="fill: none; stroke: var(--rust)" stroke-width="2.4"></path>
 <path d="M685.6,361.9 L697.6,349.9" style="fill: none; stroke: var(--rust)" stroke-width="2.4"></path>

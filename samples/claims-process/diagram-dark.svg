@@ -2,8 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -11,10 +15,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -32,10 +36,11 @@
 <marker id="pg-m3" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><circle cx="5" cy="5" r="3.7" style="fill: var(--card); stroke: var(--wire)" stroke-width="1.3"></circle></marker>
 <marker id="pg-m4" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--green)"></path></marker>
 <marker id="pg-m5" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--amber)"></path></marker>
-<marker id="pg-m6" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--rust)"></path></marker></defs>
-<rect class="g-bg" width="1769" height="944" style="fill: var(--bg)"></rect>
+<marker id="pg-m6" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--rust)"></path></marker>
+<mask id="pg-cut0" maskUnits="userSpaceOnUse" x="0" y="0" width="1769" height="944"><rect width="1769" height="944" style="fill: #fff"></rect><use href="#pg-holes1"></use></mask>
+<g id="pg-holes1"><text class="g-edge" x="589" y="175" style="paint-order: stroke; stroke-width: 4px; stroke-linejoin: round; fill: none; stroke: #000">documents</text><text class="g-edge" x="750" y="171" style="paint-order: stroke; stroke-width: 4px; stroke-linejoin: round; fill: none; stroke: #000">request</text></g></defs>
 <g>
-<text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">A claim ends paid, rejected, closed or with the SIU</text>
+<g mask="url(#pg-cut0)"><text x="24" y="39" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: var(--ink)">A claim ends paid, rejected, closed or with the SIU</text>
 <text x="24" y="59" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 400; fill: var(--muted)">Insurance claim process in BPMN, for the process handbook: who handles each step, and the four checks that route a claim to its outcome</text>
 <rect x="24.5" y="82.4" width="1720" height="55" rx="0" style="fill: var(--card); stroke: var(--ink)" stroke-width="1"></rect>
 <rect x="25" y="82.9" width="69" height="54" rx="0" style="fill: var(--wash)"></rect>
@@ -185,8 +190,7 @@
 <path d="M1161.5,858.4 A20.5,20.5 0 1 1 1202.5,858.4 A20.5,20.5 0 1 1 1161.5,858.4 Z" style="fill: var(--note); stroke: var(--amber)" stroke-width="3"></path>
 </g>
 <text x="1142.8" y="896.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: var(--amber)">With the SIU</text>
-<text x="1119" y="909.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">outcome decided there</text>
-<g data-edge="wait-&gt;check" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M582,271 L582,316" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
+<text x="1119" y="909.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--ink)">outcome decided there</text><g data-edge="wait-&gt;check" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M582,271 L582,316" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="t14-&gt;closed" data-sides="left,right" data-out="left" data-in="right"><path d="M494,252 L429,252" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
 <g data-edge="amount-&gt;approve" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M1322,553 L1322,611" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="c-docs-&gt;wait" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M582,137 L582,217" style="fill: none; stroke: var(--wire)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m2)" marker-start="url(#pg-m3)"></path></g>
@@ -208,13 +212,13 @@
 <g data-edge="risk-&gt;assess" data-sides="right,top" data-out="right" data-in="top"><path d="M1064,343 L1176,343 Q1182,343 1182,349 L1182,504" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="approved-&gt;pay" data-sides="right,top" data-out="right" data-in="top"><path d="M1460,531 L1548,531 Q1554,531 1554,537 L1554,718" style="fill: none; stroke: var(--green)" stroke-width="1.5" marker-end="url(#pg-m4)"></path></g>
 <g data-edge="risk-&gt;investigate" data-sides="bottom,top" data-out="bottom" data-in="top"><path d="M1042,365 L1042,825" style="fill: none; stroke: var(--amber)" stroke-width="1.5" marker-end="url(#pg-m5)"></path></g>
-<g data-edge="paid-&gt;c-paid" data-sides="top,bottom" data-out="top" data-in="bottom"><path d="M1670,723 L1670,157 Q1670,151 1676,151 L1678,151 Q1684,151 1684,145 L1684,137" style="fill: none; stroke: var(--wire)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m2)" marker-start="url(#pg-m3)"></path></g>
+<g data-edge="paid-&gt;c-paid" data-sides="top,bottom" data-out="top" data-in="bottom"><path d="M1670,723 L1670,157 Q1670,151 1676,151 L1678,151 Q1684,151 1684,145 L1684,137" style="fill: none; stroke: var(--wire)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m2)" marker-start="url(#pg-m3)"></path></g></g>
 <text class="g-edge" x="440.9" y="246" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">14 days</text>
 <text class="g-edge" x="1329" y="574" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">yes</text>
-<text class="g-edge" x="589" y="175" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">documents</text>
+<text class="g-edge" x="589" y="175" style="fill: var(--ink); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">documents</text>
 <text class="g-edge" x="1373.1" y="525" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">no</text>
 <text class="g-edge" x="749" y="304.5" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">no</text>
-<text class="g-edge" x="750" y="171" style="fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">request</text>
+<text class="g-edge" x="750" y="171" style="fill: var(--ink); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">request</text>
 <text class="g-edge" x="788.5" y="337" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">yes</text>
 <text class="g-edge" x="1478.1" y="446" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">no</text>
 <text class="g-edge" x="263" y="235" style="fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">claim form</text>

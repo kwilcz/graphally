@@ -2,8 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -11,10 +15,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -54,7 +58,6 @@
 <symbol id="pg-g-browser" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="2.5" y="4" width="19" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 8.5h19M5.5 6.3h.01M8 6.3h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="pg-azure-front-doors" viewBox="0 0 18 15.862288"><defs id="pg-azure-front-doors-0"> <linearGradient id="pg-azure-front-doors-1" x1="9" y1="13.83" x2="9" y2="1.0700001" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#0078d4" id="pg-azure-front-doors-2" /> <stop offset="0.82" stop-color="#5ea0ef" id="pg-azure-front-doors-3" /> </linearGradient> </defs> <path d="m 18,8.7622883 a 4,4 0 0 0 -3.51,-3.83 5.1,5.1 0 0 0 -5.25,-4.93000003 5.23,5.23 0 0 0 -5,3.41000003 4.83,4.83 0 0 0 -4.24,4.64 4.9,4.9 0 0 0 5.07,4.7099997 h 0.44 8.21 a 0.78,0.78 0 0 0 0.22,0 A 4.09,4.09 0 0 0 18,8.7622883 Z" id="pg-azure-front-doors-4" style="fill:url(#pg-azure-front-doors-1)" /> <path id="pg-azure-front-doors-5" d="m 6.63,5.7522883 h 5.06 V 12.752288 H 6.63 Z" style="fill:#f2f2f2" /> <path id="pg-azure-front-doors-6" d="m 12.61,5.3022883 -3.49,-2 a 0.25,0.25 0 0 0 -0.31,0.15 c 0,0 0,0.06 0,0.08 V 15.612288 a 0.25,0.25 0 0 0 0.24,0.25 h 0.08 l 3.49,-2.06 a 0.25,0.25 0 0 0 0.17,-0.23 V 5.5722883 a 0.26,0.26 0 0 0 -0.18,-0.27 z" style="fill:#50e6ff" /></symbol>
 <symbol id="pg-g-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs>
-<rect class="g-bg" width="1048" height="881" style="fill: var(--bg)"></rect>
 <g>
 <text x="24" y="35" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.54px; fill: var(--muted)">NORTHWIND CLAIMS PLATFORM · SOLUTION DESIGN</text>
 <text x="24" y="65.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: var(--woad)">Five layers on Azure</text>
@@ -130,9 +133,7 @@
 <text x="588" y="779.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Key Vault</text>
 <text x="588" y="797.3" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--ink)">Policies</text>
 <line x1="24" y1="829.3" x2="1024" y2="829.3" style="stroke: var(--rule)" stroke-width="1"></line>
-<text x="24" y="852.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">The brief names no Azure service for the mobile app, the portal or customer sign-in, so none is shown; services are listed in the order of the icons on each plate.</text>
-<g data-edge="integration-&gt;outside" data-sides="right,left"><path d="M705,520.5 L841,520.5" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
-<path d="M241,752.8 L396,711.8 L551,752.8 L396,793.8 Z" style="fill: color-mix(in srgb, var(--woad) 68%, var(--card)); stroke: var(--card)" stroke-width="1.2"></path>
+<text x="24" y="852.8" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--muted)">The brief names no Azure service for the mobile app, the portal or customer sign-in, so none is shown; services are listed in the order of the icons on each plate.</text><g data-edge="integration-&gt;outside" data-sides="right,left"><path d="M705,520.5 L841,520.5" style="fill: none; stroke: var(--muted)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g><path d="M241,752.8 L396,711.8 L551,752.8 L396,793.8 Z" style="fill: color-mix(in srgb, var(--woad) 68%, var(--card)); stroke: var(--card)" stroke-width="1.2"></path>
 <path d="M241,752.8 L396,793.8 L396,808.8 L241,767.8 Z" style="fill: color-mix(in srgb, var(--woad) 98%, var(--card)); stroke: var(--card)" stroke-width="1.2"></path>
 <path d="M396,793.8 L551,752.8 L551,767.8 L396,808.8 Z" style="fill: color-mix(in srgb, var(--woad) 86.66666666666667%, #000); stroke: var(--card)" stroke-width="1.2"></path>
 <use href="#pg-azure-virtual-networks" x="347.9" y="735.8" width="28" height="28" style="color: var(--ink)"></use>

@@ -2,8 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -11,10 +15,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -26,7 +30,7 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<style>svg.graphally { --gt-135oh2f: rgba(134, 142, 154, 0.22); } svg.graphally[data-theme="dark"] { --gt-135oh2f: rgba(90, 102, 128, 0.22); }</style>
+<style>svg.graphally { --gt-1wsbsuy: rgba(134, 142, 154, 0.22); } svg.graphally[data-theme="dark"] { --gt-1wsbsuy: rgba(114, 127, 154, 0.22); }</style>
 <defs><marker id="pg-m0" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--teal)"></path></marker>
 <marker id="pg-m1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--woad)"></path></marker>
 <marker id="pg-m2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--purple)"></path></marker>
@@ -62,10 +66,51 @@
 <symbol id="pg-g-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" style="fill: var(--icon-soft, #dbe6f6)"/><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="pg-azure-private-link" viewBox="0 0 48.099091 44.623989"><defs id="pg-azure-private-link-0"> <linearGradient id="pg-azure-private-link-1" x1="21.523001" y1="25" x2="21.523001" y2="13" gradientTransform="matrix(1,0,0,-1,0.95045551,52.1)" gradientUnits="userSpaceOnUse"> <stop offset="0.23" stop-color="#5ea0ef" id="pg-azure-private-link-2" /> <stop offset="0.32" stop-color="#5b9fee" id="pg-azure-private-link-3" /> <stop offset="0.48" stop-color="#509aeb" id="pg-azure-private-link-4" /> <stop offset="0.57" stop-color="#3f92e6" id="pg-azure-private-link-5" /> <stop offset="0.75" stop-color="#2688df" id="pg-azure-private-link-6" /> <stop offset="0.93" stop-color="#127fd9" id="pg-azure-private-link-7" /> </linearGradient> <linearGradient id="pg-azure-private-link-8" x1="27.476999" y1="20" x2="27.476999" y2="8" gradientTransform="matrix(1,0,0,-1,0.95045551,52.1)" gradientUnits="userSpaceOnUse"> <stop offset="0.02" stop-color="#5ea0ef" id="pg-azure-private-link-9" /> <stop offset="0.14" stop-color="#5b9fee" id="pg-azure-private-link-10" /> <stop offset="0.23" stop-color="#5b9fee" id="pg-azure-private-link-11" /> <stop offset="0.34" stop-color="#509aeb" id="pg-azure-private-link-12" /> <stop offset="0.44" stop-color="#3f92e6" id="pg-azure-private-link-13" /> <stop offset="0.63" stop-color="#2688df" id="pg-azure-private-link-14" /> <stop offset="0.93" stop-color="#127fd9" id="pg-azure-private-link-15" /> </linearGradient> </defs> <g id="pg-azure-private-link-16" transform="translate(-0.95045551,-2.1)"> <path d="m 23,7.1 h 3 V 26 h -3 z" id="pg-azure-private-link-17" style="fill:#7a7a7a" /> <path d="M 28.9,6.5 A 4.4,4.4 0 1 1 24.5,2.1 4.4,4.4 0 0 1 28.9,6.5 Z" id="pg-azure-private-link-18" style="fill:#1490df" /> <path d="m 23.9,25 h -4.8 a 6,6 0 0 0 -0.93,11.92 6.427,6.427 0 0 1 0.06,-2.23 3.79,3.79 0 0 1 0.87,-7.49 h 4.8 a 3.8,3.8 0 1 1 0,7.6 h -1.32 a 2.865,2.865 0 0 0 -0.28,1.2 2.783,2.783 0 0 0 0.19,1 h 1.41 a 6,6 0 0 0 0,-12 z" id="pg-azure-private-link-19" style="fill:url(#pg-azure-private-link-1)" /> <path d="M 30.83,30.08 A 6.91,6.91 0 0 1 30.9,31 6.266,6.266 0 0 1 30.77,32.31 3.79,3.79 0 0 1 29.9,39.8 h -4.8 a 3.8,3.8 0 0 1 0,-7.6 h 1.32 A 2.816,2.816 0 0 0 26.7,31 2.783,2.783 0 0 0 26.51,30 H 25.1 a 6,6 0 0 0 0,12 h 4.8 a 6,6 0 0 0 0.93,-11.92 z" id="pg-azure-private-link-20" style="fill:url(#pg-azure-private-link-8)" /> <path d="m 15.86,44.52 -1.1,1.11 a 0.751,0.751 0 0 1 -1.06,0 L 1.39,33.35 a 1.51,1.51 0 0 1 0,-2.13 l 1.11,-1.1 13.36,13.34 a 0.739,0.739 0 0 1 0.014,1.046 z" id="pg-azure-private-link-21" style="fill:#50e6ff" /> <path d="m 14.53,19.12 1.23,1.23 a 0.751,0.751 0 0 1 0,1.06 L 2.62,34.59 1.39,33.37 a 1.51,1.51 0 0 1 0,-2.13 L 13.47,19.12 a 0.751,0.751 0 0 1 1.06,0 z" id="pg-azure-private-link-22" style="fill:#1490df" /> <path d="M 34.13,45.39 A 0.739,0.739 0 0 1 34.116,44.344 L 34.13,44.33 47.5,31 l 1.11,1.11 a 1.51,1.51 0 0 1 0,2.13 L 36.29,46.5 a 0.739,0.739 0 0 1 -1.046,0.014 L 35.23,46.5 Z" id="pg-azure-private-link-23" style="fill:#50e6ff" /> <path d="m 36.52,20 12.09,12.12 a 1.5,1.5 0 0 1 0,2.12 L 47.38,35.47 34.23,22.29 a 0.771,0.771 0 0 1 0,-1.07 L 35.46,20 a 0.751,0.751 0 0 1 1.06,0 z" id="pg-azure-private-link-24" style="fill:#1490df" /> </g></symbol>
 <symbol id="pg-azure-private-endpoint" viewBox="0 0 53.798553 49.537819"><defs id="pg-azure-private-endpoint-0" /> <g id="pg-azure-private-endpoint-1" transform="translate(-77.843845,-68.46614)"> <path style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;vector-effect:none;fill:#7b7b7b;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:3.4000001;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" d="m 102.94336,75.623047 v 24.320312 h 3.40039 V 75.623047 Z" id="pg-azure-private-endpoint-2" /> <circle style="opacity:1;vector-effect:none;fill:#369dc6;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.53865981;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:normal" id="pg-azure-private-endpoint-3" cx="104.74665" cy="73.30896" r="4.8428197" /> <circle style="opacity:1;vector-effect:none;fill:#84b926;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.53865981;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:normal" id="pg-azure-private-endpoint-4" cx="104.7939" cy="103.04635" r="5.9295011" /> <path style="color:#000000;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:medium;line-height:normal;font-family:sans-serif;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:normal;word-spacing:normal;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;clip-rule:nonzero;display:inline;overflow:visible;visibility:visible;opacity:1;isolation:auto;mix-blend-mode:normal;color-interpolation:sRGB;color-interpolation-filters:linearRGB;solid-color:#000000;solid-opacity:1;vector-effect:none;fill:#369dc6;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:3.4000001;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto;enable-background:accumulate" d="m 116.61133,88.082031 a 1.70017,1.70017 0 0 0 -1.16016,2.929688 l 12.07422,11.873051 -12.24805,12.20312 a 1.70017,1.70017 0 1 0 2.39844,2.41016 l 13.4668,-13.41797 a 1.70017,1.70017 0 0 0 -0.008,-2.41602 L 117.83594,88.587891 a 1.70017,1.70017 0 0 0 -1.22461,-0.50586 z m -23.787111,0.002 a 1.70017,1.70017 0 0 0 -1.173828,0.503907 L 78.351562,101.66406 a 1.70017,1.70017 0 0 0 -0.0078,2.41602 l 13.466797,13.41797 a 1.70017,1.70017 0 1 0 2.398437,-2.41016 L 81.960938,102.88477 94.035156,91.011719 a 1.70017,1.70017 0 0 0 -1.210937,-2.927735 z" id="pg-azure-private-endpoint-5" /> </g></symbol>
-<symbol id="pg-azure-expressroute-circuits" viewBox="0 0 18 16.539999"><defs id="pg-azure-expressroute-circuits-0"> <linearGradient id="pg-azure-expressroute-circuits-1" x1="5.3299999" y1="2.8099999" x2="8.7399998" y2="6.2199998" gradientTransform="rotate(-0.08,-980.17506,-1454.5652)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#86d633" id="pg-azure-expressroute-circuits-2" /> <stop offset="1" stop-color="#5e9624" id="pg-azure-expressroute-circuits-3" /> </linearGradient> <linearGradient id="pg-azure-expressroute-circuits-4" x1="11.84" y1="14.54" x2="15.24" y2="17.950001" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#86d633" id="pg-azure-expressroute-circuits-5" /> <stop offset="1" stop-color="#5e9624" id="pg-azure-expressroute-circuits-6" /> </linearGradient> <linearGradient id="pg-azure-expressroute-circuits-7" x1="-1.34" y1="14.53" x2="2.0599999" y2="17.93" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#86d633" id="pg-azure-expressroute-circuits-8" /> <stop offset="1" stop-color="#5e9624" id="pg-azure-expressroute-circuits-9" /> </linearGradient> </defs> <rect x="8.0916328" y="-0.48480073" width="1.98" height="9.5" transform="rotate(30)" id="pg-azure-expressroute-circuits-10" style="fill:#a67af4" /> <rect x="5.3862057" y="8.6171074" width="1.98" height="9.5" transform="rotate(-30)" id="pg-azure-expressroute-circuits-11" style="fill:#a67af4" /> <rect x="12.99" y="-13.639999" width="1.98" height="9.5" transform="rotate(90)" id="pg-azure-expressroute-circuits-12" style="fill:#773adc" /> <circle cx="9.0699997" cy="2.4100001" r="2.4100001" id="pg-azure-expressroute-circuits-13" style="fill:url(#pg-azure-expressroute-circuits-1)" /> <circle cx="15.59" cy="14.129999" r="2.4100001" id="pg-azure-expressroute-circuits-14" style="fill:url(#pg-azure-expressroute-circuits-4)" /> <circle cx="2.4100001" cy="14.129999" r="2.4100001" id="pg-azure-expressroute-circuits-15" style="fill:url(#pg-azure-expressroute-circuits-7)" /></symbol></defs>
-<rect class="g-bg" width="2148" height="1872" style="fill: var(--bg)"></rect>
+<symbol id="pg-azure-expressroute-circuits" viewBox="0 0 18 16.539999"><defs id="pg-azure-expressroute-circuits-0"> <linearGradient id="pg-azure-expressroute-circuits-1" x1="5.3299999" y1="2.8099999" x2="8.7399998" y2="6.2199998" gradientTransform="rotate(-0.08,-980.17506,-1454.5652)" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#86d633" id="pg-azure-expressroute-circuits-2" /> <stop offset="1" stop-color="#5e9624" id="pg-azure-expressroute-circuits-3" /> </linearGradient> <linearGradient id="pg-azure-expressroute-circuits-4" x1="11.84" y1="14.54" x2="15.24" y2="17.950001" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#86d633" id="pg-azure-expressroute-circuits-5" /> <stop offset="1" stop-color="#5e9624" id="pg-azure-expressroute-circuits-6" /> </linearGradient> <linearGradient id="pg-azure-expressroute-circuits-7" x1="-1.34" y1="14.53" x2="2.0599999" y2="17.93" gradientUnits="userSpaceOnUse"> <stop offset="0" stop-color="#86d633" id="pg-azure-expressroute-circuits-8" /> <stop offset="1" stop-color="#5e9624" id="pg-azure-expressroute-circuits-9" /> </linearGradient> </defs> <rect x="8.0916328" y="-0.48480073" width="1.98" height="9.5" transform="rotate(30)" id="pg-azure-expressroute-circuits-10" style="fill:#a67af4" /> <rect x="5.3862057" y="8.6171074" width="1.98" height="9.5" transform="rotate(-30)" id="pg-azure-expressroute-circuits-11" style="fill:#a67af4" /> <rect x="12.99" y="-13.639999" width="1.98" height="9.5" transform="rotate(90)" id="pg-azure-expressroute-circuits-12" style="fill:#773adc" /> <circle cx="9.0699997" cy="2.4100001" r="2.4100001" id="pg-azure-expressroute-circuits-13" style="fill:url(#pg-azure-expressroute-circuits-1)" /> <circle cx="15.59" cy="14.129999" r="2.4100001" id="pg-azure-expressroute-circuits-14" style="fill:url(#pg-azure-expressroute-circuits-4)" /> <circle cx="2.4100001" cy="14.129999" r="2.4100001" id="pg-azure-expressroute-circuits-15" style="fill:url(#pg-azure-expressroute-circuits-7)" /></symbol>
+<mask id="pg-cut0" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes1"></use></mask>
+<mask id="pg-cut1" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes2"></use></mask>
+<mask id="pg-cut2" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes3"></use></mask>
+<mask id="pg-cut3" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes4"></use></mask>
+<mask id="pg-cut4" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes5"></use></mask>
+<mask id="pg-cut5" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes6"></use></mask>
+<mask id="pg-cut6" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes7"></use></mask>
+<mask id="pg-cut7" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes8"></use></mask>
+<mask id="pg-cut8" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes9"></use></mask>
+<mask id="pg-cut9" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes10"></use></mask>
+<mask id="pg-cut10" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes11"></use></mask>
+<mask id="pg-cut11" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes12"></use></mask>
+<mask id="pg-cut12" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes13"></use></mask>
+<mask id="pg-cut13" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes14"></use></mask>
+<mask id="pg-cut14" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes15"></use></mask>
+<mask id="pg-cut15" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes16"></use></mask>
+<mask id="pg-cut16" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes17"></use></mask>
+<mask id="pg-cut17" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes18"></use></mask>
+<mask id="pg-cut18" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes19"></use></mask>
+<mask id="pg-cut19" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes20"></use></mask>
+<mask id="pg-cut20" maskUnits="userSpaceOnUse" x="0" y="0" width="2148" height="1872"><rect width="2148" height="1872" style="fill: #fff"></rect><use href="#pg-holes21"></use></mask>
+<g id="pg-holes1"><path d="M171.8,490.5 A19.5,19.5 0 1 1 210.8,490.5 A19.5,19.5 0 1 1 171.8,490.5 Z" stroke-width="1" style="fill: #000; stroke: none"></path><use href="#pg-holes2"></use></g>
+<g id="pg-holes2"><path d="M171.8,622.5 A19.5,19.5 0 1 1 210.8,622.5 A19.5,19.5 0 1 1 171.8,622.5 Z" stroke-width="1" style="fill: #000; stroke: none"></path><use href="#pg-holes3"></use></g>
+<g id="pg-holes3"><path d="M378.4,490.5 A19.5,19.5 0 1 1 417.4,490.5 A19.5,19.5 0 1 1 378.4,490.5 Z" stroke-width="1" style="fill: #000; stroke: none"></path><use href="#pg-holes4"></use></g>
+<g id="pg-holes4"><path d="M378.4,621.5 A19.5,19.5 0 1 1 417.4,621.5 A19.5,19.5 0 1 1 378.4,621.5 Z" stroke-width="1" style="fill: #000; stroke: none"></path><use href="#pg-holes5"></use></g>
+<g id="pg-holes5"><path d="M378.4,994.4 A19.5,19.5 0 1 1 417.4,994.4 A19.5,19.5 0 1 1 378.4,994.4 Z" stroke-width="1" style="fill: #000; stroke: none"></path><use href="#pg-holes6"></use></g>
+<g id="pg-holes6"><path d="M1221.1,325.6 A19.3,19.3 0 1 1 1259.7,325.6 A19.3,19.3 0 1 1 1221.1,325.6 Z" stroke-width="1.4" style="fill: #000; stroke: none"></path><use href="#pg-holes7"></use></g>
+<g id="pg-holes7"><path d="M1221.1,489.5 A19.3,19.3 0 1 1 1259.7,489.5 A19.3,19.3 0 1 1 1221.1,489.5 Z" stroke-width="1.4" style="fill: #000; stroke: none"></path><use href="#pg-holes8"></use></g>
+<g id="pg-holes8"><path d="M1221.1,621.5 A19.3,19.3 0 1 1 1259.7,621.5 A19.3,19.3 0 1 1 1221.1,621.5 Z" stroke-width="1.4" style="fill: #000; stroke: none"></path><use href="#pg-holes9"></use></g>
+<g id="pg-holes9"><path d="M1221.1,795.7 A19.3,19.3 0 1 1 1259.7,795.7 A19.3,19.3 0 1 1 1221.1,795.7 Z" stroke-width="1.4" style="fill: #000; stroke: none"></path><use href="#pg-holes10"></use></g>
+<g id="pg-holes10"><path d="M1556.4,785.4 A19.3,19.3 0 1 1 1595,785.4 A19.3,19.3 0 1 1 1556.4,785.4 Z" stroke-width="1.4" style="fill: #000; stroke: none"></path><use href="#pg-holes11"></use></g>
+<g id="pg-holes11"><path d="M758.5,881.9 A19.3,19.3 0 1 1 797.1,881.9 A19.3,19.3 0 1 1 758.5,881.9 Z" stroke-width="1.4" style="fill: #000; stroke: none"></path><use href="#pg-holes12"></use></g>
+<g id="pg-holes12"><path d="M492.9,881.9 A19.3,19.3 0 1 1 531.5,881.9 A19.3,19.3 0 1 1 492.9,881.9 Z" stroke-width="1.4" style="fill: #000; stroke: none"></path><use href="#pg-holes13"></use></g>
+<g id="pg-holes13"><path d="M1556.4,325.6 A19.3,19.3 0 1 1 1595,325.6 A19.3,19.3 0 1 1 1556.4,325.6 Z" stroke-width="1.4" style="fill: #000; stroke: none"></path><use href="#pg-holes14"></use></g>
+<g id="pg-holes14"><path d="M1937.2,1324 A19.5,19.5 0 1 1 1976.2,1324 A19.5,19.5 0 1 1 1937.2,1324 Z" stroke-width="1" style="fill: #000; stroke: none"></path><use href="#pg-holes15"></use></g>
+<g id="pg-holes15"><path d="M1937.2,1459.9 A19.5,19.5 0 1 1 1976.2,1459.9 A19.5,19.5 0 1 1 1937.2,1459.9 Z" stroke-width="1" style="fill: #000; stroke: none"></path><use href="#pg-holes16"></use></g>
+<g id="pg-holes16"><path d="M1937.2,1696.5 A19.5,19.5 0 1 1 1976.2,1696.5 A19.5,19.5 0 1 1 1937.2,1696.5 Z" stroke-width="1" style="fill: #000; stroke: none"></path><use href="#pg-holes17"></use></g>
+<g id="pg-holes17"><text x="1956.7" y="1733.7" text-anchor="middle" style="font: 400 12px Inter, 'Segoe UI', system-ui, sans-serif; paint-order: stroke; stroke-width: 4px; stroke-linejoin: round; fill: none; stroke: #000">ExpressRoute</text><use href="#pg-holes18"></use></g>
+<g id="pg-holes18"><path d="M1172.1,1806 A13.5,13.5 0 1 1 1199.1,1806 A13.5,13.5 0 1 1 1172.1,1806 Z" stroke-width="1" style="fill: #000; stroke: none"></path><use href="#pg-holes19"></use></g>
+<g id="pg-holes19"><path d="M1283,1806 A13.5,13.5 0 1 1 1310,1806 A13.5,13.5 0 1 1 1283,1806 Z" stroke-width="1" style="fill: #000; stroke: none"></path><use href="#pg-holes20"></use></g>
+<g id="pg-holes20"><path d="M1425.2,1806 A13.3,13.3 0 1 1 1451.8,1806 A13.3,13.3 0 1 1 1425.2,1806 Z" stroke-width="1.4" style="fill: #000; stroke: none"></path><use href="#pg-holes21"></use></g>
+<g id="pg-holes21"><text class="g-edge" x="1111" y="1593" style="font: 400 14.153846153846153px Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; paint-order: stroke; stroke-width: 4px; stroke-linejoin: round; fill: none; stroke: #000">VNet link</text><text class="g-edge" x="1067.1" y="1013" style="font: 400 14.153846153846153px Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; paint-order: stroke; stroke-width: 4px; stroke-linejoin: round; fill: none; stroke: #000">DNS</text></g></defs>
 <g>
-<text x="24" y="42" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18.4615px; font-weight: 600; fill: var(--ink)">Retail order platform</text>
+<g mask="url(#pg-cut0)"><text x="24" y="42" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 18.4615px; font-weight: 600; fill: var(--ink)">Retail order platform</text>
 <text x="24" y="65" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15.3846px; font-weight: 400; fill: var(--muted)">Azure landing zone: online and corp workloads, hub and spoke, one region (West Europe)</text>
 <g data-id="z-internet" data-box="24,89,128,25">
 <line x1="24" y1="113.5" x2="152" y2="113.5" style="stroke: var(--rule)" stroke-width="1"></line>
@@ -398,7 +443,7 @@
 <g data-id="k4" data-box="462,1802,30,8">
 </g>
 <text x="499.9" y="1811.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14.1538px; font-weight: 400; fill: var(--muted)">corporate</text>
-<rect x="593.1" y="1798.9" width="30" height="14" rx="0" style="fill: var(--gt-135oh2f)"></rect>
+<rect x="593.1" y="1798.9" width="30" height="14" rx="0" style="fill: var(--gt-1wsbsuy)"></rect>
 <text x="631.1" y="1811.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14.1538px; font-weight: 400; fill: var(--muted)">VNet peering, gateway transit</text>
 <use href="#pg-ph-signpost" x="857.6" y="1796" width="20" height="20" style="color: var(--amber)"></use>
 <text x="885.6" y="1811.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14.1538px; font-weight: 400; fill: var(--muted)">route table: egress through the firewall</text>
@@ -414,8 +459,7 @@
 <rect x="1597.9" y="1795.5" width="21" height="21" rx="3.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
 <use href="#pg-azure-monitor" x="1600.4" y="1798" width="16" height="16" style="color: var(--muted)"></use>
 <text x="1627.4" y="1811.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14.1538px; font-weight: 400; fill: var(--muted)">uses this shared service</text>
-<text x="24" y="1843" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Assumed: workloads authenticate with managed identities, secrets in Key Vault. Both spokes use the DNS inbound endpoint. Private-endpoint traffic is not routed through the firewall. Event Grid calls Functions on its public endpoint, open only to the Event Grid service tag.</text>
-<g data-edge="blob-&gt;grid" data-sides="right,left"><path d="M576,994 L714,994" style="fill: none; stroke: var(--teal)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
+<text x="24" y="1843" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Assumed: workloads authenticate with managed identities, secrets in Key Vault. Both spokes use the DNS inbound endpoint. Private-endpoint traffic is not routed through the firewall. Event Grid calls Functions on its public endpoint, open only to the Event Grid service tag.</text><g data-edge="blob-&gt;grid" data-sides="right,left"><path d="M576,994 L714,994" style="fill: none; stroke: var(--teal)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="storefront-&gt;cart" data-sides="right,left"><path d="M859,489 L1000,489" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
 <g data-edge="fw-&gt;ergw" data-sides="left,right"><path d="M1731,1386 L1472,1386" style="fill: none; stroke: var(--purple)" stroke-width="1.5" marker-end="url(#pg-m2)" marker-start="url(#pg-m2)"></path></g>
 <g data-edge="dns-out-&gt;ergw" data-sides="right,left"><path d="M1168,1472 L1324,1472 Q1330,1472 1330,1466 L1330,1392 Q1330,1386 1336,1386 L1344,1386" style="fill: none; stroke: var(--wire)" stroke-width="1.5" stroke-dasharray="1.5 3" marker-end="url(#pg-m3)"></path></g>
@@ -440,62 +484,81 @@
 <g data-edge="staff-&gt;cosmos" data-sides="left,right"><path d="M1683,326 L1472,326" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
 <g data-edge="orders-&gt;sql" data-sides="right,left"><path d="M1128,621 L1344,621" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
 <g data-edge="bus-&gt;inventory" data-sides="right,left" data-out="right"><path d="M1472,785 L1683,785" style="fill: none; stroke: var(--teal)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
-<g data-edge="back-&gt;fw" data-sides="bottom,top"><path d="M1795,1030 L1795,1338" style="fill: none; stroke: var(--amber)" stroke-width="1.5" marker-end="url(#pg-m4)"></path></g>
-<path d="M24,1805.9 L54,1805.9" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path>
+<g data-edge="back-&gt;fw" data-sides="bottom,top"><path d="M1795,1030 L1795,1338" style="fill: none; stroke: var(--amber)" stroke-width="1.5" marker-end="url(#pg-m4)"></path></g><path d="M24,1805.9 L54,1805.9" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m1)"></path>
 <path d="M148,1805.9 L178,1805.9" style="fill: none; stroke: var(--teal)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path>
 <path d="M258.2,1805.9 L288.2,1805.9" style="fill: none; stroke: var(--amber)" stroke-width="1.5" marker-end="url(#pg-m4)"></path>
 <path d="M461.9,1805.9 L491.9,1805.9" style="fill: none; stroke: var(--purple)" stroke-width="1.5" marker-end="url(#pg-m2)"></path>
 <path d="M191.3,114 L191.3,1745" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
 <path d="M397.9,114 L397.9,1745" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
-<path d="M1956.7,114 L1956.7,1745" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
-<path d="M171.8,490.5 A19.5,19.5 0 1 1 210.8,490.5 A19.5,19.5 0 1 1 171.8,490.5 Z" style="fill: var(--bg); stroke: var(--rule)" stroke-width="1"></path>
-<use href="#pg-g-lock" x="179.3" y="478.5" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M171.8,622.5 A19.5,19.5 0 1 1 210.8,622.5 A19.5,19.5 0 1 1 171.8,622.5 Z" style="fill: var(--bg); stroke: var(--rule)" stroke-width="1"></path>
-<use href="#pg-g-lock" x="179.3" y="610.5" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M378.4,490.5 A19.5,19.5 0 1 1 417.4,490.5 A19.5,19.5 0 1 1 378.4,490.5 Z" style="fill: var(--bg); stroke: var(--rule)" stroke-width="1"></path>
-<use href="#pg-azure-private-link" x="385.9" y="478.5" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M378.4,621.5 A19.5,19.5 0 1 1 417.4,621.5 A19.5,19.5 0 1 1 378.4,621.5 Z" style="fill: var(--bg); stroke: var(--rule)" stroke-width="1"></path>
-<use href="#pg-azure-private-link" x="385.9" y="609.5" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M378.4,994.4 A19.5,19.5 0 1 1 417.4,994.4 A19.5,19.5 0 1 1 378.4,994.4 Z" style="fill: var(--bg); stroke: var(--rule)" stroke-width="1"></path>
-<use href="#pg-azure-private-link" x="385.9" y="982.4" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M1221.1,325.6 A19.3,19.3 0 1 1 1259.7,325.6 A19.3,19.3 0 1 1 1221.1,325.6 Z" style="fill: var(--bg); stroke: var(--woad)" stroke-width="1.4"></path>
-<use href="#pg-azure-private-endpoint" x="1228.4" y="313.6" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M1221.1,489.5 A19.3,19.3 0 1 1 1259.7,489.5 A19.3,19.3 0 1 1 1221.1,489.5 Z" style="fill: var(--bg); stroke: var(--woad)" stroke-width="1.4"></path>
-<use href="#pg-azure-private-endpoint" x="1228.4" y="477.5" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M1221.1,621.5 A19.3,19.3 0 1 1 1259.7,621.5 A19.3,19.3 0 1 1 1221.1,621.5 Z" style="fill: var(--bg); stroke: var(--woad)" stroke-width="1.4"></path>
-<use href="#pg-azure-private-endpoint" x="1228.4" y="609.5" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M1221.1,795.7 A19.3,19.3 0 1 1 1259.7,795.7 A19.3,19.3 0 1 1 1221.1,795.7 Z" style="fill: var(--bg); stroke: var(--woad)" stroke-width="1.4"></path>
+<path d="M1956.7,114 L1956.7,1745" style="fill: none; stroke: var(--rule)" stroke-width="1"></path></g>
+<g mask="url(#pg-cut1)">
+<path d="M171.8,490.5 A19.5,19.5 0 1 1 210.8,490.5 A19.5,19.5 0 1 1 171.8,490.5 Z" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<use href="#pg-g-lock" x="179.3" y="478.5" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut2)">
+<path d="M171.8,622.5 A19.5,19.5 0 1 1 210.8,622.5 A19.5,19.5 0 1 1 171.8,622.5 Z" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<use href="#pg-g-lock" x="179.3" y="610.5" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut3)">
+<path d="M378.4,490.5 A19.5,19.5 0 1 1 417.4,490.5 A19.5,19.5 0 1 1 378.4,490.5 Z" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<use href="#pg-azure-private-link" x="385.9" y="478.5" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut4)">
+<path d="M378.4,621.5 A19.5,19.5 0 1 1 417.4,621.5 A19.5,19.5 0 1 1 378.4,621.5 Z" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<use href="#pg-azure-private-link" x="385.9" y="609.5" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut5)">
+<path d="M378.4,994.4 A19.5,19.5 0 1 1 417.4,994.4 A19.5,19.5 0 1 1 378.4,994.4 Z" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<use href="#pg-azure-private-link" x="385.9" y="982.4" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut6)">
+<path d="M1221.1,325.6 A19.3,19.3 0 1 1 1259.7,325.6 A19.3,19.3 0 1 1 1221.1,325.6 Z" style="fill: none; stroke: var(--woad)" stroke-width="1.4"></path>
+<use href="#pg-azure-private-endpoint" x="1228.4" y="313.6" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut7)">
+<path d="M1221.1,489.5 A19.3,19.3 0 1 1 1259.7,489.5 A19.3,19.3 0 1 1 1221.1,489.5 Z" style="fill: none; stroke: var(--woad)" stroke-width="1.4"></path>
+<use href="#pg-azure-private-endpoint" x="1228.4" y="477.5" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut8)">
+<path d="M1221.1,621.5 A19.3,19.3 0 1 1 1259.7,621.5 A19.3,19.3 0 1 1 1221.1,621.5 Z" style="fill: none; stroke: var(--woad)" stroke-width="1.4"></path>
+<use href="#pg-azure-private-endpoint" x="1228.4" y="609.5" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut9)">
+<path d="M1221.1,795.7 A19.3,19.3 0 1 1 1259.7,795.7 A19.3,19.3 0 1 1 1221.1,795.7 Z" style="fill: none; stroke: var(--woad)" stroke-width="1.4"></path>
 <use href="#pg-azure-private-endpoint" x="1228.4" y="783.7" width="24" height="24" style="color: var(--ink)"></use>
 <path d="M1619.7,785.4 L1619.7,621.5 L1676.5,621.5" style="fill: none; stroke: var(--teal)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path>
 <path d="M1619.7,785.4 L1619.7,964.4 L1676.5,964.4" style="fill: none; stroke: var(--teal)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path>
-<path d="M1616.9,785.4 A2.75,2.75 0 1 1 1622.4,785.4 A2.75,2.75 0 1 1 1616.9,785.4 Z" style="fill: var(--teal); stroke: var(--ink)" stroke-width="1.5"></path>
-<path d="M1556.4,785.4 A19.3,19.3 0 1 1 1595,785.4 A19.3,19.3 0 1 1 1556.4,785.4 Z" style="fill: var(--bg); stroke: var(--woad)" stroke-width="1.4"></path>
-<use href="#pg-azure-private-endpoint" x="1563.7" y="773.4" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M758.5,881.9 A19.3,19.3 0 1 1 797.1,881.9 A19.3,19.3 0 1 1 758.5,881.9 Z" style="fill: var(--bg); stroke: var(--woad)" stroke-width="1.4"></path>
-<use href="#pg-g-lock" x="765.8" y="869.9" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M492.9,881.9 A19.3,19.3 0 1 1 531.5,881.9 A19.3,19.3 0 1 1 492.9,881.9 Z" style="fill: var(--bg); stroke: var(--woad)" stroke-width="1.4"></path>
-<use href="#pg-azure-private-endpoint" x="500.2" y="869.9" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M1556.4,325.6 A19.3,19.3 0 1 1 1595,325.6 A19.3,19.3 0 1 1 1556.4,325.6 Z" style="fill: var(--bg); stroke: var(--woad)" stroke-width="1.4"></path>
+<path d="M1616.9,785.4 A2.75,2.75 0 1 1 1622.4,785.4 A2.75,2.75 0 1 1 1616.9,785.4 Z" style="fill: var(--teal); stroke: var(--ink)" stroke-width="1.5"></path></g>
+<g mask="url(#pg-cut10)">
+<path d="M1556.4,785.4 A19.3,19.3 0 1 1 1595,785.4 A19.3,19.3 0 1 1 1556.4,785.4 Z" style="fill: none; stroke: var(--woad)" stroke-width="1.4"></path>
+<use href="#pg-azure-private-endpoint" x="1563.7" y="773.4" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut11)">
+<path d="M758.5,881.9 A19.3,19.3 0 1 1 797.1,881.9 A19.3,19.3 0 1 1 758.5,881.9 Z" style="fill: none; stroke: var(--woad)" stroke-width="1.4"></path>
+<use href="#pg-g-lock" x="765.8" y="869.9" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut12)">
+<path d="M492.9,881.9 A19.3,19.3 0 1 1 531.5,881.9 A19.3,19.3 0 1 1 492.9,881.9 Z" style="fill: none; stroke: var(--woad)" stroke-width="1.4"></path>
+<use href="#pg-azure-private-endpoint" x="500.2" y="869.9" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut13)">
+<path d="M1556.4,325.6 A19.3,19.3 0 1 1 1595,325.6 A19.3,19.3 0 1 1 1556.4,325.6 Z" style="fill: none; stroke: var(--woad)" stroke-width="1.4"></path>
 <use href="#pg-azure-private-endpoint" x="1563.7" y="313.6" width="24" height="24" style="color: var(--ink)"></use>
 <path d="M1090.4,881.9 L1118.4,881.9 L1118.4,1205 L1090.4,1205 Z" style="fill: color-mix(in srgb, var(--line) 22%, transparent); stroke: none" stroke-width="0"></path>
 <text x="1128.4" y="1047.7" text-anchor="middle" transform="rotate(-90 1128.4 1043.5)" style="font: 400 12px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">peering</text>
 <path d="M1781.4,1063.8 L1809.4,1063.8 L1809.4,1205 L1781.4,1205 Z" style="fill: color-mix(in srgb, var(--line) 22%, transparent); stroke: none" stroke-width="0"></path>
-<text x="1819.4" y="1138.6" text-anchor="middle" transform="rotate(-90 1819.4 1134.4)" style="font: 400 12px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">peering</text>
-<path d="M1937.2,1324 A19.5,19.5 0 1 1 1976.2,1324 A19.5,19.5 0 1 1 1937.2,1324 Z" style="fill: var(--bg); stroke: var(--rule)" stroke-width="1"></path>
-<use href="#pg-g-lock" x="1944.7" y="1312" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M1937.2,1459.9 A19.5,19.5 0 1 1 1976.2,1459.9 A19.5,19.5 0 1 1 1937.2,1459.9 Z" style="fill: var(--bg); stroke: var(--rule)" stroke-width="1"></path>
-<use href="#pg-g-lock" x="1944.7" y="1447.9" width="24" height="24" style="color: var(--ink)"></use>
-<path d="M1937.2,1696.5 A19.5,19.5 0 1 1 1976.2,1696.5 A19.5,19.5 0 1 1 1937.2,1696.5 Z" style="fill: var(--bg); stroke: var(--rule)" stroke-width="1"></path>
-<use href="#pg-azure-expressroute-circuits" x="1944.7" y="1684.5" width="24" height="24" style="color: var(--ink)"></use>
-<text x="1956.7" y="1733.7" text-anchor="middle" style="font: 400 12px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">ExpressRoute</text>
-<path d="M1172.1,1806 A13.5,13.5 0 1 1 1199.1,1806 A13.5,13.5 0 1 1 1172.1,1806 Z" style="fill: var(--bg); stroke: var(--rule)" stroke-width="1"></path>
-<use href="#pg-g-lock" x="1177.2" y="1797.6" width="16.8" height="16.8" style="color: var(--ink)"></use>
-<path d="M1283,1806 A13.5,13.5 0 1 1 1310,1806 A13.5,13.5 0 1 1 1283,1806 Z" style="fill: var(--bg); stroke: var(--rule)" stroke-width="1"></path>
-<use href="#pg-azure-private-link" x="1288.1" y="1797.6" width="16.8" height="16.8" style="color: var(--ink)"></use>
-<path d="M1425.2,1806 A13.3,13.3 0 1 1 1451.8,1806 A13.3,13.3 0 1 1 1425.2,1806 Z" style="fill: var(--bg); stroke: var(--woad)" stroke-width="1.4"></path>
-<use href="#pg-azure-private-endpoint" x="1430.1" y="1797.6" width="16.8" height="16.8" style="color: var(--ink)"></use>
+<text x="1819.4" y="1138.6" text-anchor="middle" transform="rotate(-90 1819.4 1134.4)" style="font: 400 12px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted)">peering</text></g>
+<g mask="url(#pg-cut14)">
+<path d="M1937.2,1324 A19.5,19.5 0 1 1 1976.2,1324 A19.5,19.5 0 1 1 1937.2,1324 Z" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<use href="#pg-g-lock" x="1944.7" y="1312" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut15)">
+<path d="M1937.2,1459.9 A19.5,19.5 0 1 1 1976.2,1459.9 A19.5,19.5 0 1 1 1937.2,1459.9 Z" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<use href="#pg-g-lock" x="1944.7" y="1447.9" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut16)">
+<path d="M1937.2,1696.5 A19.5,19.5 0 1 1 1976.2,1696.5 A19.5,19.5 0 1 1 1937.2,1696.5 Z" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<use href="#pg-azure-expressroute-circuits" x="1944.7" y="1684.5" width="24" height="24" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut17)">
+<text x="1956.7" y="1733.7" text-anchor="middle" style="font: 400 12px Inter, 'Segoe UI', system-ui, sans-serif; fill: var(--muted); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">ExpressRoute</text></g>
+<g mask="url(#pg-cut18)">
+<path d="M1172.1,1806 A13.5,13.5 0 1 1 1199.1,1806 A13.5,13.5 0 1 1 1172.1,1806 Z" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<use href="#pg-g-lock" x="1177.2" y="1797.6" width="16.8" height="16.8" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut19)">
+<path d="M1283,1806 A13.5,13.5 0 1 1 1310,1806 A13.5,13.5 0 1 1 1283,1806 Z" style="fill: none; stroke: var(--rule)" stroke-width="1"></path>
+<use href="#pg-azure-private-link" x="1288.1" y="1797.6" width="16.8" height="16.8" style="color: var(--ink)"></use></g>
+<g mask="url(#pg-cut20)">
+<path d="M1425.2,1806 A13.3,13.3 0 1 1 1451.8,1806 A13.3,13.3 0 1 1 1425.2,1806 Z" style="fill: none; stroke: var(--woad)" stroke-width="1.4"></path>
+<use href="#pg-azure-private-endpoint" x="1430.1" y="1797.6" width="16.8" height="16.8" style="color: var(--ink)"></use></g>
 <text class="g-edge" x="1234" y="1465" style="font: 400 14.153846153846153px Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round">DNS</text>
-<text class="g-edge" x="1111" y="1593" style="font: 400 14.153846153846153px Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">VNet link</text>
-<text class="g-edge" x="1067.1" y="1013" style="font: 400 14.153846153846153px Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round">DNS</text>
+<text class="g-edge" x="1111" y="1593" style="font: 400 14.153846153846153px Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: var(--ink); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">VNet link</text>
+<text class="g-edge" x="1067.1" y="1013" style="font: 400 14.153846153846153px Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; fill: var(--ink); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">DNS</text>
 </g>
 </svg>

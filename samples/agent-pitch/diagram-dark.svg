@@ -2,8 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -11,10 +15,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -27,7 +31,7 @@
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
 <style>svg.graphally { --ink: #0f1a2c; --muted: #596173; --rule: #dfddd5; --woad: #1d4fd6; --amber: #df6410; --bg: #f5f4ef; --lane-a: #e2e8f7; }</style>
-<style>svg.graphally { --gt-1eayz6f: rgb(188, 193, 199); } svg.graphally[data-theme="dark"] { --gt-1eayz6f: rgb(59, 68, 89); }</style>
+<style>svg.graphally { --gt-vayc36: rgb(188, 193, 199); } svg.graphally[data-theme="dark"] { --gt-vayc36: rgb(81, 91, 113); }</style>
 <defs><symbol id="pg-ph-ticket-bold" viewBox="0 0 256 256"><g fill="currentColor"><path d="M232,108a12,12,0,0,0,12-12V64a20,20,0,0,0-20-20H32A20,20,0,0,0,12,64V96a12,12,0,0,0,12,12,20,20,0,0,1,0,40,12,12,0,0,0-12,12v32a20,20,0,0,0,20,20H224a20,20,0,0,0,20-20V160a12,12,0,0,0-12-12,20,20,0,0,1,0-40ZM36,170.34a44,44,0,0,0,0-84.68V68H88V188H36Zm184,0V188H112V68H220V85.66a44,44,0,0,0,0,84.68Z"/></g></symbol>
 <symbol id="pg-ph-code-bold" viewBox="0 0 256 256"><g fill="currentColor"><path d="M71.68,97.22,34.74,128l36.94,30.78a12,12,0,1,1-15.36,18.44l-48-40a12,12,0,0,1,0-18.44l48-40A12,12,0,0,1,71.68,97.22Zm176,21.56-48-40a12,12,0,1,0-15.36,18.44L221.26,128l-36.94,30.78a12,12,0,1,0,15.36,18.44l48-40a12,12,0,0,0,0-18.44ZM164.1,28.72a12,12,0,0,0-15.38,7.18l-64,176a12,12,0,0,0,7.18,15.37A11.79,11.79,0,0,0,96,228a12,12,0,0,0,11.28-7.9l64-176A12,12,0,0,0,164.1,28.72Z"/></g></symbol>
 <symbol id="pg-ph-flask-bold" viewBox="0 0 256 256"><g fill="currentColor"><path d="M225.15,197.71,164,95.81V44h4a12,12,0,0,0,0-24H88a12,12,0,0,0,0,24h4V95.81L30.85,197.71A20,20,0,0,0,48,228H208a20,20,0,0,0,17.15-30.29ZM140,44V99.14a12,12,0,0,0,1.71,6.17l35.13,58.54c-10.79.86-25.15-1.31-43.42-10.56-14-7.08-27.46-11.33-40.27-12.76l21.14-35.22A12,12,0,0,0,116,99.14V44ZM55.06,204,79,164.19c13-1.11,27.62,2.42,43.62,10.52,19.61,9.92,36.25,13.31,49.85,13.31A75.44,75.44,0,0,0,190.11,186l10.83,18Z"/></g></symbol>
@@ -39,10 +43,11 @@
 <clipPath id="pg-clip2"><polygon points="64,448.7 236,448.7 236,462.2 225.7,469.7 236,477.3 236,490.7 64,490.7 64,477.3 74.3,469.7 64,462.2"></polygon></clipPath>
 <linearGradient id="pg-grad3" gradientUnits="userSpaceOnUse" x1="314" y1="415.7" x2="1390" y2="415.7"><stop offset="0" stop-color="var(--woad)"></stop><stop offset="0.7621" stop-color="var(--woad)"></stop><stop offset="0.7621" stop-color="var(--amber)"></stop><stop offset="1" stop-color="var(--amber)"></stop></linearGradient>
 <clipPath id="pg-clip4"><rect x="64" y="696.6" width="160" height="14" rx="7"></rect></clipPath>
-<clipPath id="pg-clip5"><rect x="1054" y="696.6" width="160" height="14" rx="7"></rect></clipPath></defs>
-<rect class="g-bg" width="1600" height="900" style="fill: var(--bg)"></rect>
+<clipPath id="pg-clip5"><rect x="1054" y="696.6" width="160" height="14" rx="7"></rect></clipPath>
+<mask id="pg-cut0" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" style="fill: #fff"></rect><use href="#pg-holes1"></use></mask>
+<g id="pg-holes1"><rect x="1068" y="349.7" width="132" height="132" rx="66" style="fill: #000; stroke: none"></rect></g></defs>
 <g>
-<text x="64" y="78" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 2.24px; fill: var(--muted)">FABRIKAM · PROPOSAL TO CONTOSO · AI AGENTS ON YOUR BACKLOG</text>
+<g mask="url(#pg-cut0)"><text x="64" y="78" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 2.24px; fill: var(--muted)">FABRIKAM · PROPOSAL TO CONTOSO · AI AGENTS ON YOUR BACKLOG</text>
 <text x="64" y="139.9" style="font-family: Sora, sans-serif; font-size: 50px; font-weight: 700; letter-spacing: -1px; fill: var(--ink)">Routine tickets reach production in</text>
 <text x="952.7" y="139.9" style="font-family: Sora, sans-serif; font-size: 50px; font-weight: 700; letter-spacing: -1px; fill: var(--woad)">9 hours</text>
 <text x="1137.9" y="139.9" style="font-family: Sora, sans-serif; font-size: 50px; font-weight: 700; letter-spacing: -1px; fill: var(--ink)">,</text>
@@ -100,9 +105,10 @@
 <use href="#pg-ph-shield-check-bold" x="864" y="400.7" width="30" height="30" style="color: var(--woad)"></use>
 <text x="844.4" y="478.7" style="font-family: Sora, sans-serif; font-size: 21px; font-weight: 600; fill: var(--ink)">Check</text>
 <text x="815.9" y="500.7" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 400; fill: var(--muted)">verify it in staging</text>
-</g>
+</g></g>
+
 <g data-id="gate" data-box="1078,359.5,112,112">
-<rect x="1068" y="349.7" width="132" height="132" rx="66" style="fill: var(--bg)"></rect>
+<rect x="1068" y="349.7" width="132" height="132" rx="66" style="fill: none"></rect>
 <rect x="1078" y="359.7" width="112" height="112" rx="56" style="fill: var(--amber)"></rect>
 <use href="#pg-ph-user-check-bold" x="1109" y="390.7" width="50" height="50" style="color: var(--card)"></use>
 <text x="1036.8" y="506.7" style="font-family: Sora, sans-serif; font-size: 21px; font-weight: 600; fill: var(--amber)">Contoso engineer</text>
@@ -129,7 +135,7 @@
 <rect x="418" y="699.1" width="32.5" height="14" rx="7" style="fill: var(--woad)"></rect>
 <text x="462.5" y="710.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">9 h</text>
 <text x="314" y="737.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted)">before</text>
-<rect x="418" y="726" width="520" height="14" rx="7" style="fill: var(--gt-1eayz6f)"></rect>
+<rect x="418" y="726" width="520" height="14" rx="7" style="fill: var(--gt-vayc36)"></rect>
 <text x="950" y="737.5" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: var(--ink)">6 days</text>
 <text x="314" y="769.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">from ticket to production, on one time scale</text>
 <text x="1053.8" y="667.6" style="font-family: Sora, sans-serif; font-size: 58px; font-weight: 700; letter-spacing: -1.16px; fill: var(--amber)">100%</text>
@@ -142,8 +148,7 @@
 <text x="1266" y="667.6" style="font-family: Sora, sans-serif; font-size: 58px; font-weight: 700; letter-spacing: -1.16px; fill: var(--ink)">12 weeks</text>
 <text x="1266" y="719.6" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 400; fill: var(--muted)">to roll out at Contoso</text>
 <text x="64" y="830.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: var(--muted)">Outcomes from Fabrikam's pilots. Assumed for the drawing: agents build and test in the sandbox and check in staging.</text>
-<text x="1424.2" y="830.4" style="font-family: Sora, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 2.88px; fill: var(--ink)">FABRIKAM</text>
-<path d="M236,361.7 C275,361.7 275,415.7 314,415.7" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="1424.2" y="830.4" style="font-family: Sora, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 2.88px; fill: var(--ink)">FABRIKAM</text><path d="M236,361.7 C275,361.7 275,415.7 314,415.7" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M236,415.7 C275,415.7 275,415.7 314,415.7" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
 <path d="M236,469.7 C275,469.7 275,415.7 314,415.7" style="fill: none; stroke: var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
 </g>

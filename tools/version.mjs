@@ -5,6 +5,8 @@
 // node tools/version.mjs --check               exits 1 unless every place agrees
 // node tools/version.mjs --kind [label...]          prints the release the labels ask for: build, minor or major
 // node tools/version.mjs --next build|minor|major   prints the next version of that kind
+// node tools/version.mjs --ships [ref]             prints yes when ref (HEAD) changes what a release ships
+// node tools/version.mjs --release [label...]       prints the release a merge at HEAD makes: --kind's, or none
 //
 // The version is kept in six places, which must agree: SKILL.md (metadata.version, which
 // ships with the skill folder on its own), the Agent Plugins manifest (plugin.json), the
@@ -14,6 +16,11 @@
 // is tagged v<version>.
 // A pull request's label chooses its release: "major", else "minor", else "build" (also with no
 // label). --next steps up from the newer of the last v-tag and the version on origin/main.
+// A release ships the skill folders (the zip, the npm package and the plugin the Claude directory
+// lists), the Copilot extension, the manifests that install them and the licence. --ships says
+// whether a commit changes any of them since the last release it descends from: a merge of
+// samples, docs, tools or the README alone has nothing to release (--release prints none),
+// unless its pull request asks for a release with a label.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,6 +35,7 @@ const PLACES = [
   { file: '.claude-plugin/marketplace.json', re: /^(      "version": ")(\d+\.\d+\.\d+)(")/m },
   { file: 'skills/graphally/package.json', re: /^(  "version": ")(\d+\.\d+\.\d+)(")/m },
 ];
+const SHIPPED = ['skills', 'com.github.copilot', '.claude-plugin', 'plugin.json', 'LICENSE', 'NOTICE'];
 const SEMVER = /^\d+\.\d+\.\d+$/;
 const KINDS = ['build', 'minor', 'major'];
 
@@ -68,9 +76,11 @@ function checkAgree() {
   console.log(read(PLACES[0]));
 }
 
+const labelsOf = labelArgs => labelArgs.flatMap(arg => arg.split(/[\s,]+/));
+const kindOf = labels => KINDS.slice().reverse().find(kind => labels.includes(kind)) ?? 'build';
+
 function printKind(labelArgs) {
-  const labels = labelArgs.flatMap(arg => arg.split(/[\s,]+/));
-  console.log(KINDS.slice().reverse().find(kind => labels.includes(kind)) ?? 'build');
+  console.log(kindOf(labelsOf(labelArgs)));
 }
 
 // The newer of the last v-tag and the version on origin/main.
@@ -87,6 +97,24 @@ function printNext(kind) {
   console.log(next[kind]);
 }
 
+// With no release behind the commit, or when git cannot tell, it ships: a release too many is
+// harmless, one left out is not.
+function ships(ref = 'HEAD') {
+  const last = git('describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*', ref).trim();
+  if (!last) return true;
+  try {
+    execFileSync('git', ['diff', '--quiet', last, ref, '--', ...SHIPPED], { cwd: root, stdio: 'ignore' });
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+function printRelease(labelArgs) {
+  const labels = labelsOf(labelArgs), asked = KINDS.some(kind => labels.includes(kind));
+  console.log(asked || ships() ? kindOf(labels) : 'none');
+}
+
 function writeVersion(version) {
   for (const place of PLACES) {
     const file = path.join(root, place.file), text = fs.readFileSync(file, 'utf8');
@@ -100,6 +128,8 @@ const COMMANDS = {
   '--check': checkAgree,
   '--kind': () => printKind(process.argv.slice(3)),
   '--next': () => printNext(process.argv[3]),
+  '--ships': () => console.log(ships(process.argv[3]) ? 'yes' : 'no'),
+  '--release': () => printRelease(process.argv.slice(3)),
 };
 
 const arg = process.argv[2];

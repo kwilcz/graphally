@@ -87,8 +87,11 @@ is about choosing one.
   font file of your own (a licensed brand font) is an `@font-face` rule in the `<style>`. Both are
   measured for layout and embedded in the SVG. Choosing, loading and licensing: `fonts.md`.
 - Every figure paints its own background, the theme's `--bg` (white, for a document):
-  `background="#fff"` on `<diagram>` sets a colour, `background="none"` leaves it transparent.
-  `theme=dark` draws the dark theme; `render --themes` writes both (`diagram.svg`,
+  `background="#fff"` on `<diagram>` sets a colour, `background="none"` leaves it transparent, in
+  the SVG and the PNG alike: the choice for a README, whose page is white or one of GitHub's
+  darks (`#0d1117`, `#212830`). On no ground, whatever is painted in `--bg` (a label's halo, a
+  casing, a disc that hides the line behind it) is cut through to the page, so it matches any
+  of them. `theme=dark` draws the dark theme; `render --themes` writes both (`diagram.svg`,
   `diagram-dark.svg`). Use the tokens for colours, so the dark copy follows.
 - A file may hold several `<diagram>` elements, among HTML of its own (a report, a wiki
   page). Each keeps its `<style>`, scripts, connections and ids to itself, and the page's

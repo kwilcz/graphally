@@ -237,11 +237,13 @@ was given and the source it wrote.
 
 ## Releases
 
-Every pull request merged into `main` is a release, and its label chooses which: `build` (the
-default, also with no label), `minor` or `major`. At the merge, the release workflow works out
-the next version from the last tag, commits it to `main`, tags it and publishes the release
-with the skill attached; on the pull request, its summary says which version the merge will
-make. The version lives in `SKILL.md`, the three plugin manifests and the skill folder's
+Every pull request merged into `main` that changes what a release ships (the skill folders, the
+Copilot extension, the manifests or the licence) is a release, and its label chooses which:
+`build` (the default, also with no label), `minor` or `major`. A merge of samples, docs or
+tools alone releases nothing, unless it carries one of those labels. At the merge, the release
+workflow works out the next version from the last tag, commits it to `main`, tags it and
+publishes the release with the skill attached; on the pull request, its summary says which
+version the merge will make, or that it makes none. The version lives in `SKILL.md`, the three plugin manifests and the skill folder's
 `package.json`: `node tools/version.mjs` prints it, and `--check` checks that they agree.
 Diagrams load the viewer of their major version (`…/graphally@3/…`), which follows its
 latest release.

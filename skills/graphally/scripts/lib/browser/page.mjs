@@ -92,8 +92,20 @@ class Page {
     throw new Error('timed out waiting for the page');
   }
 
-  // fast: a quicker PNG encoding, about a third faster and a third larger, for previews.
+  // A transparent ground: the page's background left out of the captures that follow, so a figure
+  // with no background of its own comes out as a PNG with an alpha channel. false puts it back.
+  async transparentGround(on) {
+    await this.evaluate(`document.body.style.background = ${on ? "'transparent'" : "''"}`);
+    const color = on ? { color: { r: 0, g: 0, b: 0, a: 0 } } : {};
+    return this.call('Emulation.setDefaultBackgroundColorOverride', color);
+  }
+
+  // fast: a quicker PNG encoding, about a third faster and a third larger, for previews. Two frames
+  // go by first (half a second at most), so a change just made (the dark theme, a transparent
+  // ground) is painted whole before the capture rather than caught half drawn.
   async screenshot(clip, { fast = false } = {}) {
+    await this.evaluate('new Promise(done => { requestAnimationFrame(() => requestAnimationFrame(done)); '
+      + 'setTimeout(done, 500); })');
     const options = {
       format: 'png', clip: { ...clip, scale: 1 }, captureBeyondViewport: true,
       ...(fast ? { optimizeForSpeed: true } : {}),

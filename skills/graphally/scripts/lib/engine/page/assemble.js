@@ -7,6 +7,7 @@ import { motionCss } from './motion.js';
 import { animationCss } from './animation.js';
 import { ownTokensCss } from './own-tokens.js';
 import { themedCss } from './colors.js';
+import { cutThrough } from './cut-through.js';
 
 // What disabled parts are drawn through: their colours made grey.
 const greyFilter = figureId => svgElement('filter', {
@@ -24,8 +25,10 @@ function stylesheetOf(figure, routes, steps) {
 
 // The figure paints its own background, so it reads on a dark page as on a light one: the
 // theme's --bg, a colour of the author's (background="#fff"), or none (background=none).
+const groundOf = diagram => (diagram.getAttribute('background') || '').trim();
+
 function backgroundOf(diagram, { width, height }) {
-  const color = (diagram.getAttribute('background') || '').trim();
+  const color = groundOf(diagram);
   if (color === 'none') return '';
   const fill = color ? escapeXml(color) : 'var(--bg)';
   return `${svgElement('rect', { class: 'g-bg', width, height, style: `fill: ${fill}` })}\n`;
@@ -53,9 +56,13 @@ function svgOpenTag({ diagram, options }, { width, height }) {
 }
 
 // Bottom to top: the drawings behind the page, the page, the lines, the script's drawings, and
-// every label.
-const layersOf = (figure, lines, marks) => [marks.back, figure.out, lines.lines, marks.marks, [...lines.labels, ...marks.labels]]
-  .filter(layer => layer.length).map(layer => layer.join('\n')).join('\n');
+// every label. On no ground, what they paint in the ground's colour is cut through to the page.
+function drawingOf(figure, lines, marks, size) {
+  const layers = [marks.back, figure.out, lines.lines, marks.marks, [...lines.labels, ...marks.labels]]
+    .map(layer => (layer.length ? layer.join('\n') : ''));
+  if (groundOf(figure.diagram) === 'none') return cutThrough(layers, figure.id, size);
+  return { drawing: layers.filter(Boolean).join('\n'), masks: [] };
+}
 
 const statsOf = (figure, routes) => ({
   nodes: figure.boxes.filter(entry => entry.element.id).length,
@@ -65,9 +72,10 @@ const statsOf = (figure, routes) => ({
 });
 
 export function assembleSvg(figure, { routes, lines, marks, markers, steps, size }) {
-  const defs = defsOf(figure, markers), stylesheet = stylesheetOf(figure, routes, steps);
+  const { drawing, masks } = drawingOf(figure, lines, marks, size);
+  const defs = [...defsOf(figure, markers), ...masks], stylesheet = stylesheetOf(figure, routes, steps);
   const head = `${stylesheet}<defs>${defs.join('\n')}</defs>\n${backgroundOf(figure.diagram, size)}`;
-  const svg = `${svgOpenTag(figure, size)}\n${head}<g>\n${layersOf(figure, lines, marks)}\n</g>\n</svg>`;
+  const svg = `${svgOpenTag(figure, size)}\n${head}<g>\n${drawing}\n</g>\n</svg>`;
   return {
     svg, width: size.width, height: size.height,
     problems: figure.problems, stats: statsOf(figure, routes), snapshot: null,

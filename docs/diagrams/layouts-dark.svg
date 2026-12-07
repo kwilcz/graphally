@@ -2,8 +2,12 @@
 <style>/* Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE. */
 /* graphally tokens and text classes. The compiled SVG references these; standalone
    files embed them. The light theme is a document's: white ground, near-black text, for figures
-   placed in Word, PDF or print; the dark theme is for pages that switch. A brand theme redefines
-   the tokens and nothing else: in a figure, :root { --woad: …; } (own-tokens.js). */
+   placed in Word, PDF or print; the dark theme is for pages that switch. The dark ground is
+   GitHub's dimmed page (#212830); its default page, #0d1117, is darker still. The dark surfaces,
+   lighter than both, read as raised, as the light ones do on white. A figure with
+   background="none" sits on any of these pages: what it paints in --bg is cut through to the page
+   (cut-through.js). A brand theme redefines the tokens and nothing else: in a figure,
+   :root { --woad: …; } (own-tokens.js). */
 :root, svg.graphally {
   --ink: #111111; --muted: #5b6270; --line: #868e9a; --rule: #cfd3d9; --wire: #4b5563; --woad: #1f63b6; --rust: #c4391d;
   --teal: #12807a; --green: #2f8f4e; --purple: #6b4fc4; --amber: #b7791f;
@@ -11,10 +15,10 @@
   --lane-a: #e7effb; --lane-b: #e5f4ec; --lane-c: #efe9fa; --lane-d: #fbeee2;
 }
 :root[data-theme="dark"], svg.graphally[data-theme="dark"] {
-  --ink: #e3e8f3; --muted: #9aa4bb; --line: #5a6680; --rule: #2f3647; --wire: #aab3c6; --woad: #7cacf0; --rust: #ff7d61;
-  --teal: #4fc1b8; --green: #6fcf8f; --purple: #a991f2; --amber: #f0b44c;
-  --wash: #1b2234; --card: #141a29; --bg: #0f131e; --icon-soft: #2a3a58; --vnet: #17243a; --note: #2e2816;
-  --lane-a: #1b2a44; --lane-b: #19302a; --lane-c: #261f3d; --lane-d: #36271a;
+  --ink: #e3e8f3; --muted: #a3adc4; --line: #727f9a; --rule: #454d5f; --wire: #aab3c6; --woad: #7faff3; --rust: #ff8e71;
+  --teal: #4fc1b8; --green: #6fcf8f; --purple: #b69eff; --amber: #f0b44c;
+  --wash: #30374b; --card: #282f3f; --bg: #212830; --icon-soft: #405171; --vnet: #2c3a51; --note: #443e2b;
+  --lane-a: #30405c; --lane-b: #2f4640; --lane-c: #3b3454; --lane-d: #4d3d2f;
 }
 .g-title { font: 600 15px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-subtitle { font: 400 12.5px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
@@ -26,12 +30,11 @@
 .g-num { font: 700 10px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 .g-frag { font: 700 11px Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
 </style>
-<style>svg.graphally { --gt-1chckrx: rgb(184, 184, 184); --gt-1238oia: rgb(132, 169, 215); --gt-18o7sxh: rgb(227, 197, 158); --gt-zqfm1k: rgb(227, 240, 239); } svg.graphally[data-theme="dark"] { --gt-1chckrx: rgb(82, 88, 102); --gt-1238oia: rgb(77, 106, 150); --gt-18o7sxh: rgb(119, 88, 43); --gt-zqfm1k: rgb(27, 46, 58); }</style>
+<style>svg.graphally { --gt-h2ctgc: rgb(184, 184, 184); --gt-ijlno9: rgb(132, 169, 215); --gt-1g30ayj: rgb(227, 197, 158); --gt-7i80zf: rgb(227, 240, 239); } svg.graphally[data-theme="dark"] { --gt-h2ctgc: rgb(96, 103, 117); --gt-ijlno9: rgb(88, 117, 162); --gt-1g30ayj: rgb(134, 103, 57); --gt-7i80zf: rgb(45, 65, 78); }</style>
 <defs><marker id="pg-m0" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--wire)"></path></marker>
 <marker id="pg-m1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--teal)"></path></marker>
 <marker id="pg-m2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--woad)"></path></marker>
 <symbol id="pg-ph-file-svg" viewBox="0 0 256 256"><g fill="currentColor"><path d="M87.82,196.31a20.82,20.82,0,0,1-9.19,15.23C73.44,215,67,216,61.14,216A61.23,61.23,0,0,1,46,214a8,8,0,0,1,4.3-15.41c4.38,1.2,14.95,2.7,19.55-.36.88-.59,1.83-1.52,2.14-3.93.35-2.67-.71-4.1-12.78-7.59-9.35-2.7-25-7.23-23-23.11a20.55,20.55,0,0,1,9-14.95c11.84-8,30.72-3.31,32.83-2.76a8,8,0,0,1-4.07,15.48c-4.48-1.17-15.23-2.56-19.83.56a4.54,4.54,0,0,0-2,3.67c-.11.9-.14,1.09,1.12,1.9,2.31,1.49,6.44,2.68,10.45,3.84C73.5,174.17,90.06,179,87.82,196.31ZM216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,1,1-16,0V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.65,2.34l56,56A8,8,0,0,1,216,88Zm-56-8h28.69L160,51.31Zm-13.3,64.47a8,8,0,0,0-10.23,4.84L124,184.21l-12.47-34.9a8,8,0,1,0-15.06,5.38l20,56a8,8,0,0,0,15.07,0l20-56A8,8,0,0,0,146.7,144.47ZM208,176h-8a8,8,0,0,0,0,16v5.29a13.38,13.38,0,0,1-8,2.71c-8.82,0-16-9-16-20s7.18-20,16-20a13.27,13.27,0,0,1,7.53,2.38,8,8,0,0,0,8.95-13.26A29.38,29.38,0,0,0,192,144c-17.64,0-32,16.15-32,36s14.36,36,32,36a30.06,30.06,0,0,0,21.78-9.6,8,8,0,0,0,2.22-5.53V184A8,8,0,0,0,208,176Z"/></g></symbol></defs>
-<rect class="g-bg" width="880" height="740" style="fill: var(--bg)"></rect>
 <g>
 <text x="24" y="34" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 1.47px; fill: var(--muted)">GRAPHALLY · DESIGN · ONE PAGE, MANY DIAGRAMS</text>
 <text x="24" y="63" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 700; fill: var(--ink)">Eight kinds of diagram,</text>
@@ -45,54 +48,54 @@
 <text x="655.5" y="161" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.26px; fill: var(--amber)">TWO, WITH A HELPER FIRST</text>
 <rect x="24" y="183" width="29.1" height="80" rx="2" style="fill: var(--lane-a)"></rect>
 <rect x="28.5" y="187.5" width="20.1" height="71" rx="1.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="32" y="191" width="8" height="8" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="32" y="202" width="8" height="8" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="32" y="213" width="8" height="8" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="32" y="191" width="8" height="8" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="32" y="202" width="8" height="8" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="32" y="213" width="8" height="8" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 <rect x="57.1" y="183" width="62.2" height="38" rx="2" style="fill: var(--lane-a)"></rect>
 <rect x="61.6" y="187.5" width="53.2" height="29" rx="1.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="65.1" y="191" width="8" height="8" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="76.1" y="191" width="8" height="8" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="87.1" y="191" width="8" height="8" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="98.1" y="191" width="8" height="8" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="65.1" y="191" width="8" height="8" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="76.1" y="191" width="8" height="8" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="87.1" y="191" width="8" height="8" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="98.1" y="191" width="8" height="8" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 <rect x="57.1" y="225" width="29.1" height="38" rx="2" style="fill: var(--lane-a)"></rect>
 <rect x="61.6" y="229.5" width="20.1" height="29" rx="1.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="65.1" y="233" width="8" height="8" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="65.1" y="233" width="8" height="8" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 <rect x="90.2" y="225" width="29.1" height="38" rx="2" style="fill: var(--lane-a)"></rect>
 <rect x="94.7" y="229.5" width="20.1" height="29" rx="1.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="98.2" y="233" width="8" height="8" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="98.2" y="244" width="8" height="8" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="129.8" y="183.5" width="94.3" height="79" rx="3.5" style="fill: var(--lane-a); stroke: var(--gt-1238oia)" stroke-width="1"></rect>
+<rect x="98.2" y="233" width="8" height="8" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="98.2" y="244" width="8" height="8" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="129.8" y="183.5" width="94.3" height="79" rx="3.5" style="fill: var(--lane-a); stroke: var(--gt-ijlno9)" stroke-width="1"></rect>
 <rect x="135.8" y="196.5" width="38.6" height="60" rx="2.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="141.3" y="202" width="27.6" height="9" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="141.3" y="215" width="27.6" height="9" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="141.3" y="202" width="27.6" height="9" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="141.3" y="215" width="27.6" height="9" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 <rect x="179.4" y="196.5" width="38.6" height="60" rx="2.5" style="fill: var(--card); stroke: var(--line)" stroke-width="1"></rect>
-<rect x="184.9" y="202" width="27.6" height="9" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="184.9" y="215" width="27.6" height="9" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="184.9" y="228" width="27.6" height="9" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="184.9" y="202" width="27.6" height="9" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="184.9" y="215" width="27.6" height="9" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="184.9" y="228" width="27.6" height="9" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 <rect x="234.5" y="183" width="21.6" height="80" rx="2" style="fill: var(--lane-a)"></rect>
 <rect x="259.1" y="183" width="21.6" height="80" rx="2" style="fill: var(--lane-a)"></rect>
 <rect x="283.6" y="183" width="21.6" height="80" rx="2" style="fill: var(--lane-a)"></rect>
 <rect x="308.2" y="183" width="21.6" height="80" rx="2" style="fill: var(--lane-a)"></rect>
 <g data-id="h0" data-box="237.5,189,89.5,12.5">
-<rect x="237.5" y="189" width="89.3" height="12.7" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="237.5" y="189" width="89.3" height="12.7" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="h1" data-box="237.5,216.5,40,12.5">
-<rect x="237.5" y="216.7" width="40.1" height="12.7" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="237.5" y="216.7" width="40.1" height="12.7" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="h2" data-box="286.5,216.5,40,12.5">
-<rect x="286.6" y="216.7" width="40.1" height="12.7" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="286.6" y="216.7" width="40.1" height="12.7" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="h3" data-box="237.5,244.5,15.5,12.5">
-<rect x="237.5" y="244.3" width="15.6" height="12.7" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="237.5" y="244.3" width="15.6" height="12.7" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="h4" data-box="262,244.5,15.5,12.5">
-<rect x="262.1" y="244.3" width="15.6" height="12.7" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="262.1" y="244.3" width="15.6" height="12.7" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="h5" data-box="286.5,244.5,15.5,12.5">
-<rect x="286.6" y="244.3" width="15.6" height="12.7" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="286.6" y="244.3" width="15.6" height="12.7" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="h6" data-box="311,244.5,15.5,12.5">
-<rect x="311.2" y="244.3" width="15.6" height="12.7" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="311.2" y="244.3" width="15.6" height="12.7" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <rect x="339.8" y="183" width="95.3" height="38.5" rx="2" style="fill: var(--lane-a)"></rect>
 <rect x="339.8" y="224.5" width="95.3" height="38.5" rx="2" style="fill: var(--lane-a)"></rect>
@@ -100,10 +103,10 @@
 <rect x="340.3" y="197.3" width="10" height="10" rx="5" style="fill: var(--card); stroke: var(--wire)" stroke-width="1"></rect>
 </g>
 <g data-id="b1" data-box="363,195.5,18.5,14">
-<rect x="362.8" y="195.3" width="18.6" height="14" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="362.8" y="195.3" width="18.6" height="14" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="b2" data-box="393.5,237,18.5,14">
-<rect x="393.4" y="236.8" width="18.6" height="14" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="393.4" y="236.8" width="18.6" height="14" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="b3" data-box="424,197,11,11">
 <rect x="425" y="197.8" width="9" height="9" rx="4.5" style="fill: var(--card); stroke: var(--wire)" stroke-width="2"></rect>
@@ -112,30 +115,30 @@
 <rect x="479.4" y="183" width="26.4" height="80" rx="2" style="fill: var(--lane-a)"></rect>
 <rect x="513.8" y="183" width="26.4" height="80" rx="2" style="fill: var(--lane-a)"></rect>
 <g data-id="f0" data-box="447,189.5,22,12">
-<rect x="447.2" y="189.3" width="22" height="12" rx="6" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="447.2" y="189.3" width="22" height="12" rx="6" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="f1" data-box="447,217,22,12">
-<rect x="447.2" y="217" width="22" height="12" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="447.2" y="217" width="22" height="12" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="f2" data-box="484.5,215,16,16">
-<polygon points="492.6,215 500.6,223 492.6,231 484.6,223" style="fill: var(--gt-1chckrx)"></polygon>
+<polygon points="492.6,215 500.6,223 492.6,231 484.6,223" style="fill: var(--gt-h2ctgc)"></polygon>
 </g>
 <g data-id="f3" data-box="516,217,22,12">
-<rect x="516" y="217" width="22" height="12" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="516" y="217" width="22" height="12" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="f4" data-box="481.5,244.5,22,12">
-<rect x="481.6" y="244.7" width="22" height="12" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="481.6" y="244.7" width="22" height="12" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <rect x="550.3" y="200" width="29.8" height="63" rx="2" style="fill: var(--lane-a)"></rect>
 <rect x="583" y="200" width="29.8" height="63" rx="2" style="fill: var(--lane-a)"></rect>
 <rect x="615.8" y="200" width="29.8" height="63" rx="2" style="fill: var(--lane-a)"></rect>
-<polygon points="550.3,183 575,183 580,190 575,197 550.3,197 555.3,190" style="fill: var(--gt-1chckrx)"></polygon>
-<polygon points="583,183 607.8,183 612.8,190 607.8,197 583,197 588,190" style="fill: var(--gt-1chckrx)"></polygon>
-<polygon points="615.8,183 640.5,183 645.5,190 640.5,197 615.8,197 620.8,190" style="fill: var(--gt-1chckrx)"></polygon>
-<rect x="552.3" y="205" width="58.5" height="9" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="585" y="227" width="58.5" height="9" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="552.3" y="249" width="25.8" height="9" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="617.8" y="249" width="25.8" height="9" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<polygon points="550.3,183 575,183 580,190 575,197 550.3,197 555.3,190" style="fill: var(--gt-h2ctgc)"></polygon>
+<polygon points="583,183 607.8,183 612.8,190 607.8,197 583,197 588,190" style="fill: var(--gt-h2ctgc)"></polygon>
+<polygon points="615.8,183 640.5,183 645.5,190 640.5,197 615.8,197 620.8,190" style="fill: var(--gt-h2ctgc)"></polygon>
+<rect x="552.3" y="205" width="58.5" height="9" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="585" y="227" width="58.5" height="9" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="552.3" y="249" width="25.8" height="9" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="617.8" y="249" width="25.8" height="9" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 <g data-id="gate" data-box="583,190,0,0">
 </g>
 <rect x="655.5" y="183" width="6.6" height="80" rx="2" style="fill: var(--lane-d)"></rect>
@@ -151,20 +154,20 @@
 <rect x="736.1" y="183" width="6.6" height="80" rx="2" style="fill: var(--lane-d)"></rect>
 <rect x="744.2" y="183" width="6.6" height="80" rx="2" style="fill: var(--lane-d)"></rect>
 <g data-id="p1" data-box="655.5,190.5,31,10">
-<rect x="655.5" y="190.3" width="30.8" height="10" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="655.5" y="190.3" width="30.8" height="10" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="p2" data-box="696,218,39,10">
-<rect x="695.8" y="218" width="38.8" height="10" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="695.8" y="218" width="38.8" height="10" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <g data-id="p3" data-box="671.5,245.5,39,10">
-<rect x="671.6" y="245.7" width="38.8" height="10" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="671.6" y="245.7" width="38.8" height="10" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 </g>
 <rect x="760.8" y="183" width="27.8" height="80" rx="2" style="fill: var(--lane-d)"></rect>
 <rect x="794.5" y="183" width="27.8" height="80" rx="2" style="fill: var(--lane-d)"></rect>
 <rect x="828.3" y="183" width="27.8" height="80" rx="2" style="fill: var(--lane-d)"></rect>
-<rect x="764.8" y="183" width="19.8" height="14" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="798.5" y="183" width="19.8" height="14" rx="2" style="fill: var(--gt-1chckrx)"></rect>
-<rect x="832.3" y="183" width="19.8" height="14" rx="2" style="fill: var(--gt-1chckrx)"></rect>
+<rect x="764.8" y="183" width="19.8" height="14" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="798.5" y="183" width="19.8" height="14" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
+<rect x="832.3" y="183" width="19.8" height="14" rx="2" style="fill: var(--gt-h2ctgc)"></rect>
 <g data-id="l1" data-box="774,197,1,66">
 <line x1="774.6" y1="197" x2="774.6" y2="263" style="stroke: var(--wire)" stroke-width="1" stroke-dasharray="5 4"></line>
 </g>
@@ -213,7 +216,7 @@
 <text x="662.5" y="359" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--ink)">per day, so a</text>
 <text x="662.5" y="373" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--ink)">bar's left edge</text>
 <text x="662.5" y="387" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--ink)">is its start date</text>
-<line x1="662.5" y1="396.5" x2="743.8" y2="396.5" style="stroke: var(--gt-18o7sxh)" stroke-width="1"></line>
+<line x1="662.5" y1="396.5" x2="743.8" y2="396.5" style="stroke: var(--gt-1g30ayj)" stroke-width="1"></line>
 <text x="662.5" y="413" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 11px; font-weight: 600; fill: var(--amber)">schedule()</text>
 <text x="662.5" y="427" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">first turns</text>
 <text x="662.5" y="441" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">dependencies</text>
@@ -234,7 +237,7 @@
 </g>
 </g>
 <g data-id="script" data-box="24,529,832,36">
-<rect x="24" y="528.9" width="832" height="36.2" rx="0" style="fill: var(--gt-zqfm1k)"></rect>
+<rect x="24" y="528.9" width="832" height="36.2" rx="0" style="fill: var(--gt-7i80zf)"></rect>
 <text x="40" y="551.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: var(--teal)">Drawing script</text>
 <text x="150.3" y="551.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--ink)">adds the marks that have no box, in any kind</text>
 </g>
@@ -245,8 +248,7 @@
 <text x="404.9" y="653.1" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: var(--card)">the same kind for all eight</text>
 </g>
 <text x="24" y="696.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">In each miniature the tint shows what places the boxes: blue, the grid or the nested groups written in HTML and CSS; orange, the grid a helper makes first. Teal</text>
-<text x="24" y="711.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">marks are the drawing script's.</text>
-<path d="M350.8,202.3 L362.8,202.3" style="fill: none; stroke: var(--wire)" stroke-width="1" marker-end="url(#pg-m0)"></path>
+<text x="24" y="711.2" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">marks are the drawing script's.</text><path d="M350.8,202.3 L362.8,202.3" style="fill: none; stroke: var(--wire)" stroke-width="1" marker-end="url(#pg-m0)"></path>
 <path d="M381.4,202.3 L402.7,202.3 L402.7,236.8" style="fill: none; stroke: var(--wire)" stroke-width="1" marker-end="url(#pg-m0)"></path>
 <path d="M412,243.8 L429.5,243.8 L429.5,207.8" style="fill: none; stroke: var(--wire)" stroke-width="1" marker-end="url(#pg-m0)"></path>
 <path d="M458.2,201.3 L458.2,217" style="fill: none; stroke: var(--wire)" stroke-width="1" marker-end="url(#pg-m0)"></path>
