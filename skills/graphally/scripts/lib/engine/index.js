@@ -8,5 +8,9 @@ export { registerPack } from './icons/icons.js';
 export function compile(el, opts = {}) {
   if (opts.debug) globalThis.__routeDebug = true;
   const m = createMeasurer(opts.css);
-  try { return compilePage(el, opts, m); } finally { m.dispose(); }
+  try {
+    return compilePage(el, opts, m);
+  } finally {
+    m.dispose();
+  }
 }

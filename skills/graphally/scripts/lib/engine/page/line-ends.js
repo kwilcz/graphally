@@ -7,12 +7,15 @@
 
 import { S } from '../style.js';
 
-const PLAIN = 9, WINGS = 7.5, THIN = 2.5, STRAIGHT = 6;
+const PLAIN = 9,
+  WINGS = 7.5,
+  THIN = 2.5,
+  STRAIGHT = 6;
 
 // A connection's width: its own, else an accent line's 2px or the theme's.
-export const lineWidth = edge => edge.width || (edge.accent ? 2 : S.edge.width);
+export const lineWidth = (edge) => edge.width || (edge.accent ? 2 : S.edge.width);
 
-const thick = width => (Number(width) || 0) > THIN;
+const thick = (width) => (Number(width) || 0) > THIN;
 
 // The size of a line's ends, in pixels: the line's width and the wings, the room allowing.
 export function endSize(width, room = Infinity) {
@@ -55,9 +58,9 @@ export function tuckedPoints(points, { start, end }) {
 }
 
 const PAIR = /(-?[\d.]+),(-?[\d.]+)/g;
-const fmt = value => String(Math.round(value * 10) / 10);
-const at = pair => ({ x: Number(pair[1]), y: Number(pair[2]) });
-const written = point => `${fmt(point.x)},${fmt(point.y)}`;
+const fmt = (value) => String(Math.round(value * 10) / 10);
+const at = (pair) => ({ x: Number(pair[1]), y: Number(pair[2]) });
+const written = (point) => `${fmt(point.x)},${fmt(point.y)}`;
 
 // A drawn path with the coordinate pairs at the given indexes replaced.
 function replacePairs(d, pairs, replacements) {
@@ -75,17 +78,22 @@ const shifted = (point, from, to) => ({ x: point.x + to.x - from.x, y: point.y +
 // ended earlier, its control point moved with its end so it keeps its direction, and joined to
 // the tucked end by a straight run, so the line meets its arrowhead straight. An arc's end stays.
 function tuckPathEnd(d, { size, tuck }, atStart) {
-  const pairs = [...d.matchAll(PAIR)], commands = d.match(/[a-z]/gi) || [];
+  const pairs = [...d.matchAll(PAIR)],
+    commands = d.match(/[a-z]/gi) || [];
   const command = ((atStart ? commands[1] : commands.at(-1)) || '').toUpperCase();
   if (!tuck || pairs.length < 2 || !/^[LCQS]$/.test(command)) return d;
   const [endIndex, nextIndex] = atStart ? [0, 1] : [pairs.length - 1, pairs.length - 2];
-  const end = at(pairs[endIndex]), next = at(pairs[nextIndex]);
+  const end = at(pairs[endIndex]),
+    next = at(pairs[nextIndex]);
   const lineEnd = towards(end, next, tuck);
   if (lineEnd === end) return d;
   if (command === 'L') return replacePairs(d, pairs, [[endIndex, lineEnd]]);
   const curveEnd = towards(end, next, tuck + Math.max(STRAIGHT, size / 2));
   if (curveEnd === end) return replacePairs(d, pairs, [[endIndex, lineEnd]]);
-  const moved = replacePairs(d, pairs, [[endIndex, curveEnd], [nextIndex, shifted(next, end, curveEnd)]]);
+  const moved = replacePairs(d, pairs, [
+    [endIndex, curveEnd],
+    [nextIndex, shifted(next, end, curveEnd)],
+  ]);
   return atStart ? moved.replace(/^\s*M\s*/, `M${written(lineEnd)} L`) : `${moved} L${written(lineEnd)}`;
 }
 

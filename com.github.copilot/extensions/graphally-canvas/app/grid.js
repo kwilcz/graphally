@@ -20,11 +20,13 @@ function spreadOf(spread, room, count) {
 
 // Each track's [start, end] in drawing units.
 function spansOf(layout, axis) {
-  const { tracks: name, gap: gapName, origin, size } = AXES[axis], tracks = layout[name], gap = layout[gapName];
+  const { tracks: name, gap: gapName, origin, size } = AXES[axis],
+    tracks = layout[name],
+    gap = layout[gapName];
   const used = tracks.reduce((sum, track) => sum + track, 0) + gap * Math.max(0, tracks.length - 1);
   const { lead, extra } = spreadOf(layout.spread?.[axis], (layout.size?.[size] ?? used) - used, tracks.length);
   let at = layout.origin[origin] + lead;
-  return tracks.map(track => {
+  return tracks.map((track) => {
     const span = [at, at + track];
     at += track + gap + extra;
     return span;
@@ -39,12 +41,13 @@ export function tracksOf(model, grid, axis) {
 }
 
 // The track a coordinate is over or, in the gap between two, the nearer one.
-export const trackAt = (tracks, value) => tracks.findIndex(([, end], index) => {
-  const next = tracks[index + 1];
-  return !next || value < (end + next[0]) / 2;
-});
+export const trackAt = (tracks, value) =>
+  tracks.findIndex(([, end], index) => {
+    const next = tracks[index + 1];
+    return !next || value < (end + next[0]) / 2;
+  });
 
-const isLine = value => /^-?\d+$/.test(value ?? '');
+const isLine = (value) => /^-?\d+$/.test(value ?? '');
 // Whether an element is placed on this axis by a numbered line (3, or 1 / -1).
 export const placedByLine = (entry, axis) => isLine(entry?.place?.[axis]?.[0]);
 
@@ -65,19 +68,34 @@ export function areaOf(entry) {
 
 // The grid's named areas, each with the rectangle its cells cover.
 export function areasOf(model, grid) {
-  const cols = tracksOf(model, grid, 'col'), rows = tracksOf(model, grid, 'row'), found = new Map();
-  (grid.layout.areas ?? []).forEach((names, row) => names.forEach((name, col) => {
-    if (name === '.' || !cols[col] || !rows[row]) return;
-    const cell = { x1: cols[col][0], x2: cols[col][1], y1: rows[row][0], y2: rows[row][1] }, had = found.get(name);
-    found.set(name, had ? { x1: Math.min(had.x1, cell.x1), x2: Math.max(had.x2, cell.x2),
-      y1: Math.min(had.y1, cell.y1), y2: Math.max(had.y2, cell.y2) } : cell);
-  }));
+  const cols = tracksOf(model, grid, 'col'),
+    rows = tracksOf(model, grid, 'row'),
+    found = new Map();
+  (grid.layout.areas ?? []).forEach((names, row) =>
+    names.forEach((name, col) => {
+      if (name === '.' || !cols[col] || !rows[row]) return;
+      const cell = { x1: cols[col][0], x2: cols[col][1], y1: rows[row][0], y2: rows[row][1] },
+        had = found.get(name);
+      found.set(
+        name,
+        had
+          ? {
+              x1: Math.min(had.x1, cell.x1),
+              x2: Math.max(had.x2, cell.x2),
+              y1: Math.min(had.y1, cell.y1),
+              y2: Math.max(had.y2, cell.y2),
+            }
+          : cell,
+      );
+    }),
+  );
   return [...found].map(([name, { x1, x2, y1, y2 }]) => ({ name, rect: { x: x1, y: y1, w: x2 - x1, h: y2 - y1 } }));
 }
 
 // Every cell of the grid, to draw it over the diagram.
 export function cellsOf(model, grid) {
-  const cols = tracksOf(model, grid, 'col'), rows = tracksOf(model, grid, 'row');
+  const cols = tracksOf(model, grid, 'col'),
+    rows = tracksOf(model, grid, 'row');
   const across = cols.length ? cols : [[grid.box.x, grid.box.x + grid.box.w]];
   const down = rows.length ? rows : [[grid.box.y, grid.box.y + grid.box.h]];
   return down.flatMap(([y1, y2]) => across.map(([x1, x2]) => ({ x: x1, y: y1, w: x2 - x1, h: y2 - y1 })));

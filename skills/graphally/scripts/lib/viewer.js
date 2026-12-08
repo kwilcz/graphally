@@ -30,19 +30,20 @@ const INCLUDE_PROBLEM = {
 
 async function fontsLoaded() {
   await document.fonts.ready;
-  const faces = Promise.all(Object.keys(WEIGHTS).map(weight => document.fonts.load(`${weight} 13px Inter`)));
-  await Promise.race([faces, new Promise(resolve => setTimeout(resolve, 4000))]).catch(() => {});
+  const faces = Promise.all(Object.keys(WEIGHTS).map((weight) => document.fonts.load(`${weight} 13px Inter`)));
+  await Promise.race([faces, new Promise((resolve) => setTimeout(resolve, 4000))]).catch(() => {});
 }
 
 // An <img> is laid out at its own size, so it must have loaded first.
-const decodeImagesIn = diagram => [...diagram.querySelectorAll('img')]
-  .map(image => image.decode().catch(() => {}));
-const imagesDecoded = diagrams => Promise.all(diagrams.flatMap(decodeImagesIn));
+const decodeImagesIn = (diagram) => [...diagram.querySelectorAll('img')].map((image) => image.decode().catch(() => {}));
+const imagesDecoded = (diagrams) => Promise.all(diagrams.flatMap(decodeImagesIn));
 
 // A file of diagrams and nothing else (what graphally writes) is theirs to colour.
 const DIAGRAM_FILE_TAGS = /^(DIAGRAM|SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/;
-const isDiagramFile = () => [...document.body.children]
-  .every(child => DIAGRAM_FILE_TAGS.test(child.tagName) || child.classList.contains('graphally-view'));
+const isDiagramFile = () =>
+  [...document.body.children].every(
+    (child) => DIAGRAM_FILE_TAGS.test(child.tagName) || child.classList.contains('graphally-view'),
+  );
 
 // The first compile names the icons the diagram draws; a second draws them, once fetched.
 async function compileWithIcons(diagram, options, icons) {
@@ -58,7 +59,8 @@ async function compileWithIcons(diagram, options, icons) {
 // reader of the page is not shown them.
 async function diagramNodes(diagram, view, icons, alone) {
   const theme = diagram.getAttribute('theme') || (prefersDark() ? 'dark' : 'light');
-  const source = location.pathname.split('/').pop(), model = diagram.hasAttribute('data-edit');
+  const source = location.pathname.split('/').pop(),
+    model = diagram.hasAttribute('data-edit');
   const options = { standalone: false, css: THEME, theme, source, model };
   view.dataset.theme = theme;
   if (alone && diagram.getAttribute('theme')) {
@@ -67,7 +69,7 @@ async function diagramNodes(diagram, view, icons, alone) {
   const result = await compileWithIcons(diagram, options, icons);
   // An editor (data-edit on the diagram) reads each element's box and layout from the view.
   if (model) view.graphallyModel = result.model;
-  const problems = result.problems.filter(problem => !problem.warn);
+  const problems = result.problems.filter((problem) => !problem.warn);
   if (diagram.querySelector('include')) problems.unshift(INCLUDE_PROBLEM);
   const template = document.createElement('template');
   template.innerHTML = result.svg;
@@ -98,12 +100,16 @@ async function renderAll(icons, only) {
 
 export function start(index) {
   const sources = {
-    azure: index.azure.base, aws: index.aws.base, ph: index.ph?.base, font: index.font,
+    azure: index.azure.base,
+    aws: index.aws.base,
+    ph: index.ph?.base,
+    font: index.font,
     ...(globalThis.graphallyOptions || {}),
   };
   addPageStyle(sources.font);
   keepDiagramStylesMuted();
-  const icons = registerLazyPacks(index, sources), render = only => renderAll(icons, only);
+  const icons = registerLazyPacks(index, sources),
+    render = (only) => renderAll(icons, only);
   globalThis.graphally = { render };
   // Switching the system theme redraws the diagrams in the other one.
   globalThis.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => render());

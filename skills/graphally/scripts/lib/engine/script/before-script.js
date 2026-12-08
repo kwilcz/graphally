@@ -18,11 +18,11 @@ function make(tag, attributes = {}, text = '') {
 }
 
 export function runBeforeScripts(root, scripts, problems) {
-  const elementOf = reference => (typeof reference === 'string' ? root.querySelector(reference) : reference);
+  const elementOf = (reference) => (typeof reference === 'string' ? root.querySelector(reference) : reference);
   const scope = {
     root,
-    el: selector => root.querySelector(SELECTOR.test(selector) ? selector : `#${CSS.escape(selector)}`),
-    all: selector => [...root.querySelectorAll(selector)],
+    el: (selector) => root.querySelector(SELECTOR.test(selector) ? selector : `#${CSS.escape(selector)}`),
+    all: (selector) => [...root.querySelectorAll(selector)],
     make,
     schedule: (selector = DATED) => {
       const elements = typeof selector === 'string' ? root.querySelectorAll(selector) : [].concat(selector);

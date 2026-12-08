@@ -6,15 +6,18 @@ import { resolveIcon } from './engine/icons/icons.js';
 import { loadPageFonts, withFonts } from './page-fonts.js';
 import { loadIconSets } from './page-icon-sets.js';
 
-const text = url => fetch(url).then(response => response.text());
+const text = (url) => fetch(url).then((response) => response.text());
 
 // What the CLI asks for, in the page's query: the file, its theme, and where its earlier layouts are.
 function readRequest() {
   const query = new URLSearchParams(location.search);
   return {
-    src: new URL(query.get('src')), theme: query.get('theme'),
-    inline: query.get('inline') === '1', debug: query.get('debug') === '1',
-    source: query.get('source') || '', previousAt: query.get('prev') ?? '/previous.json',
+    src: new URL(query.get('src')),
+    theme: query.get('theme'),
+    inline: query.get('inline') === '1',
+    debug: query.get('debug') === '1',
+    source: query.get('source') || '',
+    previousAt: query.get('prev') ?? '/previous.json',
   };
 }
 
@@ -22,7 +25,7 @@ function readRequest() {
 async function readPrevious(previousAt) {
   if (!previousAt) return [];
   const previous = await fetch(new URL(previousAt, location.href))
-    .then(response => (response.ok ? response.json() : []))
+    .then((response) => (response.ok ? response.json() : []))
     .catch(() => []);
   return Array.isArray(previous) ? previous : [];
 }
@@ -44,7 +47,8 @@ function rebaseImages(content, url) {
 
 // <include src="parts/app.html"> is replaced by the part, whose links resolve locally.
 async function resolveInclude(include, base, depth) {
-  const url = new URL(include.getAttribute('src'), base), template = document.createElement('template');
+  const url = new URL(include.getAttribute('src'), base),
+    template = document.createElement('template');
   template.innerHTML = await text(url);
   namespacePart(template.content);
   rebaseImages(template.content, url);
@@ -88,7 +92,7 @@ async function embedImage(image, base) {
 
 const embedImages = (root, base) => {
   const images = [...root.querySelectorAll('img[src]')];
-  return Promise.all(images.map(image => embedImage(image, base)));
+  return Promise.all(images.map((image) => embedImage(image, base)));
 };
 
 // Icon packs are served at /icons/<vendor>.json when downloaded (scripts/fetch-icons.mjs). They
@@ -96,21 +100,25 @@ const embedImages = (root, base) => {
 // <icon> that neither the generic set nor the diagram's own sets hold, or for a script (which can
 // draw or make icons), Phosphor when a name or the script asks for ph:.
 function packsNeeded(host, own) {
-  const names = [...host.querySelectorAll('icon')].map(icon => icon.getAttribute('name') || '');
-  const scripts = [...host.querySelectorAll('script[type="graphally"]')].map(script => script.textContent);
-  const theirs = name => /^ph[:/]/i.test(name) || own.includes(/^([a-z][\w-]*):/i.exec(name)?.[1].toLowerCase());
-  const cloud = names.some(name => !theirs(name) && resolveIcon(name)?.kind !== 'generic')
-    || scripts.some(text => /icon/i.test(text));
-  const ph = names.some(name => /^ph[:/]/i.test(name)) || scripts.some(text => /['"`]ph:/.test(text));
+  const names = [...host.querySelectorAll('icon')].map((icon) => icon.getAttribute('name') || '');
+  const scripts = [...host.querySelectorAll('script[type="graphally"]')].map((script) => script.textContent);
+  const theirs = (name) => /^ph[:/]/i.test(name) || own.includes(/^([a-z][\w-]*):/i.exec(name)?.[1].toLowerCase());
+  const cloud =
+    names.some((name) => !theirs(name) && resolveIcon(name)?.kind !== 'generic') ||
+    scripts.some((text) => /icon/i.test(text));
+  const ph = names.some((name) => /^ph[:/]/i.test(name)) || scripts.some((text) => /['"`]ph:/.test(text));
   return [...(cloud ? ['azure', 'aws'] : []), ...(ph ? ['ph'] : [])];
 }
 
 async function loadPacks(vendors) {
-  const fetchPack = vendor => fetch(new URL(`/icons/${vendor}.json`, location.href))
-    .then(response => (response.ok ? response.json() : null))
-    .catch(() => null);
+  const fetchPack = (vendor) =>
+    fetch(new URL(`/icons/${vendor}.json`, location.href))
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
   const packs = await Promise.all(vendors.map(fetchPack));
-  vendors.forEach((vendor, index) => { if (packs[index]) registerPack(vendor, packs[index]); });
+  vendors.forEach((vendor, index) => {
+    if (packs[index]) registerPack(vendor, packs[index]);
+  });
 }
 
 // A part file (no <diagram>) renders on its own, wrapped in a diagram.
@@ -124,16 +132,23 @@ function wrapPart(host) {
 // Each diagram compiled and shown; the k-th diagram with an id gets the k-th earlier layout with it
 // (as the CLI does).
 function compileAll(host, previous, css, request, fonts) {
-  const results = [], taken = new Map();
+  const results = [],
+    taken = new Map();
   for (const diagram of host.querySelectorAll('diagram')) {
-    const id = diagram.id || '', k = taken.get(id) || 0;
+    const id = diagram.id || '',
+      k = taken.get(id) || 0;
     taken.set(id, k + 1);
     const theme = request.theme || diagram.getAttribute('theme') || 'light';
     const options = {
-      standalone: !request.inline, css, theme, debug: request.debug,
-      previous: previous.filter(layout => (layout?.id || '') === id)[k], source: request.source,
+      standalone: !request.inline,
+      css,
+      theme,
+      debug: request.debug,
+      previous: previous.filter((layout) => (layout?.id || '') === id)[k],
+      source: request.source,
     };
-    const result = withFonts(compile(diagram, options), fonts.get(diagram)), wrap = document.createElement('div');
+    const result = withFonts(compile(diagram, options), fonts.get(diagram)),
+      wrap = document.createElement('div');
     wrap.className = 'out';
     wrap.innerHTML = result.svg;
     document.body.append(wrap);

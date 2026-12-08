@@ -8,16 +8,21 @@ const GAP = 7;
 
 // The inner runs of every route along one axis; the end runs attach to ports and stay.
 function runsOf(routes, horizontal) {
-  const along = point => (horizontal ? point.x : point.y), across = point => (horizontal ? point.y : point.x);
+  const along = (point) => (horizontal ? point.x : point.y),
+    across = (point) => (horizontal ? point.y : point.x);
   const runs = [];
   routes.forEach((route, routeIndex) => {
     const { points } = route;
     for (let s = 1; s < points.length - 2; s++) {
-      const a = points[s], b = points[s + 1];
+      const a = points[s],
+        b = points[s + 1];
       if (!(Math.abs(across(a) - across(b)) < 0.01)) continue;
       runs.push({
-        routeIndex, s, at: across(a),
-        lo: Math.min(along(a), along(b)), hi: Math.max(along(a), along(b)),
+        routeIndex,
+        s,
+        at: across(a),
+        lo: Math.min(along(a), along(b)),
+        hi: Math.max(along(a), along(b)),
         order: (across(points[s - 1]) + across(points[s + 2])) / 2,
       });
     }
@@ -28,8 +33,8 @@ function runsOf(routes, horizontal) {
 // Runs that overlap on one line: spread about the line, unless they are of one route or one bundle.
 function spread(routes, cluster, horizontal) {
   const bundle = routes[cluster[0].routeIndex].bundle;
-  const oneBundle = bundle && cluster.every(run => routes[run.routeIndex].bundle === bundle);
-  if (new Set(cluster.map(run => run.routeIndex)).size <= 1 || oneBundle) return;
+  const oneBundle = bundle && cluster.every((run) => routes[run.routeIndex].bundle === bundle);
+  if (new Set(cluster.map((run) => run.routeIndex)).size <= 1 || oneBundle) return;
   cluster.sort((a, b) => a.order - b.order);
   cluster.forEach((run, index) => {
     const offset = (index - (cluster.length - 1) / 2) * GAP;
@@ -47,7 +52,8 @@ function spread(routes, cluster, horizontal) {
 // Runs on one line that overlap along it, each group as one cluster.
 function clustersOf(runs) {
   const clusters = [];
-  let cluster = [], reach = -Infinity;
+  let cluster = [],
+    reach = -Infinity;
   for (const run of [...runs].sort((a, b) => a.lo - b.lo)) {
     if (run.lo > reach - 1 && cluster.length) {
       clusters.push(cluster);

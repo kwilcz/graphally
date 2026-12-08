@@ -19,10 +19,16 @@ const git = (...args) => execFileSync('git', ['-C', dir, ...args], { encoding: '
 const commit = git('rev-parse', 'HEAD');
 const files = git('ls-tree', '-r', 'HEAD', '--name-only', PREFIX)
   .split('\n')
-  .filter(file => file.endsWith('.svg'))
-  .map(file => file.slice(PREFIX.length));
-fs.writeFileSync(OUT, [
-  "# Azure icons: Microsoft's official set as published in https://github.com/jgraph/drawio",
-  `# commit ${commit}, ${PREFIX}. One path per line; scripts/fetch-icons.mjs downloads them.`,
-  `commit ${commit}`, ...files, ''].join('\n'));
+  .filter((file) => file.endsWith('.svg'))
+  .map((file) => file.slice(PREFIX.length));
+fs.writeFileSync(
+  OUT,
+  [
+    "# Azure icons: Microsoft's official set as published in https://github.com/jgraph/drawio",
+    `# commit ${commit}, ${PREFIX}. One path per line; scripts/fetch-icons.mjs downloads them.`,
+    `commit ${commit}`,
+    ...files,
+    '',
+  ].join('\n'),
+);
 console.log(`${files.length} icons at ${commit}`);

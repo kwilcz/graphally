@@ -6,14 +6,21 @@
 export function createDraft(config) {
   const { resources } = config;
   const draft = {
-    config, resources,
-    items: new Map(), ids: new Set(), parentOf: new Map(), boxes: new Set(), links: [],
+    config,
+    resources,
+    items: new Map(),
+    ids: new Set(),
+    parentOf: new Map(),
+    boxes: new Set(),
+    links: [],
     notes: { folded: {}, skipped: [] },
-    item: address => draft.items.get(address),
+    item: (address) => draft.items.get(address),
     // The resources a resource references by attributes whose key matches.
-    refsOf: (resource, key) => resource.refs.filter(ref => key.test(ref.key)).map(ref => resources.get(ref.to)),
+    refsOf: (resource, key) => resource.refs.filter((ref) => key.test(ref.key)).map((ref) => resources.get(ref.to)),
     // What was folded into links and labels, counted for the summary.
-    fold: what => { draft.notes.folded[what] = (draft.notes.folded[what] || 0) + 1; },
+    fold: (what) => {
+      draft.notes.folded[what] = (draft.notes.folded[what] || 0) + 1;
+    },
   };
   return draft;
 }

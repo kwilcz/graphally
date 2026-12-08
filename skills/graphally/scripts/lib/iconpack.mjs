@@ -18,14 +18,19 @@ const FETCHERS = { azure: fetchAzure, aws: fetchAws, ph: fetchPhosphor };
 
 // Where packs live: the skill's assets/icons/, else a user cache when the skill folder is read-only.
 export function iconDirs(skillRoot) {
-  const cache = process.env.XDG_CACHE_HOME
-    || (process.platform === 'win32' ? process.env.LOCALAPPDATA : null)
-    || path.join(os.homedir(), '.cache');
+  const cache =
+    process.env.XDG_CACHE_HOME ||
+    (process.platform === 'win32' ? process.env.LOCALAPPDATA : null) ||
+    path.join(os.homedir(), '.cache');
   return [path.join(skillRoot, 'assets/icons'), path.join(cache, 'graphally/icons')];
 }
 
 export function findPack(skillRoot, name) {
-  return iconDirs(skillRoot).map(dir => path.join(dir, `${name}.json`)).find(file => fs.existsSync(file)) || null;
+  return (
+    iconDirs(skillRoot)
+      .map((dir) => path.join(dir, `${name}.json`))
+      .find((file) => fs.existsSync(file)) || null
+  );
 }
 
 function isWritable(dir) {
@@ -56,8 +61,7 @@ function readPack(file) {
 
 // The downloaded packs, by vendor.
 export function loadPacks(skillRoot) {
-  const packs = PACKS
-    .map(name => [name, findPack(skillRoot, name)])
+  const packs = PACKS.map((name) => [name, findPack(skillRoot, name)])
     .filter(([, file]) => file)
     .map(([name, file]) => [name, readPack(file)]);
   return Object.fromEntries(packs.filter(([, pack]) => pack));
@@ -74,7 +78,9 @@ async function fetchPack(name, skillRoot, dir, tmp, log) {
 }
 
 export async function fetchPacks(skillRoot, names = PACKS, log) {
-  const dir = writableDir(skillRoot), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'graphally-icons-')), done = [];
+  const dir = writableDir(skillRoot),
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'graphally-icons-')),
+    done = [];
   try {
     for (const name of names) done.push(await fetchPack(name, skillRoot, dir, tmp, log));
   } finally {

@@ -22,7 +22,7 @@ export const MIN_END = 12;
 export const STUB = 60;
 // How far out from a box its ports sit with the page's small clearance; 0 when the clearance is
 // itself long enough.
-export const endLengthFor = clearance => (clearance < MIN_END ? MIN_END + 2 : 0);
+export const endLengthFor = (clearance) => (clearance < MIN_END ? MIN_END + 2 : 0);
 // A bundle's lines turn this far out from a box they point at, so the arrowheads have room.
 export const TRUNK = 36;
 // A circle or diamond has one attachment point per side. Two flows out of the same point of a

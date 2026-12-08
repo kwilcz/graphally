@@ -14,7 +14,7 @@ function directionOf(args, box) {
     const radians = Number(angle[1]) * RADIANS_PER[angle[2]];
     return { x: Math.sin(radians), y: -Math.cos(radians) };
   }
-  if (!args[0].startsWith('to ')) return { x: 0, y: 1 };                 // the default: to bottom
+  if (!args[0].startsWith('to ')) return { x: 0, y: 1 }; // the default: to bottom
   const keyword = args.shift();
   const horizontal = /right/.test(keyword) ? 1 : /left/.test(keyword) ? -1 : 0;
   const vertical = /bottom/.test(keyword) ? 1 : /top/.test(keyword) ? -1 : 0;
@@ -29,24 +29,26 @@ function directionOf(args, box) {
 // whose offset is filled in later. A bare position is a colour hint, which bends the blend
 // between two stops: left out.
 function argumentStops(arg, lineLength) {
-  const words = splitTopLevel(arg, ' '), color = words.shift();
+  const words = splitTopLevel(arg, ' '),
+    color = words.shift();
   if (!COLOR.test(color)) return [];
-  const offsetOf = position => parseFloat(position) / (position.endsWith('%') ? 100 : lineLength);
-  return words.length ? words.map(position => ({ color, at: offsetOf(position) })) : [{ color, at: null }];
+  const offsetOf = (position) => parseFloat(position) / (position.endsWith('%') ? 100 : lineLength);
+  return words.length ? words.map((position) => ({ color, at: offsetOf(position) })) : [{ color, at: null }];
 }
 
 // Stops without an offset share the room between their neighbours evenly.
 function fillOffsets(stops, index) {
   let next = index;
   while (stops[next].at == null) next++;
-  const from = stops[index - 1].at, step = (stops[next].at - from) / (next - index + 1);
+  const from = stops[index - 1].at,
+    step = (stops[next].at - from) / (next - index + 1);
   for (let missing = index; missing < next; missing++) stops[missing].at = from + step * (missing - index + 1);
 }
 
 // The colour stops of a linear-gradient(), each at an offset along the gradient line (0 to 1);
 // no stop sits before the one ahead of it.
 function stopsOf(args, lineLength) {
-  const stops = args.flatMap(arg => argumentStops(arg, lineLength));
+  const stops = args.flatMap((arg) => argumentStops(arg, lineLength));
   if (stops.length < 2) return null;
   stops[0].at ??= 0;
   stops.at(-1).at ??= 1;
@@ -58,11 +60,13 @@ function stopsOf(args, lineLength) {
 // A repeating-linear-gradient(): one period of the line, from its first stop to its last, which
 // SVG repeats along the line (spreadMethod="repeat").
 function repeated(gradient) {
-  const first = gradient.stops[0].at, period = gradient.stops.at(-1).at - first;
+  const first = gradient.stops[0].at,
+    period = gradient.stops.at(-1).at - first;
   if (!(period > 0) || period >= 1) return gradient;
-  const along = t => [gradient.x1 + (gradient.x2 - gradient.x1) * t, gradient.y1 + (gradient.y2 - gradient.y1) * t];
-  const [x1, y1] = along(first), [x2, y2] = along(first + period);
-  const stops = gradient.stops.map(stop => ({ ...stop, at: (stop.at - first) / period }));
+  const along = (t) => [gradient.x1 + (gradient.x2 - gradient.x1) * t, gradient.y1 + (gradient.y2 - gradient.y1) * t];
+  const [x1, y1] = along(first),
+    [x2, y2] = along(first + period);
+  const stops = gradient.stops.map((stop) => ({ ...stop, at: (stop.at - first) / period }));
   return { x1, y1, x2, y2, stops, repeat: true };
 }
 
@@ -70,7 +74,7 @@ function repeated(gradient) {
 // the line it runs along and its stops. As in CSS, the line runs through the box's centre, just
 // long enough for its ends to reach the corners furthest along it.
 export function linearGradient(backgroundImage, box) {
-  const isLinear = candidate => /^(repeating-)?linear-gradient\(/.test(candidate);
+  const isLinear = (candidate) => /^(repeating-)?linear-gradient\(/.test(candidate);
   const layer = splitTopLevel(backgroundImage || '').find(isLinear);
   if (!layer) return null;
   const args = splitTopLevel(layer.slice(layer.indexOf('(') + 1, -1));
@@ -78,7 +82,9 @@ export function linearGradient(backgroundImage, box) {
   const lineLength = Math.abs(box.w * direction.x) + Math.abs(box.h * direction.y);
   const stops = stopsOf(args, lineLength);
   if (!stops) return null;
-  const centreX = box.x + box.w / 2, centreY = box.y + box.h / 2, half = lineLength / 2;
+  const centreX = box.x + box.w / 2,
+    centreY = box.y + box.h / 2,
+    half = lineLength / 2;
   const gradient = {
     x1: centreX - direction.x * half,
     y1: centreY - direction.y * half,

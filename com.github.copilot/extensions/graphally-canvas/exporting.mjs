@@ -9,10 +9,10 @@ let running = null;
 
 async function renderOnce(filePath, png) {
   const result = await render([filePath], { viewer: false, png2x: png });
-  const diagrams = result.files.flatMap(file => file.diagrams ?? []);
-  const written = diagrams.flatMap(diagram => [diagram.svg, png ? diagram.png : null]).filter(Boolean);
-  const problems = result.files.flatMap(file => file.lines.slice(1));
-  return { written: written.map(file => basename(file)), problems, ok: result.exitCode === 0 || written.length > 0 };
+  const diagrams = result.files.flatMap((file) => file.diagrams ?? []);
+  const written = diagrams.flatMap((diagram) => [diagram.svg, png ? diagram.png : null]).filter(Boolean);
+  const problems = result.files.flatMap((file) => file.lines.slice(1));
+  return { written: written.map((file) => basename(file)), problems, ok: result.exitCode === 0 || written.length > 0 };
 }
 
 export async function exportDiagram(filePath, png) {

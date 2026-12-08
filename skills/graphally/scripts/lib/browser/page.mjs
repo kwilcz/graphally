@@ -13,7 +13,7 @@ function withTimeout(promise, timeout, message) {
 }
 
 // The message of an exception thrown in the page.
-const exceptionMessage = details => details.exception?.description || details.text;
+const exceptionMessage = (details) => details.exception?.description || details.text;
 
 class Page {
   constructor(browser, targetId, sessionId, scale) {
@@ -30,7 +30,11 @@ class Page {
 
   // A page signals that it is done by calling graphallyReady(): the event arrives here, with no
   // polling. A navigation starts a new wait.
-  waitForReady() { this.readied = new Promise(resolve => { this.markReady = resolve; }); }
+  waitForReady() {
+    this.readied = new Promise((resolve) => {
+      this.markReady = resolve;
+    });
+  }
 
   listen(message) {
     if (message.sessionId !== this.sessionId) return;
@@ -82,12 +86,14 @@ class Page {
   }
 
   // Resolves when the page calls graphallyReady() after the last goto.
-  ready(timeout = ANSWER_WITHIN) { return withTimeout(this.readied, timeout, 'timed out waiting for the page'); }
+  ready(timeout = ANSWER_WITHIN) {
+    return withTimeout(this.readied, timeout, 'timed out waiting for the page');
+  }
 
   async waitFor(expression, timeout = ANSWER_WITHIN) {
     for (const end = Date.now() + timeout; Date.now() < end;) {
       if (await this.evaluate(expression).catch(() => false)) return;
-      await new Promise(resolve => setTimeout(resolve, 50));
+      await new Promise((resolve) => setTimeout(resolve, 50));
     }
     throw new Error('timed out waiting for the page');
   }
@@ -104,10 +110,13 @@ class Page {
   // go by first (half a second at most), so a change just made (the dark theme, a transparent
   // ground) is painted whole before the capture rather than caught half drawn.
   async screenshot(clip, { fast = false } = {}) {
-    await this.evaluate('new Promise(done => { requestAnimationFrame(() => requestAnimationFrame(done)); '
-      + 'setTimeout(done, 500); })');
+    await this.evaluate(
+      'new Promise(done => { requestAnimationFrame(() => requestAnimationFrame(done)); ' + 'setTimeout(done, 500); })',
+    );
     const options = {
-      format: 'png', clip: { ...clip, scale: 1 }, captureBeyondViewport: true,
+      format: 'png',
+      clip: { ...clip, scale: 1 },
+      captureBeyondViewport: true,
       ...(fast ? { optimizeForSpeed: true } : {}),
     };
     const { data } = await this.call('Page.captureScreenshot', options);
@@ -126,7 +135,7 @@ export async function openPage(browser, { width = 1400, height = 900, scale = 1 
   const targetId = browser.takeSpare?.() || (await openWindowTarget(browser));
   const { sessionId } = await browser.send('Target.attachToTarget', { targetId, flatten: true });
   const page = new Page(browser, targetId, sessionId, scale);
-  browser.on(message => page.listen(message));
+  browser.on((message) => page.listen(message));
   await page.setUp(width, height);
   return page;
 }

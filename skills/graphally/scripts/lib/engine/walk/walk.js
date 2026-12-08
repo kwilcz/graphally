@@ -13,7 +13,10 @@ function stepOf(figure, element) {
   if (value == null) return 0;
   if (!(Number(value) > 0)) {
     figure.problems.push({
-      rule: 'bad-attribute', attr: 'data-step', value, ...(element.id ? { id: element.id } : {}),
+      rule: 'bad-attribute',
+      attr: 'data-step',
+      value,
+      ...(element.id ? { id: element.id } : {}),
       hint: 'a number from 1, the order the element appears in',
     });
     return 0;
@@ -26,16 +29,19 @@ function stepOf(figure, element) {
 // shown, its opacity and grey filter (what disabled does), and its turn. Returns the function
 // that closes them, innermost first.
 function openGroups(figure, element, style, turn) {
-  const opacity = parseFloat(style.opacity), grey = /grayscale\((?!0\b|0%)/.test(style.filter);
+  const opacity = parseFloat(style.opacity),
+    grey = /grayscale\((?!0\b|0%)/.test(style.filter);
   if (grey) figure.greyed = true;
-  const step = stepOf(figure, element), animation = figure.animationOf.get(element);
+  const step = stepOf(figure, element),
+    animation = figure.animationOf.get(element);
   const groups = [
     step && openTag('g', { 'data-step': step }),
     animation != null && openTag('g', { 'data-anim': animation }),
-    (opacity < 1 || grey) && openTag('g', {
-      opacity: opacity < 1 && fmt(opacity),
-      filter: grey && `url(#${figure.id}-grey)`,
-    }),
+    (opacity < 1 || grey) &&
+      openTag('g', {
+        opacity: opacity < 1 && fmt(opacity),
+        filter: grey && `url(#${figure.id}-grey)`,
+      }),
     turn?.group,
   ].filter(Boolean);
   figure.out.push(...groups);
@@ -66,18 +72,19 @@ function layoutGroup(element, box) {
   const nudge = element.getAttribute('nudge');
   return openTag('g', {
     'data-id': escapeXml(element.id),
-    'data-box': [box.x, box.y, box.w, box.h].map(value => Math.round(value * 2) / 2).join(','),
+    'data-box': [box.x, box.y, box.w, box.h].map((value) => Math.round(value * 2) / 2).join(','),
     'data-nudge': nudge ? escapeXml(nudge) : null,
   });
 }
 
-const isDrawnElement = node => node.nodeType === 1 && node.tagName !== 'STYLE' && node.tagName !== 'SCRIPT';
+const isDrawnElement = (node) => node.nodeType === 1 && node.tagName !== 'STYLE' && node.tagName !== 'SCRIPT';
 
 // A child's z-index where the browser honours it (a positioned element, or an item of a flex or
 // grid container); 0 otherwise.
 function zOf(node, laysOut) {
   if (node.nodeType !== 1) return 0;
-  const style = getComputedStyle(node), z = parseInt(style.zIndex, 10);
+  const style = getComputedStyle(node),
+    z = parseInt(style.zIndex, 10);
   return (style.position !== 'static' || laysOut) && Number.isFinite(z) ? z : 0;
 }
 
@@ -85,8 +92,10 @@ function zOf(node, laysOut) {
 // siblings and a positive one in front of them, as in a browser.
 function paintOrder(parent) {
   const laysOut = /flex|grid/.test(getComputedStyle(parent).display);
-  return [...parent.childNodes].map((node, index) => ({ node, index, z: zOf(node, laysOut) }))
-    .sort((a, b) => a.z - b.z || a.index - b.index).map(entry => entry.node);
+  return [...parent.childNodes]
+    .map((node, index) => ({ node, index, z: zOf(node, laysOut) }))
+    .sort((a, b) => a.z - b.z || a.index - b.index)
+    .map((entry) => entry.node);
 }
 
 // An element's own drawing: its frame and bullet, what is inside it (clipped when it clips) and

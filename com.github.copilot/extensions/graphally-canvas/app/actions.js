@@ -4,11 +4,17 @@
 // ungroup, add, rename an id or a class. Each change is an edit of the file; the selection follows
 // the element, by its id or by where its path will be.
 import { api } from './api.js';
+import { view, edit, setSelection, setStatus, selectedLayer, layerOf, elementSelection } from './view.js';
 import {
-  view, edit, setSelection, setStatus, selectedLayer, layerOf, elementSelection,
-} from './view.js';
-import {
-  parentPath, moveAmong, indent, outdent, layerDrop, wrapMove, unwrapMove, canUnwrap, visibleChildrenOf,
+  parentPath,
+  moveAmong,
+  indent,
+  outdent,
+  layerDrop,
+  wrapMove,
+  unwrapMove,
+  canUnwrap,
+  visibleChildrenOf,
 } from './moves.js';
 import { addition } from './adding.js';
 import { removeEdits, groupEdits } from './multi.js';
@@ -32,14 +38,15 @@ function parentSelection(path) {
 
 // Where a copy of an element lands: right after it.
 function copyPath(path) {
-  const index = Number(path.split('.').at(-1)), parent = parentPath(path);
+  const index = Number(path.split('.').at(-1)),
+    parent = parentPath(path);
   return parent ? `${parent}.${index + 1}` : `${index + 1}`;
 }
 
 // Writes an element just added and readies its text to type (editPendingText), unless refused.
 function addThenType(edits, selection, pending) {
   view.pendingText = { ...pending, written: false, after: view.state.version };
-  return edit(edits, selection).then(errors => {
+  return edit(edits, selection).then((errors) => {
     if (errors.length) view.pendingText = null;
     else view.pendingText.written = true;
     actions.editPendingText();
@@ -55,7 +62,7 @@ function groupSelected(paths, version) {
   return edit(edits, elementSelection(edits[0].path), version);
 }
 
-const withSelected = run => () => {
+const withSelected = (run) => () => {
   const layer = selectedLayer();
   return layer ? run(layer) : undefined;
 };
@@ -63,12 +70,17 @@ const withSelected = run => () => {
 export const actions = {
   ...selecting,
   edit,
-  undo: () => { view.ownEdit = true; return api.undo(); },
-  redo: () => { view.ownEdit = true; return api.redo(); },
-  colorOf: value => view.colorOf?.(value) ?? value,
+  undo: () => {
+    view.ownEdit = true;
+    return api.undo();
+  },
+  redo: () => {
+    view.ownEdit = true;
+    return api.redo();
+  },
+  colorOf: (value) => view.colorOf?.(value) ?? value,
   say: (text, error = false) => setStatus(text, error),
   canUnwrap,
-
 
   editText(entry) {
     const layer = entry && layerOf(entry.src);
@@ -76,7 +88,7 @@ export const actions = {
     if (!layer.text && view.model.childrenOf(entry.src).length) setStatus('Double-click the text itself to edit it.');
     else {
       const version = view.state.version;
-      const setText = text => edit([{ op: 'text', path: entry.src, text }], undefined, version);
+      const setText = (text) => edit([{ op: 'text', path: entry.src, text }], undefined, version);
       editText(view.svg, entry.box, layer.text, setText);
     }
   },
@@ -86,9 +98,10 @@ export const actions = {
   editLabel(key, point) {
     const found = entryOfDrawn(view.state.lines, key, drawnKeysOf(view.svg));
     if (!found) return setStatus('A drawing script draws this line: edit it in the source.', true);
-    const box = { x: point.x - 70, y: point.y - 12, w: 140, h: 24 }, version = view.state.version;
-    const setLabel = label => edit([{ op: 'line', key: found.entry.key, set: { label: label || null } }],
-      { kind: 'line', id: key }, version);
+    const box = { x: point.x - 70, y: point.y - 12, w: 140, h: 24 },
+      version = view.state.version;
+    const setLabel = (label) =>
+      edit([{ op: 'line', key: found.entry.key, set: { label: label || null } }], { kind: 'line', id: key }, version);
     return editText(view.svg, box, found.entry.label ?? '', setLabel);
   },
   removeElement: (layer, version) => edit([{ op: 'remove', path: layer.path }], parentSelection(layer.path), version),
@@ -102,20 +115,21 @@ export const actions = {
     const layer = selectedLayer();
     return layer && actions.removeElement(layer);
   },
-  duplicate: withSelected(layer => edit([{ op: 'duplicate', path: layer.path }],
-    elementSelection(copyPath(layer.path)))),
-  step: direction => withSelected(layer => applyMove(moveAmong(layer.path, direction), layer))(),
-  indent: withSelected(layer => applyMove(indent(layer.path), layer)),
-  outdent: withSelected(layer => applyMove(outdent(layer.path), layer)),
+  duplicate: withSelected((layer) =>
+    edit([{ op: 'duplicate', path: layer.path }], elementSelection(copyPath(layer.path))),
+  ),
+  step: (direction) => withSelected((layer) => applyMove(moveAmong(layer.path, direction), layer))(),
+  indent: withSelected((layer) => applyMove(indent(layer.path), layer)),
+  outdent: withSelected((layer) => applyMove(outdent(layer.path), layer)),
   // A version, when given, is the one the caller's paths are from (a panel drawn earlier).
   wrap(layer = selectedLayer(), version = undefined) {
     if (view.also.length) return groupSelected(actions.selectedPaths(), version);
     return layer && applyMove(wrapMove(layer.path), layer, elementSelection(layer.path), version);
   },
-  unwrap: (layer = selectedLayer(), version = undefined) => layer && canUnwrap(layer)
-    && applyMove(unwrapMove(layer.path), layer, elementSelection(layer.path), version),
-  dropOnLayer: (path, target, zone, version) => applyMove(layerDrop(path, target, zone), layerOf(path), undefined,
-    version),
+  unwrap: (layer = selectedLayer(), version = undefined) =>
+    layer && canUnwrap(layer) && applyMove(unwrapMove(layer.path), layer, elementSelection(layer.path), version),
+  dropOnLayer: (path, target, zone, version) =>
+    applyMove(layerDrop(path, target, zone), layerOf(path), undefined, version),
   // Adds a box, a group or a text and selects it, its text ready to type (when it is drawn).
   add(kind) {
     const { edits, path, id, textPath } = addition(kind, selectedLayer()?.path ?? null);
@@ -132,7 +146,7 @@ export const actions = {
     actions.editText(entry);
   },
   // The icon names to suggest, asked of the server once.
-  iconNames: () => (iconNames ??= api.icons().then(answer => answer.names ?? [])),
+  iconNames: () => (iconNames ??= api.icons().then((answer) => answer.names ?? [])),
   fold(path) {
     if (!view.folded.delete(path)) view.folded.add(path);
     setSelection(view.selection);
@@ -141,7 +155,7 @@ export const actions = {
   renameId(layer, next, version) {
     const { problem, edits, rest } = renaming(layer, next);
     if (problem) return setStatus(problem, true);
-    return edit(edits, elementSelection(layer.path, next || undefined), version).then(errors => {
+    return edit(edits, elementSelection(layer.path, next || undefined), version).then((errors) => {
       if (errors.length || !rest.length) return;
       const verb = rest.length > 1 ? 'name' : 'names';
       setStatus(`Renamed; ${rest.join(' and ')} still ${verb} "${layer.id}": change it there.`, true);
@@ -157,8 +171,10 @@ export const actions = {
   renameClass(old, next) {
     const layer = selectedLayer();
     if (!layer) return;
-    const classes = layer.classes.split(/\s+/).filter(Boolean)
-      .flatMap(name => (name === old ? next.split(/\s+/) : [name]));
+    const classes = layer.classes
+      .split(/\s+/)
+      .filter(Boolean)
+      .flatMap((name) => (name === old ? next.split(/\s+/) : [name]));
     edit([{ op: 'attr', path: layer.path, name: 'class', value: classes.filter(Boolean).join(' ') || null }]);
   },
 };

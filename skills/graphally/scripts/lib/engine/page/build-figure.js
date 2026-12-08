@@ -30,7 +30,8 @@ export function buildFigure(setup) {
   resolvePageIcons(figure);
   measurePage(figure);
   // The script runs on the measured page: its connections and drawings, then those given as data.
-  const geometry = createGeometry(figure), api = createScriptApi(figure, geometry);
+  const geometry = createGeometry(figure),
+    api = createScriptApi(figure, geometry);
   runDrawingScripts(figure, api, setup.scripts);
   addConnectionsData(figure, api, geometry, setup.connections);
   walkPage(figure);
@@ -45,7 +46,8 @@ export function buildFigure(setup) {
   checkLoneItems(figure);
   checkTextSize(figure, size);
   if (figure.options.debug) exposeRoutes(routes);
-  const markers = createMarkers(figure.id), steps = stepTimes(figure.steps);
+  const markers = createMarkers(figure.id),
+    steps = stepTimes(figure.steps);
   const lines = drawRoutes(figure, routes, markers, steps);
   const marks = drawMarks(figure, markers);
   checkBoxes(figure);

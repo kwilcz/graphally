@@ -11,7 +11,17 @@ import { openPage } from '../../skills/graphally/scripts/lib/browser/page.mjs';
 import { findPack } from '../../skills/graphally/scripts/lib/iconpack.mjs';
 import { MAJOR, VIEWER } from '../../skills/graphally/scripts/lib/viewerheader.mjs';
 import {
-  check, checkReported, checkSucceeded, folder, pageDiagram, render, root, skillDir, tail, work, write,
+  check,
+  checkReported,
+  checkSucceeded,
+  folder,
+  pageDiagram,
+  render,
+  root,
+  skillDir,
+  tail,
+  work,
+  write,
 } from './helpers.mjs';
 
 const VIEW = "document.querySelector('.graphally-view').shadowRoot";
@@ -24,7 +34,7 @@ function packIcons(vendor) {
 function answerIcon(packs, served, request, response) {
   const [, vendor, ...rest] = decodeURIComponent(request.url).split('/');
   const file = rest.join('/');
-  const icon = packs[vendor]?.find(entry => `${entry.folder}/${entry.file}` === file);
+  const icon = packs[vendor]?.find((entry) => `${entry.folder}/${entry.file}` === file);
   response.writeHead(icon ? 200 : 404, { 'access-control-allow-origin': '*', 'content-type': 'image/svg+xml' });
   if (icon) served.count++;
   response.end(icon ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${icon.viewBox}">${icon.body}</svg>` : '');
@@ -33,17 +43,18 @@ function answerIcon(packs, served, request, response) {
 // A local server stands in for the icon CDNs, serving each icon back from the downloaded packs
 // and counting them.
 async function serveIcons() {
-  const packs = Object.fromEntries(['azure', 'aws'].map(vendor => [vendor, packIcons(vendor)]));
+  const packs = Object.fromEntries(['azure', 'aws'].map((vendor) => [vendor, packIcons(vendor)]));
   const served = { count: 0 };
   const server = http.createServer((request, response) => answerIcon(packs, served, request, response));
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   return { base: `http://127.0.0.1:${server.address().port}`, served, server };
 }
 
 // A fixed diagram (tools/test/fixtures) as a file that loads the viewer, with its icons and font
 // served from base.
 function writeViewerFile(dir, base, name) {
-  const source = fs.readFileSync(path.join(root, 'tools/test/fixtures', `${name}.html`), 'utf8')
+  const source = fs
+    .readFileSync(path.join(root, 'tools/test/fixtures', `${name}.html`), 'utf8')
     .replace(/<script src="[^"]*graphally\.js"><\/script>\n?/, '');
   const options = `graphallyOptions = { azure: '${base}/azure/', aws: '${base}/aws/', font: '${base}/font/' }`;
   const file = path.join(dir, `${name}.html`);
@@ -72,7 +83,7 @@ async function checkSameAsRender(browser, dir, base, name) {
   const shown = readLayout(svg);
   const problems = await tab.evaluate(`${VIEW}?.querySelector('.problems')?.textContent || ''`);
   check(shown, `${name}: the viewer drew no diagram (${problems})`);
-  const moved = Object.keys(rendered.nodes).filter(nodeId => movedFrom(rendered.nodes[nodeId], shown.nodes[nodeId]));
+  const moved = Object.keys(rendered.nodes).filter((nodeId) => movedFrom(rendered.nodes[nodeId], shown.nodes[nodeId]));
   check(!moved.length, `${name}: the viewer placed ${moved.join(', ')} elsewhere than the render`);
   check(!problems, `${name}: the viewer reported ${problems}`);
   check(!tab.errors.length, `${name}: page errors: ${tab.errors.join(' | ')}`);
@@ -97,7 +108,7 @@ const EMBEDDED = [
 
 // Runs in the page, sent as its source: what the page and each of its two diagrams ended up with.
 function readEmbeddedStyles() {
-  const [one, two] = [...document.querySelectorAll('.graphally-view')].map(view => view.shadowRoot);
+  const [one, two] = [...document.querySelectorAll('.graphally-view')].map((view) => view.shadowRoot);
   const card = (shadow, partId) => shadow.querySelector('g[data-id="' + partId + '"] rect');
   return {
     lede: getComputedStyle(document.querySelector('p.lede')).color,
@@ -105,7 +116,7 @@ function readEmbeddedStyles() {
     oneStroke: card(one, 'a').getAttribute('stroke-width'),
     twoFill: getComputedStyle(card(two, 'a')).fill,
     twoLine: getComputedStyle(two.querySelector('[data-edge] path')).stroke,
-    twoEnds: [...two.querySelectorAll('marker')].map(marker => marker.firstElementChild.tagName).join(' '),
+    twoEnds: [...two.querySelectorAll('marker')].map((marker) => marker.firstElementChild.tagName).join(' '),
     spacing: getComputedStyle(one.querySelector('text')).letterSpacing,
     page: document.documentElement.hasAttribute('data-graphally-page'),
   };
@@ -113,14 +124,21 @@ function readEmbeddedStyles() {
 
 function checkKeptApart(got) {
   check(got.lede === 'rgb(0, 0, 0)', `a diagram's <style> reached the page around it: ${got.lede}`);
-  check(/rgb\(255, 221, 221\)/.test(got.oneFill) && got.oneStroke === '1',
-    `the page's CSS reached the diagram, or its own <style> did not: ${got.oneFill}, stroke ${got.oneStroke}`);
-  check(got.twoFill === 'rgb(255, 255, 255)',
-    `one diagram's <style> or the page's --card reached another diagram: ${got.twoFill}`);
+  check(
+    /rgb\(255, 221, 221\)/.test(got.oneFill) && got.oneStroke === '1',
+    `the page's CSS reached the diagram, or its own <style> did not: ${got.oneFill}, stroke ${got.oneStroke}`,
+  );
+  check(
+    got.twoFill === 'rgb(255, 255, 255)',
+    `one diagram's <style> or the page's --card reached another diagram: ${got.twoFill}`,
+  );
   check(got.twoLine === 'rgb(0, 128, 0)', `a token set on .graphally-view did not reach the diagram: ${got.twoLine}`);
   check(got.twoEnds === 'path circle', `the second diagram's line ends are not its own: ${got.twoEnds}`);
-  check(got.spacing === 'normal' && !got.page, "the page's letter-spacing reached the labels, " +
-    `or an embedding page was taken for a diagram file: ${JSON.stringify(got)}`);
+  check(
+    got.spacing === 'normal' && !got.page,
+    "the page's letter-spacing reached the labels, " +
+      `or an embedding page was taken for a diagram file: ${JSON.stringify(got)}`,
+  );
 }
 
 // Two diagrams in a page with CSS of its own: each keeps its <style> to itself, the page's
@@ -141,8 +159,10 @@ async function checkOlderMajor(file, out, text) {
   const result = await render(file, out);
   const moved = fs.readFileSync(file, 'utf8');
   const forward = moved.includes(VIEWER) && moved.split('graphally.min.js').length === 2;
-  check(result.code === 0 && /the viewer header now loads/.test(result.text) && forward,
-    `an older major's header was not moved forward: ${tail(result.text)}`);
+  check(
+    result.code === 0 && /the viewer header now loads/.test(result.text) && forward,
+    `an older major's header was not moved forward: ${tail(result.text)}`,
+  );
   return moved;
 }
 
@@ -159,8 +179,10 @@ async function checkRenamed(file, out, moved) {
   fs.writeFileSync(file, moved.replace(VIEWER, VIEWER.replace('graphally.min.js', 'graphally.js')));
   const result = await render(file, out);
   const forward = fs.readFileSync(file, 'utf8');
-  check(result.code === 0 && forward.includes(VIEWER) && forward.split('/viewer/graphally').length === 2,
-    `a header that loads graphally.js did not move to ${VIEWER}: ${forward.slice(0, 300)}`);
+  check(
+    result.code === 0 && forward.includes(VIEWER) && forward.split('/viewer/graphally').length === 2,
+    `a header that loads graphally.js did not move to ${VIEWER}: ${forward.slice(0, 300)}`,
+  );
 }
 
 // The render adds the header once. It loads the skill's major version (@2 for 2.x).
@@ -170,10 +192,14 @@ async function checkHeader() {
   checkSucceeded(await render(file, out));
   checkSucceeded(await render(file, out));
   const text = fs.readFileSync(file, 'utf8');
-  check(text.startsWith('<!doctype html>') && text.split('graphally.min.js').length === 2,
-    `header: ${text.slice(0, 200)}`);
-  check(VIEWER.includes(`/gh/kwilcz/graphally@${MAJOR}/`) && text.includes(VIEWER),
-    `the header does not load @${MAJOR}: ${text.slice(0, 300)}`);
+  check(
+    text.startsWith('<!doctype html>') && text.split('graphally.min.js').length === 2,
+    `header: ${text.slice(0, 200)}`,
+  );
+  check(
+    VIEWER.includes(`/gh/kwilcz/graphally@${MAJOR}/`) && text.includes(VIEWER),
+    `the header does not load @${MAJOR}: ${text.slice(0, 300)}`,
+  );
   const moved = await checkOlderMajor(file, out, text);
   await checkPinned(file, out, moved);
   await checkRenamed(file, out, moved);

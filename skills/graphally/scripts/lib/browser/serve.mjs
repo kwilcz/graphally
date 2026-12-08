@@ -9,11 +9,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const TYPES = {
-  '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
-  '.css': 'text/css', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp',
-  '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf',
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.ttf': 'font/ttf',
+  '.otf': 'font/otf',
 };
 
 // The folder a URL is served from, and the path in it.
@@ -24,8 +34,8 @@ function rootOf(url, skillRoot, srcDir) {
   return [skillRoot, url.slice(1)];
 }
 
-const isServable = file => fs.existsSync(file) && fs.statSync(file).isFile();
-const contentType = file => {
+const isServable = (file) => fs.existsSync(file) && fs.statSync(file).isFile();
+const contentType = (file) => {
   const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
   return /^(text|application)\//.test(type) || type.endsWith('xml') ? `${type}; charset=utf-8` : type;
 };
@@ -34,7 +44,7 @@ const sendBody = (response, { body, type = 'application/json' }) => {
   response.writeHead(200, { 'content-type': `${type}; charset=utf-8` });
   response.end(body);
 };
-const notFound = response => {
+const notFound = (response) => {
   response.writeHead(404);
   response.end();
 };
@@ -73,10 +83,13 @@ function sendNear(response, file) {
 
 function handler(skillRoot, srcDir, files) {
   return (request, response) => {
-    const url = new URL(request.url, 'http://x'), pathname = decodeURIComponent(url.pathname), given = files[pathname];
+    const url = new URL(request.url, 'http://x'),
+      pathname = decodeURIComponent(url.pathname),
+      given = files[pathname];
     if (given && typeof given === 'object') return sendBody(response, given);
     if (pathname === '/near') return sendNear(response, nearPath(url, skillRoot, srcDir));
-    const [root, relative] = rootOf(pathname, skillRoot, srcDir), file = given || path.resolve(root, relative);
+    const [root, relative] = rootOf(pathname, skillRoot, srcDir),
+      file = given || path.resolve(root, relative);
     const outside = !given && (!root || !file.startsWith(path.resolve(root) + path.sep));
     if (outside || !isServable(file)) return notFound(response);
     // The skill's own files (the engine, the theme, the icon packs) do not change while the
@@ -92,7 +105,9 @@ export function serve(skillRoot, srcDir, files = {}) {
     server.closeAllConnections?.();
     server.close();
   };
-  return new Promise(resolve => server.listen(0, '127.0.0.1', () => {
-    resolve({ origin: `http://127.0.0.1:${server.address().port}`, close });
-  }));
+  return new Promise((resolve) =>
+    server.listen(0, '127.0.0.1', () => {
+      resolve({ origin: `http://127.0.0.1:${server.address().port}`, close });
+    }),
+  );
 }

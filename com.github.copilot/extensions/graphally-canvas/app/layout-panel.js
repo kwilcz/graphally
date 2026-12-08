@@ -10,7 +10,8 @@ import { trackEdits, trackOwner } from './tracks.js';
 const NAMES = { col: ['Columns', 'column'], row: ['Rows', 'row'] };
 
 function stepButton(model, entry, axis, step, act) {
-  const { problem, edits } = trackEdits(model, entry, axis, step), [, one] = NAMES[axis];
+  const { problem, edits } = trackEdits(model, entry, axis, step),
+    [, one] = NAMES[axis];
   const title = step > 0 ? `Add a ${one}` : `Take the last ${one} away`;
   const made = button(step > 0 ? '+' : '−', () => act.edit(edits), title);
   if (problem) Object.assign(made, { disabled: true, title: problem });
@@ -18,12 +19,14 @@ function stepButton(model, entry, axis, step, act) {
 }
 
 function trackRow(model, entry, axis, act) {
-  const owner = trackOwner(model, entry, axis), count = owner ? tracksOf(model, owner, axis).length : 0;
-  const whose = owner && owner !== entry ? ' (its parent grid\'s)' : '';
+  const owner = trackOwner(model, entry, axis),
+    count = owner ? tracksOf(model, owner, axis).length : 0;
+  const whose = owner && owner !== entry ? " (its parent grid's)" : '';
   return element('div', { className: 'inline-fields' }, [
     element('span', { textContent: NAMES[axis][0] }),
     element('span', { className: 'count', textContent: `${count}${whose}` }),
-    stepButton(model, entry, axis, -1, act), stepButton(model, entry, axis, 1, act),
+    stepButton(model, entry, axis, -1, act),
+    stepButton(model, entry, axis, 1, act),
   ]);
 }
 
@@ -38,7 +41,7 @@ function listRow(model, entry, layer, act) {
 }
 
 export function layoutControls(model, entry, layer, act) {
-  if (entry?.layout.kind === 'grid') return ['col', 'row'].map(axis => trackRow(model, entry, axis, act));
+  if (entry?.layout.kind === 'grid') return ['col', 'row'].map((axis) => trackRow(model, entry, axis, act));
   if (entry?.layout.kind === 'flex') return [listRow(model, entry, layer, act)];
   return [];
 }

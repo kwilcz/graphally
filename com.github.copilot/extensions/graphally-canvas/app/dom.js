@@ -3,7 +3,7 @@
 
 export function element(name, properties = {}, children = []) {
   const made = Object.assign(document.createElement(name), properties);
-  made.append(...children.filter(child => child !== null && child !== undefined && child !== false));
+  made.append(...children.filter((child) => child !== null && child !== undefined && child !== false));
   return made;
 }
 
@@ -17,9 +17,9 @@ export function button(text, onClick, title = '') {
 // value back on Escape.
 export function textField(value, onChange, { list, ...properties } = {}) {
   const input = element('input', { value: value ?? '', spellcheck: false, ...properties });
-  if (list) input.setAttribute('list', list);   // a datalist is named by attribute only
+  if (list) input.setAttribute('list', list); // a datalist is named by attribute only
   input.addEventListener('change', () => onChange(input.value.trim()));
-  input.addEventListener('keydown', event => {
+  input.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     input.value = value ?? '';
     input.blur();

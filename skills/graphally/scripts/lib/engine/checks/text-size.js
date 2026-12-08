@@ -21,15 +21,19 @@ function neededTextSize(figure, label, width) {
 
 // A warning, not a problem: a slide or a printed page is shown at its full size.
 export function checkTextSize(figure, size) {
-  const texts = figure.texts.filter(text => !text.owner?.closest?.('.key'));
+  const texts = figure.texts.filter((text) => !text.owner?.closest?.('.key'));
   const label = size.width > SHOWN && labelSize(texts);
   const shown = label && Math.round((label * SHOWN * 10) / size.width) / 10;
   if (!label || shown >= LEAST) return;
   const needed = neededTextSize(figure, label, size.width);
   figure.problems.push({
-    rule: 'text-small', warn: true, labels: `${Math.round(label)}px`, width: Math.round(size.width),
+    rule: 'text-small',
+    warn: true,
+    labels: `${Math.round(label)}px`,
+    width: Math.round(size.width),
     shown: `${shown}px`,
-    hint: `a page shows a figure ${SHOWN}px wide at most: set :root { --text-size: ${needed}px } and give `
-      + 'the layout room to match, or narrow the figure; a slide or a print shown at full size can leave it',
+    hint:
+      `a page shows a figure ${SHOWN}px wide at most: set :root { --text-size: ${needed}px } and give ` +
+      'the layout room to match, or narrow the figure; a slide or a print shown at full size can leave it',
   });
 }

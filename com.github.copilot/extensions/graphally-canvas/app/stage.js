@@ -59,7 +59,7 @@ function addLineHits(svg) {
 function colorResolver(root) {
   const probe = Object.assign(document.createElement('i'), { hidden: true });
   root.append(probe);
-  return value => {
+  return (value) => {
     probe.style.color = '';
     probe.style.color = value;
     return getComputedStyle(probe).color;
@@ -86,7 +86,8 @@ function parsedDiagram(source) {
 
 // One drawing at a time: a preview and a redraw share the viewer's icons, so the second waits.
 // While one is drawn, a change to a drawing is the canvas's own (see followViewerRedraws).
-let drawing = Promise.resolve(), drawingOwn = 0;
+let drawing = Promise.resolve(),
+  drawingOwn = 0;
 function oneAtATime(task) {
   const run = drawing.then(task, task);
   drawing = run.catch(() => {});
@@ -99,8 +100,11 @@ function drawIn(holder, parsed) {
     const diagram = document.importNode(parsed, true);
     placeDiagram(holder, diagram);
     drawingOwn += 1;
-    await globalThis.graphally.render(diagram).finally(() => { drawingOwn -= 1; });
-    const view = diagram.nextElementSibling, svg = view?.shadowRoot?.querySelector('svg');
+    await globalThis.graphally.render(diagram).finally(() => {
+      drawingOwn -= 1;
+    });
+    const view = diagram.nextElementSibling,
+      svg = view?.shadowRoot?.querySelector('svg');
     return svg && view.graphallyModel ? { view, svg, model: new Model(view.graphallyModel) } : null;
   });
 }
@@ -153,10 +157,12 @@ function previewHolder(stage) {
 // Draws a preview of a source under the drawing, at its scale and with its top-left corner, so
 // the drawing's overlay lies over it as over the drawing; returns its SVG and layout model.
 export async function drawPreview(stage, source, drawing) {
-  const parsed = parsedDiagram(source), holder = previewHolder(stage);
-  const drawn = parsed && await drawIn(holder, parsed);
+  const parsed = parsedDiagram(source),
+    holder = previewHolder(stage);
+  const drawn = parsed && (await drawIn(holder, parsed));
   if (!drawn) return null;
-  const at = drawing.getBoundingClientRect(), scale = at.width / drawing.viewBox.baseVal.width;
+  const at = drawing.getBoundingClientRect(),
+    scale = at.width / drawing.viewBox.baseVal.width;
   const width = `${drawn.svg.viewBox.baseVal.width * scale}px`;
   Object.assign(drawn.svg.style, { width, height: 'auto', maxWidth: 'none' });
   holder.hidden = false;

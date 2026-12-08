@@ -26,7 +26,7 @@ Edits go to the file, so try it on a copy.
 ## Moving things
 
 | You | The source |
-|---|---|
+| --- | --- |
 | Drag a box to another cell of its grid, or a lane's grid | Its column and row change (`col-[3]` becomes `col-[5]`); in another lane it moves there too. A box already in that cell trades places with it. |
 | Drag a region of a map to another area | Its area changes (`[grid-area:edge]` becomes `[grid-area:msg]`); the region there takes its old area. |
 | Drag a span handle (the squares on a grid box's right and bottom edges) | Its span changes (`col-[3/span_2]`). |
@@ -89,7 +89,7 @@ graphally's defaults are shown, not edited: a rule of the diagram's own override
 ## What the agent can do
 
 | Action | What it does |
-|---|---|
+| --- | --- |
 | `get_diagram` | Reads the file's path and source, its connections (each with the key that names it), its elements as layers (each with its path), its CSS (`styles.rules`, each with its index) and your selection. |
 | `apply_edits` | Edits the file: `text`, `attr`, `cell`, `place`, `remove`, `duplicate`, `insert`, `wrap`, `unwrap` and `style` on elements, named by id or by path; `rule` on the diagram's `<style>`; `move` and `nudge` on boxes; `connect`, `line` and `unline` on lines. It reports the edits that failed, and why. |
 | `get_selection` | Reads the elements and lines you selected. |

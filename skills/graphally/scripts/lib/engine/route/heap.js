@@ -11,7 +11,9 @@ export class Heap {
     this.key = 0;
   }
 
-  clear() { this.size = 0; }
+  clear() {
+    this.size = 0;
+  }
 
   push(key, value) {
     if (this.size === this.keys.length) this.grow();
@@ -28,14 +30,16 @@ export class Heap {
   }
 
   pop() {
-    const { keys, values } = this, value = values[0];
+    const { keys, values } = this,
+      value = values[0];
     this.key = keys[0];
     const size = --this.size;
     if (size === 0) return value;
     keys[0] = keys[size];
     values[0] = values[size];
     for (let index = 0; ;) {
-      const left = 2 * index + 1, right = left + 1;
+      const left = 2 * index + 1,
+        right = left + 1;
       let smallest = index;
       if (left < size && keys[left] < keys[smallest]) smallest = left;
       if (right < size && keys[right] < keys[smallest]) smallest = right;
@@ -48,7 +52,8 @@ export class Heap {
 
   swap(a, b) {
     const { keys, values } = this;
-    const key = keys[a], value = values[a];
+    const key = keys[a],
+      value = values[a];
     keys[a] = keys[b];
     keys[b] = key;
     values[a] = values[b];
@@ -56,7 +61,8 @@ export class Heap {
   }
 
   grow() {
-    const keys = new Float64Array(this.size * 2), values = new Int32Array(this.size * 2);
+    const keys = new Float64Array(this.size * 2),
+      values = new Int32Array(this.size * 2);
     keys.set(this.keys);
     values.set(this.values);
     this.keys = keys;

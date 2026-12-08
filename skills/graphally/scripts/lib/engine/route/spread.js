@@ -14,10 +14,15 @@ function sideUsers(connections, paths) {
   connections.forEach((connection, index) => {
     const path = paths[index];
     if (!path) return;
-    for (const [which, side] of [['source', path.startSide], ['target', path.goalSide]]) {
+    for (const [which, side] of [
+      ['source', path.startSide],
+      ['target', path.goalSide],
+    ]) {
       const points = which === 'source' ? path.points : [...path.points].reverse();
-      const axis = side % 2 === 0 ? 'y' : 'x', across = axis === 'y' ? 'x' : 'y', base = points[0][axis];
-      const at = points.findIndex(point => Math.abs(point[axis] - base) > WOBBLE);
+      const axis = side % 2 === 0 ? 'y' : 'x',
+        across = axis === 'y' ? 'x' : 'y',
+        base = points[0][axis];
+      const at = points.findIndex((point) => Math.abs(point[axis] - base) > WOBBLE);
       const sense = at > 0 ? Math.sign(points[at][axis] - base) : 0;
       const reach = Math.abs(points.at(-1)[across] - points[0][across]);
       const id = connection[which].id;
@@ -50,9 +55,16 @@ const FACING_GAP = 16;
 // Where a line meets a side to run straight across to its other end: the other end's middle
 // along the side, when that end lies across from it. Null when it does not.
 function facingAt(router, id, side, other) {
-  const rect = router.rectOf(id), far = router.rectOf(other);
-  const across = side === 0 ? far.x >= rect.x + rect.w : side === 1 ? far.y >= rect.y + rect.h
-    : side === 2 ? far.x + far.w <= rect.x : far.y + far.h <= rect.y;
+  const rect = router.rectOf(id),
+    far = router.rectOf(other);
+  const across =
+    side === 0
+      ? far.x >= rect.x + rect.w
+      : side === 1
+        ? far.y >= rect.y + rect.h
+        : side === 2
+          ? far.x + far.w <= rect.x
+          : far.y + far.h <= rect.y;
   if (!across) return null;
   return side % 2 === 0 ? far.y + far.h / 2 : far.x + far.w / 2;
 }
@@ -64,22 +76,27 @@ function facingAt(router, id, side, other) {
 // boxes split the side evenly), or when any two lines would come closer than that: the even
 // split then leaves them more room.
 function facingCoords(router, { id, side, list }, connections, lo, hi) {
-  const otherOf = user => connections[user.index][user.which === 'source' ? 'target' : 'source'].id;
-  let last = -Infinity, clash = false;
-  const coords = list.map(user => {
+  const otherOf = (user) => connections[user.index][user.which === 'source' ? 'target' : 'source'].id;
+  let last = -Infinity,
+    clash = false;
+  const coords = list.map((user) => {
     const coord = facingAt(router, id, side, otherOf(user));
     if (coord === null || coord < lo + 6 || coord > hi - 6 || !router.sideFree(id, side, coord)) return null;
     if (coord - last < FACING_GAP) clash = true;
     last = coord;
     return coord;
   });
-  if (list.length < 2 || clash || coords.every(coord => coord === null)) return null;
+  if (list.length < 2 || clash || coords.every((coord) => coord === null)) return null;
   for (let start = 0; start < coords.length;) {
-    if (coords[start] !== null) { start++; continue; }
+    if (coords[start] !== null) {
+      start++;
+      continue;
+    }
     let end = start;
     while (end < coords.length && coords[end] === null) end++;
-    const from = start === 0 ? lo : coords[start - 1], to = end === coords.length ? hi : coords[end];
-    for (let k = start; k < end; k++) coords[k] = from + (to - from) * (k - start + 1) / (end - start + 1);
+    const from = start === 0 ? lo : coords[start - 1],
+      to = end === coords.length ? hi : coords[end];
+    for (let k = start; k < end; k++) coords[k] = from + ((to - from) * (k - start + 1)) / (end - start + 1);
     start = end;
   }
   return coords.every((coord, k) => k === 0 || coord - coords[k - 1] >= FACING_GAP) ? coords : null;
@@ -91,22 +108,24 @@ function facingCoords(router, { id, side, list }, connections, lo, hi) {
 // is met at its points.
 function spreadSide(router, { id, side, list }, connections, fixed) {
   const rect = router.rectOf(id);
-  const bundles = new Set(list.map(user => connections[user.index].bundle));
+  const bundles = new Set(list.map((user) => connections[user.index].bundle));
   const oneBundle = list.length > 1 && bundles.size === 1 && !bundles.has(0);
   if (oneBundle || router.geometry.nodes.get(id)?.round) {
     for (const user of list) fixed[user.index][user.which] = { side, coord: middleOf(rect, side) };
     return;
   }
   list.sort(byLeaving);
-  const along = side % 2 === 0 ? rect.h : rect.w, origin = side % 2 === 0 ? rect.y : rect.x;
+  const along = side % 2 === 0 ? rect.h : rect.w,
+    origin = side % 2 === 0 ? rect.y : rect.x;
   const free = [];
   for (let at = origin + 6; at <= origin + along - 6; at += 2) {
     if (router.sideFree(id, side, at)) free.push(at);
   }
-  const lo = free.length ? free[0] - 6 : origin, hi = free.length ? free.at(-1) + 6 : origin + along;
+  const lo = free.length ? free[0] - 6 : origin,
+    hi = free.length ? free.at(-1) + 6 : origin + along;
   const facing = facingCoords(router, { id, side, list }, connections, lo, hi);
   list.forEach((user, order) => {
-    const coord = facing ? facing[order] : lo + (hi - lo) * (order + 1) / (list.length + 1);
+    const coord = facing ? facing[order] : lo + ((hi - lo) * (order + 1)) / (list.length + 1);
     fixed[user.index][user.which] = { side, coord };
   });
 }
@@ -114,8 +133,10 @@ function spreadSide(router, { id, side, list }, connections, fixed) {
 // Where a straight line may meet a side: clear of its corners by a tenth of its length, at most
 // 32px (a tall card is met anywhere a line runs past it); a circle or diamond only at its point.
 function straightStretch(router, id, side) {
-  const rect = router.rectOf(id), upright = side % 2 === 0;
-  const origin = upright ? rect.y : rect.x, length = upright ? rect.h : rect.w;
+  const rect = router.rectOf(id),
+    upright = side % 2 === 0;
+  const origin = upright ? rect.y : rect.x,
+    length = upright ? rect.h : rect.w;
   if (router.geometry.nodes.get(id)?.round) return [origin + length / 2, origin + length / 2];
   const inset = Math.min(length * 0.1, 32);
   return [origin + inset, origin + length - inset];
@@ -128,7 +149,8 @@ function straightAt(router, connection, ends, alone) {
   const { source, target } = ends;
   const [sourceLo, sourceHi] = straightStretch(router, connection.source.id, source.side);
   const [targetLo, targetHi] = straightStretch(router, connection.target.id, target.side);
-  const lo = Math.max(sourceLo, targetLo), hi = Math.min(sourceHi, targetHi);
+  const lo = Math.max(sourceLo, targetLo),
+    hi = Math.min(sourceHi, targetHi);
   if (lo > hi) return null;
   if (alone.source && alone.target) return Math.min(hi, Math.max(lo, (source.coord + target.coord) / 2));
   const shared = alone.source ? target.coord : source.coord;
@@ -153,7 +175,8 @@ function straighten(router, connection, ends, users) {
 
 // Each connection's fixed ports, { source, target } of { side, coord }, from the first pass.
 export function spreadPorts(router, connections, paths) {
-  const users = sideUsers(connections, paths), fixed = connections.map(() => ({}));
+  const users = sideUsers(connections, paths),
+    fixed = connections.map(() => ({}));
   for (const sideUse of users.values()) spreadSide(router, sideUse, connections, fixed);
   connections.forEach((connection, index) => straighten(router, connection, fixed[index], users));
   return fixed;

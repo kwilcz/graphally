@@ -17,7 +17,9 @@ function lazyEntry(file, vendor, used, own) {
       if (!entry.ready) used.add(entry);
       return body;
     },
-    set(value) { body = value; },
+    set(value) {
+      body = value;
+    },
   });
   return entry;
 }
@@ -50,32 +52,40 @@ async function fetchIcon(entry, sources) {
 // A pack without an index: each name's entry made on first use, its file named by fileOf.
 function namedPack(fileOf, vendor, used, own) {
   const entries = new Map();
-  return new Proxy({}, {
-    get(target, name) {
-      if (typeof name !== 'string' || !/^[a-z0-9-]+$/.test(name)) return undefined;
-      if (!entries.has(name)) entries.set(name, lazyEntry(fileOf(name), vendor, used, own));
-      return entries.get(name);
+  return new Proxy(
+    {},
+    {
+      get(target, name) {
+        if (typeof name !== 'string' || !/^[a-z0-9-]+$/.test(name)) return undefined;
+        if (!entries.has(name)) entries.set(name, lazyEntry(fileOf(name), vendor, used, own));
+        return entries.get(name);
+      },
+      ownKeys: () => [...entries.keys()],
+      getOwnPropertyDescriptor: (target, name) =>
+        entries.has(name) ? { enumerable: true, configurable: true } : undefined,
     },
-    ownKeys: () => [...entries.keys()],
-    getOwnPropertyDescriptor: (target, name) => (entries.has(name)
-      ? { enumerable: true, configurable: true } : undefined),
-  });
+  );
 }
 
 // Phosphor's file follows from a name's weight: rocket-launch-bold is bold/rocket-launch-bold.svg,
 // rocket-launch is regular/rocket-launch.svg.
 const WEIGHT = /-(bold|fill|light|thin|duotone)$/;
-const phosphorFile = name => `${WEIGHT.exec(name)?.[1] || 'regular'}/${name}.svg`;
+const phosphorFile = (name) => `${WEIGHT.exec(name)?.[1] || 'regular'}/${name}.svg`;
 
 // A folder cannot be listed from a page: the file of shield-check is tried as shield-check.svg,
 // shield_check.svg, ShieldCheck.svg and shieldCheck.svg.
-const spellings = name => {
-  const words = name.split('-'), capital = word => word.charAt(0).toUpperCase() + word.slice(1);
-  const pascal = words.map(capital).join(''), camel = words[0] + words.slice(1).map(capital).join('');
-  return [...new Set([name, words.join('_'), pascal, camel])].map(each => `${each}.svg`);
+const spellings = (name) => {
+  const words = name.split('-'),
+    capital = (word) => word.charAt(0).toUpperCase() + word.slice(1);
+  const pascal = words.map(capital).join(''),
+    camel = words[0] + words.slice(1).map(capital).join('');
+  return [...new Set([name, words.join('_'), pascal, camel])].map((each) => `${each}.svg`);
 };
 
-const textAt = url => fetch(url).then(response => (response.ok ? response.text() : '')).catch(() => '');
+const textAt = (url) =>
+  fetch(url)
+    .then((response) => (response.ok ? response.text() : ''))
+    .catch(() => '');
 
 // The sets a diagram names, registered before it is drawn.
 export async function registerIconSets(diagram, used) {
@@ -94,5 +104,5 @@ export function registerLazyPacks(index, sources) {
     registerPack(vendor, Object.fromEntries(entries));
   }
   if (sources.ph) registerPack('ph', namedPack(phosphorFile, 'ph', used));
-  return { used, fetch: entries => Promise.all([...entries].map(entry => fetchIcon(entry, sources))) };
+  return { used, fetch: (entries) => Promise.all([...entries].map((entry) => fetchIcon(entry, sources))) };
 }

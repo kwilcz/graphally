@@ -5,12 +5,13 @@
 // dated elements go on them, and the months, quarters and years come back, ready to label a header.
 import { dayOf, isoOf, nextMonthStart } from './dates.js';
 
-const startAndEnd = element => [dayOf(element.dataset.start), dayOf(element.dataset.end)];
+const startAndEnd = (element) => [dayOf(element.dataset.start), dayOf(element.dataset.end)];
 
 // The range: as given, else the dated elements inside out to whole months, with half a month of
 // room after the last date for labels that follow a bar. Null when nothing inside is dated.
 function rangeOf(box, from, to) {
-  let lo = dayOf(from), hi = dayOf(to);
+  let lo = dayOf(from),
+    hi = dayOf(to);
   if (!Number.isNaN(lo) && !Number.isNaN(hi)) return { lo, hi };
   const days = [...box.querySelectorAll('[data-start]')].flatMap(startAndEnd);
   const dated = days.filter(Number.isFinite);
@@ -23,10 +24,11 @@ function rangeOf(box, from, to) {
 // The month a track begins, when it is the first track of a month not named yet: by the day, the
 // month whose first day it is; by the week, the month it reaches into.
 function monthBegunAt(day, index, step, hi, months) {
-  const iso = isoOf(day), reached = isoOf(Math.min(day + step - 1, hi - 1)).slice(0, 7);
-  const isNew = month => !months.some(each => each.month === month);
-  const begins = index === 0
-    || (step === 1 ? iso.endsWith('-01') : reached !== isoOf(day - 1).slice(0, 7) && isNew(reached));
+  const iso = isoOf(day),
+    reached = isoOf(Math.min(day + step - 1, hi - 1)).slice(0, 7);
+  const isNew = (month) => !months.some((each) => each.month === month);
+  const begins =
+    index === 0 || (step === 1 ? iso.endsWith('-01') : reached !== isoOf(day - 1).slice(0, 7) && isNew(reached));
   const month = step === 1 || index === 0 ? iso.slice(0, 7) : reached;
   return begins && isNew(month) ? month : null;
 }
@@ -36,7 +38,8 @@ function monthBegunAt(day, index, step, hi, months) {
 function namedLines(starts, step, hi) {
   const months = [];
   const lines = starts.map((day, index) => {
-    const iso = isoOf(day), names = [`d${iso}`, ...(index === 0 ? ['start'] : [])];
+    const iso = isoOf(day),
+      names = [`d${iso}`, ...(index === 0 ? ['start'] : [])];
     const month = monthBegunAt(day, index, step, hi, months);
     if (month) {
       names.push(`m${month}`);
@@ -47,7 +50,8 @@ function namedLines(starts, step, hi) {
   return { lines, months };
 }
 
-const monthLabel = month => new Date(`${month}-01T00:00:00Z`).toLocaleString('en', { timeZone: 'UTC', month: 'short' });
+const monthLabel = (month) =>
+  new Date(`${month}-01T00:00:00Z`).toLocaleString('en', { timeZone: 'UTC', month: 'short' });
 
 function finishMonths(months, hi) {
   months.forEach((month, index) => {
@@ -62,7 +66,8 @@ function finishMonths(months, hi) {
 function spansOf(months, keyOf) {
   const groups = [];
   for (const month of months) {
-    const key = keyOf(month.month), last = groups.at(-1);
+    const key = keyOf(month.month),
+      last = groups.at(-1);
     if (last && last.key === key) last.to = month;
     else groups.push({ key, from: month, to: month });
   }
@@ -72,7 +77,7 @@ function spansOf(months, keyOf) {
   });
 }
 
-const quarterOf = month => `Q${Math.floor((Number(month.slice(5)) - 1) / 3) + 1} ${month.slice(0, 4)}`;
+const quarterOf = (month) => `Q${Math.floor((Number(month.slice(5)) - 1) / 3) + 1} ${month.slice(0, 4)}`;
 
 // The line at or before a day (or at or after it, rounding up); "end" past the last track.
 const lineFinder = (starts, lo, step) => (day, up) => {
@@ -83,10 +88,13 @@ const lineFinder = (starts, lo, step) => (day, up) => {
 // Dated elements inside go on their lines; dates between lines snap outwards.
 function placeDated(box, { lo, hi }, lineAt) {
   for (const element of box.querySelectorAll('[data-start]')) {
-    const start = dayOf(element.dataset.start), end = dayOf(element.dataset.end);
+    const start = dayOf(element.dataset.start),
+      end = dayOf(element.dataset.end);
     if (Number.isNaN(start)) continue;
-    const from = Math.min(Math.max(start, lo), hi), to = Math.min(Math.max(Number.isNaN(end) ? start : end, from), hi);
-    const first = lineAt(from, false), last = lineAt(to, true);
+    const from = Math.min(Math.max(start, lo), hi),
+      to = Math.min(Math.max(Number.isNaN(end) ? start : end, from), hi);
+    const first = lineAt(from, false),
+      last = lineAt(to, true);
     element.style.gridColumn = last !== first ? `${first} / ${last}` : `${first} / span 1`;
   }
 }
@@ -106,18 +114,20 @@ function invalidRange(box, range, from, to, step) {
 // The grid's columns: the lead column, if any, then one track per day (or week), its lines named.
 function templateColumnsOf(lines, lead, hi) {
   const leadTrack = lead ? `[lead] ${lead} ` : '';
-  const tracks = lines.map(names => `[${names.join(' ')}] minmax(0, 1fr)`).join(' ');
+  const tracks = lines.map((names) => `[${names.join(' ')}] minmax(0, 1fr)`).join(' ');
   return `${leadTrack}${tracks} [d${isoOf(hi)} end]`;
 }
 
 export function timeline(box, { from, to, lead = '', unit = 'day' } = {}, problems) {
-  const step = unit === 'week' ? 7 : 1, range = box ? rangeOf(box, from, to) : null;
+  const step = unit === 'week' ? 7 : 1,
+    range = box ? rangeOf(box, from, to) : null;
   const invalid = invalidRange(box, range, from, to, step);
   if (invalid) {
     problems.push({ rule: 'bad-option', option: 'timeline', ...invalid[0], hint: invalid[1] });
     return null;
   }
-  const { lo, hi } = range, starts = [];
+  const { lo, hi } = range,
+    starts = [];
   for (let day = lo; day < hi; day += step) starts.push(day);
   const { lines, months } = namedLines(starts, step, hi);
   box.style.display = box.style.display || 'grid';
@@ -126,8 +136,11 @@ export function timeline(box, { from, to, lead = '', unit = 'day' } = {}, proble
   const lineAt = lineFinder(starts, lo, step);
   placeDated(box, range, lineAt);
   return {
-    from: isoOf(lo), to: isoOf(hi), months,
-    quarters: spansOf(months, quarterOf), years: spansOf(months, month => month.slice(0, 4)),
+    from: isoOf(lo),
+    to: isoOf(hi),
+    months,
+    quarters: spansOf(months, quarterOf),
+    years: spansOf(months, (month) => month.slice(0, 4)),
     column: (a, b) => `${lineAt(dayOf(a), false)} / ${b ? lineAt(dayOf(b), true) : 'span 1'}`,
   };
 }

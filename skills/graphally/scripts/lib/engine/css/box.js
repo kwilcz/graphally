@@ -12,16 +12,16 @@ const LENGTH = /^-?[\d.]+(px)?$/;
 // An element's border, side by side (top, right, bottom, left): each side's width, style and
 // colour. A side whose style is none has no width. Uniform: all four sides alike and drawn.
 export function bordersOf(style) {
-  const sides = SIDES.map(side => ({
+  const sides = SIDES.map((side) => ({
     width: style[`border${side}Style`] === 'none' ? 0 : parseFloat(style[`border${side}Width`]) || 0,
     style: style[`border${side}Style`],
     color: style[`border${side}Color`],
   }));
-  const widths = sides.map(side => side.width);
+  const widths = sides.map((side) => side.width);
   return {
     sides,
     widths,
-    uniform: widths.every(width => width === widths[0]) && widths[0] > 0,
+    uniform: widths.every((width) => width === widths[0]) && widths[0] > 0,
     drawn: widths.some(Boolean),
   };
 }
@@ -31,13 +31,13 @@ export function bordersOf(style) {
 export function cornerRadiusOf(style, box) {
   const value = style.borderTopLeftRadius;
   const shorterSide = Math.min(box.w, box.h);
-  const radius = value.endsWith('%') ? shorterSide * parseFloat(value) / 100 : parseFloat(value) || 0;
+  const radius = value.endsWith('%') ? (shorterSide * parseFloat(value)) / 100 : parseFloat(value) || 0;
   return Math.min(radius, box.w / 2, box.h / 2);
 }
 
 // The box inside an element's border and padding, where its content is drawn.
 export function contentBoxOf(style, box) {
-  const pixels = property => parseFloat(style[property]) || 0;
+  const pixels = (property) => parseFloat(style[property]) || 0;
   const left = box.x + pixels('borderLeftWidth') + pixels('paddingLeft');
   const top = box.y + pixels('borderTopWidth') + pixels('paddingTop');
   return {
@@ -53,13 +53,16 @@ export function contentBoxOf(style, box) {
 // no layer there.
 export function boxShadows(boxShadow) {
   if (!boxShadow || boxShadow === 'none') return [];
-  return splitTopLevel(boxShadow).map(shadow => {
-    const words = splitTopLevel(shadow, ' ');
-    if (words.includes('inset')) return null;
-    const color = words.find(word => !LENGTH.test(word)) || 'rgb(0, 0, 0)';
-    const [x = 0, y = 0, blur = 0, spread = 0] = words.filter(word => LENGTH.test(word)).map(parseFloat);
-    return { color, x, y, blur, spread };
-  }).filter(Boolean).reverse();
+  return splitTopLevel(boxShadow)
+    .map((shadow) => {
+      const words = splitTopLevel(shadow, ' ');
+      if (words.includes('inset')) return null;
+      const color = words.find((word) => !LENGTH.test(word)) || 'rgb(0, 0, 0)';
+      const [x = 0, y = 0, blur = 0, spread = 0] = words.filter((word) => LENGTH.test(word)).map(parseFloat);
+      return { color, x, y, blur, spread };
+    })
+    .filter(Boolean)
+    .reverse();
 }
 
 // A length of a clip-path point in pixels: px, a percentage of the box's side, or calc() of them.
@@ -76,7 +79,7 @@ function lengthIn(value, full) {
 export function polygonOf(clipPath, box) {
   const polygon = /^polygon\((.*)\)$/.exec(clipPath || '');
   if (!polygon) return null;
-  return polygon[1].split(/,(?![^(]*\))/).map(point => {
+  return polygon[1].split(/,(?![^(]*\))/).map((point) => {
     const [x, y] = point.trim().match(/calc\([^)]*\)|\S+/g);
     return { x: box.x + lengthIn(x, box.w), y: box.y + lengthIn(y, box.h) };
   });

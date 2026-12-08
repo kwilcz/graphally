@@ -6,13 +6,13 @@ import { DASH_PATTERN } from '../css/box.js';
 
 // Ids are unique in the figure: its id, the kind, and how many paints come before.
 const nextPaintId = (figure, kind) => `${figure.id}-${kind}${figure.paints.length}`;
-const opacityValue = opacity => (opacity < 1 ? roundTo(opacity, 3) : null);
+const opacityValue = (opacity) => (opacity < 1 ? roundTo(opacity, 3) : null);
 
 // A transparent stop takes its nearest visible neighbour's colour: CSS fades in premultiplied
 // colour, SVG does not, and a fade to transparent black would turn grey on its way.
 function stopColors(figure, gradient) {
-  const parts = gradient.stops.map(stop => colorAndOpacity(figure.paintOf(stop.color) || 'rgba(0, 0, 0, 0)'));
-  const visible = list => list.find(([, opacity]) => opacity > 0);
+  const parts = gradient.stops.map((stop) => colorAndOpacity(figure.paintOf(stop.color) || 'rgba(0, 0, 0, 0)'));
+  const visible = (list) => list.find(([, opacity]) => opacity > 0);
   return parts.map(([color, opacity], index) => {
     const near = opacity > 0 ? null : visible(parts.slice(index + 1)) || visible(parts.slice(0, index).reverse());
     return [near ? near[0] : color, opacity];
@@ -21,7 +21,8 @@ function stopColors(figure, gradient) {
 
 // A linear-gradient() background as a fill: the gradient goes in the defs, the fill points at it.
 export function gradientFill(figure, gradient) {
-  const gradientId = nextPaintId(figure, 'grad'), colors = stopColors(figure, gradient);
+  const gradientId = nextPaintId(figure, 'grad'),
+    colors = stopColors(figure, gradient);
   const stops = gradient.stops.map((stop, index) => {
     const [color, opacity] = colors[index];
     return svgElement('stop', {
@@ -40,7 +41,8 @@ export function gradientFill(figure, gradient) {
 // A Gaussian blur for a shadow. Its region reaches three deviations past the shape, where the
 // blur has faded out; a CSS blur of B is a Gaussian of deviation B/2.
 function blurFilter(figure, shape, blur) {
-  const filterId = nextPaintId(figure, 'blur'), reach = blur * 1.5;
+  const filterId = nextPaintId(figure, 'blur'),
+    reach = blur * 1.5;
   const region = { x: shape.x - reach, y: shape.y - reach, w: shape.w + 2 * reach, h: shape.h + 2 * reach };
   const gaussian = svgElement('feGaussianBlur', { stdDeviation: fmt(blur / 2) });
   const definition = { id: filterId, filterUnits: 'userSpaceOnUse', ...boxAttributes(region) };
@@ -75,19 +77,20 @@ export function clipsContent(element, style) {
 }
 
 // Whether an element holds anything to draw: an element or text.
-export const holdsContent = element =>
-  [...element.childNodes].some(child => child.nodeType === 1 || child.textContent.trim());
+export const holdsContent = (element) =>
+  [...element.childNodes].some((child) => child.nodeType === 1 || child.textContent.trim());
 
 // clip-path: polygon(…) cuts the element and everything inside it, as in a browser.
 export function openPolygonClip(figure, polygon) {
   const clipId = nextPaintId(figure, 'clip');
-  const points = polygon.map(point => `${fmt(point.x)},${fmt(point.y)}`).join(' ');
+  const points = polygon.map((point) => `${fmt(point.x)},${fmt(point.y)}`).join(' ');
   figure.paints.push(svgElement('clipPath', { id: clipId }, svgElement('polygon', { points })));
   figure.out.push(openTag('g', { 'clip-path': `url(#${clipId})` }));
 }
 
 export function openClip(figure, box, border, cornerRadius) {
-  const clipId = nextPaintId(figure, 'clip'), [top, right, bottom, left] = border.widths;
+  const clipId = nextPaintId(figure, 'clip'),
+    [top, right, bottom, left] = border.widths;
   const inner = { x: box.x + left, y: box.y + top, w: box.w - left - right, h: box.h - top - bottom };
   const innerRadius = Math.max(0, cornerRadius - Math.max(top, left));
   const rect = svgElement('rect', { ...boxAttributes(inner), rx: fmt(innerRadius) });

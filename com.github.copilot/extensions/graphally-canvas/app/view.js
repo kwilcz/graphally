@@ -5,11 +5,21 @@
 import { api } from './api.js';
 
 export const view = {
-  state: null, svg: null, model: null, parsed: null, colorOf: null, overlay: null,
-  selection: null, also: [], connecting: null, zoom: 'fit', folded: new Set(), pendingText: null,
+  state: null,
+  svg: null,
+  model: null,
+  parsed: null,
+  colorOf: null,
+  overlay: null,
+  selection: null,
+  also: [],
+  connecting: null,
+  zoom: 'fit',
+  folded: new Set(),
+  pendingText: null,
 };
 
-export const byId = id => document.getElementById(id);
+export const byId = (id) => document.getElementById(id);
 
 export function setStatus(text, error = false) {
   const status = byId('status');
@@ -17,22 +27,22 @@ export function setStatus(text, error = false) {
   status.classList.toggle('error', error);
 }
 
-export const layerOf = path => view.state?.layers.find(layer => layer.path === path) ?? null;
+export const layerOf = (path) => view.state?.layers.find((layer) => layer.path === path) ?? null;
 
 export const selectedEntry = () => (view.selection?.kind === 'element' ? view.model?.entry(view.selection.path) : null);
 
 export const selectedLayer = () => (view.selection?.kind === 'element' ? layerOf(view.selection.path) : null);
 
 // The element as the source has it, parsed and stamped with its path.
-export const sourceElement = path => (path === '' ? view.parsed
-  : view.parsed?.querySelector(`[data-src="${CSS.escape(path)}"]`) ?? null);
+export const sourceElement = (path) =>
+  path === '' ? view.parsed : (view.parsed?.querySelector(`[data-src="${CSS.escape(path)}"]`) ?? null);
 
 export const elementSelection = (path, id) => ({ kind: 'element', path, ...(id ? { id } : {}) });
 
 // What redraws the selection and the panels, set by the page; called when either changes.
 const refreshers = [];
-export const onRefresh = refresher => refreshers.push(refresher);
-export const refresh = () => refreshers.forEach(refresher => refresher());
+export const onRefresh = (refresher) => refreshers.push(refresher);
+export const refresh = () => refreshers.forEach((refresher) => refresher());
 
 // Selects one thing (any others selected with it are let go), or, with also, keeps them: the
 // elements Shift+click added.
@@ -56,7 +66,7 @@ export async function edit(edits, selectAfter, version = view.state?.version) {
   view.ownEdit = true;
   if (selectAfter !== undefined) Object.assign(view, { selection: selectAfter, also: [] });
   const { errors = [] } = await api.edit(edits, version);
-  setStatus(errors.map(error => error.message).join('; '), errors.length > 0);
+  setStatus(errors.map((error) => error.message).join('; '), errors.length > 0);
   if (errors.length) view.ownEdit = false;
   if (selectAfter !== undefined && !errors.length) api.select(selectAfter ? [selectAfter] : []);
   return errors;

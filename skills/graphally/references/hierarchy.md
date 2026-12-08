@@ -1,30 +1,18 @@
 # Hierarchies
 
-Management groups, org charts, module trees. A hierarchy figure shows what sits under what, and
-it is designed like any figure (`design.md`): its title states the point ("every team reports
-through one of three heads"; "two modules hold most of the code"), and its form shows what a reader
-asks of this tree.
+Management groups, org charts, module trees. A hierarchy figure shows what sits under what, and it is designed like any figure (`design.md`): its title states the point ("every team reports through one of three heads"; "two modules hold most of the code"), and its form shows what a reader asks of this tree.
 
 ## What a hierarchy shows
 
-- **The levels, named.** Each level the brief asks for is a band or a column with its name and
-  a written count ("Departments · 4"), so a reader knows where an item belongs.
-- **How much sits under each node**, when that is part of the point: the links into a node as
-  thick as the items below it, or one strand per leaf gathered at each node, so the branching
-  is seen before it is counted.
-- **Branches told apart.** Each top-level branch a colour of its own, carried down through its
-  links and nodes to its leaves; the root stays neutral.
-- **What is missing.** An empty branch (a group with nothing under it) shown as empty: a dashed
-  link to an empty slot, not left out.
-- **Direction by the labels.** Top-down suits short names and few leaves; left to right suits
-  long names and many leaves, each leaf on its own line. Links between free-standing nodes
-  read well curved (`design.md`, Lines follow the form).
+- **The levels, named.** Each level the brief asks for is a band or a column with its name and a written count ("Departments · 4"), so a reader knows where an item belongs.
+- **How much sits under each node**, when that is part of the point: the links into a node as thick as the items below it, or one strand per leaf gathered at each node, so the branching is seen before it is counted.
+- **Branches told apart.** Each top-level branch a colour of its own, carried down through its links and nodes to its leaves; the root stays neutral.
+- **What is missing.** An empty branch (a group with nothing under it) shown as empty: a dashed link to an empty slot, not left out.
+- **Direction by the labels.** Top-down suits short names and few leaves; left to right suits long names and many leaves, each leaf on its own line. Links between free-standing nodes read well curved (`design.md`, Lines follow the form).
 
 ## The grid underneath
 
-One column per leaf and one row per level; a parent spans the columns of its children, so it
-sits centred over them without any arithmetic. A connection from a parent to a list of children
-draws one bus. The example shows the technique, not a look: the figure above is designed on it.
+One column per leaf and one row per level; a parent spans the columns of its children, so it sits centred over them without any arithmetic. A connection from a parent to a list of children draws one bus. The example shows the technique, not a look: the figure above is designed on it.
 
 ```html
 <diagram width=1000 title="Engineering" subtitle="Who reports to whom">
@@ -64,22 +52,13 @@ draws one bus. The example shows the technique, not a look: the figure above is 
 
 ## How to
 
-- **Columns are leaves.** Count the leaves; `grid-cols-[150px_repeat(N,1fr)]` gives a label
-  column and one column per leaf. A parent spans its children: `col-[2/4]` covers columns
-  2 and 3.
-- **Rows are levels**, with a fixed height each (`grid-rows-[110px_110px_auto]`); level
-  bands are full-width cells with a background, laid in the same rows, and labels sit in
-  the first column.
-- **Buses**: one connection with a list of children,
-  `{ "from": "lead", "to": ["a", "b", "c"], "out": "bottom", "in": "top" }`, draws one trunk
-  down and a branch to each.
-- **A column of children** (several teams under one department) is a flex column in one
-  cell (`.subs`), and the connection `"in": "left"` draws a comb into their left sides.
-- **`figure`** is an icon over its name: the usual box for a tree. `node` works for org
-  charts with a role line in `<small>`.
+- **Columns are leaves.** Count the leaves; `grid-cols-[150px_repeat(N,1fr)]` gives a label column and one column per leaf. A parent spans its children: `col-[2/4]` covers columns 2 and 3.
+- **Rows are levels**, with a fixed height each (`grid-rows-[110px_110px_auto]`); level bands are full-width cells with a background, laid in the same rows, and labels sit in the first column.
+- **Buses**: one connection with a list of children, `{ "from": "lead", "to": ["a", "b", "c"], "out": "bottom", "in": "top" }`, draws one trunk down and a branch to each.
+- **A column of children** (several teams under one department) is a flex column in one cell (`.subs`), and the connection `"in": "left"` draws a comb into their left sides.
+- **`figure`** is an icon over its name: the usual box for a tree. `node` works for org charts with a role line in `<small>`.
 
 ## Pitfalls
 
-- A parent that spans the wrong columns sits off-centre: make its span exactly its
-  children's columns.
+- A parent that spans the wrong columns sits off-centre: make its span exactly its children's columns.
 - Do not nudge boxes to centre them; fix the span.

@@ -2,8 +2,27 @@
 // The theme's colour tokens: the CSS variables of theme.css, which follow the dark theme.
 
 export const TOKENS = [
-  'ink', 'muted', 'line', 'rule', 'wire', 'woad', 'rust', 'teal', 'green', 'purple', 'amber', 'wash', 'card', 'bg',
-  'icon-soft', 'vnet', 'note', 'lane-a', 'lane-b', 'lane-c', 'lane-d',
+  'ink',
+  'muted',
+  'line',
+  'rule',
+  'wire',
+  'woad',
+  'rust',
+  'teal',
+  'green',
+  'purple',
+  'amber',
+  'wash',
+  'card',
+  'bg',
+  'icon-soft',
+  'vnet',
+  'note',
+  'lane-a',
+  'lane-b',
+  'lane-c',
+  'lane-d',
 ];
 
 const TONE_ALIASES = { blue: 'woad', red: 'rust' };

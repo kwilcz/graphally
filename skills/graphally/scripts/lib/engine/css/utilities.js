@@ -13,19 +13,64 @@
 // Variants (hover:, md:) mean nothing in a picture and are not supported.
 import { TOKENS } from '../shared/tokens.js';
 import {
-  ALIGN, SELF, TEXT, WEIGHT, TRACKING, RADIUS, CORNERS, BORDER_SIDE, SIZE, WIDTH, BOX, SPACE, STATIC, lookup,
+  ALIGN,
+  SELF,
+  TEXT,
+  WEIGHT,
+  TRACKING,
+  RADIUS,
+  CORNERS,
+  BORDER_SIDE,
+  SIZE,
+  WIDTH,
+  BOX,
+  SPACE,
+  STATIC,
+  lookup,
 } from './utility-tables.js';
 import { isArbitrary, arbitrary, unbracket, lengthOf, colorOf, negated } from './utility-values.js';
 
 // What starts a utility; a class that starts like one and does not parse is a problem.
 const UTILITY_NAMES = [
-  'p[xytrbl]?', 'm[xytrbl]?', 'gap', 'w', 'h', 'min-[wh]', 'max-[wh]', 'size', 'basis',
-  'flex', 'grid', 'col', 'row', 'justify', 'items', 'self', 'content', 'place',
-  'text', 'font', 'leading', 'tracking', 'rounded', 'border', 'bg',
-  'top', 'right', 'bottom', 'left', 'inset', 'z', 'order', 'opacity', 'space', 'aspect', 'outline',
+  'p[xytrbl]?',
+  'm[xytrbl]?',
+  'gap',
+  'w',
+  'h',
+  'min-[wh]',
+  'max-[wh]',
+  'size',
+  'basis',
+  'flex',
+  'grid',
+  'col',
+  'row',
+  'justify',
+  'items',
+  'self',
+  'content',
+  'place',
+  'text',
+  'font',
+  'leading',
+  'tracking',
+  'rounded',
+  'border',
+  'bg',
+  'top',
+  'right',
+  'bottom',
+  'left',
+  'inset',
+  'z',
+  'order',
+  'opacity',
+  'space',
+  'aspect',
+  'outline',
 ];
-const ARBITRARY_PROPERTY = '^\\[[\\w-]+:';   // [grid-template-areas:'a_b']
-const VARIANT = '^[a-z0-9-]+:[a-z]';         // hover:bg-wash, md:flex
+const ARBITRARY_PROPERTY = '^\\[[\\w-]+:'; // [grid-template-areas:'a_b']
+const VARIANT = '^[a-z0-9-]+:[a-z]'; // hover:bg-wash, md:flex
 const PREFIX = new RegExp(`^-?(${UTILITY_NAMES.join('|')})-|${ARBITRARY_PROPERTY}|${VARIANT}`);
 const OFFSET = /top|right|bottom|left|inset/;
 
@@ -36,12 +81,13 @@ function spacing([, name, value], negative) {
   const auto = value === 'auto' && /^m|top|right|bottom|left|inset/.test(name);
   const length = auto ? 'auto' : lengthOf(value, { fraction: !/^[pm]|gap/.test(name) });
   if (length == null) return null;
-  return SPACE[name].map(property => `${property}:${negative ? negated(length) : length}`).join(';');
+  return SPACE[name].map((property) => `${property}:${negative ? negated(length) : length}`).join(';');
 }
 
 // space-x-4: a margin after each child but the last.
 function spaceBetween([, axis, value]) {
-  const length = lengthOf(value), side = axis === 'x' ? 'right' : 'bottom';
+  const length = lengthOf(value),
+    side = axis === 'x' ? 'right' : 'bottom';
   return length == null ? null : { nested: '>:not(:last-child)', css: `margin-${side}:${length}` };
 }
 
@@ -58,7 +104,7 @@ function justify([, rest]) {
 }
 
 // align-items takes the ALIGN values but those that distribute space (between, around, evenly).
-const isItemAlignment = value => lookup(ALIGN, value) && !/between|around|evenly/.test(value);
+const isItemAlignment = (value) => lookup(ALIGN, value) && !/between|around|evenly/.test(value);
 const alignItems = ([, value]) => (isItemAlignment(value) ? `align-items:${ALIGN[value]}` : null);
 const alignSelf = ([, value]) => (lookup(SELF, value) ? `align-self:${SELF[value]}` : null);
 const alignContent = ([, value]) => (lookup(ALIGN, value) ? `align-content:${ALIGN[value]}` : null);
@@ -114,12 +160,13 @@ function rounded([, corner, size]) {
   const radius = lookup(RADIUS, size ?? '') ?? (size && isArbitrary(size) ? unbracket(size) : null);
   if (radius == null) return null;
   const corners = lookup(CORNERS, corner);
-  return corners ? corners.map(each => `border-${each}-radius:${radius}`).join(';') : `border-radius:${radius}`;
+  return corners ? corners.map((each) => `border-${each}-radius:${radius}`).join(';') : `border-radius:${radius}`;
 }
 
 // border-2, border-t-[3px] (a width and a solid style), border-woad (a colour, for every side).
 function border([, sideKey, value]) {
-  const side = lookup(BORDER_SIDE, sideKey), prefix = side ? `border-${side}` : 'border';
+  const side = lookup(BORDER_SIDE, sideKey),
+    prefix = side ? `border-${side}` : 'border';
   if (/^(\d+(\.\d+)?|\[\d.*\])$/.test(value)) {
     return `${prefix}-width:${value.startsWith('[') ? unbracket(value) : `${value}px`};${prefix}-style:solid`;
   }
@@ -127,10 +174,12 @@ function border([, sideKey, value]) {
   return color ? `border-color:${color}` : null;
 }
 
-const colored = template => ([, value]) => {
-  const color = colorOf(value);
-  return color ? template(color) : null;
-};
+const colored =
+  (template) =>
+  ([, value]) => {
+    const color = colorOf(value);
+    return color ? template(color) : null;
+  };
 
 // The utilities that may be negative (-mt-2), then the rest, each a pattern and its handler. The
 // first pattern a class matches decides what it means.
@@ -157,8 +206,8 @@ const UNSIGNED = [
   [/^tracking-(tight|wide|wider|widest|normal)$/, tracking],
   [/^rounded(?:-([trbl]|tl|tr|bl|br))?(?:-(.+))?$/, rounded],
   [/^border(?:-([xytrbl]))?-(.+)$/, border],
-  [/^bg-(.+)$/, colored(color => `background-color:${color}`)],
-  [/^outline-(.+)$/, colored(color => `outline:1px solid ${color}`)],
+  [/^bg-(.+)$/, colored((color) => `background-color:${color}`)],
+  [/^outline-(.+)$/, colored((color) => `outline:1px solid ${color}`)],
 ];
 
 // The meaning of the first pattern a name matches; undefined when it matches none.
@@ -174,16 +223,17 @@ export function utility(cls) {
   // [property:value]: any CSS property.
   const property = /^\[([a-z-]+):(.+)\]$/.exec(cls);
   if (property) return `${property[1]}:${arbitrary(property[2])}`;
-  const negative = cls.startsWith('-'), name = negative ? cls.slice(1) : cls;
+  const negative = cls.startsWith('-'),
+    name = negative ? cls.slice(1) : cls;
   const signed = firstMeaning(SIGNED, name, negative);
   if (signed !== undefined) return signed;
-  return negative ? null : firstMeaning(UNSIGNED, name, false) ?? null;
+  return negative ? null : (firstMeaning(UNSIGNED, name, false) ?? null);
 }
 
 // Every class the page uses, each once, in the order it first appears.
-const classesOf = root => {
+const classesOf = (root) => {
   const elements = [root, ...root.querySelectorAll('[class]')];
-  return [...new Set(elements.flatMap(element => [...element.classList]))];
+  return [...new Set(elements.flatMap((element) => [...element.classList]))];
 };
 
 function hintFor(cls) {
@@ -195,7 +245,7 @@ function hintFor(cls) {
 }
 
 // A class that starts like a utility but is none.
-const unknownUtility = cls => ({ rule: 'unknown-utility', class: cls, hint: hintFor(cls) });
+const unknownUtility = (cls) => ({ rule: 'unknown-utility', class: cls, hint: hintFor(cls) });
 
 function ruleFor(cls, declarations) {
   const selector = `.graphally-page .${CSS.escape(cls)}`;
@@ -209,7 +259,8 @@ function ruleFor(cls, declarations) {
 // more specific wish. A class the author styles in a <style> of their own is theirs, whatever
 // it looks like.
 export function utilitiesFor(root, problems) {
-  const own = [...root.querySelectorAll('style')].map(style => style.textContent).join('\n'), rules = [];
+  const own = [...root.querySelectorAll('style')].map((style) => style.textContent).join('\n'),
+    rules = [];
   for (const cls of classesOf(root)) {
     const declarations = utility(cls);
     if (declarations != null) rules.push(ruleFor(cls, declarations));

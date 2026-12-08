@@ -25,7 +25,8 @@ async function registerSet(base, { prefix, path }) {
 
 // The prefixes of the sets the page's diagrams name, for the page to know which names are theirs.
 export function loadIconSets(host, base) {
-  const sets = [...host.querySelectorAll('diagram[icon-sets]')]
-    .flatMap(diagram => parseIconSets(diagram.getAttribute('icon-sets')));
-  return Promise.all(sets.map(set => registerSet(base, set)));
+  const sets = [...host.querySelectorAll('diagram[icon-sets]')].flatMap((diagram) =>
+    parseIconSets(diagram.getAttribute('icon-sets')),
+  );
+  return Promise.all(sets.map((set) => registerSet(base, set)));
 }

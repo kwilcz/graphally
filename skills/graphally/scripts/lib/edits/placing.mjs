@@ -3,14 +3,15 @@
 // element on lines of its own leaves with its lines and arrives on lines of its own, indented as
 // the elements around it; one inside a line moves as it stands.
 
-const onlySpaces = text => /^[ \t]*$/.test(text);
+const onlySpaces = (text) => /^[ \t]*$/.test(text);
 const lineStart = (text, at) => text.lastIndexOf('\n', at - 1) + 1;
 const indentOf = (text, at) => text.slice(lineStart(text, at), at).match(/^[ \t]*/)[0];
 const startsLine = (text, at) => onlySpaces(text.slice(lineStart(text, at), at));
 
 // The end of the line `at` is on, past its newline, when only spaces follow; else null.
 function endsLineAt(text, at) {
-  const newline = text.indexOf('\n', at), end = newline < 0 ? text.length : newline;
+  const newline = text.indexOf('\n', at),
+    end = newline < 0 ? text.length : newline;
   return onlySpaces(text.slice(at, end)) ? Math.min(text.length, end + 1) : null;
 }
 
@@ -29,7 +30,7 @@ export function spotOf(text, container, before) {
       ? { at: lineStart(text, before.start), indent: indentOf(text, before.start), block: true }
       : { at: before.start, indent: '', block: false };
   }
-  const last = container.children.filter(child => !child.virtual).at(-1);
+  const last = container.children.filter((child) => !child.virtual).at(-1);
   const lastEnd = last && endsLineAt(text, last.end);
   if (last && lastEnd !== null && startsLine(text, last.start)) {
     return { at: lastEnd, indent: indentOf(text, last.start), block: true };

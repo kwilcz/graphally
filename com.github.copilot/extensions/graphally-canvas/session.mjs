@@ -45,8 +45,15 @@ export class CanvasSession {
   state() {
     const { filePath, source, selection } = this;
     return {
-      filePath, name: nameOf(filePath), source, lines: linesOf(source), layers: outlineOf(source),
-      styles: stylesOf(source), selection, canUndo: this.done.length > 0, canRedo: this.undone.length > 0,
+      filePath,
+      name: nameOf(filePath),
+      source,
+      lines: linesOf(source),
+      layers: outlineOf(source),
+      styles: stylesOf(source),
+      selection,
+      canUndo: this.done.length > 0,
+      canRedo: this.undone.length > 0,
       version: this.version,
     };
   }

@@ -9,8 +9,8 @@ const has = (object, key) => Object.hasOwn(object || {}, key);
 
 function droppedNudges(previous, next) {
   return Object.keys(previous.overrides?.nodes || {})
-    .filter(id => !has(next.overrides?.nodes, id))
-    .map(id => `  note: override dropped: nudge on ${id} (${has(next.nodes, id) ? 'attribute' : 'node'} removed)`);
+    .filter((id) => !has(next.overrides?.nodes, id))
+    .map((id) => `  note: override dropped: nudge on ${id} (${has(next.nodes, id) ? 'attribute' : 'node'} removed)`);
 }
 
 function droppedSides(previous, next) {
@@ -21,8 +21,8 @@ function droppedSides(previous, next) {
       return [`  note: override dropped: sides of ${key} (${removed} removed)`];
     }
     return ['out', 'in']
-      .filter(end => was[end] && !now[end])
-      .map(end => `  note: override dropped: ${end} side of ${key} (attribute removed)`);
+      .filter((end) => was[end] && !now[end])
+      .map((end) => `  note: override dropped: ${end} side of ${key} (attribute removed)`);
   });
 }
 
@@ -30,7 +30,7 @@ function droppedSides(previous, next) {
 // that is gone is "removed"; one that is still there lost its override ("attribute removed").
 const droppedOverrides = (previous, next) => [...droppedNudges(previous, next), ...droppedSides(previous, next)];
 
-const counted = count => `${count} warning${count > 1 ? 's' : ''}`;
+const counted = (count) => `${count} warning${count > 1 ? 's' : ''}`;
 
 function verdictOf(problems, warnings) {
   if (problems.length) return `${problems.length} problem(s):`;
@@ -44,24 +44,32 @@ function summaryLine(result, svg, problems, warnings) {
 }
 
 function offlineNote(offline) {
-  const icons = [...new Set(offline.map(problem => problem.icon))].slice(0, 6).join(', ');
-  return `  note: drawn without ${offline.length} icon(s) (${icons}): the icon packs are not downloaded; `
-    + `run node ${path.join(SKILL_ROOT, 'scripts/fetch-icons.mjs')} when online`;
+  const icons = [...new Set(offline.map((problem) => problem.icon))].slice(0, 6).join(', ');
+  return (
+    `  note: drawn without ${offline.length} icon(s) (${icons}): the icon packs are not downloaded; ` +
+    `run node ${path.join(SKILL_ROOT, 'scripts/fetch-icons.mjs')} when online`
+  );
 }
 
-const fieldText = value => (Array.isArray(value) ? value.join('|') : value);
+const fieldText = (value) => (Array.isArray(value) ? value.join('|') : value);
 
 function problemLine({ rule, hint, warn, ...fields }) {
-  const values = Object.entries(fields).map(([key, value]) => `${key}=${fieldText(value)}`).join(' ');
+  const values = Object.entries(fields)
+    .map(([key, value]) => `${key}=${fieldText(value)}`)
+    .join(' ');
   return `  ${warn ? 'warning: ' : ''}${rule}: ${values}${hint ? `  (${hint})` : ''}`;
 }
 
 // Icons from a pack that is not downloaded are one note, not a problem to fix. A warning (warn:
 // true) is printed but passes: what it finds may be meant.
 function sortProblems(all) {
-  const offline = all.filter(problem => problem.rule === 'unknown-icon' && /not downloaded/.test(problem.hint || ''));
-  const rest = all.filter(problem => !offline.includes(problem));
-  return { offline, problems: rest.filter(problem => !problem.warn), warnings: rest.filter(problem => problem.warn) };
+  const offline = all.filter((problem) => problem.rule === 'unknown-icon' && /not downloaded/.test(problem.hint || ''));
+  const rest = all.filter((problem) => !offline.includes(problem));
+  return {
+    offline,
+    problems: rest.filter((problem) => !problem.warn),
+    warnings: rest.filter((problem) => problem.warn),
+  };
 }
 
 // With --json, the diagram's result as one line, whatever its problems.

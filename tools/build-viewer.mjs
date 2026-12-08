@@ -14,14 +14,17 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ESBUILD = 'esbuild@0.24.0', INTER = 'inter-ui@4.1.1', AWS = 'aws-icons@3.3.0';
+const ESBUILD = 'esbuild@0.24.0',
+  INTER = 'inter-ui@4.1.1',
+  AWS = 'aws-icons@3.3.0';
 const PHOSPHOR = '@phosphor-icons/core@2.1.1';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(root, 'skills/graphally');
 const { findPack } = await import(path.join(skill, 'scripts/lib/iconpack.mjs'));
 
 const FETCH_ICONS = 'node skills/graphally/scripts/fetch-icons.mjs';
-const BANNER = '/* graphally viewer · Copyright (c) 2026 Kamil Wilczyński (kwilcz) · Apache License 2.0 · ' +
+const BANNER =
+  '/* graphally viewer · Copyright (c) 2026 Kamil Wilczyński (kwilcz) · Apache License 2.0 · ' +
   'https://github.com/kwilcz/graphally */';
 
 // A pack's index: icon name -> its file upstream.
@@ -29,7 +32,7 @@ function packFiles(name) {
   const file = findPack(skill, name);
   if (!file) throw new Error(`no ${name} icon pack: run ${FETCH_ICONS}`);
   const pack = JSON.parse(fs.readFileSync(file, 'utf8'));
-  if (Object.values(pack).some(entry => !entry.file)) {
+  if (Object.values(pack).some((entry) => !entry.file)) {
     throw new Error(`the ${name} pack predates the viewer: run ${FETCH_ICONS} --force`);
   }
   return Object.fromEntries(Object.entries(pack).map(([key, entry]) => [key, `${entry.folder}/${entry.file}`]));
@@ -64,8 +67,17 @@ function writeEntry(tmp, index) {
 function bundle(entry, out) {
   const windows = process.platform === 'win32';
   const args = [
-    '--yes', ESBUILD, entry, '--bundle', '--format=iife', '--minify', '--legal-comments=none',
-    '--loader:.css=text', `--banner:js=${BANNER}`, `--outfile=${out}`, '--log-level=warning',
+    '--yes',
+    ESBUILD,
+    entry,
+    '--bundle',
+    '--format=iife',
+    '--minify',
+    '--legal-comments=none',
+    '--loader:.css=text',
+    `--banner:js=${BANNER}`,
+    `--outfile=${out}`,
+    '--log-level=warning',
   ];
   execFileSync(windows ? 'npx.cmd' : 'npx', args, { stdio: 'inherit', shell: windows });
 }

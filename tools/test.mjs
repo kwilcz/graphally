@@ -17,7 +17,13 @@ import { layout, samples, stability } from './test/samples.mjs';
 import { badSides, dropped, sides } from './test/sides.mjs';
 import { pageShapes } from './test/page-shapes.mjs';
 import {
-  pageCssPaint, pageImages, pageInlineSvgPaint, pageNoGround, pageRepeatingGradient, pageText, pageUtilities,
+  pageCssPaint,
+  pageImages,
+  pageInlineSvgPaint,
+  pageNoGround,
+  pageRepeatingGradient,
+  pageText,
+  pageUtilities,
 } from './test/page-paint.mjs';
 import { bundles, pageDrawingReach, pageRouting, pageScriptErrors } from './test/page-lines.mjs';
 import { pageData, pageProblems } from './test/page-problems.mjs';
@@ -28,7 +34,12 @@ import { sourceEdits } from './test/source-edits.mjs';
 import { canvas } from './test/canvas.mjs';
 import { entrySkills } from './test/entry-skills.mjs';
 import {
-  pageBrandFonts, pageIconSets, pageInfographicMarks, pageLineLabels, pageOwnColours, pageTextOverlap,
+  pageBrandFonts,
+  pageIconSets,
+  pageInfographicMarks,
+  pageLineLabels,
+  pageOwnColours,
+  pageTextOverlap,
   pageThickLines,
 } from './test/page-brand.mjs';
 

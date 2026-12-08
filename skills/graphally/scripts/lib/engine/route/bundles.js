@@ -29,22 +29,27 @@ function groupBy(edges, keyOf) {
 }
 
 // Lines that share one end and leave from (or go to) more than one box at the other.
-const fans = (list, end) => new Set(list.map(edge => edge[end])).size > 1;
+const fans = (list, end) => new Set(list.map((edge) => edge[end])).size > 1;
 
 // Each edge's bundle, numbered from 1 (0: none), and whether it fans in to a shared target. A
 // fan-in (lines from different sources into one box) is found first; a fan-out (from one box to
 // different targets) bundles the lines left.
 export function bundlesOf(edges) {
-  const fanIns = groupBy(edges, edge => meaningOf(edge) && `>${edge.to}|${meaningOf(edge)}`);
-  const fanOuts = groupBy(edges, edge => meaningOf(edge) && `<${edge.from}|${meaningOf(edge)}`);
+  const fanIns = groupBy(edges, (edge) => meaningOf(edge) && `>${edge.to}|${meaningOf(edge)}`);
+  const fanOuts = groupBy(edges, (edge) => meaningOf(edge) && `<${edge.from}|${meaningOf(edge)}`);
   const keyOf = new Map();
-  const bundle = (list, key) => list.forEach(edge => keyOf.set(edge, key));
+  const bundle = (list, key) => list.forEach((edge) => keyOf.set(edge, key));
   for (const [key, list] of fanIns) if (fans(list, 'from')) bundle(list, key);
-  for (const [key, list] of fanOuts) if (fans(list, 'to')) bundle(list.filter(edge => !keyOf.has(edge)), key);
+  for (const [key, list] of fanOuts)
+    if (fans(list, 'to'))
+      bundle(
+        list.filter((edge) => !keyOf.has(edge)),
+        key,
+      );
   const numbers = new Map([...new Set(keyOf.values())].map((key, index) => [key, index + 1]));
   return {
-    bundleOf: edge => numbers.get(keyOf.get(edge)) || 0,
-    fansIn: edge => (keyOf.get(edge) || '').startsWith('>'),
+    bundleOf: (edge) => numbers.get(keyOf.get(edge)) || 0,
+    fansIn: (edge) => (keyOf.get(edge) || '').startsWith('>'),
   };
 }
 
@@ -70,7 +75,7 @@ function bundleMembers(connections, paths) {
 function alignToSide(router, grid, connection, paths, index, side) {
   const [shared, other] = connection.fanIn ? ['target', 'source'] : ['source', 'target'];
   if (connection.edge.override?.[DIRECTION[shared]] != null) return;
-  const here = portsOf(connection, shared, grid, router.clearance).filter(port => port.side === side);
+  const here = portsOf(connection, shared, grid, router.clearance).filter((port) => port.side === side);
   const there = router.freePorts(connection, other, grid);
   if (!here.length) return;
   markUse(grid, paths[index].cells, -1, connection.bundle);
@@ -85,9 +90,10 @@ function alignToSide(router, grid, connection, paths, index, side) {
 // a long detour or the side is set by hand.
 export function alignBundleSides(router, connections, paths, grid) {
   for (const list of bundleMembers(connections, paths)) {
-    const sharedSide = index => (connections[index].fanIn ? paths[index].goalSide : paths[index].startSide);
+    const sharedSide = (index) => (connections[index].fanIn ? paths[index].goalSide : paths[index].startSide);
     const lead = list.reduce((a, b) => (spanOf(connections[b]) > spanOf(connections[a]) ? b : a));
-    const side = sharedSide(lead), strays = list.filter(index => sharedSide(index) !== side);
+    const side = sharedSide(lead),
+      strays = list.filter((index) => sharedSide(index) !== side);
     for (const index of strays) alignToSide(router, grid, connections[index], paths, index, side);
   }
 }

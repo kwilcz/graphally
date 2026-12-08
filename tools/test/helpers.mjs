@@ -63,13 +63,19 @@ export function write(dir, text) {
 
 // Runs a command to its end: its exit code and what it printed on both streams.
 export function run(command, args, options = {}) {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     const child = spawn(command, args, options);
     let text = '';
-    child.stdout.on('data', chunk => { text += chunk; });
-    child.stderr.on('data', chunk => { text += chunk; });
-    child.on('error', error => { text += error.message; });
-    child.on('close', code => resolve({ code, text }));
+    child.stdout.on('data', (chunk) => {
+      text += chunk;
+    });
+    child.stderr.on('data', (chunk) => {
+      text += chunk;
+    });
+    child.on('error', (error) => {
+      text += error.message;
+    });
+    child.on('close', (code) => resolve({ code, text }));
   });
 }
 
@@ -106,7 +112,7 @@ export function trouble(text) {
 // The summary line of each diagram in a render: "<svg path>  WxH  N nodes, …".
 export function summaries(text) {
   const lines = text.matchAll(/^(.+?\.svg)\s+[\d.]+×[\d.]+\s+(\d+) nodes,/gm);
-  return [...lines].map(match => ({ svg: match[1], nodes: Number(match[2]) }));
+  return [...lines].map((match) => ({ svg: match[1], nodes: Number(match[2]) }));
 }
 
 // The layout an SVG carries on its elements (data-box, data-sides …). Throws when there is none.
@@ -142,7 +148,10 @@ export function edgePath(svg, key) {
 
 // The points of path data, in order.
 export function pointsOf(pathData) {
-  return [...pathData.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(match => ({ x: Number(match[1]), y: Number(match[2]) }));
+  return [...pathData.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map((match) => ({
+    x: Number(match[1]),
+    y: Number(match[2]),
+  }));
 }
 
 // The small diagram: two groups side by side, three boxes, one connection. attr goes on b1;

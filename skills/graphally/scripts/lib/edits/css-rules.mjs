@@ -32,7 +32,7 @@ function pastToken(text, at, to, parens = true) {
 }
 
 // A property's name as CSS compares it: custom properties (--myAccent) keep their case.
-export const propertyName = name => (name.startsWith('--') ? name : name.toLowerCase());
+export const propertyName = (name) => (name.startsWith('--') ? name : name.toLowerCase());
 
 // The next of these characters outside comments and strings, or `to`.
 function nextOf(text, at, to, chars) {
@@ -63,7 +63,8 @@ function startOf(text, at, to) {
 const trimEnd = (text, from, to) => from + text.slice(from, to).trimEnd().length;
 
 function declarationOf(text, from, to) {
-  const start = startOf(text, from, to), colon = nextOf(text, start, to, ':');
+  const start = startOf(text, from, to),
+    colon = nextOf(text, start, to, ':');
   if (start >= to || colon >= to) return null;
   const valueStart = startOf(text, colon + 1, to);
   let valueEnd = trimEnd(text, valueStart, to);
@@ -71,8 +72,13 @@ function declarationOf(text, from, to) {
   if (important) valueEnd = trimEnd(text, valueStart, text.lastIndexOf('!', valueEnd));
   const end = text[to] === ';' ? to + 1 : trimEnd(text, start, to);
   return {
-    property: propertyName(text.slice(start, colon).trim()), value: text.slice(valueStart, valueEnd),
-    important, start, end, valueStart, valueEnd,
+    property: propertyName(text.slice(start, colon).trim()),
+    value: text.slice(valueStart, valueEnd),
+    important,
+    start,
+    end,
+    valueStart,
+    valueEnd,
   };
 }
 
@@ -88,8 +94,13 @@ function declarationsOf(text, open, close) {
 }
 
 function ruleOf(text, at, open, close, media) {
-  const start = startOf(text, at, open), nested = nextOf(text, open + 1, close, '{') < close;
-  const selector = text.slice(start, open).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim();
+  const start = startOf(text, at, open),
+    nested = nextOf(text, open + 1, close, '{') < close;
+  const selector = text
+    .slice(start, open)
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
   return { selector, media, nested, start, open, close, declarations: nested ? [] : declarationsOf(text, open, close) };
 }
 
@@ -97,7 +108,8 @@ function rulesIn(text, from, to, media, rules) {
   for (let at = from; at < to;) {
     const open = nextOf(text, at, to, '{}');
     if (open >= to || text[open] === '}') break;
-    const close = blockEnd(text, open, to), prelude = text.slice(startOf(text, at, open), open).trim();
+    const close = blockEnd(text, open, to),
+      prelude = text.slice(startOf(text, at, open), open).trim();
     if (CONDITIONS.test(prelude)) rulesIn(text, open + 1, close, prelude, rules);
     else if (!prelude.startsWith('@')) rules.push(ruleOf(text, at, open, close, media));
     at = close + 1;
@@ -107,14 +119,18 @@ function rulesIn(text, from, to, media, rules) {
 
 // The diagram's rules in source order, each with its index among them all.
 export function styleRules(text, tree = sourceTree(text)) {
-  const blocks = nodesOf(tree).filter(node => node.tag === 'style');
-  const rules = blocks.flatMap(node => rulesIn(text, node.openEnd, node.closeStart, null, []));
+  const blocks = nodesOf(tree).filter((node) => node.tag === 'style');
+  const rules = blocks.flatMap((node) => rulesIn(text, node.openEnd, node.closeStart, null, []));
   return rules.map((rule, index) => ({ ...rule, index }));
 }
 
 // The rules of a stylesheet that is not in a diagram (the building blocks' defaults).
-export const sheetRules = css => rulesIn(css, 0, css.length, null, []).map((rule, index) => ({ ...rule, index }));
+export const sheetRules = (css) => rulesIn(css, 0, css.length, null, []).map((rule, index) => ({ ...rule, index }));
 
 // A style attribute's declarations, in the same shape, read as a rule's body.
-export const inlineDeclarations = value => declarationsOf(`{${value}}`, 0, value.length + 1)
-  .map(({ property, value: text, important }) => ({ property, value: text, important }));
+export const inlineDeclarations = (value) =>
+  declarationsOf(`{${value}}`, 0, value.length + 1).map(({ property, value: text, important }) => ({
+    property,
+    value: text,
+    important,
+  }));

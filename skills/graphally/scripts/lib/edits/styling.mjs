@@ -16,9 +16,9 @@ import { elementOf } from './structure.mjs';
 const splice = (text, start, end, insert) => text.slice(0, start) + insert + text.slice(end);
 const lineStart = (text, at) => text.lastIndexOf('\n', at - 1) + 1;
 const indentAt = (text, at) => text.slice(lineStart(text, at), at).match(/^[ \t]*/)[0];
-const ownsLine = (text, start, end) => /^[ \t]*$/.test(text.slice(lineStart(text, start), start))
-  && /^[ \t]*(\n|$)/.test(text.slice(end));
-const normal = selector => String(selector).replace(/\s+/g, ' ').trim();
+const ownsLine = (text, start, end) =>
+  /^[ \t]*$/.test(text.slice(lineStart(text, start), start)) && /^[ \t]*(\n|$)/.test(text.slice(end));
+const normal = (selector) => String(selector).replace(/\s+/g, ' ').trim();
 
 // A value with its strings and bracketed runs taken out: what is left may not end it.
 function bare(value) {
@@ -40,15 +40,17 @@ function removed(text, { start, end }) {
 
 // A declaration after the rule's last one: on a line of its own when the rule has lines.
 function added(text, rule, property, value) {
-  const last = rule.declarations.at(-1), multiline = text.slice(rule.open, rule.close).includes('\n');
-  const after = last ? last.end : rule.open + 1, semicolon = last && text[last.end - 1] !== ';' ? ';' : '';
+  const last = rule.declarations.at(-1),
+    multiline = text.slice(rule.open, rule.close).includes('\n');
+  const after = last ? last.end : rule.open + 1,
+    semicolon = last && text[last.end - 1] !== ';' ? ';' : '';
   const indent = last ? indentAt(text, last.start) : `${indentAt(text, rule.start)}  `;
   return splice(text, after, after, `${semicolon}${multiline ? `\n${indent}` : ' '}${property}: ${value};`);
 }
 
 // One property of one rule: its last declaration changed, every one removed, or one added.
 function setInRule(text, rule, property, value) {
-  const declarations = rule.declarations.filter(declaration => declaration.property === property);
+  const declarations = rule.declarations.filter((declaration) => declaration.property === property);
   if (value === null) return declarations.reduceRight(removed, text);
   const last = declarations.at(-1);
   if (last) return splice(text, last.valueStart, last.valueEnd, String(value));
@@ -57,20 +59,24 @@ function setInRule(text, rule, property, value) {
 
 // A new, empty rule: last in the diagram's last <style>, or in a new <style> first in it.
 function newRule(text, selector) {
-  const tree = sourceTree(text), style = nodesOf(tree).filter(node => node.tag === 'style').at(-1);
+  const tree = sourceTree(text),
+    style = nodesOf(tree)
+      .filter((node) => node.tag === 'style')
+      .at(-1);
   if (!style) {
     const spot = spotOf(text, tree, tree.children[0] ?? null);
     return splice(text, spot.at, spot.at, fitted(`<style>\n  ${selector} { }\n</style>`, '', spot));
   }
-  const lastRule = styleRules(text, tree).at(-1), indent = lastRule ? indentAt(text, lastRule.start) : '  ';
+  const lastRule = styleRules(text, tree).at(-1),
+    indent = lastRule ? indentAt(text, lastRule.start) : '  ';
   const at = style.openEnd + text.slice(style.openEnd, style.closeStart).trimEnd().length;
   return splice(text, at, at, `\n${indent}${selector} { }`);
 }
 
 function ruleFor(text, { rule, selector }) {
-  const rules = styleRules(text).filter(found => !found.nested);
-  if (rule != null) return rules.find(found => found.index === Number(rule)) ?? null;
-  return rules.find(found => found.selector === normal(selector) && !found.media) ?? null;
+  const rules = styleRules(text).filter((found) => !found.nested);
+  if (rule != null) return rules.find((found) => found.index === Number(rule)) ?? null;
+  return rules.find((found) => found.selector === normal(selector) && !found.media) ?? null;
 }
 
 // A rule removed with its lines or, sharing a line, with the spaces that set it apart.
@@ -83,7 +89,7 @@ function removedRule(text, rule) {
 }
 
 function ruleEdit(text, edit) {
-  if (edit.rule == null && !edit.selector) throw new Error('rule needs the rule\'s index or a selector');
+  if (edit.rule == null && !edit.selector) throw new Error("rule needs the rule's index or a selector");
   const found = ruleFor(text, edit);
   if (!found && edit.rule != null) throw new Error(`no rule ${edit.rule}`);
   if (edit.remove) return found ? removedRule(text, found) : text;
@@ -105,20 +111,23 @@ function renamed(text, rule, selector) {
   return splice(text, rule.start, end, next);
 }
 
-const serialized = declarations => declarations
-  .map(({ property, value, important }) => `${property}: ${value}${important ? ' !important' : ''}`).join('; ');
+const serialized = (declarations) =>
+  declarations
+    .map(({ property, value, important }) => `${property}: ${value}${important ? ' !important' : ''}`)
+    .join('; ');
 
 // The style attribute's declarations with one property set where it stands, added, or removed.
 function withProperty(declarations, property, value) {
-  const at = declarations.findIndex(found => found.property === property);
-  const rest = declarations.filter(found => found.property !== property);
+  const at = declarations.findIndex((found) => found.property === property);
+  const rest = declarations.filter((found) => found.property !== property);
   if (value === null) return rest;
   const declaration = { property, value: String(value) };
   return at < 0 ? [...rest, declaration] : [...rest.slice(0, at), declaration, ...rest.slice(at)];
 }
 
 function styleEdit(text, edit) {
-  const node = elementOf(text, sourceTree(text), edit), tag = text.slice(node.start, node.openEnd);
+  const node = elementOf(text, sourceTree(text), edit),
+    tag = text.slice(node.start, node.openEnd);
   let declarations = inlineDeclarations(getAttribute(tag, 'style') || '');
   for (const [property, value] of Object.entries(edit.set ?? {})) {
     checked(property, value);

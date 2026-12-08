@@ -16,21 +16,28 @@ const plain = ({ property, value, important }) => ({ property, value, important 
 // .node > h4, and the page itself is the diagram.
 function unwrapped(selector) {
   const inner = selector.startsWith(':where(') && selector.endsWith(')') ? selector.slice(7, -1) : selector;
-  return partsOf(inner, ',').map(part => part.replace(/^\.graphally-page\b\s*/, '') || 'diagram').join(', ');
+  return partsOf(inner, ',')
+    .map((part) => part.replace(/^\.graphally-page\b\s*/, '') || 'diagram')
+    .join(', ');
 }
 
-const DEFAULTS = sheetRules(PAGE_CSS).filter(rule => !rule.nested && !rule.media).map(rule => ({
-  selector: unwrapped(rule.selector), declarations: rule.declarations.map(plain),
-}));
+const DEFAULTS = sheetRules(PAGE_CSS)
+  .filter((rule) => !rule.nested && !rule.media)
+  .map((rule) => ({
+    selector: unwrapped(rule.selector),
+    declarations: rule.declarations.map(plain),
+  }));
 
 function classesIn(text) {
   const values = [...text.matchAll(/\sclass\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)];
-  return [...new Set(values.flatMap(match => (match[1] ?? match[2] ?? match[3]).split(/\s+/)).filter(Boolean))];
+  return [...new Set(values.flatMap((match) => (match[1] ?? match[2] ?? match[3]).split(/\s+/)).filter(Boolean))];
 }
 
 // Each utility class the diagram uses, with its CSS; one that nests (space-y-2) says for what.
 function utilitiesIn(text) {
-  const found = classesIn(text).map(name => [name, utility(name)]).filter(([, css]) => css != null);
+  const found = classesIn(text)
+    .map((name) => [name, utility(name)])
+    .filter(([, css]) => css != null);
   return Object.fromEntries(found.map(([name, css]) => [name, typeof css === 'string' ? { css } : css]));
 }
 
@@ -42,7 +49,11 @@ export function stylesOf(source) {
     return { rules: [], utilities: {}, defaults: DEFAULTS, tokens: TOKENS };
   }
   const rules = styleRules(text).map(({ index, selector, media, nested, declarations }) => ({
-    index, selector, media, nested, declarations: declarations.map(plain),
+    index,
+    selector,
+    media,
+    nested,
+    declarations: declarations.map(plain),
   }));
   return { rules, utilities: utilitiesIn(text), defaults: DEFAULTS, tokens: TOKENS };
 }

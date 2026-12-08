@@ -15,11 +15,12 @@ async function loadFace(family, source, descriptors) {
   } catch {}
 }
 
-const googleFace = face => loadFace(face.family, `url(${fontUrl(face)})`,
-  { weight: face.weight, unicodeRange: face.range });
+const googleFace = (face) =>
+  loadFace(face.family, `url(${fontUrl(face)})`, { weight: face.weight, unicodeRange: face.range });
 
 function fileFace(face) {
-  const format = typeOf(face.url)?.format, url = new URL(face.url, document.baseURI).href;
+  const format = typeOf(face.url)?.format,
+    url = new URL(face.url, document.baseURI).href;
   return loadFace(face.family, `url("${url}")${format ? ` format("${format}")` : ''}`, faceDescriptors(face));
 }
 

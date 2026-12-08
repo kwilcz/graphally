@@ -15,8 +15,9 @@ const INSTALL = 'https://github.com/kwilcz/graphally#install-for-your-agent';
 function readSkill(file) {
   const text = fs.readFileSync(file, 'utf8');
   const [, frontmatter = '', body = ''] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text) || [];
-  const fields = Object.fromEntries(frontmatter.split('\n')
-    .map(line => /^([a-z-]+): (.*)$/.exec(line)?.slice(1) || [line, '']));
+  const fields = Object.fromEntries(
+    frontmatter.split('\n').map((line) => /^([a-z-]+): (.*)$/.exec(line)?.slice(1) || [line, '']),
+  );
   return { fields, body };
 }
 
@@ -32,8 +33,10 @@ function checkFrontmatter(name, fields) {
 
 // Every reference and script the body names is graphally's.
 function checkBody(name, body) {
-  check(body.includes('../graphally/SKILL.md') && /Load the graphally skill/.test(body),
-    `${name}: it does not load graphally`);
+  check(
+    body.includes('../graphally/SKILL.md') && /Load the graphally skill/.test(body),
+    `${name}: it does not load graphally`,
+  );
   check(body.includes(INSTALL), `${name}: it does not say how to install graphally`);
   for (const [named] of body.matchAll(/(?:references|scripts)\/[\w.-]+\.(?:md|mjs)/g)) {
     check(fs.existsSync(path.join(skillDir, named)), `${name}: graphally has no ${named}`);
@@ -41,8 +44,9 @@ function checkBody(name, body) {
 }
 
 export function entrySkills() {
-  const names = fs.readdirSync(SKILLS)
-    .filter(name => name !== 'graphally' && fs.existsSync(path.join(SKILLS, name, 'SKILL.md')));
+  const names = fs
+    .readdirSync(SKILLS)
+    .filter((name) => name !== 'graphally' && fs.existsSync(path.join(SKILLS, name, 'SKILL.md')));
   check(names.includes('diagram') && names.length >= 2, `the entry skills are missing: ${names.join(', ')}`);
   for (const name of names) {
     const { fields, body } = readSkill(path.join(SKILLS, name, 'SKILL.md'));

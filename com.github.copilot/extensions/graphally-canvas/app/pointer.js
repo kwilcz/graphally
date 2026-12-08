@@ -16,9 +16,9 @@ const DRAG_SLOP = 4;
 const HANDLE_REACH = 7;
 const CURSORS = { col: 'ew-resize', row: 'ns-resize', link: 'crosshair' };
 
-const svgPoint = (svg, event) => new DOMPoint(event.clientX, event.clientY)
-  .matrixTransform(svg.getScreenCTM().inverse());
-const scaleOf = svg => svg.getScreenCTM().a;
+const svgPoint = (svg, event) =>
+  new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+const scaleOf = (svg) => svg.getScreenCTM().a;
 
 function clickTarget(model, { hit, grabbed, current }) {
   if (current && grabbed === current && hit !== current) return model.stepToward(current, hit);
@@ -30,8 +30,8 @@ const handleAt = (svg, actions, point) => actions.handleAt(point, HANDLE_REACH /
 
 // Follows the pointer from a press until it is let go, calling move and up with each point.
 function track(svg, press, { move, up }) {
-  const onMove = event => move(svgPoint(svg, event), event);
-  const onUp = event => {
+  const onMove = (event) => move(svgPoint(svg, event), event);
+  const onUp = (event) => {
     svg.removeEventListener('pointermove', onMove);
     svg.removeEventListener('pointerup', onUp);
     up(svgPoint(svg, event), event);
@@ -41,10 +41,13 @@ function track(svg, press, { move, up }) {
   svg.addEventListener('pointerup', onUp);
 }
 
-const anywhereOf = event => event.ctrlKey || event.metaKey;
+const anywhereOf = (event) => event.ctrlKey || event.metaKey;
 
 function followDrag(svg, model, actions, press) {
-  let dragging = false, drop = null, delta = { x: 0, y: 0 }, last = null;
+  let dragging = false,
+    drop = null,
+    delta = { x: 0, y: 0 },
+    last = null;
   const move = (point, event) => {
     last = point;
     delta = { x: point.x - press.point.x, y: point.y - press.point.y };
@@ -54,7 +57,7 @@ function followDrag(svg, model, actions, press) {
     if (dragging) actions.drag(press.grabbed, delta, drop, event.altKey, anywhere);
   };
   // Ctrl or Alt pressed or let go without a move changes the drag where it stands.
-  const modifiers = event => last && ['Control', 'Meta', 'Alt'].includes(event.key) && move(last, event);
+  const modifiers = (event) => last && ['Control', 'Meta', 'Alt'].includes(event.key) && move(last, event);
   addEventListener('keydown', modifiers);
   addEventListener('keyup', modifiers);
   track(svg, press, {
@@ -96,7 +99,9 @@ function press(svg, model, actions, event) {
   // The press is the canvas's: no text selection, no native drag.
   event.preventDefault();
   // The selection's own handles come first: they sit where lines meet its sides.
-  const point = svgPoint(svg, event), current = actions.selectedEntry(), handle = handleAt(svg, actions, point);
+  const point = svgPoint(svg, event),
+    current = actions.selectedEntry(),
+    handle = handleAt(svg, actions, point);
   if (handle?.kind === 'link') return followLink(svg, model, actions, { event, point, current });
   if (handle) return followResize(svg, model, actions, { event, point, current }, handle);
   const line = event.target.closest('.canvas-hit') && event.target.closest('g[data-edge]');
@@ -109,16 +114,17 @@ function press(svg, model, actions, event) {
 
 function hover(svg, model, actions, event) {
   if (event.buttons) return;
-  const point = svgPoint(svg, event), handle = handleAt(svg, actions, point);
+  const point = svgPoint(svg, event),
+    handle = handleAt(svg, actions, point);
   svg.style.cursor = handle ? CURSORS[handle.kind === 'link' ? 'link' : handle.axis] : '';
   actions.hover(handle ? null : model.at(point));
 }
 
 export function enablePointer(svg, model, actions) {
-  svg.addEventListener('pointerdown', event => press(svg, model, actions, event));
-  svg.addEventListener('pointermove', event => hover(svg, model, actions, event));
+  svg.addEventListener('pointerdown', (event) => press(svg, model, actions, event));
+  svg.addEventListener('pointermove', (event) => hover(svg, model, actions, event));
   svg.addEventListener('pointerleave', () => actions.hover(null));
-  svg.addEventListener('dblclick', event => {
+  svg.addEventListener('dblclick', (event) => {
     const line = event.target.closest('.canvas-hit') && event.target.closest('g[data-edge]');
     const point = svgPoint(svg, event);
     if (line) actions.editLabel(line.dataset.edge, point);

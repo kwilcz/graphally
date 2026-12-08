@@ -18,8 +18,20 @@ function hasCurl() {
 }
 
 const CURL_ARGS = [
-  '--silent', '--show-error', '--fail', '--location', '--retry', '2', '--create-dirs',
-  '--max-time', '120', '--parallel', '--parallel-max', '16', '-K', '-',
+  '--silent',
+  '--show-error',
+  '--fail',
+  '--location',
+  '--retry',
+  '2',
+  '--create-dirs',
+  '--max-time',
+  '120',
+  '--parallel',
+  '--parallel-max',
+  '16',
+  '-K',
+  '-',
 ];
 
 function curlDownload(pairs) {
@@ -27,10 +39,12 @@ function curlDownload(pairs) {
   return new Promise((resolve, reject) => {
     const curl = spawn('curl', CURL_ARGS, { stdio: ['pipe', 'ignore', 'pipe'] });
     let errors = '';
-    curl.stderr.on('data', data => { errors += data; });
+    curl.stderr.on('data', (data) => {
+      errors += data;
+    });
     curl.on('error', reject);
-    const curlError = code => new Error(errors.trim().split('\n').pop() || `curl exited with ${code}`);
-    curl.on('close', code => (code === 0 ? resolve() : reject(curlError(code))));
+    const curlError = (code) => new Error(errors.trim().split('\n').pop() || `curl exited with ${code}`);
+    curl.on('close', (code) => (code === 0 ? resolve() : reject(curlError(code))));
     curl.stdin.end(`${config}\n`);
   });
 }

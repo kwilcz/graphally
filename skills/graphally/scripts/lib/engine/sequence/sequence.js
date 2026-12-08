@@ -28,24 +28,28 @@ const make = (cls, html = '') => {
   return element;
 };
 const HTML_ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
-const escapeHtml = text => String(text).replace(/[&<>"]/g, c => HTML_ENTITIES[c]);
-const guardOf = guard => (guard ? `<span class=guard>[${escapeHtml(guard)}]</span>` : '');
+const escapeHtml = (text) => String(text).replace(/[&<>"]/g, (c) => HTML_ENTITIES[c]);
+const guardOf = (guard) => (guard ? `<span class=guard>[${escapeHtml(guard)}]</span>` : '');
 
 // Rows in document order: a fragment takes a row for its tab and one to close it, an else a row
 // for its divider, a message one row. Participants hold the first row.
 class SequenceLayout {
   constructor(box, participants, options, problems) {
     Object.assign(this, { box, participants, options, problems });
-    this.ids = participants.map(participant => participant.id);
+    this.ids = participants.map((participant) => participant.id);
     this.row = 2;
     this.count = 0;
     this.messages = [];
     this.fragments = [];
   }
 
-  column(id) { return this.ids.indexOf(id); }
+  column(id) {
+    return this.ids.indexOf(id);
+  }
 
-  span(lo, hi) { return `${this.ids[lo]}-s / ${this.ids[hi]}-e`; }
+  span(lo, hi) {
+    return `${this.ids[lo]}-s / ${this.ids[hi]}-e`;
+  }
 
   // A grid column per participant, its lines named <id>-s and <id>-e.
   layOutColumns() {
@@ -72,7 +76,9 @@ class SequenceLayout {
 
   // A message on its row, across its two participants; to oneself, it gets the class self.
   message(element) {
-    const { from, to } = element.dataset, a = this.column(from), b = this.column(to);
+    const { from, to } = element.dataset,
+      a = this.column(from),
+      b = this.column(to);
     if (a < 0 || b < 0) {
       this.problems.push({ rule: 'unknown-id', id: a < 0 ? from : to, on: element.textContent.trim().slice(0, 40) });
       return;
@@ -82,8 +88,12 @@ class SequenceLayout {
     if (a === b) element.classList.add('self');
     element.append(this.labelOf(element));
     this.messages.push({
-      element, a, b, row: this.row++,
-      reply: element.matches('.reply'), async: element.matches('.async'),
+      element,
+      a,
+      b,
+      row: this.row++,
+      reply: element.matches('.reply'),
+      async: element.matches('.async'),
     });
   }
 
@@ -109,7 +119,7 @@ class SequenceLayout {
     const before = this.messages.length;
     this.walk(element, depth + 1);
     const last = this.ids.length - 1;
-    const columnsTouched = m => (m.a === m.b ? [m.a, Math.min(m.a + 1, last)] : [m.a, m.b]);
+    const columnsTouched = (m) => (m.a === m.b ? [m.a, Math.min(m.a + 1, last)] : [m.a, m.b]);
     fragment.cols = this.messages.slice(before).flatMap(columnsTouched);
     fragment.end = this.row++;
     element.style.display = 'contents';
@@ -122,7 +132,9 @@ class SequenceLayout {
 
   // A fragment's box, tab, else dividers and end, inset from the lifelines it spans.
   fragmentMarks({ element, depth, start, end, elses, cols }) {
-    const columns = cols.length ? cols : [0], lo = Math.min(...columns), hi = Math.max(...columns);
+    const columns = cols.length ? cols : [0],
+      lo = Math.min(...columns),
+      hi = Math.max(...columns);
     const placed = (mark, row) => {
       Object.assign(mark.style, { gridRow: row, gridColumn: this.span(lo, hi) });
       mark.style.setProperty('--k', hi - lo + 1);
@@ -133,7 +145,7 @@ class SequenceLayout {
     return [
       placed(make(`frag-box ${kind || ''}`), `${start} / ${end + 1}`),
       placed(make('frag-tab', `<b>${escapeHtml(kind || 'opt')}</b>${guardOf(guard)}`), String(start)),
-      ...elses.map(divider => placed(make('frag-else', guardOf(divider.guard)), String(divider.row))),
+      ...elses.map((divider) => placed(make('frag-else', guardOf(divider.guard)), String(divider.row))),
       placed(make('frag-end'), String(end)),
     ];
   }
@@ -142,9 +154,13 @@ class SequenceLayout {
   groups() {
     const groups = [];
     for (const group of this.box.querySelectorAll(':scope > [data-who-group]')) {
-      const columns = group.dataset.whoGroup.split(/[\s,]+/).map(id => this.column(id)).filter(column => column >= 0);
+      const columns = group.dataset.whoGroup
+        .split(/[\s,]+/)
+        .map((id) => this.column(id))
+        .filter((column) => column >= 0);
       if (!columns.length) continue;
-      const lo = Math.min(...columns), hi = Math.max(...columns);
+      const lo = Math.min(...columns),
+        hi = Math.max(...columns);
       Object.assign(group.style, { gridRow: `1 / ${this.row}`, gridColumn: this.span(lo, hi) });
       group.style.setProperty('--k', hi - lo + 1);
       group.classList.add('who-group');
@@ -164,7 +180,7 @@ class SequenceLayout {
     if (!this.options.activations) return [];
     return this.messages.flatMap((call, index) => {
       if (call.reply || call.async || call.a === call.b) return [];
-      const reply = this.messages.slice(index + 1).find(m => m.reply && m.a === call.b && m.b === call.a);
+      const reply = this.messages.slice(index + 1).find((m) => m.reply && m.a === call.b && m.b === call.a);
       const activation = make('activation');
       Object.assign(activation.style, {
         gridRow: `${call.row + 1} / ${(reply ? reply.row : call.row + 1) + 1}`,
@@ -177,9 +193,9 @@ class SequenceLayout {
   run() {
     this.layOutColumns();
     this.walk(this.box, 0);
-    const marks = this.fragments.flatMap(fragment => this.fragmentMarks(fragment));
+    const marks = this.fragments.flatMap((fragment) => this.fragmentMarks(fragment));
     const groups = this.groups().reverse();
-    this.box.prepend(...groups, ...marks, ...this.ids.map(id => this.lifeline(id)), ...this.activations());
+    this.box.prepend(...groups, ...marks, ...this.ids.map((id) => this.lifeline(id)), ...this.activations());
     return { participants: this.ids, rows: this.row - 1, messages: this.messages.length };
   }
 }

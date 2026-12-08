@@ -63,7 +63,7 @@ export async function runQueue() {
 
 function printTable() {
   const rows = [['sample', 'stable: nodes', 'in group', 'sides', 'recompute: nodes', 'in group', 'sides'], ...table];
-  const widths = rows[0].map((heading, i) => Math.max(...rows.map(row => String(row[i]).length)));
+  const widths = rows[0].map((heading, i) => Math.max(...rows.map((row) => String(row[i]).length)));
   for (const row of rows) {
     const cells = row.map((cell, i) => String(cell).padEnd(widths[i]));
     console.log(`  ${cells.join('  ')}`.trimEnd());

@@ -1,19 +1,14 @@
 # Figures for proposals and solution designs
 
-A proposal, a statement of work or a solution design needs figures that look designed: a
-governance pyramid, a scope target, a solution drawn as layers. They are still a grid with
-text in boxes; three techniques give them their shape. Reach for them in this order:
+A proposal, a statement of work or a solution design needs figures that look designed: a governance pyramid, a scope target, a solution drawn as layers. They are still a grid with text in boxes; three techniques give them their shape. Reach for them in this order:
 
 1. **`clip-path: polygon(…)`** cuts any box into a straight-edged shape, in CSS.
 2. **A before-script that places elements by angle and distance** makes a radial layout.
-3. **The drawing script** draws geometry around empty cells the layout placed: 3D slabs,
-   spokes, arrows along a slope.
+3. **The drawing script** draws geometry around empty cells the layout placed: 3D slabs, spokes, arrows along a slope.
 
 ## A shape cut in CSS: the governance pyramid
 
-One organisation's levels on the left, the other's on the right, the meeting where each
-level meets its counterpart in the middle. Every tier is a full-width box in its grid cell, cut
-by `clip-path`; together the tiers make one pyramid split down the middle.
+One organisation's levels on the left, the other's on the right, the meeting where each level meets its counterpart in the middle. Every tier is a full-width box in its grid cell, cut by `clip-path`; together the tiers make one pyramid split down the middle.
 
 ```html
 <diagram width=1000 title="Building the new wing" subtitle="Hospital and contractor, level by level">
@@ -55,27 +50,15 @@ for (const n of [1, 2, 3]) {
 </diagram>
 ```
 
-- **One slope**: with no gap between tiers, the slanted edge steps evenly. For three
-  tiers it runs 60% → 40% → 20% → 0: each tier starts where the one above ends. With a
-  gap between tiers, take each tier's values at its own top and bottom on one line from
-  the apex to the base, or the edge breaks at every gap.
-- **Percentages are of the box**, so the shape follows the column width. `px` and `calc()`
-  work too: `polygon(0 0, calc(100% - 20px) 0, 100% 50%, …)`.
-- **Text stays in the visible part**: align it toward the wide side (`text-align: right`
-  on the left half) and keep it short enough for the narrowest tier.
-- **Colour by level**, the same on both sides (`--ink`, `--woad`, `--lane-a`): the halves
-  read as one pyramid, and the dark apex marks seniority.
-- **Arrows along the outer slopes** (one flow up a side, another down the other) come
-  from the script, between points on the tiers' corners:
-  `const lo = el('c3').bottomLeft.left(28), hi = el('c1').topLeft.move(el('c1').w * 0.6 - 28, 0);
-  arrow(lerp(lo, hi, 0.1), lerp(lo, hi, 0.8), { color: 'rust' })`. Leave the page a
-  margin on that side, or the arrow runs past it (`page-overflow`).
+- **One slope**: with no gap between tiers, the slanted edge steps evenly. For three tiers it runs 60% → 40% → 20% → 0: each tier starts where the one above ends. With a gap between tiers, take each tier's values at its own top and bottom on one line from the apex to the base, or the edge breaks at every gap.
+- **Percentages are of the box**, so the shape follows the column width. `px` and `calc()` work too: `polygon(0 0, calc(100% - 20px) 0, 100% 50%, …)`.
+- **Text stays in the visible part**: align it toward the wide side (`text-align: right` on the left half) and keep it short enough for the narrowest tier.
+- **Colour by level**, the same on both sides (`--ink`, `--woad`, `--lane-a`): the halves read as one pyramid, and the dark apex marks seniority.
+- **Arrows along the outer slopes** (one flow up a side, another down the other) come from the script, between points on the tiers' corners: `const lo = el('c3').bottomLeft.left(28), hi = el('c1').topLeft.move(el('c1').w * 0.6 - 28, 0); arrow(lerp(lo, hi, 0.1), lerp(lo, hi, 0.8), { color: 'rust' })`. Leave the page a margin on that side, or the arrow runs past it (`page-overflow`).
 
 ## A radial layout: the scope target
 
-Rings for certainty (committed at the centre, options around it, excluded outside) and
-spokes for areas. The rings are `shape=semicircle` boxes stacked in one corner of the
-container; the items are placed by angle and distance.
+Rings for certainty (committed at the centre, options around it, excluded outside) and spokes for areas. The rings are `shape=semicircle` boxes stacked in one corner of the container; the items are placed by angle and distance.
 
 ```html
 <diagram width=900 title="What the relaunch includes" subtitle="Committed at the centre, options around it, the rest outside">
@@ -118,30 +101,16 @@ draw.moveTo(el('core').top).lineTo(el('core').top.up(330)).style({ color: 'card'
 </diagram>
 ```
 
-- **Rings**: absolutely placed `semicircle` boxes, each twice as wide as it is high,
-  bottom-centred (`bottom: 0; left: 50%; translate: -50% 0`), largest first so the smaller
-  ones paint over it. A full target is the same with `border-radius: 50%` boxes centred
-  on both axes.
-- **Placing by angle**: `data-r` (distance from the centre in px) and `data-a` (degrees,
-  0 to the right, 90 straight up) on each item; the before-script turns them into `left`
-  and `top`, and `translate: -50% -50%` centres the item on its point. Copy the script as
-  it is.
-- **Choosing the points**: put an item in the middle of its ring band (`data-r` halfway
-  between two radii) and its area (`data-a` halfway between two spokes). Two items in one
-  band and area go one above the other: near the horizontal (angles near 0 and 180) vary
-  `data-a`; near the vertical vary `data-r`.
-- **Spokes** are drawn by the script from the core outwards, in `card` colour, so they read
-  as gaps between the areas. Area names go outside the outer ring, placed like the items.
-- **A ruler under the rings** (a grid row whose columns match the ring widths) names the
-  rings without a legend.
-- `line-through` on out-of-scope items (`text-decoration: line-through` or the
-  `line-through` class) says "not this" in the text itself.
+- **Rings**: absolutely placed `semicircle` boxes, each twice as wide as it is high, bottom-centred (`bottom: 0; left: 50%; translate: -50% 0`), largest first so the smaller ones paint over it. A full target is the same with `border-radius: 50%` boxes centred on both axes.
+- **Placing by angle**: `data-r` (distance from the centre in px) and `data-a` (degrees, 0 to the right, 90 straight up) on each item; the before-script turns them into `left` and `top`, and `translate: -50% -50%` centres the item on its point. Copy the script as it is.
+- **Choosing the points**: put an item in the middle of its ring band (`data-r` halfway between two radii) and its area (`data-a` halfway between two spokes). Two items in one band and area go one above the other: near the horizontal (angles near 0 and 180) vary `data-a`; near the vertical vary `data-r`.
+- **Spokes** are drawn by the script from the core outwards, in `card` colour, so they read as gaps between the areas. Area names go outside the outer ring, placed like the items.
+- **A ruler under the rings** (a grid row whose columns match the ring widths) names the rings without a legend.
+- `line-through` on out-of-scope items (`text-decoration: line-through` or the `line-through` class) says "not this" in the text itself.
 
 ## Drawing on the layout: the solution stack
 
-Each layer is a row: an empty cell on the left, where the script draws an isometric slab,
-and beside it the layer's name, in its colour, over what it holds. The layout decides where each layer
-is; the script only draws around those points.
+Each layer is a row: an empty cell on the left, where the script draws an isometric slab, and beside it the layer's name, in its colour, over what it holds. The layout decides where each layer is; the script only draws around those points.
 
 ```html
 <diagram width=620 title="The lending service, in layers" subtitle="Each layer and what it is built from">
@@ -177,26 +146,16 @@ for (let i = slabs.length - 1; i >= 0; i--) {
 </diagram>
 ```
 
-- **Empty cells as anchors**: `<i class=slab></i>` takes a grid cell and paints nothing;
-  the script reads its `.center`. Change the grid and the slabs follow.
-- **Back to front**: drawings paint in the order the script makes them, so draw the
-  bottom layer first and each slab covers the one below.
-- **Shades that follow the theme**: the top face in the pale token (`--lane-a`), one side
-  in the strong token, the other in `color-mix(in srgb, var(--woad) 65%, var(--ink))`. In
-  the dark theme the tokens change and the mix follows, in the script and in page CSS alike.
-- **An icon on each slab**: `icon(c.down(16), 'app service', { size: 28 })` sits on the
-  visible front of the top face.
-- **Leaders** from each slab's right corner to its card are straight `draw` lines with a
-  `dot` tail, level because the slab and the card share a grid row.
+- **Empty cells as anchors**: `<i class=slab></i>` takes a grid cell and paints nothing; the script reads its `.center`. Change the grid and the slabs follow.
+- **Back to front**: drawings paint in the order the script makes them, so draw the bottom layer first and each slab covers the one below.
+- **Shades that follow the theme**: the top face in the pale token (`--lane-a`), one side in the strong token, the other in `color-mix(in srgb, var(--woad) 65%, var(--ink))`. In the dark theme the tokens change and the mix follows, in the script and in page CSS alike.
+- **An icon on each slab**: `icon(c.down(16), 'app service', { size: 28 })` sits on the visible front of the top face.
+- **Leaders** from each slab's right corner to its card are straight `draw` lines with a `dot` tail, level because the slab and the card share a grid row.
 - **The figure grows** to hold what the script draws, below and to the right of the page.
 
 ## Pitfalls
 
-- A clipped box still takes its whole rectangle in the layout: text placed in the cut-away
-  part is invisible but still collides with its neighbours.
-- The script's drawings paint above the page. Draw them where no text is, or draw every
-  overlapping piece in the script, in order.
-- Hex colours stay the same in the dark theme: use the tokens, and for extra shades a
-  `color-mix()` of tokens, which follows the theme.
-- A `semicircle`'s border runs along its flat base too. Set the rings on a ruler or a
-  baseline that covers it, or leave the border off (`border: 0`).
+- A clipped box still takes its whole rectangle in the layout: text placed in the cut-away part is invisible but still collides with its neighbours.
+- The script's drawings paint above the page. Draw them where no text is, or draw every overlapping piece in the script, in order.
+- Hex colours stay the same in the dark theme: use the tokens, and for extra shades a `color-mix()` of tokens, which follows the theme.
+- A `semicircle`'s border runs along its flat base too. Set the rings on a ruler or a baseline that covers it, or leave the border off (`border: 0`).

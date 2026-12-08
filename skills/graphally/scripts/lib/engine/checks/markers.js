@@ -23,7 +23,7 @@ function channels(color) {
 
 // Relative luminance (WCAG 2.1).
 function luminance([red, green, blue]) {
-  const linear = value => {
+  const linear = (value) => {
     const c = value / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   };
@@ -47,7 +47,7 @@ function backgroundOf(element) {
 // Whether the shape is an event whose marker is drawn filled: it throws, and has a marker at all.
 function throwsMarker(shape) {
   const event = shape.base === 'end' || (shape.base === 'event' && shape.marks.includes('throw'));
-  return event && shape.marks.some(mark => GLYPH[mark]);
+  return event && shape.marks.some((mark) => GLYPH[mark]);
 }
 
 // markerColor: the computed colour the marker is painted in (--marker, else the border's).
@@ -59,8 +59,12 @@ export function checkThrowMarker(figure, element, shape, markerColor) {
   if (ratio >= MINIMUM) return;
   const name = element.id || element.textContent.trim().slice(0, 40) || shape.base;
   figure.problems.push({
-    rule: 'marker-light', warn: true, item: name, contrast: `${ratio.toFixed(1)}:1`,
-    hint: 'a throwing event\'s marker needs a dark fill (BPMN 2.0.2, 7.5), at least 4.5:1 against the '
-      + 'event\'s fill: set --marker on the event (var(--ink), or a darker shade of its colour)',
+    rule: 'marker-light',
+    warn: true,
+    item: name,
+    contrast: `${ratio.toFixed(1)}:1`,
+    hint:
+      "a throwing event's marker needs a dark fill (BPMN 2.0.2, 7.5), at least 4.5:1 against the " +
+      "event's fill: set --marker on the event (var(--ink), or a darker shade of its colour)",
   });
 }

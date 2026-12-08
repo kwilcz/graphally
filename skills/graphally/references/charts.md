@@ -1,9 +1,6 @@
 # Phase and role charts, matrices, anything else
 
-Any figure is a grid. A phase and role chart has a label column and one column per stage;
-rows are what happens in each stage. Bands of cards line up with the stages through
-`subgrid`. Gates and other marks on a boundary come from the drawing script, placed from
-the elements on either side.
+Any figure is a grid. A phase and role chart has a label column and one column per stage; rows are what happens in each stage. Bands of cards line up with the stages through `subgrid`. Gates and other marks on a boundary come from the drawing script, placed from the elements on either side.
 
 ```html
 <diagram width=1300 title="Making the book" subtitle="From manuscript to bookshop">
@@ -54,25 +51,13 @@ for (let i = 0; i < 4; i++) arrow(el('c' + i).bottom, el('v' + i).top, { color: 
 
 ## How to
 
-- **Columns are stages**: `grid-cols-[160px_repeat(N,minmax(0,1fr))]`, a label column and
-  N equal columns. A phase spans its stages (`col-[2/4]`). A chevron (`shape=chevron`, the
-  first one `chevron-start`) is one shape for it; a tinted column behind its stages, a band
-  across the top, or a line that climbs from phase to phase are others. Choose the one that
-  shows the point, not the one in the example.
-- **Bands that line up with the stages**: `grid-column: 2 / -1; display: grid;
-  grid-template-columns: subgrid`. Each card in the band falls into its stage's column.
-- **Boundaries**: the x of the boundary after stage i is `mid(el(si).right, el(si+1).left).x`.
-  Put gates, dividers or a loop marker there with `gate`, `draw` or `shape`.
-- **A centred card over two stages** (a decision between them): span the two columns and
-  `justify-self-center` with a width: `col-[3/5] justify-self-center w-[260px]`.
-- **A spine behind a row of cards** (a flow line through a band): an absolutely placed
-  element first in the band (`absolute left-0 right-0 top-1/2 h-[3px] bg-woad`), cards
-  after it with `position: relative`; the script's drawings paint above the page, so a
-  line that must pass behind boxes belongs in the page.
-- **Matrices** are a grid with a header row and column; **step cards** a flex row with
-  `arrow` between neighbours.
-- **Colours of your own** belong in CSS variables on the container, so one change recolours
-  the chart; theme tokens follow the dark theme, hex colours do not.
+- **Columns are stages**: `grid-cols-[160px_repeat(N,minmax(0,1fr))]`, a label column and N equal columns. A phase spans its stages (`col-[2/4]`). A chevron (`shape=chevron`, the first one `chevron-start`) is one shape for it; a tinted column behind its stages, a band across the top, or a line that climbs from phase to phase are others. Choose the one that shows the point, not the one in the example.
+- **Bands that line up with the stages**: `grid-column: 2 / -1; display: grid; grid-template-columns: subgrid`. Each card in the band falls into its stage's column.
+- **Boundaries**: the x of the boundary after stage i is `mid(el(si).right, el(si+1).left).x`. Put gates, dividers or a loop marker there with `gate`, `draw` or `shape`.
+- **A centred card over two stages** (a decision between them): span the two columns and `justify-self-center` with a width: `col-[3/5] justify-self-center w-[260px]`.
+- **A spine behind a row of cards** (a flow line through a band): an absolutely placed element first in the band (`absolute left-0 right-0 top-1/2 h-[3px] bg-woad`), cards after it with `position: relative`; the script's drawings paint above the page, so a line that must pass behind boxes belongs in the page.
+- **Matrices** are a grid with a header row and column; **step cards** a flex row with `arrow` between neighbours.
+- **Colours of your own** belong in CSS variables on the container, so one change recolours the chart; theme tokens follow the dark theme, hex colours do not.
 
 ## Pitfalls
 

@@ -1,0 +1,10 @@
+# Build output: node tools/build-viewer.mjs writes it from scripts/lib.
+skills/graphally/viewer/
+# Diagrams are written by hand or by agents and rendered as they stand; reflowing their markup would change whitespace the layout sees.
+*.html
+# Rendered figures.
+*.svg
+# npm writes it.
+package-lock.json
+# Written verbatim into every standalone SVG and read by the engine's patterns: kept as it is.
+skills/graphally/assets/theme.css

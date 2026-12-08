@@ -10,13 +10,23 @@ import { findBrowser, BROWSER_HINT } from './find-browser.mjs';
 import { DevtoolsPipe } from './devtools-pipe.mjs';
 
 const ARGS = [
-  '--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check',
-  '--disable-gpu', '--hide-scrollbars', '--mute-audio', '--disable-extensions',
-  '--disable-background-networking', '--disable-sync', '--disable-component-update',
-  '--password-store=basic', '--use-mock-keychain',
+  '--headless=new',
+  '--remote-debugging-pipe',
+  '--no-first-run',
+  '--no-default-browser-check',
+  '--disable-gpu',
+  '--hide-scrollbars',
+  '--mute-audio',
+  '--disable-extensions',
+  '--disable-background-networking',
+  '--disable-sync',
+  '--disable-component-update',
+  '--password-store=basic',
+  '--use-mock-keychain',
   // Several pages render at once, and Chrome would throttle all but the one in front: their
   // timers slow down and a screenshot waits for a frame that comes seconds late, or never.
-  '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
+  '--disable-background-timer-throttling',
+  '--disable-backgrounding-occluded-windows',
   '--disable-renderer-backgrounding',
 ];
 
@@ -34,7 +44,9 @@ function argsFor(profile) {
 // The browser's last lines on stderr, for an error that says why it stopped.
 function lastErrors(stream) {
   let text = '';
-  stream.on('data', data => { text = (text + data).slice(-2000); });
+  stream.on('data', (data) => {
+    text = (text + data).slice(-2000);
+  });
   return () => (text ? `\n${text.trim().split('\n').slice(-3).join('\n')}` : '');
 }
 
@@ -43,9 +55,13 @@ class Browser {
     Object.assign(this, { process, pipe, profile, spare: null });
   }
 
-  send(method, params, sessionId) { return this.pipe.send(method, params, sessionId); }
+  send(method, params, sessionId) {
+    return this.pipe.send(method, params, sessionId);
+  }
 
-  on(listener) { this.pipe.on(listener); }
+  on(listener) {
+    this.pipe.on(listener);
+  }
 
   // The tab Chrome opened at start (about:blank): the first page uses it instead of a new one.
   takeSpare() {
@@ -60,9 +76,9 @@ class Browser {
   async close() {
     const child = this.process;
     child.removeAllListeners('exit');
-    const exited = new Promise(resolve => child.once('exit', resolve));
+    const exited = new Promise((resolve) => child.once('exit', resolve));
     child.kill('SIGKILL');
-    await Promise.race([exited, new Promise(resolve => setTimeout(resolve, 2000).unref())]);
+    await Promise.race([exited, new Promise((resolve) => setTimeout(resolve, 2000).unref())]);
     for (const stream of [child.stdio[3], child.stdio[4], child.stdio[2]]) stream.destroy();
     child.unref();
     try {
@@ -74,19 +90,21 @@ class Browser {
 export async function launch() {
   const executable = findBrowser();
   if (!executable) throw new Error(BROWSER_HINT);
-  const base = tempBase(), profile = fs.mkdtempSync(path.join(base, 'graphally-'));
+  const base = tempBase(),
+    profile = fs.mkdtempSync(path.join(base, 'graphally-'));
   const env = base !== os.tmpdir() ? { env: { ...process.env, TMPDIR: base } } : {};
   const child = spawn(executable, argsFor(profile), { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'], ...env });
-  const errors = lastErrors(child.stdio[2]), pipe = new DevtoolsPipe(child.stdio[3], child.stdio[4]);
+  const errors = lastErrors(child.stdio[2]),
+    pipe = new DevtoolsPipe(child.stdio[3], child.stdio[4]);
   // The install hint helps only when the browser could not be started; an exit is the browser's own error.
-  child.on('error', error => {
+  child.on('error', (error) => {
     const message = `could not start ${executable}: ${error.message}${errors()}\n${BROWSER_HINT}`;
     pipe.fail(new Error(message));
   });
-  child.on('exit', code => pipe.fail(new Error(`the browser (${executable}) exited (code ${code})${errors()}`)));
+  child.on('exit', (code) => pipe.fail(new Error(`the browser (${executable}) exited (code ${code})${errors()}`)));
   await pipe.send('Browser.getVersion');
   const browser = new Browser(child, pipe, profile);
   const { targetInfos = [] } = await pipe.send('Target.getTargets').catch(() => ({}));
-  browser.spare = targetInfos.find(target => target.type === 'page')?.targetId || null;
+  browser.spare = targetInfos.find((target) => target.type === 'page')?.targetId || null;
   return browser;
 }

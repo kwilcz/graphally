@@ -15,13 +15,19 @@ const contains = ({ x, y, w, h }, point) => point.x >= x && point.x <= x + w && 
 // The strips of a grid a dragged element could grow, each with the axis it grows and its track count.
 export function growStrips(model, grid, dragged, scale = 1) {
   if (grid?.layout.kind !== 'grid' || grid.layout.areas) return [];
-  const axes = gridAxes(model, grid, dragged), { x, y, w, h } = grid.box, reach = REACH / scale;
+  const axes = gridAxes(model, grid, dragged),
+    { x, y, w, h } = grid.box,
+    reach = REACH / scale;
   // A box that spans its grid's whole axis (1 / -1) goes into no single new track of it.
-  const spansAll = axis => dragged.parent === grid.src && String(dragged.place?.[axis]?.[1]).startsWith('-');
-  return ['col', 'row'].filter(axis => axes[axis] && !spansAll(axis) && trackOwner(model, grid, axis)).map(axis => ({
-    axis, grid, count: tracksOf(model, trackOwner(model, grid, axis), axis).length,
-    rect: axis === 'col' ? { x: x + w, y, w: reach, h } : { x, y: y + h, w, h: reach },
-  }));
+  const spansAll = (axis) => dragged.parent === grid.src && String(dragged.place?.[axis]?.[1]).startsWith('-');
+  return ['col', 'row']
+    .filter((axis) => axes[axis] && !spansAll(axis) && trackOwner(model, grid, axis))
+    .map((axis) => ({
+      axis,
+      grid,
+      count: tracksOf(model, trackOwner(model, grid, axis), axis).length,
+      rect: axis === 'col' ? { x: x + w, y, w: reach, h } : { x, y: y + h, w, h: reach },
+    }));
 }
 
 // The track under the pointer on the axis a strip does not grow, or none when no line places it.
@@ -37,14 +43,20 @@ const area = ({ box }) => box.w * box.h;
 // The drop for a point in a strip of a grid that can take the element, or null; where the strips
 // of a grid and of one inside it overlap (a lane in its process), the inner one's.
 export function growDrop(model, dragged, point, anywhere, scale) {
-  const grids = model.holdersFor(dragged, anywhere).filter(entry => entry.layout.kind === 'grid');
+  const grids = model.holdersFor(dragged, anywhere).filter((entry) => entry.layout.kind === 'grid');
   for (const grid of grids.sort((one, other) => area(one) - area(other))) {
-    const strip = growStrips(model, grid, dragged, scale).find(found => contains(found.rect, point));
+    const strip = growStrips(model, grid, dragged, scale).find((found) => contains(found.rect, point));
     if (!strip) continue;
     const cells = { col: null, row: null, [strip.axis]: { start: strip.count + 1, span: 1 } };
     cells[strip.axis === 'col' ? 'row' : 'col'] = across(model, strip, dragged, point);
     return {
-      kind: 'cell', grid: grid.src, grow: strip.axis, ...cells, rect: strip.rect, swap: null, noop: false,
+      kind: 'cell',
+      grid: grid.src,
+      grow: strip.axis,
+      ...cells,
+      rect: strip.rect,
+      swap: null,
+      noop: false,
       into: grid.src !== dragged.parent ? grid.src : null,
     };
   }
