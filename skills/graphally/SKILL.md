@@ -107,8 +107,8 @@ designs than those who plan longer (Dow et al., *Creativity & Cognition*, 2009).
    one-pager), `infographics.md`; for a figure in a proposal or a solution design,
    `documents.md`. Every other reference is a lookup: search it for the
    technique, class, shape or call you need rather than reading it whole. Everything the format offers is in these
-   references and the format in brief below: the engine's code in `scripts/` never needs
-   reading.
+   references and the format in brief below; the engine's code in `scripts/` needs reading
+   only where a reference points to it.
 3. **Write.** Build each element the design needs for this content (`design.md`, The look).
    The examples and the building blocks show techniques; a figure takes nothing from them
    unchanged unless the user asked for a plain one. Ids name what the
@@ -201,7 +201,8 @@ application's path, so no lines join the stations; the red stops and their notes
 <script type="graphally">
 // A dashed leader from each slow station down to what holds it up.
 const stalls = all('.stall');
-all('.slow').forEach((s, i) => draw.moveTo(s.bottom).lineTo(pt(s.center.x, stalls[i].y)).style({ color: 'rust', dashed: true }));
+all('.slow').forEach((station, index) =>
+  draw.moveTo(station.bottom).lineTo(pt(station.center.x, stalls[index].y)).style({ color: 'rust', dashed: true }));
 </script>
 </diagram>
 ```
@@ -229,14 +230,15 @@ all('.slow').forEach((s, i) => draw.moveTo(s.bottom).lineTo(pt(s.center.x, stall
 - **Motion**: `"flow": true` on a connection moves gaps and a dot along it; `data-step="1"`,
   `"2"`… make elements appear in order, once; `animate(target, keyframes, options)` in the
   drawing script moves an element or a drawn mark, as `element.animate` does. The still figure stays complete: PNGs, print
-  and reduced motion show it. Move only what carries the point.
+  and reduced motion show it. Move only what carries the point
+  ([references/motion.md](references/motion.md)).
 - **Labels that must not move boxes** (a column's heading, a caption, a note): hang them
   with `position: absolute` from a `relative` parent, so centring counts only the boxes and
   lines run straight; leave them room.
 - **Shapes**: `shape="cylinder"` on any element draws it as that shape: `diamond`,
   `hexagon`, `chevron`, `semicircle`, `document`, `cloud`, BPMN `task`, `start`, `end`,
-  `gateway exclusive`, `event timer` and more. `clip-path: polygon(…)` cuts any other
-  straight-edged shape.
+  `gateway exclusive`, `event timer` and more (the BPMN and flowchart shapes and markers
+  are in `process.md`). `clip-path: polygon(…)` cuts any other straight-edged shape.
 - **Icons**: `<icon name="app service">`: Azure and AWS services by loose names, a generic
   set (`user`, `database`), Phosphor line icons for any other idea (`ph:rocket-launch`), and a
   company's own set from a folder or a sprite (`icon-sets="acme: ../brand/icons"` on
@@ -272,7 +274,7 @@ all('.slow').forEach((s, i) => draw.moveTo(s.bottom).lineTo(pt(s.center.x, stall
 - **Themes**: `--themes` writes `diagram-dark.svg` beside the light one; `--dark` draws
   dark only.
 
-The whole format, with every class, shape, option and call: [references/format.md](references/format.md).
+Every class, shape, option and call: [references/format.md](references/format.md) and the topic pages it points to.
 
 ## Problems and fixes
 
@@ -288,7 +290,7 @@ The whole format, with every class, shape, option and call: [references/format.m
 | `page-overflow` | the content is wider than `width`: widen `width`, or narrow the columns |
 | `text-overlap` | two texts collide (quoted in `texts`): give one more room, or move one |
 | `warning: flow-missing` | a BPMN step no sequence flow reaches or leaves: add the flow it names |
-| `line-through-text`, `text-cut`, `marker-overlap` | a line through a title, a label past the page's edge, a label under a task's marker: move it clear (`format.md`, Problems) |
+| `line-through-text`, `text-cut`, `marker-overlap` | a line through a title, a label past the page's edge, a label under a task's marker: move it clear as the hint says |
 | `warning: class-taken` | a class of yours shares a building block's name, and the block's look stays under your rule: set what it names, or rename your class |
 | `warning: font-missing` | a Google family or an `@font-face` file could not be loaded: check the name on fonts.google.com, or the file's path; the text falls back |
 | `warning: box-overflow` | a box or text sticks out of the drawn box holding it: widen the holder or narrow what is inside. A warning, so the render passes: leave it when it is meant |
@@ -313,13 +315,14 @@ searched when the build needs one.
 | Icons: choosing a set, cloud services, line icons, a company's own icon set | [references/icons.md](references/icons.md) |
 | Zones (internet, cloud estate, on-premises) and the crossings between them, containers in containers (VNets, subnets), peering and private links | [references/network.md](references/network.md) |
 | Hierarchies and org charts: levels named, how much sits under each node, branches by colour; the grid and buses underneath | [references/hierarchy.md](references/hierarchy.md) |
-| BPMN: the standard, lanes, events and gateways, and what is designed within it | [references/process.md](references/process.md) |
+| BPMN and standard flowcharts (ISO 5807): the standards, lanes, events, gateways and markers, and what is designed within them | [references/process.md](references/process.md) |
 | UML sequence standard and what is designed within it; participants, messages, fragments | [references/sequence.md](references/sequence.md) |
 | Dates as grid columns: bars, milestones, dependencies | [references/plan.md](references/plan.md) |
 | Rows lined up across stages (subgrid), phases, gates on boundaries, matrices | [references/charts.md](references/charts.md) |
 | Shapes cut with `clip-path`, placing by angle and distance, geometry drawn around the layout | [references/documents.md](references/documents.md) |
 | Drafting a diagram of a Terraform repository from the code | [references/terraform.md](references/terraform.md) |
-| The whole format: every class, shape, option and call | [references/format.md](references/format.md) |
+| Motion: lines that flow, elements that appear in order, animation, and the still figure that stays | [references/motion.md](references/motion.md) |
+| The format: the page, shapes, classes, connections, the drawing script and how lines find their way | [references/format.md](references/format.md) |
 
 ## Scripts
 

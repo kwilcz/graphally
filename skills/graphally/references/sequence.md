@@ -60,11 +60,26 @@ reader:
 </div>
 <script type="graphally" before>sequence('#seq')</script>
 <script type="graphally">
-for (const m of all('.msg')) {
-  const d = m.el.dataset, a = el(d.from).center.x, b = el(d.to).center.x, y = m.bottom.y - 6;
-  const o = { dashed: m.el.matches('.reply'), head: m.el.matches('.async') ? 'open' : 'arrow' };
-  if (d.from === d.to) draw.moveTo(pt(a + 6, y - 16)).lineTo(pt(a + 40, y - 16)).lineTo(pt(a + 40, y)).lineTo(pt(a + 6, y)).style(o);
-  else arrow(pt(a + (b > a ? 6 : -6), y), pt(b + (b > a ? -6 : 6), y), o);
+for (const message of all('.msg')) {
+  const { from, to } = message.el.dataset;
+  const fromX = el(from).center.x, toX = el(to).center.x;
+  const y = message.bottom.y - 6;
+  const style = {
+    dashed: message.el.matches('.reply'),
+    head: message.el.matches('.async') ? 'open' : 'arrow',
+  };
+  if (from === to) {
+    // A message to itself: out to the right, down, and back.
+    draw.moveTo(pt(fromX + 6, y - 16))
+      .lineTo(pt(fromX + 40, y - 16))
+      .lineTo(pt(fromX + 40, y))
+      .lineTo(pt(fromX + 6, y))
+      .style(style);
+  } else {
+    // Stop 6px short of each lifeline.
+    const gap = toX > fromX ? 6 : -6;
+    arrow(pt(fromX + gap, y), pt(toX - gap, y), style);
+  }
 }
 </script>
 </diagram>
@@ -77,7 +92,7 @@ for (const m of all('.msg')) {
   container's width equally and each head fills its own: for longer names widen the diagram
   (about 170px a participant holds an icon, a two-word name and a `<small>` line). A `width` on
   a head moves it off its lifeline; a narrower head takes `justify-self: center`.
-- **Messages**: `<p class=msg data-from=a data-to=b>text</p>`. Add `reply` for a dashed
+- **Messages**: `<p class=msg data-from=client data-to=api>text</p>`. Add `reply` for a dashed
   return, `async` for an open arrowhead. A message to oneself loops on the right.
 - **Fragments**: `<div class=frag data-kind=alt data-guard="condition">` around messages;
   `<div class=else data-guard="other">` divides its parts. Kinds: `alt`, `opt`, `loop`,
@@ -90,7 +105,7 @@ for (const m of all('.msg')) {
 - **The arrows** are the loop in the example, copied as it is.
 - **The point's messages** (the event that changes a state, the call that fails) take a
   class of their own, `msg hot`: the text in CSS (`.msg.hot { color: var(--rust) }`), the arrow
-  in the loop (`color: m.el.matches('.hot') ? 'rust' : undefined` among the options), and a
+  in the loop (`color: message.el.matches('.hot') ? 'rust' : undefined` among the options), and a
   `key` under the diagram names it (`format.md`).
 
 ## Pitfalls
