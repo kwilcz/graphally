@@ -32,7 +32,11 @@ script draws only what has no box.
 
 ## The pipeline
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/pipeline-dark.svg"><img alt="Eight stages in one browser, and problems go back to the agent" src="diagrams/pipeline.svg"></picture>
+A render turns `diagram.html` into `diagram.svg` in eight stages, and every problem it finds goes
+back to the agent. The browser lays the page out by itself; graphally's engine does every other
+stage.
+
+<img alt="Eight stages in one browser, and problems go back to the agent" src="diagrams/pipeline.svg#gh-light-mode-only"><img alt="Eight stages in one browser, and problems go back to the agent" src="diagrams/pipeline-dark.svg#gh-dark-mode-only">
 
 All of it runs in a headless Chrome, Chromium or Edge, driven by the skill's scripts over
 the DevTools protocol, so text is measured with the same font that draws it. The folders
@@ -56,15 +60,19 @@ named below are in `skills/graphally/scripts/lib/engine/`.
    overlapping lines and text, content wider than the page. Each problem is one line that
    names its fix.
 
-One render, step by step: the script serves the skill and the diagram folder on
-127.0.0.1, starts the browser, lets the engine compile the page, and reads back the SVG
-and a screenshot.
+A render stays on this machine, apart from one-time downloads of the icon packs and of a font a
+diagram names. One call of `render diagram.html --png`, step by step: the script serves the
+skill and the diagram folder on 127.0.0.1, starts the browser, lets the engine compile the
+page, and reads back the SVG and a screenshot.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/render-sequence-dark.svg"><img alt="A render stays on this machine, apart from one-time downloads" src="diagrams/render-sequence.svg"></picture>
+<img alt="A render stays on this machine, apart from one-time downloads" src="diagrams/render-sequence.svg#gh-light-mode-only"><img alt="A render stays on this machine, apart from one-time downloads" src="diagrams/render-sequence-dark.svg#gh-dark-mode-only">
 
-Most of a render's time is starting the browser and compiling the diagram:
+Starting the browser and compiling the diagram take nearly four-fifths of a render, which takes
+about 0.7 s for one file. The times are the median of five renders of the 21-node Azure
+architecture sample with `render --png`, the icon packs already downloaded, in headless
+Chromium on Linux (December 2026):
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/render-timeline-dark.svg"><img alt="Starting the browser and compiling the diagram take nearly four-fifths of a render" src="diagrams/render-timeline.svg"></picture>
+<img alt="Starting the browser and compiling the diagram take nearly four-fifths of a render" src="diagrams/render-timeline.svg#gh-light-mode-only"><img alt="Starting the browser and compiling the diagram take nearly four-fifths of a render" src="diagrams/render-timeline-dark.svg#gh-dark-mode-only">
 
 The same engine also runs without the script. `tools/build-viewer.mjs` bundles it with the
 theme and an index of the icon packs (names and upstream files, no artwork) into
@@ -87,7 +95,11 @@ does. The CLI lays out in the same shadow roots, so a render and the viewer agre
 
 ## One page, many diagrams
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/layouts-dark.svg"><img alt="Eight kinds of diagram, one layout engine: the browser's" src="diagrams/layouts.svg"></picture>
+Diagram tools you may know run a separate layout engine for each kind of diagram. graphally has
+one, the browser's: HTML and CSS place six kinds directly, two helpers do only what CSS cannot,
+and all eight come out as the same kind of SVG.
+
+<img alt="Eight kinds of diagram, one layout engine: the browser's" src="diagrams/layouts.svg#gh-light-mode-only"><img alt="Eight kinds of diagram, one layout engine: the browser's" src="diagrams/layouts-dark.svg#gh-dark-mode-only">
 
 Every kind of diagram is a page, so no kind needs a layout algorithm of its own:
 
@@ -107,9 +119,10 @@ Every kind of diagram is a page, so no kind needs a layout algorithm of its own:
 
 `shape="…"` on an element draws it from a library of path templates (`shapes/`:
 flowchart, BPMN, stores, block arrows) over the box the browser gave it, with its background
-and border as fill and outline.
+and border as fill and outline. There are 100 names, 29 general shapes and 71 for BPMN 2.0,
+each drawn below on its own at its default fill and outline.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/shapes-dark.svg"><img alt="100 shape names: 29 general shapes, 71 for BPMN 2.0" src="diagrams/shapes.svg"></picture>
+<img alt="100 shape names: 29 general shapes, 71 for BPMN 2.0" src="diagrams/shapes.svg#gh-light-mode-only"><img alt="100 shape names: 29 general shapes, 71 for BPMN 2.0" src="diagrams/shapes-dark.svg#gh-dark-mode-only">
 
 ## Routing and labels
 
@@ -170,7 +183,10 @@ SVG reports it. `scripts/edit.mjs` patches moves and connections by key (a conne
 
 ## Terraform
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/terraform-dark.svg"><img alt="tf2graphally and the agent, as swimlanes" src="diagrams/terraform.svg"></picture>
+`tf2graphally` drafts a diagram from the code; the agent renders it, looks, and adds what code
+cannot know, such as the users and the story.
+
+<img alt="tf2graphally and the agent, as swimlanes" src="diagrams/terraform.svg#gh-light-mode-only"><img alt="tf2graphally and the agent, as swimlanes" src="diagrams/terraform-dark.svg#gh-dark-mode-only">
 
 `scripts/tf2graphally.mjs` reads a Terraform root module and its local modules without
 running Terraform. It follows references through variables, locals and module outputs,
@@ -205,15 +221,22 @@ work. `icons=aws` on `<diagram>` makes AWS win names both vendors share, and `aw
 `azure:` picks a pack for one icon. A small set of generic outline icons (people,
 devices, servers, documents) covers what has no vendor icon.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/install-dark.svg"><img alt="Only the agent's machine needs anything installed: five routes copy the same skills/graphally folder onto it, and readers install nothing" src="diagrams/install.svg"></picture>
+So only the agent's machine needs anything installed: every install route copies the same skill
+folder onto it, the icon packs arrive at its first render, and whoever reads a diagram installs
+nothing.
+
+<img alt="Only the agent's machine needs anything installed: five routes copy the same skills/graphally folder onto it, and readers install nothing" src="diagrams/install.svg#gh-light-mode-only"><img alt="Only the agent's machine needs anything installed: five routes copy the same skills/graphally folder onto it, and readers install nothing" src="diagrams/install-dark.svg#gh-dark-mode-only">
 
 ## Theming and output
 
 Colours are CSS custom properties in `assets/theme.css`, with a light and a dark set; a
 brand theme redefines the tokens and nothing else. Every figure paints its own background
 (the theme's `--bg`, or `background` on `<diagram>`), so it reads on a dark page as on a
-light one. `render --themes` writes the dark copy beside the light one, and a page can show
-the one that matches its reader with a `<picture>` element. A standalone SVG embeds its
+light one; with `background="none"` it takes the page's ground and needs the copy drawn for
+it. `render --themes` writes the dark copy beside the light one. On GitHub, two images whose
+addresses end in `#gh-light-mode-only` and `#gh-dark-mode-only` show the copy that matches the
+reader's GitHub theme; a `<picture>` element follows the reader's system theme, which can
+differ from GitHub's. A standalone SVG embeds its
 styles; an inlined one uses the page's tokens, and the viewer's take theirs from
 `.graphally-view`. Text stays text, and the SVG's `aria-label`
 describes the diagram in words.

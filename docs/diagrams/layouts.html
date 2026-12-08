@@ -19,18 +19,13 @@ Design
    blue band, HTML + CSS; the two helpers sit only in their two columns; the drawing script runs
    across all eight; eight lines meet in one SVG.
 3. Numbers: counts only (eight kinds, six direct, two helpers, one SVG): written, not drawn.
-4. The rest: group headings in the colours of what places each kind, the script band in teal,
-   a note on the tinted tracks.
+4. The rest: group headings in the colours of what places each kind, the script band in teal.
 5. Build: one 8-column grid; miniatures as small CSS grids with track cells behind their boxes;
    the script draws arrows, a gate and the converging lines.
 -->
 <style>
   .code { font-family: 'IBM Plex Mono', monospace; }
-  .eyebrow { font-size: 10.5px; line-height: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  .ttl { font-size: 21px; line-height: 27px; font-weight: 700; margin: 4px 0 6px; }
-  .lede { font-size: 12.5px; line-height: 18px; color: var(--muted); max-width: 790px; }
-
-  .kinds { display: grid; grid-template-columns: repeat(8, 1fr); column-gap: 10px; margin-top: 22px; }
+  .kinds { display: grid; grid-template-columns: repeat(8, 1fr); column-gap: 10px; }
   .grp { font-size: 10.5px; line-height: 14px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; padding-bottom: 5px; border-bottom: 1.5px solid currentColor; margin-bottom: 12px; }
   .kname { font-weight: 700; font-size: 12.5px; line-height: 15px; margin-top: 10px; }
   .how { align-self: start; font-size: 11px; line-height: 14px; color: var(--muted); margin-top: 4px; padding-bottom: 14px; }
@@ -48,7 +43,6 @@ Design
   .out { grid-column: 1 / -1; justify-self: center; margin-top: 64px; display: flex; align-items: center; gap: 10px; padding: 9px 18px; background: var(--ink); color: var(--card); border-radius: 4px; }
   .out b { font-size: 16px; }
   .out span { font-size: 12px; }
-  .note { font-size: 11px; line-height: 15px; color: var(--muted); margin-top: 16px; }
 
   /* Miniatures: each kind drawn over the grid tracks that place it. */
   .mini { height: 80px; display: grid; gap: 3px; }
@@ -93,12 +87,6 @@ Design
   .sq .ll { justify-self: center; width: 0; border-left: 1px dashed var(--wire); }
   .sq .m { }
 </style>
-
-<div class=head>
-  <div class=eyebrow>graphally · design · one page, many diagrams</div>
-  <div class=ttl>Eight kinds of diagram, <span class=text-woad>one layout engine: the browser's</span></div>
-  <div class=lede>Diagram tools you may know run a separate layout engine for each kind of diagram. In graphally every kind is a web page, so none needs a layout algorithm of its own: HTML and CSS place six kinds directly, two helpers do only what CSS cannot, and all eight come out as the same kind of SVG.</div>
-</div>
 
 <div class=kinds>
   <div class="grp text-woad" style="grid-column: 1 / 7">Six kinds, placed directly by HTML and CSS</div>
@@ -191,7 +179,6 @@ Design
   <div class=script id=script><b>Drawing script</b><span>adds the marks that have no box, in any kind</span></div>
   <div class=out id=out><icon name="ph:file-svg" style="width: 22px; height: 22px; color: var(--card)"></icon><b>SVG</b><span>the same kind for all eight</span></div>
 </div>
-<div class=note>In each miniature the tint shows what places the boxes: blue, the grid or the nested groups written in HTML and CSS; orange, the grid a helper makes first. Teal marks are the drawing script's.</div>
 
 <script type="graphally">
 const wire = { color: 'wire', width: 1 };

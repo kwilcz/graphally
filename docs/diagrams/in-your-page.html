@@ -19,10 +19,9 @@ Design
    a .card and an #api of its own. The page's stylesheet on the left reaches the page's .card
    but stops in a bar at every diagram's wall; the token rule on the right passes through a gap
    in every wall, and every diagram's accent is its red: the only red on the page.
-3. The numbers: none to compare. One script, any number of diagrams, ten: written.
+3. The numbers: none to compare. One script, any number of diagrams: written.
 4. The rest: callouts beside what they explain (stops, reaches, gets in), the reader's light or
-   dark setting as a small switch under the token rule, and a note that three diagrams stand
-   for any number and the rules are examples.
+   dark setting as a small switch under the token rule.
 5. The build: a three-column grid, the page a tinted field in the middle; the combs drawn in
    the script, level into each wall; the ports are short strokes of the card's colour over the
    wall.
@@ -30,11 +29,6 @@ Design
 <diagram background="none" width=832 fonts="JetBrains Mono:500,600">
 <style>
   code, .mono { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
-  .head { margin-bottom: 26px; }
-  .kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  .head h1 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 6px 0; }
-  .head p { font-size: 13px; line-height: 19px; color: var(--muted); }
-  .head p code { color: var(--ink); font-size: 12px; }
   .red { color: #e30613; }
 
   .stage { display: grid; grid-template-columns: 188px 1fr 188px; column-gap: 40px; align-items: start; }
@@ -78,14 +72,7 @@ Design
   .mode { display: flex; align-items: center; gap: 6px; padding: 5px 10px; font-size: 12px; background: #fdfdfd; color: #1a1a1a; }
   .mode.dark { background: #212830; color: #e3e8f3; }
   .mode icon { width: 15px; height: 15px; }
-  .foot { margin-top: 26px; display: flex; flex-direction: column; gap: 8px; font-size: 11.5px; color: var(--muted); }
 </style>
-
-<div class=head>
-  <div class=kicker>graphally · diagrams in a page of your own</div>
-  <h1>Every diagram is sealed: only <span class=red>the theme's tokens</span> get in</h1>
-  <p>Load the viewer once, then write a <code>&lt;diagram&gt;</code> wherever one should appear.<br>Ten on one page can each have a <code>.card</code> and an <code>id=api</code> without clashing.</p>
-</div>
 
 <div class=stage>
   <div class=left>
@@ -134,10 +121,6 @@ svg   { max-width: 50%; }</div>
       <div class=aside>the viewer draws each diagram light or dark, as the reader's system is set, and redraws it when the setting changes</div>
     </div>
   </div>
-</div>
-
-<div class=foot>
-  <div>Three diagrams stand for any number; the rules are examples.</div>
 </div>
 
 <script type="application/json">

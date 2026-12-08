@@ -25,7 +25,10 @@
 
 ## Releases
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/release-dark.svg"><img alt="A merge into main releases only when it changes what ships (skills/, com.github.copilot/, the manifests, the licence) or carries a release label; a release commits the version, tags it, publishes the GitHub release and stages the npm package." src="diagrams/release.svg"></picture>
+A merge into `main` releases only when it changes a file a release ships, or carries a release
+label; one such file is enough, and the label picks which part of the version rises.
+
+<img alt="A merge into main releases only when it changes what ships (skills/, com.github.copilot/, the manifests, the licence) or carries a release label; a release commits the version, tags it, publishes the GitHub release and stages the npm package." src="diagrams/release.svg#gh-light-mode-only"><img alt="A merge into main releases only when it changes what ships (skills/, com.github.copilot/, the manifests, the licence) or carries a release label; a release commits the version, tags it, publishes the GitHub release and stages the npm package." src="diagrams/release-dark.svg#gh-dark-mode-only">
 
 The release workflow decides at the merge, from the last tag; on the pull request, the
 Release check's summary says which version the merge will make, or that it makes none.

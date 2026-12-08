@@ -18,8 +18,7 @@ Design
 4. The rest. The font thread drops from the brand folder into the house style's @font-face, enters
    the diagram with the include, and forks at the render: embedded, or left out with
    embed-fonts="no". The house style sits next to the diagrams because an include reads only the
-   diagram's own folder and below. Note: Acme, the file names and the colours are examples; Space
-   Grotesk stands in for the brand font.
+   diagram's own folder and below.
 5. The build. Three grid columns: the brand folder (cut with clip-path) over the house style, the
    diagram's source centred beside them, the render's notes; the threads drawn by the script gather
    into the source's two lines and fan out again; thumbnails as small pages.
@@ -28,12 +27,6 @@ Design
 <style>
   :root { --mono: 'JetBrains Mono', monospace; --brandface: 'Space Grotesk', sans-serif; }
   .t-ic { color: var(--teal); } .t-fo { color: var(--purple); } .t-hs { color: var(--woad); }
-
-  .top { display: flex; flex-direction: column; gap: 6px; margin-bottom: 30px; }
-  .kicker { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  .top h1 { font-size: 24px; line-height: 31px; font-weight: 700; color: var(--ink); margin: 0; }
-  .top h1 em { font-style: normal; }
-  .lede { font-size: 14px; line-height: 21px; color: var(--muted); max-width: 860px; }
 
   .matrix { display: grid; grid-template-columns: 338px 338px 1fr; column-gap: 50px; }
   .colhead { grid-row: 1; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
@@ -108,15 +101,7 @@ Design
   .own4 { --c: var(--muted); --r: 0; } .own4 .aa { font-weight: 700; }
   .house { --c: var(--woad); --r: 4px; border-color: color-mix(in srgb, var(--woad) 45%, var(--card)); }
   .house .aa { font-family: var(--brandface); font-weight: 700; }
-
-  .note { grid-column: 3 / -1; font-size: 12px; line-height: 16px; color: var(--muted); }
 </style>
-
-<div class=top>
-  <p class=kicker>graphally · a company's own look</p>
-  <h1>Two lines in each diagram give it the company's <em class=t-ic>icons</em>, <em class=t-hs>colours</em> and <em class=t-fo>fonts</em></h1>
-  <p class=lede>The brand folder beside the diagrams holds the icon set and the font files. The house style, next to the diagrams, holds the palette, the fonts' @font-face rules and the shared classes. The render carries them all into the SVG.</p>
-</div>
 
 <div class=matrix>
   <div class=colhead style="grid-column:1">Beside the diagrams</div>
@@ -180,8 +165,6 @@ Design
   <div class="page house"><div class=hd><span class=aa>Aa</span><i class=bar></i><icon name="ph:shield"></icon></div><div class=body><div class=bars><i style="height:40%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:100%"></i></div></div></div>
   <div class="page house"><div class=hd><span class=aa>Aa</span><i class=bar></i><icon name="ph:shield"></icon></div><div class=body><div class=tline><i class=ax></i><i class=dot style="left:6px"></i><i class=dot style="left:52px"></i><i class=dot style="left:100px"></i></div></div></div>
   <div class="page house"><div class=hd><span class=aa>Aa</span><i class=bar></i><icon name="ph:shield"></icon></div><div class=body><div class=tree><i class=root></i><i class=stem></i><i class=bus></i><div class=kids><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></div></div></div></div>
-
-  <div class=note>An agent can also be asked to follow an existing diagram's style. Acme, its file names and colours are examples; Space Grotesk stands in for its font.</div>
 </div>
 
 <script type="graphally">

@@ -6,7 +6,10 @@ command line. [How graphally works](design.md) explains the engine; the
 
 ## Source and output
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/source-output-dark.svg"><img alt="Edit diagram.html; every render rebuilds the SVG from it, reading the last SVG's layout back, and an edit made in the SVG is lost at the next render. Commit the source and the SVG." src="diagrams/source-output.svg"></picture>
+Edit `diagram.html`: every render rebuilds the SVG from it, so an edit made in the SVG is lost at
+the next render.
+
+<img alt="Edit diagram.html; every render rebuilds the SVG from it, reading the last SVG's layout back, and an edit made in the SVG is lost at the next render. Commit the source and the SVG." src="diagrams/source-output.svg#gh-light-mode-only"><img alt="Edit diagram.html; every render rebuilds the SVG from it, reading the last SVG's layout back, and an edit made in the SVG is lost at the next render. Commit the source and the SVG." src="diagrams/source-output-dark.svg#gh-dark-mode-only">
 
 A render keeps what an edit did not touch, and corrections made by hand live in the source, so
 both survive the next edit. To keep the committed SVGs out of pull-request diffs, mark them as
@@ -22,7 +25,13 @@ Every source is also a page: open the `.html` file in a browser (a double-click 
 it draws itself. The render adds a three-line header that loads graphally's viewer from
 [jsDelivr](https://www.jsdelivr.com), so a colleague without the skill can read the diagram,
 edit its text and reload. GitHub shows `.html` files as source, so the `.svg` stays the file
-to embed in a README.
+to embed in a README. With a dark copy (`render --themes`), embed both and end each address
+with the theme it is for; GitHub then shows the one that matches the reader's GitHub theme,
+where a `<picture>` element would follow the system theme, which can differ:
+
+```html
+<img alt="…" src="diagram.svg#gh-light-mode-only"><img alt="…" src="diagram-dark.svg#gh-dark-mode-only">
+```
 
 To work offline or behind a strict firewall, commit
 [`skills/graphally/viewer/graphally.min.js`](../skills/graphally/viewer/graphally.min.js)
@@ -32,7 +41,10 @@ and the typeface at a mirror; the top of
 
 ## Diagrams in a page of your own
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/in-your-page-dark.svg"><img alt="Every diagram is sealed: the page's CSS stops at each diagram, and only the theme's tokens, such as --woad, get in." src="diagrams/in-your-page.svg"></picture>
+Every diagram on a page is sealed: your page's CSS stops at its edge, and only the theme's
+tokens get in.
+
+<img alt="Every diagram is sealed: the page's CSS stops at each diagram, and only the theme's tokens, such as --woad, get in." src="diagrams/in-your-page.svg#gh-light-mode-only"><img alt="Every diagram is sealed: the page's CSS stops at each diagram, and only the theme's tokens, such as --woad, get in." src="diagrams/in-your-page-dark.svg#gh-dark-mode-only">
 
 A site, a wiki or a report loads the viewer once and writes any number of `<diagram>`
 elements where they should appear:
@@ -49,12 +61,15 @@ lists them.
 
 ## Your company's look
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="diagrams/brand-dark.svg"><img alt="A diagram takes the company's icons and fonts from a brand folder and its palette from a shared house style, so a set of diagrams looks alike." src="diagrams/brand.svg"></picture>
+Two lines in each diagram give it your company's icons, colours and fonts: one names the icon
+set, the other includes a shared house style.
+
+<img alt="A diagram takes the company's icons and fonts from a brand folder and its palette from a shared house style, so a set of diagrams looks alike." src="diagrams/brand.svg#gh-light-mode-only"><img alt="A diagram takes the company's icons and fonts from a brand folder and its palette from a shared house style, so a set of diagrams looks alike." src="diagrams/brand-dark.svg#gh-dark-mode-only">
 
 Without a shared style, the agent designs each figure for its content and its reader. To make
 a set look alike, keep `house-style.html` in the diagrams' own folder, because an include reads
 only files in the diagram's folder or below it; fonts and icons can sit wherever a relative
-path reaches. Where a font's licence forbids embedding, `embed-fonts="no"` leaves it out of
+path reaches. An agent can also be asked to follow an existing diagram's style. Where a font's licence forbids embedding, `embed-fonts="no"` leaves it out of
 the SVG. The skill's [fonts](../skills/graphally/references/fonts.md) and
 [icons](../skills/graphally/references/icons.md) references have the details, and
 [`theme.css`](../skills/graphally/assets/theme.css) lists the tokens a house style redefines.

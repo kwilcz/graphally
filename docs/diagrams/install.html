@@ -18,18 +18,12 @@ Design
    below it the readers' band opens out again, and says "install nothing".
    The icon packs come in from the internet beside the waist, crossing its edge once.
 3. The numbers: counts and versions only (five routes, Node.js 18, gh 2.90): written, not drawn.
-4. The rest: a key for the four kinds of line, and a note that commands are shown without
-   their arguments.
-5. The build: grid tiers; the waist is a narrower middle column; the funnel and the fan are
+4. The build: grid tiers; the waist is a narrower middle column; the funnel and the fan are
    drawn lines through points the layout placed.
 -->
 <diagram background="none" width=832 fonts="JetBrains Mono:500,600">
 <style>
   .code, code { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
-  .head { margin-bottom: 26px; }
-  .kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  .head h1 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 6px 0; }
-  .head p { font-size: 13px; line-height: 19px; color: var(--muted); }
   .hl { color: var(--woad); }
   .ok { color: var(--green); }
 
@@ -90,17 +84,7 @@ Design
   .cdn span { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
   .cdn span b { color: var(--ink); font-weight: 600; }
   .cdn icon { width: 16px; height: 16px; color: var(--amber); }
-
-  .foot { margin-top: 30px; display: flex; flex-direction: column; gap: 8px; font-size: 11.5px; color: var(--muted); }
-  .keyrow { display: flex; gap: 22px; align-items: center; }
-  .keyrow i { display: inline-block; width: 26px; margin-right: 7px; vertical-align: middle; border-top: 2px solid; }
 </style>
-
-<div class=head>
-  <div class=kicker>graphally · install for your agent</div>
-  <h1>Only <span class=hl>the agent's machine</span> needs anything installed</h1>
-  <p>Five routes copy the same folder onto it. Whoever reads what it draws installs <span class=ok>nothing</span>.</p>
-</div>
 
 <div class=sheet>
   <section class=tier>
@@ -148,16 +132,6 @@ Design
       <div class=cdn><i class=brace></i><span><icon name="ph:globe"></icon>both load graphally's viewer, with its icons and font, from <b>jsDelivr</b></span></div>
     </div>
   </section>
-</div>
-
-<div class=foot>
-  <div class=keyrow>
-    <span><i style="border-color: var(--woad)"></i>copies the folder</span>
-    <span><i style="border-color: var(--ink)"></i>the agent at work</span>
-    <span><i style="border-color: var(--green)"></i>what readers get</span>
-    <span><i style="border-color: var(--amber); border-top-style: dashed"></i>fetched from the internet</span>
-  </div>
-  <div>Commands are shown without their arguments.</div>
 </div>
 
 <script type="application/json">

@@ -13,16 +13,12 @@ Design
   dial with the stages as arcs. Chosen: (2), the trace, the form engineers read daily, with the
   two long spans the only strong fills.
 - Numbers: every stage to scale on one ms axis, its duration written; the lane sums written.
-- The rest: lane names say what is shared; the note gives the measurement.
+- The rest: lane names say what is shared.
 - Build: two lanes in a grid; spans placed by --t (start) and --d (duration) in ms.
 -->
 <diagram background="none" width=832>
 <style>
   :root { --ms: 720; --cmd: var(--amber); --file: var(--woad); }
-  .head { margin-bottom: 26px; }
-  .kicker { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .head h1 { margin: 6px 0 6px; font-size: 20px; line-height: 26px; font-weight: 700; }
-  .head p { font-size: 13px; line-height: 19px; color: var(--muted); max-width: 700px; }
   .on-cmd { color: var(--cmd); } .on-file { color: var(--file); }
 
   .trace { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 16px; row-gap: 8px; }
@@ -49,19 +45,11 @@ Design
   .open { position: absolute; top: 55px; height: 0; left: calc(var(--t) / var(--ms) * 100%); width: calc(var(--d) / var(--ms) * 100%); border-top: 2px dashed color-mix(in srgb, var(--cmd) 55%, var(--card)); }
   .open .lbl { top: 8px; left: 50%; translate: -50% 0; font-weight: 400; color: var(--muted); }
   .who .sum .about { display: inline; margin: 0 4px 0 0; font-size: 13px; font-weight: 600; color: inherit; }
-  .axis { position: relative; height: 30px; }
+  .axis { position: relative; height: 24px; }
   .tick { position: absolute; top: 8px; left: calc(var(--t) / var(--ms) * 100%); translate: -50% 0; font-size: 11px; color: var(--muted); white-space: nowrap; }
   .tick::before { content: ''; position: absolute; left: 50%; top: -8px; width: 1px; height: 5px; background: var(--line); }
   .unit { position: absolute; top: 8px; right: 0; font-size: 11px; color: var(--muted); }
-
-  .note { grid-column: 2; margin-top: 10px; font-size: 11.5px; line-height: 16px; color: var(--muted); }
 </style>
-
-<div class=head>
-  <div class=kicker>Render time · one file, stage by stage</div>
-  <h1><span class=on-cmd>Starting the browser</span> and <span class=on-file>compiling the diagram</span> take nearly four-fifths of a render</h1>
-  <p>One file takes about 0.7 s from start to finish. Each bar is a stage, drawn to scale on one time axis; the stages run one after another, left to right.</p>
-</div>
 
 <div class=trace>
   <div class=who>
@@ -97,7 +85,6 @@ Design
     <span class=tick style="--t: 600">600</span>
     <span class=tick style="--t: 700">700</span>
   </div>
-  <div class=note>Median of five renders of the repository's 21-node Azure architecture sample with <b>render --png</b>, 3 December 2026: icon packs already downloaded, headless Chromium on Linux. The five stages total 673 ms; Node.js adds about 45 ms before them.</div>
 </div>
 
 <script type="graphally" before>

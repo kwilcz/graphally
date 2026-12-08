@@ -21,11 +21,6 @@ Design
 <style>
   :root { --text-size: 14px; }
   .code, .fname, code, .cmd { font-family: 'JetBrains Mono', monospace; }
-  .head { margin-bottom: 26px; }
-  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .title { font-size: 25px; font-weight: 700; line-height: 32px; color: var(--ink); margin: 6px 0 6px; }
-  .title em { font-style: normal; color: var(--woad); }
-  .lede { font-size: 14px; line-height: 20px; color: var(--muted); }
 
   .stage { display: grid; grid-template-columns: 384px 1fr 324px; column-gap: 0; row-gap: 18px; }
   .field { grid-row: 1; border-radius: 16px; padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 12px; }
@@ -84,12 +79,6 @@ Design
   .commit b { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
   .ga code { display: inline-block; font-size: 11.5px; background: var(--wash); border-radius: 4px; padding: 2px 6px; margin: 4px 0; }
 </style>
-
-<div class=head>
-  <div class=eyebrow>graphally in a repository · what to edit, what to commit</div>
-  <div class=title>Edit <em>diagram.html</em>; every render rebuilds the SVG from it</div>
-  <div class=lede>One source, written by the agent or a person, compiles to every image. Blue is where edits go; grey is output.</div>
-</div>
 
 <div class=stage>
   <section class="field yours">

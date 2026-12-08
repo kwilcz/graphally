@@ -8,14 +8,27 @@ connections. graphally lays the page out in a browser, routes the connections ar
 boxes, places the labels and writes an SVG and a PNG, in a light and a dark theme. Nobody
 writes a coordinate.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="samples/azure-platform/diagram-dark.png"><img alt="An Azure order platform: hub and spoke, private endpoints, the SAP sync through the hub firewall" src="samples/azure-platform/diagram.png"></picture>
+<img alt="An Azure order platform: hub and spoke, private endpoints, the SAP sync through the hub firewall" src="samples/azure-platform/diagram.png#gh-light-mode-only"><img alt="An Azure order platform: hub and spoke, private endpoints, the SAP sync through the hub firewall" src="samples/azure-platform/diagram-dark.png#gh-dark-mode-only">
+
+## What it draws
+
+Diagram tools you may know run a separate layout engine for each kind of diagram. In graphally
+every kind is a web page, so one layout engine, the browser's, places them all: HTML and CSS lay
+out six kinds directly, and for plans and sequence diagrams a helper first turns dates and
+messages into grid columns and rows.
+
+<img alt="Eight kinds of diagram, one layout engine: architecture, networks, hierarchies, BPMN processes, flowcharts and charts of your own are placed by HTML and CSS; plans and sequence diagrams go through a helper first; all come out as SVG" src="docs/diagrams/layouts.svg#gh-light-mode-only"><img alt="Eight kinds of diagram, one layout engine: architecture, networks, hierarchies, BPMN processes, flowcharts and charts of your own are placed by HTML and CSS; plans and sequence diagrams go through a helper first; all come out as SVG" src="docs/diagrams/layouts-dark.svg#gh-dark-mode-only">
+
+Beyond these come infographics and slides, diagrams drafted from Terraform code, and figures
+designed around a single point. A figure can wear your company's look: its licensed fonts and
+its own icon set.
 
 ## From source to figure
 
 This is a whole diagram, and below it is what graphally draws from it:
 
 ```html
-<diagram width=1000 title="Orders platform" background=none>
+<diagram width=1000 background=none>
 <div class="grid grid-cols-3 items-start justify-between gap-x-20">
   <div class=group><h4>Edge</h4>
     <div class=node id=fd><icon name="front door"></icon>Front Door<small>WAF</small></div></div>
@@ -30,7 +43,7 @@ This is a whole diagram, and below it is what graphally draws from it:
 </diagram>
 ```
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/example-dark.svg"><img alt="The source above, drawn: Front Door, the Orders API and the Orders DB in three groups, joined by lines labelled HTTPS and writes" src="docs/diagrams/example.svg"></picture>
+<img alt="The source above, drawn: Front Door, the Orders API and the Orders DB in three groups, joined by lines labelled HTTPS and writes" src="docs/diagrams/example.svg#gh-light-mode-only"><img alt="The source above, drawn: Front Door, the Orders API and the Orders DB in three groups, joined by lines labelled HTTPS and writes" src="docs/diagrams/example-dark.svg#gh-dark-mode-only">
 
 The browser places every box; graphally draws the lines, the icons and the theme. The page
 can use any CSS that lays it out best: utility classes with Tailwind's names, graphally's
@@ -39,33 +52,30 @@ short drawing script for marks that have no box. The whole format is in
 [`references/format.md`](skills/graphally/references/format.md), and
 [How graphally works](docs/design.md) follows a render through the browser.
 
-## What it draws
+## Examples
 
-Architecture with Azure and AWS icons, networks, BPMN processes, flowcharts, sequence
-diagrams, hierarchies, Gantt plans and roadmaps, infographics and slides, diagrams drafted
-from Terraform code, and figures designed around a single point. A figure can wear your
-company's look: its licensed fonts and its own icon set.
-
-Every figure on this page was drawn by an agent from a brief, and shows in your GitHub
-theme. The [showcase](samples/README.md) has each one with its brief and the source the
-agent wrote.
+Every figure here was drawn by an agent from a brief, and shows in your GitHub theme. The
+[showcase](samples/README.md) has each one with its brief and the source the agent wrote.
 
 | | |
 |---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/cost-rise/diagram-dark.png"><img alt="Why the cloud bill grew: two bills hung from one slot, length to scale" src="samples/cost-rise/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/data-lineage/diagram-dark.png"><img alt="Where customer data comes from: a metro map, one line per source system" src="samples/data-lineage/diagram.png"></picture> |
+| <img alt="Why the cloud bill grew: two bills hung from one slot, length to scale" src="samples/cost-rise/diagram.png#gh-light-mode-only"><img alt="Why the cloud bill grew: two bills hung from one slot, length to scale" src="samples/cost-rise/diagram-dark.png#gh-dark-mode-only"> | <img alt="Where customer data comes from: a metro map, one line per source system" src="samples/data-lineage/diagram.png#gh-light-mode-only"><img alt="Where customer data comes from: a metro map, one line per source system" src="samples/data-lineage/diagram-dark.png#gh-dark-mode-only"> |
 | **Why the cloud bill grew.** The bill printed twice, length to scale; the new paper is the three causes. | **Where customer data comes from.** A metro map, read back from "you are here". |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/migration-waves/diagram-dark.png"><img alt="Three waves to Azure: a square per application, the core apps last" src="samples/migration-waves/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/release-gates/diagram-dark.png"><img alt="How a change reaches production: four gates and one way back" src="samples/release-gates/diagram.png"></picture> |
+| <img alt="Three waves to Azure: a square per application, the core apps last" src="samples/migration-waves/diagram.png#gh-light-mode-only"><img alt="Three waves to Azure: a square per application, the core apps last" src="samples/migration-waves/diagram-dark.png#gh-dark-mode-only"> | <img alt="How a change reaches production: four gates and one way back" src="samples/release-gates/diagram.png#gh-light-mode-only"><img alt="How a change reaches production: four gates and one way back" src="samples/release-gates/diagram-dark.png#gh-dark-mode-only"> |
 | **Three waves to Azure.** A square per application on an 18-month axis; only the core apps are tied to the mainframe. | **How a change reaches production.** Four gates, one red way back, and the users who have the change. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/responsibility-split/diagram-dark.png"><img alt="Who is responsible for what: two fields that overlap" src="samples/responsibility-split/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/data-lake/diagram-dark.png"><img alt="The same data-lineage brief, designed as four strands braided into one ribbon" src="samples/data-lake/diagram.png"></picture> |
+| <img alt="Who is responsible for what: two fields that overlap" src="samples/responsibility-split/diagram.png#gh-light-mode-only"><img alt="Who is responsible for what: two fields that overlap" src="samples/responsibility-split/diagram-dark.png#gh-dark-mode-only"> | <img alt="The same data-lineage brief, designed as four strands braided into one ribbon" src="samples/data-lake/diagram.png#gh-light-mode-only"><img alt="The same data-lineage brief, designed as four strands braided into one ribbon" src="samples/data-lake/diagram-dark.png#gh-dark-mode-only"> |
 | **Who is responsible for what.** Two fields that overlap; the shared areas and the joint board sit where they cross. | **The same brief, another design.** Four strands, straightened and braided into one ribbon. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/aws-telemetry/diagram-dark.png"><img alt="Telemetry ingestion on AWS: validated once, split three ways" src="samples/aws-telemetry/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/landing-zone/diagram-dark.png"><img alt="Landing zone network: all spoke egress through the hub firewall" src="samples/landing-zone/diagram.png"></picture> |
+| <img alt="Telemetry ingestion on AWS: validated once, split three ways" src="samples/aws-telemetry/diagram.png#gh-light-mode-only"><img alt="Telemetry ingestion on AWS: validated once, split three ways" src="samples/aws-telemetry/diagram-dark.png#gh-dark-mode-only"> | <img alt="Landing zone network: all spoke egress through the hub firewall" src="samples/landing-zone/diagram.png#gh-light-mode-only"><img alt="Landing zone network: all spoke egress through the hub firewall" src="samples/landing-zone/diagram-dark.png#gh-dark-mode-only"> |
 | **Telemetry ingestion on AWS.** Validated once, then split three ways. | **Landing zone network.** Every spoke's egress through the hub firewall. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="samples/claims-process/diagram-dark.png"><img alt="Insurance claim process in BPMN, the customer as a separate pool" src="samples/claims-process/diagram.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="samples/order-journey/diagram-dark.png"><img alt="An order is saved while the shopper waits; the follow-up happens behind the scenes" src="samples/order-journey/diagram.png"></picture> |
+| <img alt="Insurance claim process in BPMN, the customer as a separate pool" src="samples/claims-process/diagram.png#gh-light-mode-only"><img alt="Insurance claim process in BPMN, the customer as a separate pool" src="samples/claims-process/diagram-dark.png#gh-dark-mode-only"> | <img alt="An order is saved while the shopper waits; the follow-up happens behind the scenes" src="samples/order-journey/diagram.png#gh-light-mode-only"><img alt="An order is saved while the shopper waits; the follow-up happens behind the scenes" src="samples/order-journey/diagram-dark.png#gh-dark-mode-only"> |
 | **Insurance claim process.** BPMN; the four ways a claim ends are the only colour. | **The orders diagram, for business.** What the shopper waits for, and the notice that drops behind the scenes. |
 
 ## Install for your agent
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/install-dark.svg"><img alt="Only the agent's machine needs anything installed: five routes copy the same skills/graphally folder onto it, and readers install nothing" src="docs/diagrams/install.svg"></picture>
+Only the agent's machine needs anything installed: every route below copies the same
+`skills/graphally` folder onto it, and whoever reads the diagrams installs nothing.
+
+<img alt="Only the agent's machine needs anything installed: five routes copy the same skills/graphally folder onto it, and readers install nothing" src="docs/diagrams/install.svg#gh-light-mode-only"><img alt="Only the agent's machine needs anything installed: five routes copy the same skills/graphally folder onto it, and readers install nothing" src="docs/diagrams/install-dark.svg#gh-dark-mode-only">
 
 The skill needs **Node.js 18 or later** and **Chrome, Chromium or Edge** on the machine where
 the agent runs. There is nothing to clone and no `npm install`.
