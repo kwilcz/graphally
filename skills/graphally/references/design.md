@@ -154,7 +154,7 @@ a brand palette; [fonts.md](fonts.md)).
 | a callout | a short line of text beside its mark, in the page's grid, with no box or rule around it, or `text()` with a thin leader drawn to the mark |
 | a scale | a row of marks sized `calc(var(--v) / max * 100%)` on one axis (`infographics.md`, Lengths to scale) |
 | marks a page sits on (a route, a field) | an inline `<svg>` filled by a before-script (`infographics.md`, Shapes the page sits on) |
-| a band or region behind boxes it does not hold (a zone, a peering bridge) | a box placed in the same grid cells, before them in the HTML: it paints behind them and blocks no line (`format.md`, what blocks `connect`) |
+| a band or region behind boxes it does not hold (a zone, a peering bridge) | a box placed in the same grid cells, before them in the HTML: it paints behind them and blocks no line (`format.md`, What blocks a line) |
 | items lined up across bands, so lines between them run straight | one grid whose columns every band shares through `subgrid` (`format.md`, `charts.md`) |
 | a group that stands out from its neighbours | a lane ground as its background (`--lane-a` to `--lane-d`, which follow the dark theme) with its border and lines in the matching token; a tint with opacity mixes with what lies under it |
 

@@ -40,14 +40,21 @@ with a short line under the title if it needs words.
 </div>
 <script type="graphally" before>
 schedule();
-const t = timeline('#plan', { lead: '280px' });
+const calendar = timeline('#plan', { lead: '280px' });
 const plan = el('#plan');
-for (const m of t.months) plan.append(make('div', { class: 'py-1 px-2 text-sm bg-wash border-l border-line', style: `grid-row: 1; grid-column: ${m.column}` }, m.label));
-plan.prepend(...t.months.slice(1).map(m => make('i', { class: 'month', style: `grid-column: ${m.column}` })));
+for (const month of calendar.months) {
+  plan.append(make('div', { class: 'py-1 px-2 text-sm bg-wash border-l border-line', style: `grid-row: 1; grid-column: ${month.column}` }, month.label));
+}
+// A dashed line at the start of every month but the first.
+plan.prepend(...calendar.months.slice(1).map(month => make('i', { class: 'month', style: `grid-column: ${month.column}` })));
 </script>
 <script type="graphally">
-for (const b of all('[data-after]')) for (const d of b.el.dataset.after.split(' '))
-  depend(d, b, d === 'permit' ? { color: 'rust', dashed: true } : {});
+// A line from each task to every task that waits on it; the blocked permit's in red.
+for (const task of all('[data-after]')) {
+  for (const before of task.el.dataset.after.split(' ')) {
+    depend(before, task, before === 'permit' ? { color: 'rust', dashed: true } : {});
+  }
+}
 </script>
 </diagram>
 ```
@@ -55,8 +62,8 @@ for (const b of all('[data-after]')) for (const d of b.el.dataset.after.split(' 
 ## How to
 
 - **Dates** on any element: `data-start=2027-03-01`, `data-end=2027-04-30` (a boundary:
-  the bar stops at the start of that day), `data-duration=5d` or `2w`, `data-after="a b"`
-  (starts when the last of them ends), `data-at` for a single day. An end with a duration
+  the bar stops at the start of that day), `data-duration=5d` or `2w`, `data-after="lease permit"`
+  (starts when the last of them ends; ids separated by spaces or commas), `data-at` for a single day. An end with a duration
   counts back: `data-end=2027-06-14 data-duration=2w` starts on 31 May.
 - **`schedule()`** resolves them; **`timeline('#plan', { lead: '280px' })`** makes `#plan` a
   grid: a `lead` column for the task table, then one column per day from the start of the
@@ -66,8 +73,8 @@ for (const b of all('[data-after]')) for (const d of b.el.dataset.after.split(' 
 - **One task per row**: a full-width subgrid row holds the task's cells in the lead column
   and its bar on its dates. Names belong in the table, not beside the bars, so the
   dependency lines have room.
-- **Dependencies**: `depend(a, b)` in the drawing script, from the end of `a` to the start
-  of `b`. Draw only the ones that tell the story (the critical path, a blocker); a task
+- **Dependencies**: `depend(from, to)` in the drawing script, from the end of one bar to
+  the start of the other. Draw only the ones that tell the story (the critical path, a blocker); a task
   that is only scheduled by date needs no arrow.
 - **Progress** is a child of the bar with a width: `<i class="w-[60%]"></i>`. **Critical
   path**, **blocked**, **external** and **done** are classes of yours, in theme colours.

@@ -1,4 +1,4 @@
-# Processes in BPMN
+# Processes: BPMN and flowcharts
 
 BPMN is a notation with rules of its own. A reader who knows it reads the figure at once, so
 keep its shapes and line styles exactly; colour, size and emphasis are the design's, as the
@@ -6,9 +6,29 @@ standard allows (Colour and size, below). A process is a grid: one column per
 step, in the order the flow runs, and for BPMN one row per lane. A step's column says when it
 happens, its lane who does it.
 
-This page is for a process the user asks to see in BPMN. A flow, a path or a workflow to
-explain, a flowchart included, is designed like any figure (`design.md`); flowchart symbols
-(ISO 5807) are drawn only when the user asks for a standard one (`format.md`, Shapes).
+This page is for a process the user asks to see in BPMN or as a standard flowchart. A flow, a
+path or a workflow to explain, with no notation asked for, is designed like any figure
+(`design.md`).
+
+## Flowcharts: ISO 5807
+
+A standard flowchart is drawn only when the user asks for one. Its symbols carry the meaning:
+
+| Symbol | `shape=` | Stands for |
+|---|---|---|
+| terminal | `terminator` | the start and the end of every path |
+| process | `rect` | a step, written as an imperative |
+| decision | `decision` | a question; each exit carries its answer |
+| data | `io` | data read or written |
+| predefined process | `predefined` | a process defined elsewhere |
+| document | `document` | a document a person reads |
+| stored data | `cylinder` | data kept in a store |
+| manual input | `manual-input` | data entered by hand |
+| delay | `delay` | a wait |
+| off-page connector | `off-page` | the flow continuing on another page |
+
+Flowlines with arrowheads run top to bottom or left to right, without lanes unless asked for,
+and without BPMN's events.
 
 ## BPMN: the rules
 
@@ -43,7 +63,7 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's *BPMN Method and S
   throwing event's marker. So colour a line by where it leads (to approval, to rejection) and
   its label and end event with it (`"labelColor": true`), tint the reader's own lane, enlarge
   the one gateway the figure is about; ring an end event in its outcome's colour and keep its
-  marker dark with `--marker` (`format.md`, Shapes; `marker-light` reports one too light). A key
+  marker dark with `--marker` (Shapes and markers, below). A key
   names what each colour means.
 - **The flow reads in one direction**, left to right by convention.
 - **Long processes.** A process too long to read where it is shown keeps its main phases on one
@@ -100,6 +120,40 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's *BPMN Method and S
 </diagram>
 ```
 
+## Shapes and markers
+
+The BPMN shapes are `task`, `subprocess`, `start` (an event that starts the process), `event`
+(an intermediate one), `end`, `gateway`, `annotation`, `group` and `data-object`. The words
+after a shape's name choose its marker: `gateway exclusive`, `end message`, `task user`.
+
+| Shape | Words | Draws |
+|---|---|---|
+| `gateway` | `exclusive`, `parallel`, `inclusive`, `complex` | ×, +, ○, ✱ |
+| `gateway` | `event-based` | a pentagon in a double circle; `event-based start` when it starts the process, `event-based parallel` for the parallel variant |
+| `start`, `event`, `end` | `message`, `timer`, `signal`, `error`, `escalation`, `conditional`, `link`, `compensation`, `cancel`, `multiple`, `parallel-multiple` | the trigger's marker |
+| `end` | `terminate` | the terminate marker |
+| `event` | `throw` | a filled marker: the event sends. Without it an intermediate event catches, with an open marker; every end event throws |
+| `start`, `event` | `non-interrupting` | dashed rings: a boundary event that lets its task carry on |
+| `task` | `user`, `service`, `send`, `receive`, `manual`, `script`, `business-rule` | the task's type in its top-left corner: a person does it, a system does it, it sends or receives a message, by hand, a script, a rule |
+| `task`, `subprocess` | `loop` | the loop marker |
+| `task` | `multi`, `sequential` | instances in parallel (three upright bars), or one after another (three flat bars) |
+| `task`, `subprocess` | `ad-hoc`, `compensation` | ~ (steps in any order) or ⏪ (undoes another task), at the bottom |
+| `subprocess` | `transaction` | a double border |
+| `data-object` | `input`, `output`, `collection` | an open or a filled arrow in the corner, three bars below |
+
+Events are 36px across, with a 3px outline on `end`, and gateways 44px. `width` and `height`
+change them, and a larger gateway or event draws its marker heavier in proportion; in a task
+smaller than 52px (a symbol in a key), the type's marker shrinks with it.
+
+A marker takes the outline's colour unless `--marker` gives it one:
+`.rejected [shape^=end] { border-color: var(--rust); --marker: var(--ink) }` rings an end event
+in red around a black envelope. A throwing event's marker must stay dark (BPMN 2.0.2, 7.5):
+`marker-light` reports one with less than 4.5:1 contrast against the event's fill.
+
+The flows are connection options: `"message": true` (dashed, an open circle at the source, an
+open arrowhead), `"default": true` (a slash at the source) and `"conditional": true` (an open
+diamond at the source).
+
 ## How to
 
 - **Columns follow the flow.** `grid-template-columns: 30px repeat(N, auto)` with
@@ -119,18 +173,14 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's *BPMN Method and S
   task with `position: relative`. Lines may leave from it.
 - **Branches** are connections with labels; give the branch that leaves downward
   `"out": "bottom"`.
-- **A task's type** is a marker: `shape="task user"` (a person does it), `service` (a system
-  does it), `send` and `receive` (a message), `manual`, `script`, `business-rule`. Mark the
-  tasks whose type the reader needs; a plain `task` says nothing more. The marker takes the
-  top-left corner and the task keeps 26px of `padding-left` for it; a `padding` rule of yours
-  takes that back.
+- **A task's type** (`task user`, `task service`…) is worth its marker only where the reader
+  needs it; a plain `task` says nothing more. The marker takes the top-left corner and the task
+  keeps 26px of `padding-left` for it; a `padding` rule of yours takes that back.
 - **Events say what they wait for or send:** the trigger after the shape name
   (`event timer`, `end message`), `throw` for an intermediate event that sends
   (`event message throw`), and `non-interrupting` for a boundary event that lets its task
   carry on (`event timer non-interrupting`, dashed).
-- **Activity variants** are markers and borders: `subprocess transaction` (double border),
-  `subprocess ad-hoc` (~, steps in any order), `task compensation` (⏪, undoes another task).
-  A call activity is a task with a thick border (`style="border-width: 3px"`), an event
+- **Activity variants** are markers and borders (Shapes and markers). A call activity is a task with a thick border (`style="border-width: 3px"`), an event
   subprocess a subprocess with a dotted one (`style="border-style: dotted"`).
 - **Notes and groupings** are artifacts. A text annotation is `<div shape=annotation id=n>…</div>`,
   joined to what it explains by a dotted line without a head:
