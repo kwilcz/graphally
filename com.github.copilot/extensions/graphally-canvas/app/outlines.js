@@ -10,18 +10,20 @@ import { growStrips } from './grid-grow.js';
 // A grid's cells, or its named areas with their names, as dashed outlines.
 export function gridShapes(grid) {
   if (!grid || grid.layout.kind !== 'grid') return null;
-  if (!grid.layout.areas) return cellsOf(view.model, grid).map(cell => frame(cell, 0));
+  if (!grid.layout.areas) return cellsOf(view.model, grid).map((cell) => frame(cell, 0));
   return areasOf(view.model, grid).flatMap(({ name, rect }) => [frame(rect, 0), label(rect.x + 4, rect.y + 12, name)]);
 }
 
 // Every grid in the drawing.
-export const allGridShapes = () => view.model.entries.filter(entry => entry.layout.kind === 'grid' && entry.src)
-  .flatMap(grid => gridShapes(grid) ?? []);
+export const allGridShapes = () =>
+  view.model.entries
+    .filter((entry) => entry.layout.kind === 'grid' && entry.src)
+    .flatMap((grid) => gridShapes(grid) ?? []);
 
 // A container's name as its markup says it: div#edge, div.lane.
 function nameOf(entry) {
   if (entry.id) return `${entry.tag}#${entry.id}`;
-  const plain = entry.classes.split(/\s+/).find(name => name && !/[[:]/.test(name));
+  const plain = entry.classes.split(/\s+/).find((name) => name && !/[[:]/.test(name));
   return plain ? `${entry.tag}.${plain}` : entry.tag;
 }
 
@@ -36,9 +38,13 @@ function holdersOf(dragged, anywhere) {
 // The outlines while dragging: every container that can take the element, and the one it would go
 // into (its path), stronger and named.
 export function showTargets(dragged, anywhere, holderPath) {
-  const holders = holdersOf(dragged, anywhere), holder = holders.find(entry => entry.src === holderPath);
-  const others = holders.filter(entry => entry !== holder && entry.src);
-  view.overlay.show('targets', others.map(entry => frame(entry.box, 1)));
+  const holders = holdersOf(dragged, anywhere),
+    holder = holders.find((entry) => entry.src === holderPath);
+  const others = holders.filter((entry) => entry !== holder && entry.src);
+  view.overlay.show(
+    'targets',
+    others.map((entry) => frame(entry.box, 1)),
+  );
   const named = holder?.src && label(holder.box.x + 3, holder.box.y - 4, nameOf(holder));
   view.overlay.show('holder', named ? [frame(holder.box, 1), named] : null);
 }
@@ -46,8 +52,14 @@ export function showTargets(dragged, anywhere, holderPath) {
 // The strips past the edges of the grid a drag is over, where a dropped box makes a new column or
 // row; the one under the pointer is the drop's own marker.
 export function showStrips(dragged, drop) {
-  const grid = drop?.grid && view.model.entry(drop.grid), scale = view.svg.getScreenCTM().a;
-  const strips = growStrips(view.model, grid, dragged, scale).filter(strip => strip.axis !== drop?.grow);
-  view.overlay.show('add', strips.flatMap(({ rect }) => [frame(rect, 0),
-    label(rect.x + rect.w / 2 - 3 / scale, rect.y + rect.h / 2 + 4 / scale, '+')]));
+  const grid = drop?.grid && view.model.entry(drop.grid),
+    scale = view.svg.getScreenCTM().a;
+  const strips = growStrips(view.model, grid, dragged, scale).filter((strip) => strip.axis !== drop?.grow);
+  view.overlay.show(
+    'add',
+    strips.flatMap(({ rect }) => [
+      frame(rect, 0),
+      label(rect.x + rect.w / 2 - 3 / scale, rect.y + rect.h / 2 + 4 / scale, '+'),
+    ]),
+  );
 }

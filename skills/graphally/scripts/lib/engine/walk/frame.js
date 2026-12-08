@@ -50,14 +50,17 @@ function markerColorOf(element, style) {
 // The library draws the element's background and border as its shape, and its markers in the
 // colour --marker gives, else the border's.
 function drawShapedFrame(figure, shape, frame, box, element, style) {
-  const top = frame.border.sides[0], markerColor = markerColorOf(element, style);
-  figure.out.push(...drawShape(shape, box, {
-    fill: frame.background || 'none',
-    stroke: top.width ? figure.paintOf(top.color) || 'var(--ink)' : 'none',
-    width: top.width,
-    dash: DASH_PATTERN[top.style] || '',
-    marker: markerColor ? figure.paintOf(markerColor) : null,
-  }));
+  const top = frame.border.sides[0],
+    markerColor = markerColorOf(element, style);
+  figure.out.push(
+    ...drawShape(shape, box, {
+      fill: frame.background || 'none',
+      stroke: top.width ? figure.paintOf(top.color) || 'var(--ink)' : 'none',
+      width: top.width,
+      dash: DASH_PATTERN[top.style] || '',
+      marker: markerColor ? figure.paintOf(markerColor) : null,
+    }),
+  );
   checkThrowMarker(figure, element, shape, markerColor || (top.width ? top.color : style.color));
   return { round: shape.round, plain: false };
 }
@@ -65,7 +68,8 @@ function drawShapedFrame(figure, shape, frame, box, element, style) {
 // The fill, stroked when all four sides of the border match: a polygon for a clip-path, else a
 // rectangle inset by half the border, so that the stroke lies inside the box.
 function frameBodyOf(figure, frame, box) {
-  const { border, polygon, cornerRadius } = frame, top = border.sides[0];
+  const { border, polygon, cornerRadius } = frame,
+    top = border.sides[0];
   const fill = `fill: ${frame.fill || 'none'}`;
   const stroke = {
     style: `${fill}; stroke: ${figure.paintOf(top.color)}`,
@@ -74,7 +78,7 @@ function frameBodyOf(figure, frame, box) {
   };
   const fillAndStroke = border.uniform ? stroke : { style: fill };
   if (polygon) {
-    const points = polygon.map(point => `${fmt(point.x)},${fmt(point.y)}`).join(' ');
+    const points = polygon.map((point) => `${fmt(point.x)},${fmt(point.y)}`).join(' ');
     return svgElement('polygon', { points, ...fillAndStroke });
   }
   if (border.uniform) {
@@ -89,7 +93,10 @@ function frameBodyOf(figure, frame, box) {
 
 // Borders that differ per side: a line along each side that has one, drawn just inside it.
 function sideBordersOf(figure, border, box) {
-  const left = box.x, top = box.y, right = box.x + box.w, bottom = box.y + box.h;
+  const left = box.x,
+    top = box.y,
+    right = box.x + box.w,
+    bottom = box.y + box.h;
   const edges = [
     { from: [left, top], to: [right, top], inward: [0, 1] },
     { from: [right, top], to: [right, bottom], inward: [-1, 0] },
@@ -99,16 +106,19 @@ function sideBordersOf(figure, border, box) {
   return border.sides.flatMap((side, index) => {
     if (!side.width) return [];
     const { from, to, inward } = edges[index];
-    const shiftX = inward[0] * side.width / 2, shiftY = inward[1] * side.width / 2;
-    return [svgElement('line', {
-      x1: fmt(from[0] + shiftX),
-      y1: fmt(from[1] + shiftY),
-      x2: fmt(to[0] + shiftX),
-      y2: fmt(to[1] + shiftY),
-      style: `stroke: ${figure.paintOf(side.color) || 'var(--ink)'}`,
-      'stroke-width': side.width,
-      'stroke-dasharray': DASH_PATTERN[side.style],
-    })];
+    const shiftX = (inward[0] * side.width) / 2,
+      shiftY = (inward[1] * side.width) / 2;
+    return [
+      svgElement('line', {
+        x1: fmt(from[0] + shiftX),
+        y1: fmt(from[1] + shiftY),
+        x2: fmt(to[0] + shiftX),
+        y2: fmt(to[1] + shiftY),
+        style: `stroke: ${figure.paintOf(side.color) || 'var(--ink)'}`,
+        'stroke-width': side.width,
+        'stroke-dasharray': DASH_PATTERN[side.style],
+      }),
+    ];
   });
 }
 

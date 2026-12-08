@@ -13,7 +13,9 @@ class Reader {
     this.at = 0;
   }
 
-  get char() { return this.source[this.at]; }
+  get char() {
+    return this.source[this.at];
+  }
 
   // Spaces, tabs and comments; line ends too when newlines is set.
   skipBlank(newlines) {
@@ -22,7 +24,8 @@ class Reader {
 
   // One blank character or comment, if there is one there.
   skipOne(newlines) {
-    const c = this.char, next = this.source[this.at + 1];
+    const c = this.char,
+      next = this.source[this.at + 1];
     if (c === ' ' || c === '\t' || c === '\r' || (newlines && c === '\n')) this.at++;
     else if (c === '#' || (c === '/' && next === '/')) this.skipTo(this.source.indexOf('\n', this.at), 0);
     else if (c === '/' && next === '*') this.skipTo(this.source.indexOf('*/', this.at + 2), 2);
@@ -31,10 +34,13 @@ class Reader {
   }
 
   // To a found position and past it by some characters, or to the end.
-  skipTo(found, past) { this.at = found < 0 ? this.source.length : found + past; }
+  skipTo(found, past) {
+    this.at = found < 0 ? this.source.length : found + past;
+  }
 
   atComment() {
-    const c = this.char, next = this.source[this.at + 1];
+    const c = this.char,
+      next = this.source[this.at + 1];
     return c === '#' || (c === '/' && (next === '/' || next === '*'));
   }
 
@@ -83,7 +89,8 @@ class Reader {
 
   // <<EOT … EOT, or <<-EOT with the end marker indented.
   heredoc() {
-    const { source } = this, match = HEREDOC.exec(source.slice(this.at, this.at + 64));
+    const { source } = this,
+      match = HEREDOC.exec(source.slice(this.at, this.at + 64));
     if (!match) {
       this.at += 2;
       return;
@@ -168,4 +175,4 @@ class Reader {
   }
 }
 
-export const parseHcl = source => new Reader(source).body();
+export const parseHcl = (source) => new Reader(source).body();

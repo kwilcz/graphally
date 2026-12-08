@@ -30,7 +30,8 @@ function dashOf(options) {
 
 // The head, tail and dash of a line, from its options.
 export function endsOf(options, arrowDefault, problems) {
-  const head = headOf(options, arrowDefault), tail = tailOf(options, head);
+  const head = headOf(options, arrowDefault),
+    tail = tailOf(options, head);
   for (const end of [head, tail]) {
     if (ENDS.includes(end)) continue;
     problems.push({ rule: 'bad-option', option: 'head/tail', value: end, hint: ENDS.join(', ') });
@@ -44,23 +45,50 @@ export function endsOf(options, arrowDefault, problems) {
 
 // Each end's marker: where it sits on the line's end (refX), and its drawing in a colour.
 const MARKER = {
-  arrow: [9, color => svgElement('path', { d: 'M0,0 L10,5 L0,10 z', style: `fill: ${color}` })],
-  open: [9, color => svgElement('path', {
-    d: 'M1,1 L9,5 L1,9', style: `fill: none; stroke: ${color}`,
-    'stroke-width': 1.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round',
-  })],
-  circle: [9, color => svgElement('circle', {
-    cx: 5, cy: 5, r: 3.7, style: `fill: var(--card); stroke: ${color}`, 'stroke-width': 1.3,
-  })],
-  dot: [8.5, color => svgElement('circle', { cx: 5, cy: 5, r: 3.3, style: `fill: ${color}` })],
-  diamond: [10, color => svgElement('path', { d: 'M0,5 L5,1.5 L10,5 L5,8.5 z', style: `fill: ${color}` })],
-  'open-diamond': [10, color => svgElement('path', {
-    d: 'M0.6,5 L5,1.9 L9.4,5 L5,8.1 z', style: `fill: var(--card); stroke: ${color}`, 'stroke-width': 1.2,
-  })],
-  slash: [10, color => svgElement('path', {
-    d: 'M0.8,8.8 L6.8,1.2', style: `fill: none; stroke: ${color}`,
-    'stroke-width': 1.4, 'stroke-linecap': 'round',
-  })],
+  arrow: [9, (color) => svgElement('path', { d: 'M0,0 L10,5 L0,10 z', style: `fill: ${color}` })],
+  open: [
+    9,
+    (color) =>
+      svgElement('path', {
+        d: 'M1,1 L9,5 L1,9',
+        style: `fill: none; stroke: ${color}`,
+        'stroke-width': 1.6,
+        'stroke-linejoin': 'round',
+        'stroke-linecap': 'round',
+      }),
+  ],
+  circle: [
+    9,
+    (color) =>
+      svgElement('circle', {
+        cx: 5,
+        cy: 5,
+        r: 3.7,
+        style: `fill: var(--card); stroke: ${color}`,
+        'stroke-width': 1.3,
+      }),
+  ],
+  dot: [8.5, (color) => svgElement('circle', { cx: 5, cy: 5, r: 3.3, style: `fill: ${color}` })],
+  diamond: [10, (color) => svgElement('path', { d: 'M0,5 L5,1.5 L10,5 L5,8.5 z', style: `fill: ${color}` })],
+  'open-diamond': [
+    10,
+    (color) =>
+      svgElement('path', {
+        d: 'M0.6,5 L5,1.9 L9.4,5 L5,8.1 z',
+        style: `fill: var(--card); stroke: ${color}`,
+        'stroke-width': 1.2,
+      }),
+  ],
+  slash: [
+    10,
+    (color) =>
+      svgElement('path', {
+        d: 'M0.8,8.8 L6.8,1.2',
+        style: `fill: none; stroke: ${color}`,
+        'stroke-width': 1.4,
+        'stroke-linecap': 'round',
+      }),
+  ],
 };
 
 // Where a marker sits on its line's end. A thick line stops `tuck` before its arrowhead's tip
@@ -83,9 +111,22 @@ export function createMarkers(figureId) {
       'marker-end': ends.head !== 'none' && `url(#${markerId(ends.head, color, geometry.end)})`,
       'marker-start': ends.tail !== 'none' && `url(#${markerId(ends.tail, color, geometry.start)})`,
     }),
-    defs: () => [...markers.values()].map(({ id, kind, color, end }) => svgElement('marker', {
-      id, viewBox: '0 0 10 10', refX: refOf(kind, end), refY: 5, markerUnits: 'userSpaceOnUse',
-      markerWidth: end.size, markerHeight: end.size, orient: 'auto-start-reverse',
-    }, MARKER[kind][1](color))),
+    defs: () =>
+      [...markers.values()].map(({ id, kind, color, end }) =>
+        svgElement(
+          'marker',
+          {
+            id,
+            viewBox: '0 0 10 10',
+            refX: refOf(kind, end),
+            refY: 5,
+            markerUnits: 'userSpaceOnUse',
+            markerWidth: end.size,
+            markerHeight: end.size,
+            orient: 'auto-start-reverse',
+          },
+          MARKER[kind][1](color),
+        ),
+      ),
   };
 }

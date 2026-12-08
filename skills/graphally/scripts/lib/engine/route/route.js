@@ -20,36 +20,46 @@ import { placeLabels } from './labels.js';
 // The edges there is a way for (two different boxes the router knows), shortest first: they
 // have the fewest good options.
 function connectionsOf(router) {
-  const { model } = router, { bundleOf, fansIn } = bundlesOf(model.edges);
-  const endOf = id => ({ id, rect: router.rectOf(id), isGroup: model.groups.has(id) });
-  const isRoutable = edge => edge.from !== edge.to && router.rectOf(edge.from) && router.rectOf(edge.to);
+  const { model } = router,
+    { bundleOf, fansIn } = bundlesOf(model.edges);
+  const endOf = (id) => ({ id, rect: router.rectOf(id), isGroup: model.groups.has(id) });
+  const isRoutable = (edge) => edge.from !== edge.to && router.rectOf(edge.from) && router.rectOf(edge.to);
   const routable = model.edges.filter(isRoutable);
-  const connections = routable.map(edge => ({
-    edge, bundle: bundleOf(edge), fanIn: fansIn(edge), marks: marksOf(edge),
-    source: endOf(edge.from), target: endOf(edge.to),
+  const connections = routable.map((edge) => ({
+    edge,
+    bundle: bundleOf(edge),
+    fanIn: fansIn(edge),
+    marks: marksOf(edge),
+    source: endOf(edge.from),
+    target: endOf(edge.to),
     allowed: new Set([...router.containersAround(edge.from), ...router.containersAround(edge.to)]),
   }));
   return connections.sort((a, b) => spanOf(a) - spanOf(b));
 }
 
 const addLines = (lines, xs, ys) => {
-  xs.forEach(x => lines.x.add(x));
-  ys.forEach(y => lines.y.add(y));
+  xs.forEach((x) => lines.x.add(x));
+  ys.forEach((y) => lines.y.add(y));
 };
 
 // Grid lines of the first pass: through every box's centre, where a full-length end would turn,
 // and through the middle of the stretch each line's two boxes share.
 function firstPassLines({ geometry, endLength }, connections) {
-  const lines = { x: new Set(), y: new Set() }, rects = [...geometry.nodes.values(), ...geometry.groups.values()];
+  const lines = { x: new Set(), y: new Set() },
+    rects = [...geometry.nodes.values(), ...geometry.groups.values()];
   for (const rect of rects) addLines(lines, [rect.x + rect.w / 2], [rect.y + rect.h / 2]);
-  const real = endLength ? rects.filter(rect => !rect.virtual) : [];
+  const real = endLength ? rects.filter((rect) => !rect.virtual) : [];
   for (const rect of real) {
     const xs = [rect.x - endLength, rect.x + rect.w + endLength];
     const ys = [rect.y - endLength, rect.y + rect.h + endLength];
     addLines(lines, xs, ys);
   }
-  for (const { source: { rect: a }, target: { rect: b } } of connections) {
-    const acrossY = sharedSpan(a.y, a.h, b.y, b.h), acrossX = sharedSpan(a.x, a.w, b.x, b.w);
+  for (const {
+    source: { rect: a },
+    target: { rect: b },
+  } of connections) {
+    const acrossY = sharedSpan(a.y, a.h, b.y, b.h),
+      acrossX = sharedSpan(a.x, a.w, b.x, b.w);
     addLines(lines, acrossX ? [acrossX.mid] : [], acrossY ? [acrossY.mid] : []);
   }
   return lines;
@@ -57,10 +67,12 @@ function firstPassLines({ geometry, endLength }, connections) {
 
 // A circle or diamond has one attachment point per side: a side already in use costs more.
 class SideUse {
-  constructor() { this.uses = new Map(); }
+  constructor() {
+    this.uses = new Map();
+  }
 
   count(id, side, direction) {
-    return (this.uses.get(`${id}|${side}`) || []).filter(used => !direction || used === direction).length;
+    return (this.uses.get(`${id}|${side}`) || []).filter((used) => !direction || used === direction).length;
   }
 
   penalize(end, ports, direction) {
@@ -78,15 +90,19 @@ class SideUse {
 
 function logFirstRoute(grid, { source, target }, starts, goals, path) {
   if (!globalThis.__routeDebug) return;
-  const at = port => [port.side, grid.xs[port.i], grid.ys[port.j]];
+  const at = (port) => [port.side, grid.xs[port.i], grid.ys[port.j]];
   const chose = path && [path.startSide, path.goalSide, Math.round(path.cost)];
   (globalThis.__routeLog ||= []).push({
-    e: `${source.id}->${target.id}`, starts: starts.map(at), goals: goals.map(at), chose,
+    e: `${source.id}->${target.id}`,
+    starts: starts.map(at),
+    goals: goals.map(at),
+    chose,
   });
 }
 
 function routeFirst(router, grid, connection, sideUse) {
-  const starts = router.freePorts(connection, 'source', grid), goals = router.freePorts(connection, 'target', grid);
+  const starts = router.freePorts(connection, 'source', grid),
+    goals = router.freePorts(connection, 'target', grid);
   sideUse.penalize(connection.source, starts);
   sideUse.penalize(connection.target, goals, 'out');
   const path = astar(grid, starts, goals, connection);
@@ -101,7 +117,7 @@ function routeFirst(router, grid, connection, sideUse) {
 // The first pass: every line with free ports, in turn.
 function firstPass(router, connections, grid) {
   const sideUse = new SideUse();
-  return connections.map(connection => routeFirst(router, grid, connection, sideUse));
+  return connections.map((connection) => routeFirst(router, grid, connection, sideUse));
 }
 
 // A bundle's lines merge and split away from its boxes: an end with a mark (the one arrowhead of
@@ -119,7 +135,7 @@ function trunkLine(rect, side) {
 function addTrunkLines(connections, fixed, lines) {
   const trunks = { x: [], y: [] };
   const addTrunk = ([axis, value]) => {
-    if (trunks[axis].some(other => Math.abs(other - value) < 12)) return;
+    if (trunks[axis].some((other) => Math.abs(other - value) < 12)) return;
     trunks[axis].push(value);
     lines[axis].add(value);
   };
@@ -138,7 +154,7 @@ function addFixedPortLines(fixed, lines) {
 
 // A connection's ports in the second pass: at its fixed places, else as free as before.
 function fixedPortsOf(router, grid, connection, fixed) {
-  const portsAt = which => {
+  const portsAt = (which) => {
     const port = fixed[which];
     if (!port) return router.freePorts(connection, which, grid);
     const longer = hasTrunkRoom(connection, which) ? TRUNK : 0;
@@ -152,7 +168,7 @@ function secondPass(router, connections, fixed, lines) {
   addFixedPortLines(fixed, lines);
   addTrunkLines(connections, fixed, lines);
   const grid = buildGrid(router, lines.x, lines.y);
-  const portsFor = index => fixedPortsOf(router, grid, connections[index], fixed[index]);
+  const portsFor = (index) => fixedPortsOf(router, grid, connections[index], fixed[index]);
   const paths = routeTrees(grid, connections, portsFor);
   ripUpAndReroute(grid, connections, paths, portsFor);
   return paths;
@@ -170,12 +186,13 @@ function routeOf(model, connection, path, index) {
 
 function exposeObstacles(router) {
   if (!globalThis.__routeDebug) return;
-  globalThis.__routeHard = router.obstacles.map(o => [o.id, ...[o.x, o.y, o.w, o.h].map(Math.round)]);
+  globalThis.__routeHard = router.obstacles.map((o) => [o.id, ...[o.x, o.y, o.w, o.h].map(Math.round)]);
 }
 
 export function routeEdges(model, geometry, measurer) {
   const router = new Router(model, geometry, measurer);
-  const connections = connectionsOf(router), lines = firstPassLines(router, connections);
+  const connections = connectionsOf(router),
+    lines = firstPassLines(router, connections);
   const grid = buildGrid(router, lines.x, lines.y);
   exposeObstacles(router);
   const first = firstPass(router, connections, grid);

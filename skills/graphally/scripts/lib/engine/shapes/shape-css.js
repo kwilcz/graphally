@@ -7,14 +7,12 @@
 // a narrow task keeps its width for the label.
 
 // Any element with one of these words in its shape.
-const any = names => names.map(name => `[shape~="${name}"]`).join(', ');
+const any = (names) => names.map((name) => `[shape~="${name}"]`).join(', ');
 // The shape's name only, not a marker: `task loop` is a task, not the `loop` badge.
-const first = names => names.map(name => `[shape="${name}"], [shape^="${name} "]`).join(', ');
-const shaped = selector => `:where(.graphally-page :is(${selector}))`;
+const first = (names) => names.map((name) => `[shape="${name}"], [shape^="${name} "]`).join(', ');
+const shaped = (selector) => `:where(.graphally-page :is(${selector}))`;
 
-const EVENTS = any([
-  'start', 'start-event', 'event', 'intermediate', 'intermediate-event', 'end', 'end-event',
-]);
+const EVENTS = any(['start', 'start-event', 'event', 'intermediate', 'intermediate-event', 'end', 'end-event']);
 const TASKS = any(['task', 'activity']);
 const SUBPROCESSES = any(['subprocess', 'sub-process']);
 const DATA_OBJECTS = any(['note', 'data-object', 'folded']);

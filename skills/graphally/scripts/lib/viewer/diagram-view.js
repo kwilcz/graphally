@@ -12,7 +12,8 @@ export function viewOf(diagram) {
 }
 
 export function show(shadow, nodes) {
-  const css = document.createElement('style'), view = document.createElement('div');
+  const css = document.createElement('style'),
+    view = document.createElement('div');
   css.textContent = viewCss(THEME);
   view.className = 'view';
   view.append(...nodes);
@@ -26,7 +27,9 @@ function valueText(value) {
 
 function problemItem({ rule, hint, ...fields }) {
   const item = document.createElement('li');
-  const values = Object.entries(fields).map(([key, value]) => `${key}=${valueText(value)}`).join(' ');
+  const values = Object.entries(fields)
+    .map(([key, value]) => `${key}=${valueText(value)}`)
+    .join(' ');
   item.textContent = `${rule}: ${values}${hint ? ` (${hint})` : ''}`;
   return item;
 }

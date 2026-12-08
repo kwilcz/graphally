@@ -4,7 +4,9 @@
 // A map body cut at its top-level line ends and commas, outside strings and brackets.
 function topLevelPieces(body) {
   const pieces = [];
-  let depth = 0, current = '', inString = false;
+  let depth = 0,
+    current = '',
+    inString = false;
   for (let i = 0; i < body.length; i++) {
     const c = body[i];
     if (c === '"' && body[i - 1] !== '\\') inString = !inString;
@@ -20,10 +22,11 @@ function topLevelPieces(body) {
 }
 
 // The top-level `key = value` entries of a map body, as [key, value] pairs.
-export const mapEntries = body => topLevelPieces(body)
-  .map(piece => /^\s*"?([\w.-]+)"?\s*[=:]\s*([\s\S]+?)\s*$/.exec(piece))
-  .filter(Boolean)
-  .map(([, key, value]) => [key, value]);
+export const mapEntries = (body) =>
+  topLevelPieces(body)
+    .map((piece) => /^\s*"?([\w.-]+)"?\s*[=:]\s*([\s\S]+?)\s*$/.exec(piece))
+    .filter(Boolean)
+    .map(([, key, value]) => [key, value]);
 
 // A field of an object expression: field('{ cidr = "10.0.0.0/16" }', 'cidr').
 export const field = (raw, name) =>
@@ -45,8 +48,12 @@ export function literal(raw, scope, each, depth = 0) {
   if (!raw || depth > 8) return '';
   const text = raw.trim();
   if (text.startsWith('"') && text.endsWith('"')) {
-    return text.slice(1, -1).replace(/\$\{([^}]*)\}/g, (_, inner) =>
-      literal(inner, scope, each, depth + 1) || `{${(/([\w-]+)\s*$/.exec(inner) || [, '…'])[1]}}`);
+    return text
+      .slice(1, -1)
+      .replace(
+        /\$\{([^}]*)\}/g,
+        (_, inner) => literal(inner, scope, each, depth + 1) || `{${(/([\w-]+)\s*$/.exec(inner) || [, '…'])[1]}}`,
+      );
   }
   if (text === 'each.key') return each?.key ?? '';
   if (text === 'each.value') return each ? literal(each.value, scope, null, depth + 1) : '';
@@ -60,8 +67,8 @@ export function literal(raw, scope, each, depth = 0) {
 }
 
 // The strings of a literal list, each its own key.
-const listEntries = text => [...text.matchAll(/"([^"]*)"/g)]
-  .map(match => ({ key: match[1], value: `"${match[1]}"` }));
+const listEntries = (text) =>
+  [...text.matchAll(/"([^"]*)"/g)].map((match) => ({ key: match[1], value: `"${match[1]}"` }));
 
 // The keys (and raw values) of a literal map or set, following locals and variables: what a
 // for_each makes one resource per.
@@ -88,9 +95,14 @@ const CIDR = /^\d+\.\d+\.\d+\.\d+\/\d+$/;
 // local.ranges…, each element read as a literal.
 export function cidrOf(raw, resource) {
   if (!raw) return '';
-  const items = raw.trim().replace(/^\[|\]$/g, '').split(',').map(item => item.trim()).filter(Boolean);
+  const items = raw
+    .trim()
+    .replace(/^\[|\]$/g, '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
   return items
-    .map(item => (/^"/.test(item) ? item.slice(1, -1) : literal(item, resource.scope, resource.each)))
-    .filter(value => CIDR.test(value))
+    .map((item) => (/^"/.test(item) ? item.slice(1, -1) : literal(item, resource.scope, resource.each)))
+    .filter((value) => CIDR.test(value))
     .join(', ');
 }

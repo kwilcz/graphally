@@ -3,7 +3,15 @@
 // reported, and an override whose attribute was removed is reported as dropped.
 import path from 'node:path';
 import {
-  check, checkReported, checkSucceeded, folder, readSnapshot, render, tail, twoGroups, write,
+  check,
+  checkReported,
+  checkSucceeded,
+  folder,
+  readSnapshot,
+  render,
+  tail,
+  twoGroups,
+  write,
 } from './helpers.mjs';
 
 const NUDGE = ' nudge="0,24"';
@@ -22,8 +30,10 @@ export async function badSides() {
   const dir = folder('bad-sides');
   const out = path.join(dir, 'out');
   // a1's bottom is blocked by a2 right under it; "diagonal" is no side.
-  const tight = twoGroups({ line: '{ "from": "a1", "to": "b1", "out": "bottom" }' })
-    .replace('class=group id=ga', 'class="group gap-0" id=ga');
+  const tight = twoGroups({ line: '{ "from": "a1", "to": "b1", "out": "bottom" }' }).replace(
+    'class=group id=ga',
+    'class="group gap-0" id=ga',
+  );
   const blocked = await render(write(dir, tight), out);
   checkReported(blocked, /override-ignored: id=a1->b1 attr=out/, 'override-ignored for a1->b1 out');
   const unknown = await render(write(dir, twoGroups({ line: '{ "from": "a1", "to": "b1", "out": "diagonal" }' })), out);
@@ -38,8 +48,10 @@ export async function dropped() {
   write(dir, twoGroups());
   const result = await render(file, out);
   checkSucceeded(result);
-  check(result.text.includes('override dropped: nudge on b1 (attribute removed)'),
-    `no "override dropped: nudge on b1 (attribute removed)" line: ${tail(result.text)}`);
+  check(
+    result.text.includes('override dropped: nudge on b1 (attribute removed)'),
+    `no "override dropped: nudge on b1 (attribute removed)" line: ${tail(result.text)}`,
+  );
   const fresh = await render(file, out, ['--recompute']);
   checkSucceeded(fresh);
   check(!fresh.text.includes('override dropped'), 'a --recompute render still reports a dropped override');

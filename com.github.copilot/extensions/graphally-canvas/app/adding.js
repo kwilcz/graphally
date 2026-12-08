@@ -11,28 +11,32 @@ const UNSEEN = new Set(['script', 'style', 'template']);
 const HEADING = /^h[1-6]$/;
 
 const MARKUP = {
-  box: id => `<div class="node" id="${id}">New box</div>`,
-  group: id => `<div class="group" id="${id}"><h4>New group</h4></div>`,
+  box: (id) => `<div class="node" id="${id}">New box</div>`,
+  group: (id) => `<div class="group" id="${id}"><h4>New group</h4></div>`,
   text: () => '<p>New text</p>',
 };
 
-const childrenOf = parent => view.state.layers.filter(layer => layer.path !== '' && parentPath(layer.path) === parent);
+const childrenOf = (parent) =>
+  view.state.layers.filter((layer) => layer.path !== '' && parentPath(layer.path) === parent);
 const childPath = (parent, index) => (parent ? `${parent}.${index}` : String(index));
 
 // A container to add into: it takes children and has no text of its own, and holds boxes, only a
 // heading, or nothing.
 function holdsBoxes(layer, tag) {
   if (!canHoldChildren(layer, tag) || layer.text) return false;
-  const children = childrenOf(layer.path).filter(child => !UNSEEN.has(child.tag));
-  return !children.length || children.every(child => HEADING.test(child.tag))
-    || children.some(child => child.id || childrenOf(child.path).length);
+  const children = childrenOf(layer.path).filter((child) => !UNSEEN.has(child.tag));
+  return (
+    !children.length ||
+    children.every((child) => HEADING.test(child.tag)) ||
+    children.some((child) => child.id || childrenOf(child.path).length)
+  );
 }
 
 // The next sibling after a path, or, with none, after the last element a script does not follow.
 function nextAfter(parent, path) {
   const all = childrenOf(parent);
-  if (path !== null) return all[all.findIndex(layer => layer.path === path) + 1]?.path ?? null;
-  const lastSeen = all.findLastIndex(layer => !UNSEEN.has(layer.tag));
+  if (path !== null) return all[all.findIndex((layer) => layer.path === path) + 1]?.path ?? null;
+  const lastSeen = all.findLastIndex((layer) => !UNSEEN.has(layer.tag));
   return all[lastSeen + 1]?.path ?? null;
 }
 
@@ -47,7 +51,7 @@ function spotFor(layer, tag) {
 }
 
 function freeId(stem) {
-  const taken = new Set(view.state.layers.map(layer => layer.id).filter(Boolean));
+  const taken = new Set(view.state.layers.map((layer) => layer.id).filter(Boolean));
   let number = 1;
   while (taken.has(`${stem}-${number}`)) number++;
   return `${stem}-${number}`;

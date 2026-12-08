@@ -23,7 +23,8 @@ import { GROUPING_EDITS } from './edits/grouping.mjs';
 
 // move adds to the nudge, nudge sets it; a nudge of 0,0 is none.
 function nudgeEdit(text, edit) {
-  const tag = tagOf(text, edit.id), [x0, y0] = (getAttribute(tag.text, 'nudge') || '0,0').split(',').map(Number);
+  const tag = tagOf(text, edit.id),
+    [x0, y0] = (getAttribute(tag.text, 'nudge') || '0,0').split(',').map(Number);
   const moving = edit.op === 'move';
   const x = Math.round(moving ? x0 + Number(edit.dx) : Number(edit.x));
   const y = Math.round(moving ? y0 + Number(edit.dy) : Number(edit.y));
@@ -41,14 +42,18 @@ function blockFor(text, edit) {
 }
 
 function connectionEdit(text, edit) {
-  const found = blockFor(text, edit), body = CONNECTION_EDITS[edit.op](found.block, edit);
+  const found = blockFor(text, edit),
+    body = CONNECTION_EDITS[edit.op](found.block, edit);
   JSON.parse(body);
   return splice(found.text, found.block, body);
 }
 
 const EDITS = {
-  move: nudgeEdit, nudge: nudgeEdit,
-  connect: connectionEdit, line: connectionEdit, unline: connectionEdit,
+  move: nudgeEdit,
+  nudge: nudgeEdit,
+  connect: connectionEdit,
+  line: connectionEdit,
+  unline: connectionEdit,
   ...STRUCTURE_EDITS,
   ...STYLE_EDITS,
   ...GROUPING_EDITS,
@@ -61,7 +66,8 @@ function applyEdit(source, edit, diagram) {
 }
 
 export function applyEdits(source, edits, { diagram } = {}) {
-  const applied = [], errors = [];
+  const applied = [],
+    errors = [];
   for (const edit of [].concat(edits)) {
     try {
       source = applyEdit(source, edit, diagram);
@@ -78,5 +84,5 @@ export function readLines(source, { diagram } = {}) {
   const block = connectionsBlock(diagramSpan(source, diagram).text);
   if (!block) return [];
   const seen = new Map();
-  return block.value.map(entry => ({ key: keyOf(entry, seen), ...asObject(entry) }));
+  return block.value.map((entry) => ({ key: keyOf(entry, seen), ...asObject(entry) }));
 }

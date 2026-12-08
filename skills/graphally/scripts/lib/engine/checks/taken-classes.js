@@ -6,27 +6,34 @@
 import { PAGE_CSS } from '../page/page-css.js';
 
 const VISIBLE = /^(width|height|background|border|padding|margin-right|font-size|font-weight|color|box-shadow)/;
-const propsOf = body => body.split(';').map(declaration => declaration.split(':')[0].trim().toLowerCase())
-  .filter(Boolean);
+const propsOf = (body) =>
+  body
+    .split(';')
+    .map((declaration) => declaration.split(':')[0].trim().toLowerCase())
+    .filter(Boolean);
 const addTo = (map, name, props) => map.set(name, new Set([...(map.get(name) || []), ...props]));
 
 // The visible properties each block sets on its bare class: every block the page's stylesheet
 // styles (.card, .num, the sequence diagram's .msg …), so none is taken over in silence.
 const BLOCK_PROPS = new Map();
 for (const [, name, body] of PAGE_CSS.matchAll(/:where\(\.graphally-page \.([a-z-]+)\)\s*\{([^}]*)\}/g)) {
-  const props = propsOf(body).filter(prop => VISIBLE.test(prop));
+  const props = propsOf(body).filter((prop) => VISIBLE.test(prop));
   if (props.length) addTo(BLOCK_PROPS, name, props);
 }
 
-const bareClass = selector => /^\s*\.([a-z][\w-]*)\s*$/i.exec(selector)?.[1];
+const bareClass = (selector) => /^\s*\.([a-z][\w-]*)\s*$/i.exec(selector)?.[1];
 const RULE = /([^{}]+)\{([^{}]*)\}/g;
 
 // The properties the diagram's own rules set on a watched class written bare: .num { … }.
 function authorProps(diagram) {
-  const found = new Map(), css = [...diagram.querySelectorAll('style')].map(style => style.textContent).join('\n');
+  const found = new Map(),
+    css = [...diagram.querySelectorAll('style')].map((style) => style.textContent).join('\n');
   for (const [, selectors, body] of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(RULE)) {
-    const names = selectors.split(',').map(bareClass).filter(name => BLOCK_PROPS.has(name));
-    names.forEach(name => addTo(found, name, propsOf(body)));
+    const names = selectors
+      .split(',')
+      .map(bareClass)
+      .filter((name) => BLOCK_PROPS.has(name));
+    names.forEach((name) => addTo(found, name, propsOf(body)));
   }
   return found;
 }
@@ -35,7 +42,7 @@ function authorProps(diagram) {
 // class of the author's that shares a block's name. One that only sizes or places it
 // (.figure { width: 150px }) uses the block on purpose, and its look is meant to stay.
 const LOOK = /^(background|border|padding|font|color|box-shadow)/;
-const givesLook = props => [...props].some(prop => LOOK.test(prop));
+const givesLook = (props) => [...props].some((prop) => LOOK.test(prop));
 
 // A property is set by the author when written, or by its shorthand (padding sets padding-left;
 // border sets border-top, but not border-radius).
@@ -49,12 +56,16 @@ export function checkTakenClasses(figure) {
   const hasSequence = Boolean(figure.diagram.querySelector('[data-who]'));
   for (const [name, props] of authorProps(figure.diagram)) {
     if (!givesLook(props) || (hasSequence && SEQUENCE_PARTS.test(name))) continue;
-    const keeps = [...BLOCK_PROPS.get(name)].filter(prop => !covered(props, prop));
+    const keeps = [...BLOCK_PROPS.get(name)].filter((prop) => !covered(props, prop));
     if (!keeps.length) continue;
     figure.problems.push({
-      rule: 'class-taken', warn: true, class: name, keeps: keeps.join(','),
-      hint: `.${name} is a building block, and its look stays under your rule: `
-        + 'set these, or name your class differently',
+      rule: 'class-taken',
+      warn: true,
+      class: name,
+      keeps: keeps.join(','),
+      hint:
+        `.${name} is a building block, and its look stays under your rule: ` +
+        'set these, or name your class differently',
     });
   }
 }

@@ -7,7 +7,7 @@
 import { fmt, svgElement } from '../svg.js';
 
 // Path data written over several lines, as one.
-const path = text => text.trim().replace(/\s+/g, ' ');
+const path = (text) => text.trim().replace(/\s+/g, ' ');
 
 const ENVELOPE = path(`
   M2,3.5 H14 A1,1 0 0 1 15,4.5 V11.5 A1,1 0 0 1 14,12.5 H2 A1,1 0 0 1 1,11.5 V4.5 A1,1 0 0 1 2,3.5 Z`);
@@ -43,33 +43,45 @@ export const GLYPH = {
   ],
   link: [['M2.29,5.71 L8.38,5.71 L8.38,3.05 L14.1,8 L8.38,12.95 L8.38,10.29 L2.29,10.29 Z', 'line', 1.3]],
   compensation: [['M1.52,8 L7.62,3.81 L7.62,12.19 Z M7.62,8 L13.71,3.81 L13.71,12.19 Z', 'line', 1.3]],
-  cancel: [[path(`
+  cancel: [
+    [
+      path(`
     M10.96,3.21 L12.79,5.04 L9.83,8 L12.79,10.96 L10.96,12.79 L8,9.83 L5.04,12.79 L3.21,10.96 L6.17,8
-    L3.21,5.04 L5.04,3.21 L8,6.17 Z`), 'line', 1.2]],
-  multiple: [['M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z', 'line', 1.3]],
-  'parallel-multiple': [
-    ['M6.1,2.06 H9.9 V6.1 H13.94 V9.9 H9.9 V13.94 H6.1 V9.9 H2.06 V6.1 H6.1 Z', 'line', 1.2],
+    L3.21,5.04 L5.04,3.21 L8,6.17 Z`),
+      'line',
+      1.2,
+    ],
   ],
+  multiple: [['M8,2.21 L13.94,6.53 L11.67,13.51 L4.33,13.51 L2.06,6.53 Z', 'line', 1.3]],
+  'parallel-multiple': [['M6.1,2.06 H9.9 V6.1 H13.94 V9.9 H9.9 V13.94 H6.1 V9.9 H2.06 V6.1 H6.1 Z', 'line', 1.2]],
   terminate: [['M1.14,8 A6.86,6.86 0 1 1 14.86,8 A6.86,6.86 0 1 1 1.14,8 Z', 'ink', 1]],
   'gateway exclusive': [['M3.5,3.5 L12.5,12.5 M12.5,3.5 L3.5,12.5', 'stroke', 2.6]],
   'gateway parallel': [['M2.38,8 H13.62 M8,2.38 V13.62', 'stroke', 2.8]],
   'gateway inclusive': [['M2.83,8 A5.17,5.17 0 1 1 13.17,8 A5.17,5.17 0 1 1 2.83,8 Z', 'stroke', 2.4]],
   'ad-hoc': [['M1.5,9.5 C3.5,5.2 6,5.2 8,8 C10,10.8 12.5,10.8 14.5,6.5', 'stroke', 1.5]],
   arrow: [['M2,5.5 H8.5 V2.5 L14.5,8 L8.5,13.5 V10.5 H2 Z', 'line', 1.2]],
-  'gateway complex': [
-    ['M2.38,8 H13.62 M8,2.38 V13.62 M3.95,3.95 L12.05,12.05 M12.05,3.95 L3.95,12.05', 'stroke', 2.6],
-  ],
+  'gateway complex': [['M2.38,8 H13.62 M8,2.38 V13.62 M3.95,3.95 L12.05,12.05 M12.05,3.95 L3.95,12.05', 'stroke', 2.6]],
   user: [
     ['M4.8,5 A3.2,3.2 0 1 1 11.2,5 A3.2,3.2 0 1 1 4.8,5 Z', 'stroke', 1.2],
     ['M2,15 C2,10.5 4.5,9.2 8,9.2 C11.5,9.2 14,10.5 14,15 Z', 'stroke', 1.2],
   ],
-  service: [[GEAR, 'stroke', 1.1], ['M5.8,8 A2.2,2.2 0 1 1 10.2,8 A2.2,2.2 0 1 1 5.8,8 Z', 'stroke', 1.1]],
-  manual: [['M1,6.5 H4 V12.9 H1 Z', 'stroke', 1.1], [HAND, 'stroke', 1.1]],
+  service: [
+    [GEAR, 'stroke', 1.1],
+    ['M5.8,8 A2.2,2.2 0 1 1 10.2,8 A2.2,2.2 0 1 1 5.8,8 Z', 'stroke', 1.1],
+  ],
+  manual: [
+    ['M1,6.5 H4 V12.9 H1 Z', 'stroke', 1.1],
+    [HAND, 'stroke', 1.1],
+  ],
   // A scroll: both sides curve alike, 9 apart, and each line is centred on the page at its height.
   script: [
-    [path(`
+    [
+      path(`
       M4.5,1.5 H13.5 C11.5,4 11.5,5.5 12.5,8 C13.5,10.5 13.5,12 11.5,14.5 H2.5 C4.5,12 4.5,10.5 3.5,8
-      C2.5,5.5 2.5,4 4.5,1.5 Z`), 'stroke', 1.1],
+      C2.5,5.5 2.5,4 4.5,1.5 Z`),
+      'stroke',
+      1.1,
+    ],
     ['M4.85,5 H9.85 M5.5,8 H10.5 M6.15,11 H11.15', 'stroke', 1],
   ],
   'business-rule': [
@@ -87,12 +99,18 @@ export function glyph(name, cx, cy, size, filled, ink, weight = 1) {
   const scale = size / 16;
   const factor = +scale.toFixed(4);
   const transform = `matrix(${factor} 0 0 ${factor} ${fmt(cx - 8 * scale)} ${fmt(cy - 8 * scale)})`;
-  return GLYPH[name].filter(([, kind]) => shown(kind, filled)).map(([d, kind, width]) => svgElement('path', {
-    d, transform,
-    style: `fill: ${kind === 'ink' || (kind === 'line' && filled) ? ink : 'none'}; `
-      + `stroke: ${kind === 'shut' ? 'var(--card)' : ink}`,
-    'stroke-width': +((width * weight) / scale).toFixed(2),
-    'stroke-linecap': 'round',
-    'stroke-linejoin': 'round',
-  }));
+  return GLYPH[name]
+    .filter(([, kind]) => shown(kind, filled))
+    .map(([d, kind, width]) =>
+      svgElement('path', {
+        d,
+        transform,
+        style:
+          `fill: ${kind === 'ink' || (kind === 'line' && filled) ? ink : 'none'}; ` +
+          `stroke: ${kind === 'shut' ? 'var(--card)' : ink}`,
+        'stroke-width': +((width * weight) / scale).toFixed(2),
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+      }),
+    );
 }

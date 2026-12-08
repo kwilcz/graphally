@@ -12,7 +12,7 @@ export class DevtoolsPipe {
     this.buffer = '';
     this.nextId = 0;
     this.dead = null;
-    input.on('data', chunk => this.receive(chunk));
+    input.on('data', (chunk) => this.receive(chunk));
     output.on('error', () => {});
   }
 
@@ -28,7 +28,7 @@ export class DevtoolsPipe {
   dispatch(message) {
     const call = message.id && this.pending.get(message.id);
     if (!call) {
-      this.listeners.forEach(listener => listener(message));
+      this.listeners.forEach((listener) => listener(message));
       return;
     }
     this.pending.delete(message.id);
@@ -46,7 +46,9 @@ export class DevtoolsPipe {
     });
   }
 
-  on(listener) { this.listeners.push(listener); }
+  on(listener) {
+    this.listeners.push(listener);
+  }
 
   // Every call waiting, and every call after, fails with the error.
   fail(error) {

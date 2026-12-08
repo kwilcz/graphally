@@ -13,34 +13,40 @@ const END_ROOM = 14;
 
 const isFlat = ([from, to]) => Math.abs(from.y - to.y) < 0.5;
 const isUpright = ([from, to]) => Math.abs(from.x - to.x) < 0.5;
-const segmentsOf = points => points.slice(1).map((point, index) => [points[index], point]);
+const segmentsOf = (points) => points.slice(1).map((point, index) => [points[index], point]);
 const strictlyInside = (value, a, b) => value > Math.min(a, b) + 1 && value < Math.max(a, b) - 1;
 
 // Where a horizontal run crosses a vertical one, away from both their ends; else null.
 function crossingOf(flat, upright) {
-  const x = upright[0].x, y = flat[0].y;
+  const x = upright[0].x,
+    y = flat[0].y;
   if (!strictlyInside(x, flat[0].x, flat[1].x) || !strictlyInside(y, upright[0].y, upright[1].y)) return null;
   return { x, y };
 }
 
 // Whether segment k of a line has room for a hop centred at a coordinate along it.
 function hasRoom(points, k, at) {
-  const [from, to] = [points[k], points[k + 1]], axis = isFlat([from, to]) ? 'x' : 'y';
-  const fromRoom = k === 0 ? END_ROOM : BEND_ROOM, toRoom = k === points.length - 2 ? END_ROOM : BEND_ROOM;
-  const [low, high] = from[axis] < to[axis]
-    ? [from[axis] + fromRoom, to[axis] - toRoom]
-    : [to[axis] + toRoom, from[axis] - fromRoom];
+  const [from, to] = [points[k], points[k + 1]],
+    axis = isFlat([from, to]) ? 'x' : 'y';
+  const fromRoom = k === 0 ? END_ROOM : BEND_ROOM,
+    toRoom = k === points.length - 2 ? END_ROOM : BEND_ROOM;
+  const [low, high] =
+    from[axis] < to[axis] ? [from[axis] + fromRoom, to[axis] - toRoom] : [to[axis] + toRoom, from[axis] - fromRoom];
   return at - S.edge.hop >= low && at + S.edge.hop <= high;
 }
 
 const sameTree = (a, b) => Boolean(a.tree) && a.tree === b.tree;
-const runsOf = (routes, index) => segmentsOf(routes[index].points)
-  .map((run, segment) => ({ run, route: index, segment }));
+const runsOf = (routes, index) =>
+  segmentsOf(routes[index].points).map((run, segment) => ({ run, route: index, segment }));
 
 // Records where two runs cross, if they do: the place, with the flat and the upright runs through it.
 function addCrossing(places, one, other) {
-  const [flat, upright] = isFlat(one.run) && isUpright(other.run) ? [one, other]
-    : isUpright(one.run) && isFlat(other.run) ? [other, one] : [];
+  const [flat, upright] =
+    isFlat(one.run) && isUpright(other.run)
+      ? [one, other]
+      : isUpright(one.run) && isFlat(other.run)
+        ? [other, one]
+        : [];
   const point = flat && crossingOf(flat.run, upright.run);
   if (!point) return;
   const key = `${point.x},${point.y}`;
@@ -65,13 +71,14 @@ function crossingsOf(routes) {
 // The side a vertical hop bulges to: towards the longer stretch of the flat line it jumps, away
 // from that line's nearer end (often its arrowhead). 1 is right, -1 left.
 function uprightSide(routes, place) {
-  const [route, segment] = [...place.flat][0], points = routes[route].points;
+  const [route, segment] = [...place.flat][0],
+    points = routes[route].points;
   const [from, to] = [points[segment], points[segment + 1]];
   return Math.max(from.x, to.x) - place.x > place.x - Math.min(from.x, to.x) ? 1 : -1;
 }
 
 // Whether every line in the runs is dashed: dashes would cut a small arc into pieces.
-const allDashed = (routes, runs) => [...runs.keys()].every(route => routes[route].edge.ends?.dash);
+const allDashed = (routes, runs) => [...runs.keys()].every((route) => routes[route].edge.ends?.dash);
 
 // The lines that jump at a crossing, where along their run, and to which side: the flat ones,
 // upwards, when all have room; else the upright ones. A solid line jumps a dashed one rather

@@ -5,8 +5,9 @@
 // "rgb(1, 2, 3) 0px, red 4px" is two items at commas, and "rgb(1, 2, 3) 0px" two at spaces.
 export function splitTopLevel(list, separator = ',') {
   const items = [];
-  let depth = 0, current = '';
-  const isSeparator = character => (separator === ' ' ? /\s/.test(character) : character === separator);
+  let depth = 0,
+    current = '';
+  const isSeparator = (character) => (separator === ' ' ? /\s/.test(character) : character === separator);
   const flush = () => {
     if (current.trim()) items.push(current.trim());
     current = '';
@@ -25,6 +26,6 @@ export function splitTopLevel(list, separator = ',') {
 export function colorAndOpacity(color) {
   const rgba = /^rgba\(([^,]+),([^,]+),([^,]+),\s*([\d.]+)\)$/.exec(color || '');
   if (!rgba) return [color, 1];
-  const [red, green, blue, alpha] = rgba.slice(1).map(part => part.trim());
+  const [red, green, blue, alpha] = rgba.slice(1).map((part) => part.trim());
   return [`rgb(${red}, ${green}, ${blue})`, Number(alpha)];
 }

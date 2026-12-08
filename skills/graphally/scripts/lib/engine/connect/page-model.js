@@ -8,19 +8,24 @@ import { markBox } from '../script/geometry.js';
 // Whole pixels: the router's grid is rounded, and a fractional box edge (a 1fr column) rounds
 // inside its own box and blocks every port on that side.
 function wholePixels(rect) {
-  const x = Math.round(rect.x), y = Math.round(rect.y);
+  const x = Math.round(rect.x),
+    y = Math.round(rect.y);
   return { x, y, w: Math.round(rect.x + rect.w) - x, h: Math.round(rect.y + rect.h) - y };
 }
 
 const near = (a, b) => Math.abs(a - b) <= 2;
-const holds = (outer, inner) => inner.x >= outer.x - 0.5 && inner.y >= outer.y - 0.5
-  && inner.x + inner.w <= outer.x + outer.w + 0.5 && inner.y + inner.h <= outer.y + outer.h + 0.5;
-const sidesDrawn = element => {
+const holds = (outer, inner) =>
+  inner.x >= outer.x - 0.5 &&
+  inner.y >= outer.y - 0.5 &&
+  inner.x + inner.w <= outer.x + outer.w + 0.5 &&
+  inner.y + inner.h <= outer.y + outer.h + 0.5;
+const sidesDrawn = (element) => {
   const style = getComputedStyle(element);
-  return ['Top', 'Right', 'Bottom', 'Left']
-    .filter(side => style[`border${side}Style`] !== 'none' && parseFloat(style[`border${side}Width`]) > 0).length;
+  return ['Top', 'Right', 'Bottom', 'Left'].filter(
+    (side) => style[`border${side}Style`] !== 'none' && parseFloat(style[`border${side}Width`]) > 0,
+  ).length;
 };
-const isFramed = element => sidesDrawn(element) === 4;
+const isFramed = (element) => sidesDrawn(element) === 4;
 
 const PATH_COMMAND = /([MLQCAZ])\s*(?:(-?[\d.]+),(-?[\d.]+))?/g;
 
@@ -46,32 +51,45 @@ function runsOfPath(path) {
 
 // The script's straight lines (gate lines, arrows) are taken: connections avoid running on them.
 // An area's outline is not a line.
-const takenRuns = drawings => drawings
-  .filter(drawing => drawing.kind === 'path' && !drawing.area)
-  .flatMap(drawing => runsOfPath(drawing.path));
+const takenRuns = (drawings) =>
+  drawings.filter((drawing) => drawing.kind === 'path' && !drawing.area).flatMap((drawing) => runsOfPath(drawing.path));
 
 // A box turned a quarter about a point: its extent along x becomes its extent along y.
 function turnedBox(box, at, degrees) {
-  const corners = [[box.x, box.y], [box.x + box.w, box.y], [box.x, box.y + box.h], [box.x + box.w, box.y + box.h]]
-    .map(([x, y]) => (degrees > 0 ? [at.x - (y - at.y), at.y + (x - at.x)] : [at.x + (y - at.y), at.y - (x - at.x)]));
-  const xs = corners.map(corner => corner[0]), ys = corners.map(corner => corner[1]);
-  return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+  const corners = [
+    [box.x, box.y],
+    [box.x + box.w, box.y],
+    [box.x, box.y + box.h],
+    [box.x + box.w, box.y + box.h],
+  ].map(([x, y]) => (degrees > 0 ? [at.x - (y - at.y), at.y + (x - at.x)] : [at.x + (y - at.y), at.y - (x - at.x)]));
+  const xs = corners.map((corner) => corner[0]),
+    ys = corners.map((corner) => corner[1]);
+  return {
+    x: Math.min(...xs),
+    y: Math.min(...ys),
+    w: Math.max(...xs) - Math.min(...xs),
+    h: Math.max(...ys) - Math.min(...ys),
+  };
 }
 
 // The script's marks at a point (an icon, a shape, a gate, a text), which line labels keep off. A
 // text's width is estimated from its size and length: close enough to keep a label clear of it.
 export function markRects(drawings) {
-  return drawings.filter(drawing => drawing.at).map(drawing => {
-    if (drawing.kind !== 'text' && drawing.kind !== 'label') return markBox(drawing);
-    const { at } = drawing, options = drawing.kind === 'label' ? { anchor: drawing.anchor } : drawing.options || {};
-    const size = options.size || 12;
-    const w = drawing.text.length * size * 0.56, h = size * 1.3;
-    const x = options.anchor === 'start' ? at.x : options.anchor === 'end' ? at.x - w : at.x - w / 2;
-    const box = { x, y: at.y - h / 2, w, h };
-    // Turned upright (rotate ±90), the box turns about the point with it.
-    if (Math.abs(Math.abs(Number(options.rotate) || 0) - 90) > 1) return box;
-    return turnedBox(box, at, Number(options.rotate));
-  });
+  return drawings
+    .filter((drawing) => drawing.at)
+    .map((drawing) => {
+      if (drawing.kind !== 'text' && drawing.kind !== 'label') return markBox(drawing);
+      const { at } = drawing,
+        options = drawing.kind === 'label' ? { anchor: drawing.anchor } : drawing.options || {};
+      const size = options.size || 12;
+      const w = drawing.text.length * size * 0.56,
+        h = size * 1.3;
+      const x = options.anchor === 'start' ? at.x : options.anchor === 'end' ? at.x - w : at.x - w / 2;
+      const box = { x, y: at.y - h / 2, w, h };
+      // Turned upright (rotate ±90), the box turns about the point with it.
+      if (Math.abs(Math.abs(Number(options.rotate) || 0) - 90) > 1) return box;
+      return turnedBox(box, at, Number(options.rotate));
+    });
 }
 
 // Each box's name for the router: its id, else its tag and classes and a number (div.lane@2).
@@ -80,7 +98,7 @@ function keysOf(boxes) {
   let unnamed = 0;
   for (const entry of boxes) {
     const { element } = entry;
-    const classes = [...element.classList].map(name => `.${name}`).join('');
+    const classes = [...element.classList].map((name) => `.${name}`).join('');
     keys.set(entry, element.id || `${element.tagName.toLowerCase()}${classes}@${unnamed++}`);
   }
   return keys;
@@ -91,27 +109,42 @@ function keysOf(boxes) {
 class BoxRoles {
   constructor(boxes, calls) {
     this.boxes = boxes;
-    this.holdsBoxes = new Set(boxes.filter(entry => !this.isDecor(entry)).map(entry => entry.parent).filter(Boolean));
-    this.lineEnds = new Set(calls.flatMap(call => [call.from, call.to]));
+    this.holdsBoxes = new Set(
+      boxes
+        .filter((entry) => !this.isDecor(entry))
+        .map((entry) => entry.parent)
+        .filter(Boolean),
+    );
+    this.lineEnds = new Set(calls.flatMap((call) => [call.from, call.to]));
   }
 
   // An icon without an id is part of the box it sits in: that box stays one solid card.
-  isDecor({ element }) { return element.tagName === 'ICON' && !element.id; }
+  isDecor({ element }) {
+    return element.tagName === 'ICON' && !element.id;
+  }
 
-  isGroup(entry) { return this.holdsBoxes.has(entry); }
+  isGroup(entry) {
+    return this.holdsBoxes.has(entry);
+  }
 
   // A full-width strip without an id (a section's header bar, a divider) is decoration: lines
   // may cross it; its text still blocks them.
   isStrip(entry) {
-    return !entry.element.id && !this.isGroup(entry) && entry.parent
-      && Math.abs(entry.box.w - entry.parent.box.w) <= 6 && entry.box.h <= 48;
+    return (
+      !entry.element.id &&
+      !this.isGroup(entry) &&
+      entry.parent &&
+      Math.abs(entry.box.w - entry.parent.box.w) <= 6 &&
+      entry.box.h <= 48
+    );
   }
 
   // So is a rule beside words (a section's name over a line, a quote's bar): a box no line ends
   // at, without a fill, that draws some of its sides. A line crosses the rule; the words still
   // block it.
   isRule(entry) {
-    const { element } = entry, sides = sidesDrawn(element);
+    const { element } = entry,
+      sides = sidesDrawn(element);
     return !this.isGroup(entry) && !this.lineEnds.has(element) && !entry.background && sides > 0 && sides < 4;
   }
 
@@ -119,13 +152,20 @@ class BoxRoles {
   // background in the same grid cells): it would otherwise wall in everything on top of it.
   isBackdrop(entry) {
     const { boxes } = this;
-    return !this.isGroup(entry) && !this.lineEnds.has(entry.element)
-      && boxes.some((other, index) => index > boxes.indexOf(entry) && holds(entry.box, other.box));
+    return (
+      !this.isGroup(entry) &&
+      !this.lineEnds.has(entry.element) &&
+      boxes.some((other, index) => index > boxes.indexOf(entry) && holds(entry.box, other.box))
+    );
   }
 
   isPartOfParent(entry) {
-    return this.isStrip(entry) || this.isRule(entry) || this.isBackdrop(entry)
-      || (this.isDecor(entry) && entry.parent && !this.isGroup(entry.parent));
+    return (
+      this.isStrip(entry) ||
+      this.isRule(entry) ||
+      this.isBackdrop(entry) ||
+      (this.isDecor(entry) && entry.parent && !this.isGroup(entry.parent))
+    );
   }
 
   // A row of a stack (a BPMN lane, a band of a phase chart) is a band to cross, not a box to
@@ -133,31 +173,54 @@ class BoxRoles {
   // its parent, a row of the same width lies above or below it, and it has no frame of its own
   // (a framed box, a subnet in a network, is a container whatever its width).
   isRow(entry) {
-    return this.isGroup(entry) && !this.lineEnds.has(entry.element) && entry.parent
-      && entry.box.w >= entry.parent.box.w * 0.9 && !isFramed(entry.element) && this.hasRowBeside(entry);
+    return (
+      this.isGroup(entry) &&
+      !this.lineEnds.has(entry.element) &&
+      entry.parent &&
+      entry.box.w >= entry.parent.box.w * 0.9 &&
+      !isFramed(entry.element) &&
+      this.hasRowBeside(entry)
+    );
   }
 
   hasRowBeside(entry) {
-    return this.boxes.some(other => other !== entry && other.parent === entry.parent && this.isGroup(other)
-      && near(other.box.x, entry.box.x) && near(other.box.w, entry.box.w));
+    return this.boxes.some(
+      (other) =>
+        other !== entry &&
+        other.parent === entry.parent &&
+        this.isGroup(other) &&
+        near(other.box.x, entry.box.x) &&
+        near(other.box.w, entry.box.w),
+    );
   }
 }
 
-const insideNode = (text, rect) => text.x >= rect.x - 1 && text.y >= rect.y - 1
-  && text.x + text.w <= rect.x + rect.w + 1 && text.y + text.h <= rect.y + rect.h + 1;
+const insideNode = (text, rect) =>
+  text.x >= rect.x - 1 &&
+  text.y >= rect.y - 1 &&
+  text.x + text.w <= rect.x + rect.w + 1 &&
+  text.y + text.h <= rect.y + rect.h + 1;
 
 class PageModel {
   constructor({ boxes, drawings, calls, problems, previous, size }) {
     this.rootGroup = { id: '__root', style: 'root', parent: null, depth: -1 };
     // previous: the layout of the last render; a line keeps the sides it used there (soft).
     this.model = {
-      nodes: new Map(), groups: new Map([['__root', this.rootGroup]]), edges: [],
-      problems, previous: previous || null,
+      nodes: new Map(),
+      groups: new Map([['__root', this.rootGroup]]),
+      edges: [],
+      problems,
+      previous: previous || null,
     };
     // The author set the gaps; a 6px clearance lets lines use any gap wider than 12px.
     this.geometry = {
-      nodes: new Map(), groups: new Map(), extraObstacles: [],
-      ...size, nodePad: 6, taken: takenRuns(drawings), marks: markRects(drawings),
+      nodes: new Map(),
+      groups: new Map(),
+      extraObstacles: [],
+      ...size,
+      nodePad: 6,
+      taken: takenRuns(drawings),
+      marks: markRects(drawings),
     };
     this.roles = new BoxRoles(boxes, calls);
     this.keyOf = keysOf(boxes);
@@ -175,7 +238,9 @@ class PageModel {
   }
 
   add(entry) {
-    const parent = this.ensure(entry.parent), id = this.keyOf.get(entry), box = wholePixels(entry.box);
+    const parent = this.ensure(entry.parent),
+      id = this.keyOf.get(entry),
+      box = wholePixels(entry.box);
     if (!this.roles.isGroup(entry)) {
       const node = { id, parent };
       this.model.nodes.set(id, node);
@@ -193,18 +258,20 @@ class PageModel {
   addVisibleParts(boxes, texts) {
     for (const entry of boxes) {
       if (entry.painted && !entry.plain) continue;
-      const id = this.keyOf.get(entry), rect = this.geometry.nodes.get(id);
+      const id = this.keyOf.get(entry),
+        rect = this.geometry.nodes.get(id);
       if (!rect || rect.virtual || this.objectOf.get(entry)?.id !== id) continue;
-      const icons = boxes.filter(other => other.element.tagName === 'ICON' && entry.element.contains(other.element))
-        .map(other => wholePixels(other.box));
-      const words = texts.filter(text => insideNode(text, rect)).map(({ x, y, w, h }) => ({ x, y, w, h }));
+      const icons = boxes
+        .filter((other) => other.element.tagName === 'ICON' && entry.element.contains(other.element))
+        .map((other) => wholePixels(other.box));
+      const words = texts.filter((text) => insideNode(text, rect)).map(({ x, y, w, h }) => ({ x, y, w, h }));
       if (icons.length + words.length) rect.parts = [...icons, ...words];
     }
   }
 
   addTextObstacles(texts) {
     const nodes = [...this.geometry.nodes.values()];
-    for (const text of texts.filter(each => !nodes.some(rect => insideNode(each, rect)))) {
+    for (const text of texts.filter((each) => !nodes.some((rect) => insideNode(each, rect)))) {
       this.geometry.extraObstacles.push({ id: `text "${excerpt(text.text)}"`, ...wholePixels(text) });
     }
   }
@@ -212,7 +279,7 @@ class PageModel {
 
 export function pageModel(page) {
   const built = new PageModel(page);
-  page.boxes.forEach(entry => built.ensure(entry));
+  page.boxes.forEach((entry) => built.ensure(entry));
   built.addTextObstacles(page.texts);
   built.addVisibleParts(page.boxes, page.texts);
   return { model: built.model, geometry: built.geometry, keyOf: built.keyOf, rootGroup: built.rootGroup };

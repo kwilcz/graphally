@@ -16,33 +16,58 @@
 import fs from 'node:fs';
 import { applyEdits, readLines } from './lib/edits.mjs';
 
-const USAGE = 'usage: node edit.mjs <file.html> [--diagram id] --move id dx,dy | --nudge id x,y'
-  + ' | --connect from to [label] | --line key json | --unline key | --edits json | --lines';
+const USAGE =
+  'usage: node edit.mjs <file.html> [--diagram id] --move id dx,dy | --nudge id x,y' +
+  ' | --connect from to [label] | --line key json | --unline key | --edits json | --lines';
 const argv = process.argv.slice(2);
 if (argv[0] === 'edit') argv.shift();
 const file = argv[0];
-if (!file || file.startsWith('--')) { console.error(USAGE); process.exit(2); }
-if (!fs.existsSync(file)) { console.log(`error: no such file: ${file}`); process.exit(2); }
+if (!file || file.startsWith('--')) {
+  console.error(USAGE);
+  process.exit(2);
+}
+if (!fs.existsSync(file)) {
+  console.log(`error: no such file: ${file}`);
+  process.exit(2);
+}
 const src = fs.readFileSync(file, 'utf8');
-const di = argv.indexOf('--diagram'), diagram = di > 0 ? argv[di + 1] : undefined;
-const pair = v => v.split(',').map(Number);
+const di = argv.indexOf('--diagram'),
+  diagram = di > 0 ? argv[di + 1] : undefined;
+const pair = (v) => v.split(',').map(Number);
 
-if (argv.includes('--lines')) { console.log(JSON.stringify(readLines(src, { diagram }), null, 2)); process.exit(0); }
+if (argv.includes('--lines')) {
+  console.log(JSON.stringify(readLines(src, { diagram }), null, 2));
+  process.exit(0);
+}
 const edits = [];
 for (let i = 1; i < argv.length; i++) {
-  const a = argv[i], next = () => argv[++i];
+  const a = argv[i],
+    next = () => argv[++i];
   if (a === '--diagram') next();
-  else if (a === '--move') { const id = next(), [dx, dy] = pair(next()); edits.push({ op: 'move', id, dx, dy }); }
-  else if (a === '--nudge') { const id = next(), [x, y] = pair(next()); edits.push({ op: 'nudge', id, x, y }); }
-  else if (a === '--connect') {
-    const from = next(), to = next(), more = () => argv[i + 1] && !argv[i + 1].startsWith('--');
+  else if (a === '--move') {
+    const id = next(),
+      [dx, dy] = pair(next());
+    edits.push({ op: 'move', id, dx, dy });
+  } else if (a === '--nudge') {
+    const id = next(),
+      [x, y] = pair(next());
+    edits.push({ op: 'nudge', id, x, y });
+  } else if (a === '--connect') {
+    const from = next(),
+      to = next(),
+      more = () => argv[i + 1] && !argv[i + 1].startsWith('--');
     const label = more() && !argv[i + 1].startsWith('{') ? next() : '';
     const options = more() && argv[i + 1].startsWith('{') ? JSON.parse(next()) : {};
     edits.push({ op: 'connect', from, to, ...(label ? { label } : {}), ...options });
-  } else if (a === '--line') { const key = next(); edits.push({ op: 'line', key, set: JSON.parse(next()) }); }
-  else if (a === '--unline') edits.push({ op: 'unline', key: next() });
+  } else if (a === '--line') {
+    const key = next();
+    edits.push({ op: 'line', key, set: JSON.parse(next()) });
+  } else if (a === '--unline') edits.push({ op: 'unline', key: next() });
   else if (a === '--edits') edits.push(...[].concat(JSON.parse(next())));
-  else { console.log(`error: unknown option ${a}`); process.exit(2); }
+  else {
+    console.log(`error: unknown option ${a}`);
+    process.exit(2);
+  }
 }
 const r = applyEdits(src, edits, { diagram });
 if (r.applied.length) fs.writeFileSync(file, r.source);

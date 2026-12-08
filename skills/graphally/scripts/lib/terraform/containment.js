@@ -8,7 +8,7 @@ import { idOf } from './items.js';
 
 const SUBNET_KEY = /(^|\.)(subnet_id|vnet_subnet_id|infrastructure_subnet_id|delegated_subnet_id)$/;
 const PLAN_KEY = /^service_plan_id$|^app_service_plan_id$/;
-const ofAzureType = type => ref => ref && azureType(ref) === type;
+const ofAzureType = (type) => (ref) => ref && azureType(ref) === type;
 
 function parentOf(draft, resource, type) {
   const { refsOf } = draft;
@@ -42,7 +42,8 @@ function holderOf(draft, resource, type, parent) {
 }
 
 function placeItem(draft, { resource }) {
-  const type = azureType(resource), parent = parentOf(draft, resource, type);
+  const type = azureType(resource),
+    parent = parentOf(draft, resource, type);
   const holder = holderOf(draft, resource, type, parent);
   if (!holder) return;
   draft.parentOf.set(resource.addr, holder);
@@ -50,7 +51,7 @@ function placeItem(draft, { resource }) {
 }
 
 const ALWAYS_BOXES = ['subnet', 'virtual_network', 'resource_group'];
-const isAlwaysBox = item => ALWAYS_BOXES.includes(azureType(item.resource));
+const isAlwaysBox = (item) => ALWAYS_BOXES.includes(azureType(item.resource));
 
 export function placeItems(draft) {
   // A literal resource group added here is visited too: it has no parent.

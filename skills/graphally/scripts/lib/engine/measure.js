@@ -40,7 +40,9 @@ class Measurer {
     return { w: text ? box.width : 0, ascent: -box.y, h: box.height };
   }
 
-  width(text, cls) { return this.text(text, cls).w; }
+  width(text, cls) {
+    return this.text(text, cls).w;
+  }
 
   // The y of the baseline that centres one line of a text class in a box of height h at top.
   baseline(top, h, cls) {
@@ -48,7 +50,9 @@ class Measurer {
     return top + (h - line.h) / 2 + line.ascent;
   }
 
-  dispose() { this.box.host.remove(); }
+  dispose() {
+    this.box.host.remove();
+  }
 }
 
-export const createMeasurer = css => new Measurer(css);
+export const createMeasurer = (css) => new Measurer(css);

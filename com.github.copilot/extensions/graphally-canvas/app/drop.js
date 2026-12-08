@@ -25,15 +25,17 @@ function markerOf(holder, siblings, before, axis) {
 }
 
 // In reading order: the first child below the pointer, or on its row and to its right.
-const readingNext = (siblings, point) => siblings.find(entry => point.y < entry.box.y
-  || (point.y <= entry.box.y + entry.box.h && point.x < center(entry.box, 'x')));
+const readingNext = (siblings, point) =>
+  siblings.find(
+    (entry) => point.y < entry.box.y || (point.y <= entry.box.y + entry.box.h && point.x < center(entry.box, 'x')),
+  );
 
 function placeDrop(model, holder, dragged, point) {
-  const inFlow = entry => entry !== dragged && entry.place?.position !== 'absolute';
+  const inFlow = (entry) => entry !== dragged && entry.place?.position !== 'absolute';
   const siblings = model.childrenOf(holder.src).filter(inFlow);
   const { kind, dir, wrap } = holder.layout;
   const axis = kind === 'flex' && !wrap && dir.startsWith('row') ? 'x' : kind === 'grid' || wrap ? null : 'y';
-  const before = axis ? siblings.find(entry => point[axis] < center(entry.box, axis)) : readingNext(siblings, point);
+  const before = axis ? siblings.find((entry) => point[axis] < center(entry.box, axis)) : readingNext(siblings, point);
   const noop = holder.src === dragged.parent && (before ?? null) === model.nextOf(dragged);
   const line = markerOf(holder, siblings, before, axis ?? 'x');
   return { kind: 'place', into: holder.src, before: before?.src ?? null, line, noop };
@@ -56,8 +58,15 @@ function placingEdits(dragged, drop) {
     const swap = drop.swap ? placementEdits(drop.swap.path, { 'grid-area': drop.swap.area }) : [];
     return [...placementEdits(dragged.src, { 'grid-area': drop.area }), ...swap];
   }
-  const lines = cells => Object.fromEntries([['grid-column', cells.col], ['grid-row', cells.row]]
-    .filter(([, cell]) => cell).map(([property, cell]) => [property, lineValue(cell.start, cell.span)]));
+  const lines = (cells) =>
+    Object.fromEntries(
+      [
+        ['grid-column', cells.col],
+        ['grid-row', cells.row],
+      ]
+        .filter(([, cell]) => cell)
+        .map(([property, cell]) => [property, lineValue(cell.start, cell.span)]),
+    );
   const swap = drop.swap ? placementEdits(drop.swap.path, lines(drop.swap)) : [];
   return [...placementEdits(dragged.src, lines(drop)), ...swap];
 }

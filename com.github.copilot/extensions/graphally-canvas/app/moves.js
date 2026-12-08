@@ -10,24 +10,24 @@ const UNSEEN = new Set(['script', 'style', 'template']);
 // Elements that hold no boxes: nothing is moved into them.
 const LEAVES = new Set(['icon', 'img', 'br', 'hr', 'input', 'i', 'b', 'small', 'code', 'svg']);
 
-export const parentPath = path => (path.includes('.') ? path.slice(0, path.lastIndexOf('.')) : '');
-const indexOf = path => Number(path.split('.').at(-1));
+export const parentPath = (path) => (path.includes('.') ? path.slice(0, path.lastIndexOf('.')) : '');
+const indexOf = (path) => Number(path.split('.').at(-1));
 const childPath = (parent, index) => (parent ? `${parent}.${index}` : String(index));
 const isWithin = (inner, outer) => inner === outer || inner.startsWith(`${outer}.`);
 
 // Every child of an element as the source has it (style and script too), in order.
-const childrenOf = parent => (view.state?.layers ?? []).filter(layer => layer.path !== ''
-  && parentPath(layer.path) === parent);
-const seen = layer => !layer.virtual && !UNSEEN.has(layer.tag);
+const childrenOf = (parent) =>
+  (view.state?.layers ?? []).filter((layer) => layer.path !== '' && parentPath(layer.path) === parent);
+const seen = (layer) => !layer.virtual && !UNSEEN.has(layer.tag);
 
 // The children a person sees: without style and script, and through the tbody a table gets from
 // the parser, not written in the source.
-export const visibleChildrenOf = parent => childrenOf(parent)
-  .flatMap(child => (child.virtual ? visibleChildrenOf(child.path) : seen(child) ? [child] : []));
+export const visibleChildrenOf = (parent) =>
+  childrenOf(parent).flatMap((child) => (child.virtual ? visibleChildrenOf(child.path) : seen(child) ? [child] : []));
 
 // Whether an element takes children, and, given one's tag, that one (no <div> in a <p>).
-export const canHoldChildren = (layer, tag) => Boolean(layer) && !LEAVES.has(layer.tag) && !UNSEEN.has(layer.tag)
-  && (!tag || canNest(layer.tag, tag));
+export const canHoldChildren = (layer, tag) =>
+  Boolean(layer) && !LEAVES.has(layer.tag) && !UNSEEN.has(layer.tag) && (!tag || canNest(layer.tag, tag));
 
 // Whether the element at a path may stand in a parent (the diagram, at '', takes anything).
 const fitsIn = (parent, path) => !parent || canNest(layerOf(parent)?.tag, layerOf(path)?.tag);
@@ -35,7 +35,8 @@ const fitsIn = (parent, path) => !parent || canNest(layerOf(parent)?.tag, layerO
 // A path once the element at `removed` is gone: a later sibling of it, or anything inside one,
 // moves up by one.
 function shifted(path, removed) {
-  const parent = parentPath(removed), prefix = parent ? `${parent}.` : '';
+  const parent = parentPath(removed),
+    prefix = parent ? `${parent}.` : '';
   if (path === parent || !path.startsWith(prefix)) return path;
   const rest = path.slice(prefix.length).split('.');
   if (Number(rest[0]) > indexOf(removed)) rest[0] = String(Number(rest[0]) - 1);
@@ -44,7 +45,7 @@ function shifted(path, removed) {
 
 // Where an element written last in a parent stands: after its last written child, before what the
 // browser adds after it (the empty <p> of a stray </p>).
-export const endIndexOf = parent => childrenOf(parent).findLastIndex(layer => !layer.virtual) + 1;
+export const endIndexOf = (parent) => childrenOf(parent).findLastIndex((layer) => !layer.virtual) + 1;
 
 // Where an element moved into `into`, before `before` (or last), stands afterwards.
 export function pathAfterPlace(moved, into, before) {
@@ -61,17 +62,18 @@ export function placeMove(path, into, before) {
 
 // Before the sibling before it (step -1), or after the one after it (step 1).
 export function moveAmong(path, step) {
-  const all = childrenOf(parentPath(path)), siblings = all.filter(seen);
-  const target = siblings[siblings.findIndex(layer => layer.path === path) + step];
+  const all = childrenOf(parentPath(path)),
+    siblings = all.filter(seen);
+  const target = siblings[siblings.findIndex((layer) => layer.path === path) + step];
   if (!target) return null;
-  const before = step < 0 ? target.path : all[all.indexOf(target) + 1]?.path ?? null;
+  const before = step < 0 ? target.path : (all[all.indexOf(target) + 1]?.path ?? null);
   return placeMove(path, parentPath(path), before);
 }
 
 // Last into the sibling before it.
 export function indent(path) {
   const siblings = childrenOf(parentPath(path)).filter(seen);
-  const target = siblings[siblings.findIndex(layer => layer.path === path) - 1];
+  const target = siblings[siblings.findIndex((layer) => layer.path === path) - 1];
   return canHoldChildren(target, layerOf(path)?.tag) ? placeMove(path, target.path, null) : null;
 }
 
@@ -79,7 +81,8 @@ export function indent(path) {
 export function outdent(path) {
   const parent = parentPath(path);
   if (!parent) return null;
-  const all = childrenOf(parentPath(parent)), next = all[all.findIndex(layer => layer.path === parent) + 1];
+  const all = childrenOf(parentPath(parent)),
+    next = all[all.findIndex((layer) => layer.path === parent) + 1];
   return fitsIn(parentPath(parent), path) ? placeMove(path, parentPath(parent), next?.path ?? null) : null;
 }
 
@@ -90,16 +93,20 @@ export function layerDrop(path, target, zone) {
   }
   if (!fitsIn(parentPath(target), path)) return null;
   if (zone === 'before') return placeMove(path, parentPath(target), target);
-  const all = childrenOf(parentPath(target)), next = all[all.findIndex(layer => layer.path === target) + 1];
+  const all = childrenOf(parentPath(target)),
+    next = all[all.findIndex((layer) => layer.path === target) + 1];
   return placeMove(path, parentPath(target), next?.path ?? null);
 }
 
 // Into a new group, a <div>: not where a <div> cannot stand.
-export const wrapMove = path => (canNest(layerOf(parentPath(path))?.tag, 'div')
-  ? { edits: [{ op: 'wrap', path, html: '<div class="group">' }], path } : null);
+export const wrapMove = (path) =>
+  canNest(layerOf(parentPath(path))?.tag, 'div')
+    ? { edits: [{ op: 'wrap', path, html: '<div class="group">' }], path }
+    : null;
 
-export const canUnwrap = layer => Boolean(layer?.path) && childrenOf(layer.path).some(seen);
+export const canUnwrap = (layer) => Boolean(layer?.path) && childrenOf(layer.path).some(seen);
 
-export const unwrapMove = path => ({
-  edits: [{ op: 'unwrap', path }], path: childrenOf(path).some(seen) ? path : null,
+export const unwrapMove = (path) => ({
+  edits: [{ op: 'unwrap', path }],
+  path: childrenOf(path).some(seen) ? path : null,
 });

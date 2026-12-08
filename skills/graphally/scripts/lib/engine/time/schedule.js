@@ -13,11 +13,14 @@ class Scheduler {
   }
 
   dependenciesOf(element) {
-    return element.dataset.after.split(/[\s,]+/).map(id => {
-      const dependency = this.root.querySelector(`#${CSS.escape(id)}`);
-      if (!dependency) this.problems.push({ rule: 'unknown-id', id, on: element.id });
-      return dependency;
-    }).filter(Boolean);
+    return element.dataset.after
+      .split(/[\s,]+/)
+      .map((id) => {
+        const dependency = this.root.querySelector(`#${CSS.escape(id)}`);
+        if (!dependency) this.problems.push({ rule: 'unknown-id', id, on: element.id });
+        return dependency;
+      })
+      .filter(Boolean);
   }
 
   // An element's dates, its dependencies' first. A loop of dependencies is a problem.
@@ -37,9 +40,10 @@ class Scheduler {
 
   datesOf(element, seen) {
     const data = element.dataset;
-    let start = dayOf(data.start ?? data.at), end = dayOf(data.end);
+    let start = dayOf(data.start ?? data.at),
+      end = dayOf(data.end);
     const after = Number.isNaN(start) && data.after ? this.dependenciesOf(element) : [];
-    if (after.length) start = Math.max(...after.map(dependency => this.resolve(dependency, seen).e));
+    if (after.length) start = Math.max(...after.map((dependency) => this.resolve(dependency, seen).e));
     // An end and a duration count back to the start.
     if (Number.isNaN(start) && !Number.isNaN(end)) start = end - lengthOf(data.duration);
     if (Number.isNaN(end) && !Number.isNaN(start)) {
@@ -57,5 +61,5 @@ class Scheduler {
 export function schedule(elements, root, problems) {
   const scheduler = new Scheduler(root, problems);
   for (const element of elements) scheduler.resolve(element);
-  return elements.map(element => scheduler.done.get(element));
+  return elements.map((element) => scheduler.done.get(element));
 }

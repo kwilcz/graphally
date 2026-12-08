@@ -5,7 +5,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readLayout } from '../../skills/graphally/scripts/lib/snapshot.mjs';
 import {
-  check, checkReported, checkSucceeded, countOf, folder, longPattern, nodeRect, pageDiagram, pointsOf, render, svgOf,
+  check,
+  checkReported,
+  checkSucceeded,
+  countOf,
+  folder,
+  longPattern,
+  nodeRect,
+  pageDiagram,
+  pointsOf,
+  render,
+  svgOf,
   write,
 } from './helpers.mjs';
 
@@ -15,16 +25,18 @@ async function renderWithPng(dir, source) {
 }
 
 function checkSamePng(moving, still, message) {
-  const png = dir => fs.readFileSync(path.join(dir, 'out', 'diagram.png'));
+  const png = (dir) => fs.readFileSync(path.join(dir, 'out', 'diagram.png'));
   check(png(moving).equals(png(still)), message);
 }
 
 // Two boxes and a line; with flow, the boxes are steps 1 and 2 and the line carries flow marks.
 function stepsBody(flow) {
-  const step = number => (flow ? ` data-step=${number}` : '');
+  const step = (number) => (flow ? ` data-step=${number}` : '');
   const line = flow ? '{ "from": "a", "to": "b", "label": "sends", "flow": true }' : '["a", "b", "sends"]';
-  return `<div class="flex gap-24"><div class=card id=a${step(1)}>A</div><div class=card id=b${step(2)}>B</div></div>` +
-    `<script type="application/json">[${line}]</script>`;
+  return (
+    `<div class="flex gap-24"><div class=card id=a${step(1)}>A</div><div class=card id=b${step(2)}>B</div></div>` +
+    `<script type="application/json">[${line}]</script>`
+  );
 }
 
 const FLOW_DOT = longPattern(
@@ -33,15 +45,23 @@ const FLOW_DOT = longPattern(
 );
 
 function checkSteps(svg) {
-  check(/<g data-step="1">\s*<g data-id="a"/.test(svg) && /<g data-step="2">\s*<g data-id="b"/.test(svg),
-    'the stepped boxes are not wrapped in their steps');
-  check(/<g data-edge="a-&gt;b"[^>]* data-step="2">/.test(svg) && /<text data-step="2"[^>]*>sends</.test(svg),
-    'the line and its label do not appear with the later of their ends');
-  check(/<path class="g-flow" d="[^"]+" visibility="hidden"/.test(svg) && FLOW_DOT.test(svg),
-    'the flow marks are missing, visible by default, or start before their line');
+  check(
+    /<g data-step="1">\s*<g data-id="a"/.test(svg) && /<g data-step="2">\s*<g data-id="b"/.test(svg),
+    'the stepped boxes are not wrapped in their steps',
+  );
+  check(
+    /<g data-edge="a-&gt;b"[^>]* data-step="2">/.test(svg) && /<text data-step="2"[^>]*>sends</.test(svg),
+    'the line and its label do not appear with the later of their ends',
+  );
+  check(
+    /<path class="g-flow" d="[^"]+" visibility="hidden"/.test(svg) && FLOW_DOT.test(svg),
+    'the flow marks are missing, visible by default, or start before their line',
+  );
   const guarded = /@media \(prefers-reduced-motion: no-preference\)/.test(svg);
-  check(guarded && /\[data-step="2"\] \{ animation-delay: 0\.8s; \}/.test(svg),
-    'the motion is not limited to readers who allow it, or a step has no delay');
+  check(
+    guarded && /\[data-step="2"\] \{ animation-delay: 0\.8s; \}/.test(svg),
+    'the motion is not limited to readers who allow it, or a step has no delay',
+  );
 }
 
 // Flow and steps: the marks on a line and the order boxes appear in, drawn on top of the
@@ -58,9 +78,11 @@ async function checkFlowAndSteps() {
 }
 
 const ANIMATED = '<div class="flex gap-24"><div class=card id=a>A</div><div class=card id=b>B</div></div>';
-const MARK = "const m = draw.moveTo(el('b').bottom.down(8)).lineTo(el('b').bottom.down(20));\n" +
+const MARK =
+  "const m = draw.moveTo(el('b').bottom.down(8)).lineTo(el('b').bottom.down(20));\n" +
   "text(el('a').bottom.down(16), 'label', { halo: true });";
-const ANIMATIONS = "animate('a', [{ rotate: 0 }, { rotate: 6 }, { rotate: 0 }], " +
+const ANIMATIONS =
+  "animate('a', [{ rotate: 0 }, { rotate: 6 }, { rotate: 0 }], " +
   "{ duration: 1200, iterations: Infinity, origin: 'left top' });\n" +
   `${MARK}\nanimate(m, [{ translate: 0 }, { translate: [30, 0] }], { duration: 800 });`;
 const TURN_RULE = longPattern(
@@ -78,13 +100,17 @@ const HALO = longPattern(
 function checkAnimation(svg) {
   const box = readLayout(svg).nodes.a;
   const media = /@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/.exec(svg)?.[1] || '';
-  check(/<g data-anim="0">\s*<g data-id="a"/.test(svg) && /<g data-anim="1">\s*<path /.test(svg),
-    'the animated element or mark is not wrapped in its own group');
+  check(
+    /<g data-anim="0">\s*<g data-id="a"/.test(svg) && /<g data-anim="1">\s*<path /.test(svg),
+    'the animated element or mark is not wrapped in its own group',
+  );
   const origin = TURN_RULE.exec(media);
   const aboutTopLeft = origin && Math.abs(origin[1] - box[0]) < 1 && Math.abs(origin[2] - box[1]) < 1;
-  check(aboutTopLeft && /\[data-anim="1"\][^}]*animation: pg-a1 800ms linear 0ms 1 normal none/.test(media),
+  check(
+    aboutTopLeft && /\[data-anim="1"\][^}]*animation: pg-a1 800ms linear 0ms 1 normal none/.test(media),
     'the animation rules are missing, outside the reduced-motion guard, or turn about the wrong point: ' +
-    `${media.slice(0, 300)}`);
+      `${media.slice(0, 300)}`,
+  );
   check(TURN_KEYFRAMES.test(svg) && SLIDE_KEYFRAMES.test(svg), 'the keyframes are not as given');
   check(HALO.test(svg), 'the text halo is missing');
 }
@@ -123,11 +149,11 @@ const MONTHS = [
     "{ id: 'm' + m.month, style: 'grid-row: 5; grid-column: ' + m.column }, m.label));",
   '</script>',
 ].join('\n');
-const LOOP = '<div id=p><div id=x data-after=y data-duration=1d></div>' +
-  '<div id=y data-after=x data-duration=1d></div></div>';
+const LOOP =
+  '<div id=p><div id=x data-after=y data-duration=1d></div>' + '<div id=y data-after=x data-duration=1d></div></div>';
 
 function checkSchedule(svgFile) {
-  const [first, second, third] = ['t1', 't2', 't3'].map(nodeId => nodeRect(svgFile, nodeId));
+  const [first, second, third] = ['t1', 't2', 't3'].map((nodeId) => nodeRect(svgFile, nodeId));
   // Two weeks then ten days: t2 starts where t1 ends, t3 where t2 ends; day widths agree.
   const chained = Math.abs(second[0] - (first[0] + first[2])) < 1 && Math.abs(third[0] - (second[0] + second[2])) < 1;
   check(chained, `dependencies: ${first} ${second} ${third}`);
@@ -137,12 +163,16 @@ function checkSchedule(svgFile) {
   check(Math.abs(third[2] / day - 35) < 0.2, `t3 from 2026-03-26 to 2026-04-30 is ${third[2] / day} days wide`);
   // An end and a duration count back: t4 is three weeks wide and ends where t3 ends.
   const fourth = nodeRect(svgFile, 't4');
-  check(Math.abs(fourth[2] / day - 21) < 0.2 && Math.abs(fourth[0] + fourth[2] - (third[0] + third[2])) < 1,
-    `t4 (end and duration) is ${fourth[2] / day} days wide at ${fourth[0]}`);
+  check(
+    Math.abs(fourth[2] / day - 21) < 0.2 && Math.abs(fourth[0] + fourth[2] - (third[0] + third[2])) < 1,
+    `t4 (end and duration) is ${fourth[2] / day} days wide at ${fourth[0]}`,
+  );
   const march = nodeRect(svgFile, 'm2026-03');
   const april = nodeRect(svgFile, 'm2026-04');
-  check(Math.abs(march[0] - (first[0] - day)) < 1 && Math.abs(april[0] - (march[0] + 31 * day)) < 1,
-    `month headers off the day grid: ${march} ${april}`);
+  check(
+    Math.abs(march[0] - (first[0] - day)) < 1 && Math.abs(april[0] - (march[0] + 31 * day)) < 1,
+    `month headers off the day grid: ${march} ${april}`,
+  );
 }
 
 export async function pageBeforeAndDates() {
@@ -150,8 +180,10 @@ export async function pageBeforeAndDates() {
   const out = path.join(dir, 'out');
   checkSucceeded(await render(write(dir, pageDiagram(PLAN + MONTHS, '')), out));
   checkSchedule(path.join(out, 'diagram.svg'));
-  const loop = pageDiagram(LOOP, '')
-    .replace('</diagram>', '<script type="graphally" before>schedule()</script></diagram>');
+  const loop = pageDiagram(LOOP, '').replace(
+    '</diagram>',
+    '<script type="graphally" before>schedule()</script></diagram>',
+  );
   checkReported(await render(write(dir, loop), out), /schedule-loop/, 'schedule-loop');
 }
 
@@ -166,15 +198,21 @@ const SEQUENCE = [
 ].join('\n');
 
 function checkSequenceLayout(svgFile) {
-  const [first, second, third] = ['a', 'b', 'c'].map(nodeId => nodeRect(svgFile, nodeId));
-  const [call, ask, told, done] = ['m1', 'm2', 'm3', 'm4'].map(nodeId => nodeRect(svgFile, nodeId));
-  check(first[0] < second[0] && second[0] < third[0] && first[1] === third[1],
-    `participants not in one row, in order: ${first} ${second} ${third}`);
-  check(call[1] >= first[1] + first[3] && ask[1] > call[1] && told[1] > ask[1] && done[1] > told[1],
-    'messages not one per row, in order');
+  const [first, second, third] = ['a', 'b', 'c'].map((nodeId) => nodeRect(svgFile, nodeId));
+  const [call, ask, told, done] = ['m1', 'm2', 'm3', 'm4'].map((nodeId) => nodeRect(svgFile, nodeId));
+  check(
+    first[0] < second[0] && second[0] < third[0] && first[1] === third[1],
+    `participants not in one row, in order: ${first} ${second} ${third}`,
+  );
+  check(
+    call[1] >= first[1] + first[3] && ask[1] > call[1] && told[1] > ask[1] && done[1] > told[1],
+    'messages not one per row, in order',
+  );
   // A message spans from its leftmost participant to its rightmost, either way round.
-  check(call[0] <= first[0] + 1 && call[0] + call[2] >= third[0] + third[2] - 1 && done[2] === call[2],
-    `message spans: ${call} ${done}`);
+  check(
+    call[0] <= first[0] + 1 && call[0] + call[2] >= third[0] + third[2] - 1 && done[2] === call[2],
+    `message spans: ${call} ${done}`,
+  );
 }
 
 export async function pageSequence() {
@@ -227,12 +265,14 @@ export async function pageDepend() {
   const out = path.join(dir, 'out');
   checkSucceeded(await render(write(dir, pageDiagram(BARS, "depend('a', 'c')")), out));
   const svg = svgOf(out);
-  const [before, between, after] = ['a', 'b', 'c'].map(nodeId => nodeRect(path.join(out, 'diagram.svg'), nodeId));
+  const [before, between, after] = ['a', 'b', 'c'].map((nodeId) => nodeRect(path.join(out, 'diagram.svg'), nodeId));
   const line = svg.match(/<path d="(M[^"]+)"[^>]*marker-end/);
   check(line, 'no dependency drawn');
   const points = pointsOf(line[1]);
-  check(leavesByEnd(points[0], before) && arrivesAtStart(points.at(-1), after),
-    `the line does not run from the end of a to the start of c: ${line[1]}`);
+  check(
+    leavesByEnd(points[0], before) && arrivesAtStart(points.at(-1), after),
+    `the line does not run from the end of a to the start of c: ${line[1]}`,
+  );
   // No corner or crossing point inside b: every segment stays outside its box.
   for (let i = 1; i < points.length; i++) {
     checkSegmentOutside(points[i - 1], points[i], between, `the dependency crosses b: ${line[1]}`);

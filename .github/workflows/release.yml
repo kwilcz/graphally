@@ -24,7 +24,7 @@ on:
 permissions:
   contents: write
   pull-requests: read
-  issues: write   # labels belong to the issues API
+  issues: write # labels belong to the issues API
 
 jobs:
   preview:
@@ -59,7 +59,7 @@ jobs:
       contents: write
       pull-requests: read
       issues: write
-      id-token: write   # npm trusted publishing: the registry trusts this workflow, so no token is stored
+      id-token: write # npm trusted publishing: the registry trusts this workflow, so no token is stored
     # One release at a time, none cancelled: each starts from the one before.
     concurrency:
       group: release

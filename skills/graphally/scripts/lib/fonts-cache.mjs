@@ -8,15 +8,18 @@ import { facesFor, fontUrl } from './fonts.js';
 import { download } from './icon-packs/download.mjs';
 
 export function fontDirs(skillRoot) {
-  const cache = process.env.XDG_CACHE_HOME
-    || (process.platform === 'win32' ? process.env.LOCALAPPDATA : null)
-    || path.join(os.homedir(), '.cache');
+  const cache =
+    process.env.XDG_CACHE_HOME ||
+    (process.platform === 'win32' ? process.env.LOCALAPPDATA : null) ||
+    path.join(os.homedir(), '.cache');
   return [path.join(skillRoot, 'assets/fonts'), path.join(cache, 'graphally/fonts')];
 }
 
 // A face is known when its file, or the note that Fontsource has none (a script the family lacks), is there.
-const known = (skillRoot, face) => fontDirs(skillRoot)
-  .some(dir => fs.existsSync(path.join(dir, face.file)) || fs.existsSync(path.join(dir, `${face.file}.none`)));
+const known = (skillRoot, face) =>
+  fontDirs(skillRoot).some(
+    (dir) => fs.existsSync(path.join(dir, face.file)) || fs.existsSync(path.join(dir, `${face.file}.none`)),
+  );
 
 function writableDir(skillRoot) {
   for (const dir of fontDirs(skillRoot)) {
@@ -34,8 +37,8 @@ function facesIn(files) {
   const faces = new Map();
   for (const file of files) {
     const source = fs.readFileSync(file, 'utf8');
-    const values = [...source.matchAll(/<diagram\b[^>]*\sfonts\s*=\s*"([^"]*)"/gi)].map(match => match[1]);
-    values.flatMap(value => facesFor(value, source)).forEach(face => faces.set(face.file, face));
+    const values = [...source.matchAll(/<diagram\b[^>]*\sfonts\s*=\s*"([^"]*)"/gi)].map((match) => match[1]);
+    values.flatMap((value) => facesFor(value, source)).forEach((face) => faces.set(face.file, face));
   }
   return [...faces.values()];
 }
@@ -56,16 +59,23 @@ async function fetchFace(dir, face) {
 // Downloads the faces the files name that are not here yet. Offline, the text falls back to the
 // theme's font and the render says so.
 export async function ensureFonts(skillRoot, files, log) {
-  const missing = facesIn(files).filter(face => !known(skillRoot, face));
+  const missing = facesIn(files).filter((face) => !known(skillRoot, face));
   if (!missing.length || process.env.GRAPHALLY_OFFLINE) return;
-  const dir = writableDir(skillRoot), families = [...new Set(missing.map(face => face.family))];
+  const dir = writableDir(skillRoot),
+    families = [...new Set(missing.map((face) => face.family))];
   log(`graphally: downloading the fonts ${families.join(', ')} (first use only)`);
   for (const face of missing) await fetchFace(dir, face);
 }
 
 // The faces here, as the server serves them: /fonts/<file>.
 export function servedFonts(skillRoot) {
-  const entries = fontDirs(skillRoot).filter(dir => fs.existsSync(dir)).flatMap(dir => fs.readdirSync(dir)
-    .filter(file => file.endsWith('.woff2')).map(file => [`/fonts/${file}`, path.join(dir, file)]));
+  const entries = fontDirs(skillRoot)
+    .filter((dir) => fs.existsSync(dir))
+    .flatMap((dir) =>
+      fs
+        .readdirSync(dir)
+        .filter((file) => file.endsWith('.woff2'))
+        .map((file) => [`/fonts/${file}`, path.join(dir, file)]),
+    );
   return Object.fromEntries(entries.reverse());
 }

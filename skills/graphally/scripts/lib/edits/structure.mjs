@@ -16,11 +16,15 @@ import { withoutLinesTo } from './connections.mjs';
 import { checkNesting } from './nesting.mjs';
 
 // Text as markup: & < > escaped, and a no-break space written as &nbsp;, as authors write it.
-const escapeText = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  .replace(/\u00a0/g, '&nbsp;');
+const escapeText = (text) =>
+  String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\u00a0/g, '&nbsp;');
 const splice = (text, start, end, insert) => text.slice(0, start) + insert + text.slice(end);
-const contains = (outer, inner) => outer === inner || outer.children.some(child => contains(child, inner));
-const idsIn = markup => [...markup.matchAll(/\sid\s*=\s*["']?([\w-]+)/g)].map(match => match[1]);
+const contains = (outer, inner) => outer === inner || outer.children.some((child) => contains(child, inner));
+const idsIn = (markup) => [...markup.matchAll(/\sid\s*=\s*["']?([\w-]+)/g)].map((match) => match[1]);
 
 export function elementOf(text, tree, edit) {
   const node = edit.path !== undefined ? nodeAtPath(tree, edit.path) : nodeWithId(tree, text, edit.id);
@@ -37,7 +41,8 @@ function containerOf(tree, into) {
 }
 
 function textEdit(text, edit) {
-  const node = elementOf(text, sourceTree(text), edit), run = node.texts[edit.index || 0];
+  const node = elementOf(text, sourceTree(text), edit),
+    run = node.texts[edit.index || 0];
   if (node.closeStart === node.openEnd && node.end === node.openEnd) throw new Error(`a <${node.tag}> holds no text`);
   if (run) return splice(text, run.start, run.end, escapeText(edit.text));
   if (node.children.length) throw new Error('the element has no text of its own');
@@ -52,20 +57,26 @@ function attrEdit(text, edit) {
 
 // A grid line as a utility class: col-[3], or col-[3/span_2] across two tracks.
 const lineClass = (axis, start, span) => (span > 1 ? `${axis}-[${start}/span_${span}]` : `${axis}-[${start}]`);
-const PLACEMENT = axis => new RegExp(`^${axis}-(\\[[^\\]]*\\]|start-\\S+|end-\\S+|span-\\S+|auto)$`);
+const PLACEMENT = (axis) => new RegExp(`^${axis}-(\\[[^\\]]*\\]|start-\\S+|end-\\S+|span-\\S+|auto)$`);
 
 function cellEdit(text, edit) {
-  const node = elementOf(text, sourceTree(text), edit), tag = text.slice(node.start, node.openEnd);
+  const node = elementOf(text, sourceTree(text), edit),
+    tag = text.slice(node.start, node.openEnd);
   let classes = (getAttribute(tag, 'class') || '').split(/\s+/).filter(Boolean);
-  for (const [axis, start, span] of [['col', edit.col, edit.colSpan], ['row', edit.row, edit.rowSpan]]) {
+  for (const [axis, start, span] of [
+    ['col', edit.col, edit.colSpan],
+    ['row', edit.row, edit.rowSpan],
+  ]) {
     if (start == null) continue;
-    classes = [...classes.filter(name => !PLACEMENT(axis).test(name)), lineClass(axis, start, span || 1)];
+    classes = [...classes.filter((name) => !PLACEMENT(axis).test(name)), lineClass(axis, start, span || 1)];
   }
   return splice(text, node.start, node.openEnd, setAttribute(tag, 'class', classes.join(' ')));
 }
 
 function placeEdit(text, edit) {
-  const tree = sourceTree(text), node = elementOf(text, tree, edit), into = containerOf(tree, edit.into);
+  const tree = sourceTree(text),
+    node = elementOf(text, tree, edit),
+    into = containerOf(tree, edit.into);
   if (contains(node, into)) throw new Error('an element cannot move into itself');
   checkNesting(into.tag, node.tag);
   const before = edit.before != null ? containerOf(tree, edit.before) : null;
@@ -73,7 +84,8 @@ function placeEdit(text, edit) {
     throw new Error(`${edit.before} is not in ${edit.into || 'the diagram'}`);
   }
   if (before === node) return text;
-  const cut = cutOf(text, node), spot = spotOf(text, into, before);
+  const cut = cutOf(text, node),
+    spot = spotOf(text, into, before);
   if (spot.at > cut.start && spot.at < cut.end) return text;
   const moved = fitted(text.slice(node.start, node.end), indentOfNode(text, node), spot);
   if (spot.at >= cut.end) return splice(splice(text, spot.at, spot.at, moved), cut.start, cut.end, '');
@@ -81,7 +93,8 @@ function placeEdit(text, edit) {
 }
 
 function removeEdit(text, edit) {
-  const node = elementOf(text, sourceTree(text), edit), cut = cutOf(text, node);
+  const node = elementOf(text, sourceTree(text), edit),
+    cut = cutOf(text, node);
   const ids = new Set(idsIn(text.slice(node.start, node.end)));
   return withoutLinesTo(splice(text, cut.start, cut.end, ''), ids);
 }
@@ -97,19 +110,26 @@ function renamedIds(markup, taken) {
 }
 
 function duplicateEdit(text, edit) {
-  const node = elementOf(text, sourceTree(text), edit), spot = spotAfter(text, node);
+  const node = elementOf(text, sourceTree(text), edit),
+    spot = spotAfter(text, node);
   const copy = renamedIds(text.slice(node.start, node.end), new Set(idsIn(text)));
   return splice(text, spot.at, spot.at, fitted(copy, indentOfNode(text, node), spot));
 }
 
 function insertEdit(text, edit) {
-  const tree = sourceTree(text), into = containerOf(tree, edit.into);
+  const tree = sourceTree(text),
+    into = containerOf(tree, edit.into);
   for (const node of sourceTree(`<diagram>${edit.html}</diagram>`).children) checkNesting(into.tag, node.tag);
   const spot = spotOf(text, into, edit.before != null ? containerOf(tree, edit.before) : null);
   return splice(text, spot.at, spot.at, fitted(String(edit.html).trim(), '', spot));
 }
 
 export const STRUCTURE_EDITS = {
-  text: textEdit, attr: attrEdit, cell: cellEdit, place: placeEdit,
-  remove: removeEdit, duplicate: duplicateEdit, insert: insertEdit,
+  text: textEdit,
+  attr: attrEdit,
+  cell: cellEdit,
+  place: placeEdit,
+  remove: removeEdit,
+  duplicate: duplicateEdit,
+  insert: insertEdit,
 };

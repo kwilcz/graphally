@@ -15,23 +15,26 @@ import { layoutModelOf } from './layout-model.js';
 // The title takes the page's family (the theme's Inter, or the diagram's own on :root).
 const TITLE_STYLE = `font-size: ${textSize(15)}; font-weight: 600; line-height: normal; margin-bottom: 4px`;
 const SUBTITLE_STYLE = `font-size: ${textSize(12.5)}; color: var(--muted); margin-bottom: 4px`;
-const PLAIN_SCRIPT_HINT =
-  'a browser runs it on its own when the file is opened: write <script type="graphally">';
+const PLAIN_SCRIPT_HINT = 'a browser runs it on its own when the file is opened: write <script type="graphally">';
 
 // The page the diagram is laid out on: its width, and its title and subtitle above the content.
 function createPage(diagram, problems) {
-  const widthAttribute = diagram.getAttribute('width'), width = Number(widthAttribute) || 1200;
+  const widthAttribute = diagram.getAttribute('width'),
+    width = Number(widthAttribute) || 1200;
   if (widthAttribute != null && !(Number(widthAttribute) > 0)) {
     problems.push({
-      rule: 'bad-attribute', attr: 'width', value: widthAttribute,
+      rule: 'bad-attribute',
+      attr: 'width',
+      value: widthAttribute,
       hint: 'a number of pixels, as in width=1200',
     });
   }
   const root = document.createElement('div');
   root.className = 'graphally-page';
   root.style.cssText = `position:absolute; left:0; top:0; width:${width}px; padding:${S.pad}px;`;
-  const title = diagram.getAttribute('title'), subtitle = diagram.getAttribute('subtitle');
-  const add = html => root.insertAdjacentHTML('beforeend', html);
+  const title = diagram.getAttribute('title'),
+    subtitle = diagram.getAttribute('subtitle');
+  const add = (html) => root.insertAdjacentHTML('beforeend', html);
   if (title) add(`<div style="${TITLE_STYLE}">${escapeXml(title)}</div>`);
   if (subtitle) add(`<div style="${SUBTITLE_STYLE}">${escapeXml(subtitle)}</div>`);
   if (title || subtitle) add(`<div style="height: ${S.titleGap - 4}px"></div>`);
@@ -73,10 +76,14 @@ function takeScripts(diagram, root, problems) {
 // nudge="dx,dy" moves an element from where the layout put it (the edit command writes it).
 function applyNudges(root, problems) {
   for (const element of root.querySelectorAll('[nudge]')) {
-    const value = element.getAttribute('nudge'), offset = value.split(',').map(Number);
-    if (offset.length !== 2 || offset.some(number => !Number.isFinite(number))) {
+    const value = element.getAttribute('nudge'),
+      offset = value.split(',').map(Number);
+    if (offset.length !== 2 || offset.some((number) => !Number.isFinite(number))) {
       problems.push({
-        rule: 'bad-attribute', attr: 'nudge', value, ...(element.id ? { id: element.id } : {}),
+        rule: 'bad-attribute',
+        attr: 'nudge',
+        value,
+        ...(element.id ? { id: element.id } : {}),
         hint: 'two numbers, as in nudge="20,-10"',
       });
       continue;

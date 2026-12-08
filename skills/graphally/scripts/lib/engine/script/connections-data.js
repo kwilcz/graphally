@@ -26,10 +26,11 @@ function parseConnections(source, problems) {
 
 export function addConnectionsData(figure, api, geometry, sources) {
   // A via point: [x, y], an element's named point ("db.top"), or either as { at, …marks }.
-  const anchor = value => {
+  const anchor = (value) => {
     if (Array.isArray(value)) return pointAt(Number(value[0]), Number(value[1]));
     if (value && typeof value === 'object') return { ...value, at: anchor(value.at) };
-    const [reference, side = 'center'] = String(value).split('.'), box = geometry.find(reference)[0];
+    const [reference, side = 'center'] = String(value).split('.'),
+      box = geometry.find(reference)[0];
     if (!box[side]?.x && box[side]?.x !== 0) throw new Error(`"${value}": no anchor "${side}"`);
     return box[side];
   };
@@ -40,7 +41,10 @@ export function addConnectionsData(figure, api, geometry, sources) {
         if (!entry.from || !entry.to) throw new Error('needs "from" and "to"');
         const { from, to, via, ...options } = entry;
         // One via point, or a list of them.
-        const points = Array.isArray(via?.[0]) || typeof via?.[0] === 'string' || (via?.[0] && typeof via[0] === 'object') ? via : [via];
+        const points =
+          Array.isArray(via?.[0]) || typeof via?.[0] === 'string' || (via?.[0] && typeof via[0] === 'object')
+            ? via
+            : [via];
         const vias = via ? [].concat(points).map(anchor) : null;
         api.connect(from, to, { ...options, ...(vias ? { via: vias } : {}) });
       } catch (error) {

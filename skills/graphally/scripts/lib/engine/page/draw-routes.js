@@ -35,7 +35,8 @@ function lineOf(figure, route, markers, steps, hops) {
   const tone = lineTone(figure, edge);
   // radius: the corners' rounding; a large one turns a jog into a soft S, as on a transit map.
   const radius = Number(edge.radius) > 0 ? Number(edge.radius) : S.edge.radius;
-  const width = lineWidth(edge), geometry = lineEnds(edge.ends, width, routeRoom(route.points, radius));
+  const width = lineWidth(edge),
+    geometry = lineEnds(edge.ends, width, routeRoom(route.points, radius));
   const path = roundedPath(tuckedPoints(route.points, geometry), radius, hops, S.edge.hop);
   const line = svgElement('path', {
     d: path,
@@ -46,7 +47,9 @@ function lineOf(figure, route, markers, steps, hops) {
   const delay = edge.step ? steps.delayOf(edge.step) : 0;
   const flow = edge.flow ? flowMarks(figure, path, route.points, tone, delay) : '';
   const group = openTag('g', {
-    'data-edge': escapeXml(edge.key), ...sidesOf(route, edge.override || {}), 'data-step': edge.step || null,
+    'data-edge': escapeXml(edge.key),
+    ...sidesOf(route, edge.override || {}),
+    'data-step': edge.step || null,
   });
   return `${group}${line}${flow}</g>`;
 }
@@ -56,19 +59,23 @@ function labelOf(figure, route) {
   const baseline = figure.measurer.baseline(label.y, label.h, T.edge);
   const halo = haloAt(figure.boxes, label.x + label.w / 2, label.y + label.h / 2);
   const tone = edge.off ? 'var(--muted)' : labelTone(figure, edge.labelColor, lineTone(figure, edge));
-  return svgElement('text', {
-    'data-step': edge.step || null,
-    class: T.edge,
-    x: fmt(label.x),
-    y: fmt(baseline),
-    style: `${figure.lineLabel.font}fill: ${tone}; ${halo}`,
-  }, escapeXml(label.text));
+  return svgElement(
+    'text',
+    {
+      'data-step': edge.step || null,
+      class: T.edge,
+      x: fmt(label.x),
+      y: fmt(baseline),
+      style: `${figure.lineLabel.font}fill: ${tone}; ${halo}`,
+    },
+    escapeXml(label.text),
+  );
 }
 
 export function drawRoutes(figure, routes, markers, steps) {
   const hops = hopsOf(routes);
   return {
     lines: routes.map((route, index) => lineOf(figure, route, markers, steps, hops[index])),
-    labels: routes.filter(route => route.label).map(route => labelOf(figure, route)),
+    labels: routes.filter((route) => route.label).map((route) => labelOf(figure, route)),
   };
 }

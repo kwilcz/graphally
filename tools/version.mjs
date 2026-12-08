@@ -52,8 +52,9 @@ function read(place) {
 
 // The newer of two versions, a when they are equal.
 function newer(a, b) {
-  const x = a.split('.').map(Number), y = b.split('.').map(Number);
-  const differs = [0, 1, 2].find(i => x[i] !== y[i]);
+  const x = a.split('.').map(Number),
+    y = b.split('.').map(Number);
+  const differs = [0, 1, 2].find((i) => x[i] !== y[i]);
   if (differs === undefined) return a;
   return x[differs] > y[differs] ? a : b;
 }
@@ -69,15 +70,18 @@ function git(...args) {
 
 function checkAgree() {
   if (new Set(PLACES.map(read)).size > 1) {
-    const found = PLACES.map(place => `${place.file} ${read(place)}`);
+    const found = PLACES.map((place) => `${place.file} ${read(place)}`);
     console.log(`the versions differ:\n  ${found.join('\n  ')}\nset them with: node tools/version.mjs <version>`);
     process.exit(1);
   }
   console.log(read(PLACES[0]));
 }
 
-const labelsOf = labelArgs => labelArgs.flatMap(arg => arg.split(/[\s,]+/));
-const kindOf = labels => KINDS.slice().reverse().find(kind => labels.includes(kind)) ?? 'build';
+const labelsOf = (labelArgs) => labelArgs.flatMap((arg) => arg.split(/[\s,]+/));
+const kindOf = (labels) =>
+  KINDS.slice()
+    .reverse()
+    .find((kind) => labels.includes(kind)) ?? 'build';
 
 function printKind(labelArgs) {
   console.log(kindOf(labelsOf(labelArgs)));
@@ -85,7 +89,10 @@ function printKind(labelArgs) {
 
 // The newer of the last v-tag and the version on origin/main.
 function released() {
-  const tags = git('tag', '--list', 'v*').split('\n').map(tag => tag.trim().slice(1)).filter(tag => SEMVER.test(tag));
+  const tags = git('tag', '--list', 'v*')
+    .split('\n')
+    .map((tag) => tag.trim().slice(1))
+    .filter((tag) => SEMVER.test(tag));
   const onMain = /^  version: "(\d+\.\d+\.\d+)"$/m.exec(git('show', 'origin/main:skills/graphally/SKILL.md'))?.[1];
   return [...tags, onMain].filter(Boolean).reduce(newer, '0.0.0');
 }
@@ -111,13 +118,15 @@ function ships(ref = 'HEAD') {
 }
 
 function printRelease(labelArgs) {
-  const labels = labelsOf(labelArgs), asked = KINDS.some(kind => labels.includes(kind));
+  const labels = labelsOf(labelArgs),
+    asked = KINDS.some((kind) => labels.includes(kind));
   console.log(asked || ships() ? kindOf(labels) : 'none');
 }
 
 function writeVersion(version) {
   for (const place of PLACES) {
-    const file = path.join(root, place.file), text = fs.readFileSync(file, 'utf8');
+    const file = path.join(root, place.file),
+      text = fs.readFileSync(file, 'utf8');
     if (!place.re.test(text)) throw new Error(`no version in ${place.file}`);
     fs.writeFileSync(file, text.replace(place.re, `$1${version}$3`));
   }

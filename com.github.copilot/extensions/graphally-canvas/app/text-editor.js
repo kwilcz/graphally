@@ -5,8 +5,10 @@
 function placeOver(field, svg, box) {
   const m = svg.getScreenCTM();
   Object.assign(field.style, {
-    left: `${box.x * m.a + m.e}px`, top: `${box.y * m.d + m.f}px`,
-    width: `${Math.max(140, box.w * m.a)}px`, height: `${Math.max(26, Math.min(box.h * m.d, 40))}px`,
+    left: `${box.x * m.a + m.e}px`,
+    top: `${box.y * m.d + m.f}px`,
+    width: `${Math.max(140, box.w * m.a)}px`,
+    height: `${Math.max(26, Math.min(box.h * m.d, 40))}px`,
   });
 }
 
@@ -17,13 +19,13 @@ export function editText(svg, box, text, onChange) {
   field.focus();
   field.select();
   let finished = false;
-  const finish = keep => {
+  const finish = (keep) => {
     if (finished) return;
     finished = true;
     field.remove();
     if (keep && field.value !== text) onChange(field.value);
   };
-  field.addEventListener('keydown', event => {
+  field.addEventListener('keydown', (event) => {
     event.stopPropagation();
     if (event.key === 'Enter') finish(true);
     if (event.key === 'Escape') finish(false);

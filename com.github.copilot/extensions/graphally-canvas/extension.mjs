@@ -18,31 +18,33 @@ function sessionOf(ctx) {
 const ACTIONS = [
   {
     name: 'get_diagram',
-    description: 'The diagram file: its path, its HTML source, its connections (each with its key), its '
-      + 'elements as layers (each with its path), its CSS (styles.rules, each with its index) and what the '
-      + 'person selected.',
+    description:
+      'The diagram file: its path, its HTML source, its connections (each with its key), its ' +
+      'elements as layers (each with its path), its CSS (styles.rules, each with its index) and what the ' +
+      'person selected.',
     inputSchema: NOTHING,
-    handler: async ctx => forAgent(sessionOf(ctx).state()),
+    handler: async (ctx) => forAgent(sessionOf(ctx).state()),
   },
   {
     name: 'apply_edits',
-    description: 'Edit the diagram file, as graphally edit does: change an element\'s text, attributes or '
-      + 'CSS, move it in the layout, add, copy, group or remove elements, add, change or remove lines. Returns '
-      + 'the edits applied and those that failed, with why.',
+    description:
+      "Edit the diagram file, as graphally edit does: change an element's text, attributes or " +
+      'CSS, move it in the layout, add, copy, group or remove elements, add, change or remove lines. Returns ' +
+      'the edits applied and those that failed, with why.',
     inputSchema: EDITS,
-    handler: async ctx => sessionOf(ctx).edit(ctx.input.edits, ctx.input.version),
+    handler: async (ctx) => sessionOf(ctx).edit(ctx.input.edits, ctx.input.version),
   },
   {
     name: 'get_selection',
     description: 'The elements and lines the person selected on the canvas.',
     inputSchema: NOTHING,
-    handler: async ctx => ({ selection: sessionOf(ctx).selection }),
+    handler: async (ctx) => ({ selection: sessionOf(ctx).selection }),
   },
   {
     name: 'select',
     description: 'Select elements and lines on the canvas, to point the person at them.',
     inputSchema: SELECTION,
-    handler: async ctx => {
+    handler: async (ctx) => {
       sessionOf(ctx).select(ctx.input.items);
       return { selection: ctx.input.items };
     },
@@ -55,7 +57,8 @@ const forAgent = ({ styles, ...state }) => ({ ...state, styles: { rules: styles.
 
 // A diagram file in the workspace: an .html file at or under the folder the app runs in.
 function diagramPath(input) {
-  const filePath = resolve(process.cwd(), input || 'diagram.html'), inside = relative(process.cwd(), filePath);
+  const filePath = resolve(process.cwd(), input || 'diagram.html'),
+    inside = relative(process.cwd(), filePath);
   if (inside.startsWith('..') || isAbsolute(inside)) {
     throw new CanvasError('outside_workspace', `${filePath} is outside the workspace.`);
   }
@@ -76,12 +79,13 @@ await joinSession({
       createCanvas({
         id: 'graphally',
         displayName: 'graphally diagram',
-        description: 'Show a graphally diagram (.html) to edit it by hand: move, retext, add or remove its '
-          + 'elements and lines.',
+        description:
+          'Show a graphally diagram (.html) to edit it by hand: move, retext, add or remove its ' +
+          'elements and lines.',
         inputSchema: OPEN,
         actions: ACTIONS,
         open,
-        onClose: ctx => closeCanvas(ctx.instanceId),
+        onClose: (ctx) => closeCanvas(ctx.instanceId),
       }),
     ],
   },

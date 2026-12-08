@@ -17,7 +17,8 @@ function snap(indexOf, values, value) {
 
 // Every grid point between a port and its box's clearance is free (nothing thin stands in between).
 function clearTo(grid, side, i, j, edge) {
-  const horizontal = side % 2 === 0, step = side === 0 || side === 1 ? -1 : 1;
+  const horizontal = side % 2 === 0,
+    step = side === 0 || side === 1 ? -1 : 1;
   for (let at = horizontal ? i : j; ; at += step) {
     const value = horizontal ? grid.xs[at] : grid.ys[at];
     if (value === undefined || (step < 0 ? value <= edge : value >= edge)) return true;
@@ -38,7 +39,8 @@ function sidePoints(rect, side, coord, standoff) {
 // clearance (inside it, every point is blocked by the box itself).
 function portAtStandoff(rect, side, coord, grid, near, standoff) {
   const { boundaryX, boundaryY, outX, outY } = sidePoints(rect, side, coord, standoff);
-  const i = snap(grid.indexOfX, grid.xs, outX), j = snap(grid.indexOfY, grid.ys, outY);
+  const i = snap(grid.indexOfX, grid.xs, outX),
+    j = snap(grid.indexOfY, grid.ys, outY);
   const edge = (side % 2 === 0 ? boundaryX : boundaryY) + (side === 0 || side === 1 ? near : -near);
   if (!grid.freePoint[j * grid.nx + i] || (standoff !== near && !clearTo(grid, side, i, j, edge))) return null;
   // The first segment stays perpendicular: the snapped grid point defines the port.
@@ -58,7 +60,7 @@ export function portAt(end, side, coord, grid, clearance, longer = 0) {
   const close = end.rect.virtual && portAtStandoff(end.rect, side, coord, grid, 2, 2);
   if (close) return close;
   const near = end.isGroup ? CONTAINER_MARGIN : clearance;
-  const standoffs = [...new Set([longer, grid.endLength, near])].filter(out => out >= near).sort((a, b) => b - a);
+  const standoffs = [...new Set([longer, grid.endLength, near])].filter((out) => out >= near).sort((a, b) => b - a);
   for (const standoff of standoffs) {
     const port = portAtStandoff(end.rect, side, coord, grid, near, standoff);
     if (port) return port;
@@ -70,7 +72,9 @@ export function portAt(end, side, coord, grid, clearance, longer = 0) {
 // and where the middle is blocked, the first free point further along. A circle or diamond has
 // the middle only.
 function portsOnSide(end, side, shared, grid, clearance) {
-  const { rect } = end, upright = side % 2 === 0, at = coord => portAt(end, side, coord, grid, clearance);
+  const { rect } = end,
+    upright = side % 2 === 0,
+    at = (coord) => portAt(end, side, coord, grid, clearance);
   const middle = at(upright ? rect.y + rect.h / 2 : rect.x + rect.w / 2);
   if (rect.round) return [middle];
   const facing = shared ? [at(shared.mid)] : [];
@@ -85,12 +89,13 @@ function portsOnSide(end, side, shared, grid, clearance) {
 // The ports an end may use, on all four sides. A bare waypoint (a point, with no mark on it) is
 // faced as if 16px wide, so a side across from it offers a port right opposite.
 export function portsOf(connection, which, grid, clearance) {
-  const end = connection[which], { rect } = end;
+  const end = connection[which],
+    { rect } = end;
   const other = connection[which === 'source' ? 'target' : 'source'].rect;
   const span = (start, length) => (other.virtual && length < 16 ? [start + length / 2 - 8, 16] : [start, length]);
   const acrossY = sharedSpan(rect.y, rect.h, ...span(other.y, other.h));
   const acrossX = sharedSpan(rect.x, rect.w, ...span(other.x, other.w));
   return [0, 1, 2, 3]
-    .flatMap(side => portsOnSide(end, side, side % 2 === 0 ? acrossY : acrossX, grid, clearance))
+    .flatMap((side) => portsOnSide(end, side, side % 2 === 0 ? acrossY : acrossX, grid, clearance))
     .filter(Boolean);
 }

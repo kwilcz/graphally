@@ -15,9 +15,19 @@ const ENGINE = new URL('../../../skills/graphally/viewer/graphally.min.js', impo
 // The skill's rule of what an element may hold, which the page follows too.
 const NESTING = new URL('../../../skills/graphally/scripts/lib/edits/nesting.mjs', import.meta.url);
 const TYPES = {
-  html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
-  svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp',
-  woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf',
+  html: 'text/html; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  gif: 'image/gif',
+  webp: 'image/webp',
+  woff2: 'font/woff2',
+  woff: 'font/woff',
+  ttf: 'font/ttf',
+  otf: 'font/otf',
 };
 // What a diagram may take from its own folder: images and icons, font files, and the parts it includes.
 const BESIDE = /\.(svg|png|jpe?g|gif|webp|woff2?|ttf|otf)$|^\/parts\/.+\.html$/i;
@@ -44,7 +54,7 @@ function readJson(request) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let size = 0;
-    request.on('data', chunk => {
+    request.on('data', (chunk) => {
       size += chunk.length;
       if (size > LARGEST_BODY) reject(new Error('request too large'));
       else chunks.push(chunk);
@@ -75,7 +85,8 @@ function besideFile(session, pathname) {
   } catch {
     return null;
   }
-  const folder = dirname(session.filePath), file = resolve(folder, `.${path}`);
+  const folder = dirname(session.filePath),
+    file = resolve(folder, `.${path}`);
   const part = file.startsWith(`${folder}${sep}parts${sep}`);
   const within = file.startsWith(`${folder}${sep}`) && (!/\.html$/i.test(file) || part);
   if (!BESIDE.test(path) || path.includes('\0') || !within) return null;
@@ -120,7 +131,8 @@ function allowed(request, own) {
 }
 
 async function handle(session, request, response, { own, secret }) {
-  const url = new URL(request.url || '/', own.origin), prefix = `/${secret}`;
+  const url = new URL(request.url || '/', own.origin),
+    prefix = `/${secret}`;
   if (!allowed(request, own)) return sendJson(response, 403, { error: 'not from the canvas page' });
   if (!url.pathname.startsWith(`${prefix}/`)) return sendJson(response, 404, { error: 'no such page' });
   const pathname = url.pathname.slice(prefix.length);
@@ -140,11 +152,12 @@ async function handle(session, request, response, { own, secret }) {
 export async function startCanvasServer(session) {
   const guard = { own: null, secret: randomBytes(18).toString('base64url') };
   const server = createServer((request, response) => handle(session, request, response, guard));
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   guard.own = new URL(`http://127.0.0.1:${server.address().port}`);
-  const close = () => new Promise(resolve => {
-    server.close(resolve);
-    server.closeAllConnections?.();
-  });
+  const close = () =>
+    new Promise((resolve) => {
+      server.close(resolve);
+      server.closeAllConnections?.();
+    });
   return { url: `${guard.own.origin}/${guard.secret}/`, close };
 }

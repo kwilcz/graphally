@@ -11,14 +11,18 @@ import { colorUnder } from './colors.js';
 // The order the steps appear in, and when each starts, in seconds.
 export function stepTimes(steps) {
   const order = [...steps].sort((a, b) => a - b);
-  return { order, delayOf: step => 0.3 + order.indexOf(step) * 0.5 };
+  return { order, delayOf: (step) => 0.3 + order.indexOf(step) * 0.5 };
 }
 
 // A routed line's length, and the middle of its longest run.
 function lengthAndMiddle(points) {
-  let length = 0, longest = 0, middle = points[0];
+  let length = 0,
+    longest = 0,
+    middle = points[0];
   for (let index = 1; index < points.length; index++) {
-    const from = points[index - 1], to = points[index], run = Math.hypot(to.x - from.x, to.y - from.y);
+    const from = points[index - 1],
+      to = points[index],
+      run = Math.hypot(to.x - from.x, to.y - from.y);
     length += run;
     if (run > longest) {
       longest = run;
@@ -42,18 +46,33 @@ export function flowMarks(figure, path, points, tone, delay, width = 1.5) {
     repeatCount: 'indefinite',
     path,
   });
-  return svgElement('path', {
-    class: 'g-flow', d: path, visibility: 'hidden', style: `fill: none; stroke: ${gap}`, 'stroke-width': fmt(1.5 * thick),
-  }) + svgElement('circle', {
-    class: 'g-dot', r: fmt(4 * thick), visibility: 'hidden',
-    style: `fill: ${dot}; stroke: var(--card)`, 'stroke-width': 1.5,
-  }, travel);
+  return (
+    svgElement('path', {
+      class: 'g-flow',
+      d: path,
+      visibility: 'hidden',
+      style: `fill: none; stroke: ${gap}`,
+      'stroke-width': fmt(1.5 * thick),
+    }) +
+    svgElement(
+      'circle',
+      {
+        class: 'g-dot',
+        r: fmt(4 * thick),
+        visibility: 'hidden',
+        style: `fill: ${dot}; stroke: var(--card)`,
+        'stroke-width': 1.5,
+      },
+      travel,
+    )
+  );
 }
 
 // The stylesheet of the figure's motion: flow, steps, and the animations of animate().
 export function motionCss({ order, delayOf }, animation) {
-  const stepDelays = order.map(step =>
-    `  svg.graphally [data-step="${step}"] { animation-delay: ${fmt(delayOf(step))}s; }`);
+  const stepDelays = order.map(
+    (step) => `  svg.graphally [data-step="${step}"] { animation-delay: ${fmt(delayOf(step))}s; }`,
+  );
   return `@media (prefers-reduced-motion: no-preference) {
   svg.graphally .g-flow, svg.graphally .g-dot { visibility: visible; }
   svg.graphally .g-flow { stroke-dasharray: 3 9; animation: g-flow 0.9s linear infinite; }

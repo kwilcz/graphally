@@ -12,17 +12,29 @@ const TASK_TYPES = ['user', 'service', 'send', 'receive', 'manual', 'script', 'b
 // Two arcs, each ending in a solid head drawn to scale (a line marker would swamp them).
 function cycleArrows({ base, cx, cy, r, ink, line }) {
   if (!base.cycle) return [];
-  const radius = r * 0.52, width = Math.max(1.3, r * 0.13), head = r * 0.36;
-  const pointAt = degrees =>
-    [cx + radius * Math.cos(degrees * Math.PI / 180), cy + radius * Math.sin(degrees * Math.PI / 180)];
+  const radius = r * 0.52,
+    width = Math.max(1.3, r * 0.13),
+    head = r * 0.36;
+  const pointAt = (degrees) => [
+    cx + radius * Math.cos((degrees * Math.PI) / 180),
+    cy + radius * Math.sin((degrees * Math.PI) / 180),
+  ];
   const marks = [];
-  for (const [from, to] of [[200, 330], [20, 150]]) {
-    const [x0, y0] = pointAt(from), [x1, y1] = pointAt(to - 14), [ex, ey] = pointAt(to);
+  for (const [from, to] of [
+    [200, 330],
+    [20, 150],
+  ]) {
+    const [x0, y0] = pointAt(from),
+      [x1, y1] = pointAt(to - 14),
+      [ex, ey] = pointAt(to);
     const arc = `M${fmt(x0)},${fmt(y0)} A${fmt(radius)},${fmt(radius)} 0 0 1 ${fmt(x1)},${fmt(y1)}`;
     marks.push(line(arc, width));
     // The head points along the turning direction (clockwise): tangent (-sin, cos).
-    const angle = to * Math.PI / 180;
-    const tx = -Math.sin(angle), ty = Math.cos(angle), nx = Math.cos(angle), ny = Math.sin(angle);
+    const angle = (to * Math.PI) / 180;
+    const tx = -Math.sin(angle),
+      ty = Math.cos(angle),
+      nx = Math.cos(angle),
+      ny = Math.sin(angle);
     const tip = [ex + tx * head * 0.55, ey + ty * head * 0.55];
     const left = [ex - tx * head * 0.45 + nx * head * 0.5, ey - ty * head * 0.45 + ny * head * 0.5];
     const right = [ex - tx * head * 0.45 - nx * head * 0.5, ey - ty * head * 0.45 - ny * head * 0.5];
@@ -42,7 +54,9 @@ const weightOf = (base, r) => Math.max(1, r / (base.gateway ? BPMN_RADIUS.gatewa
 
 function centralGlyphs({ base, has, marks, cx, cy, r, ink, line }) {
   if (base.gateway && has('event-based')) {
-    const parallel = has('parallel'), single = parallel || has('start'), ring = r * 0.5;
+    const parallel = has('parallel'),
+      single = parallel || has('start'),
+      ring = r * 0.5;
     return [
       line(circlePath(cx, cy, ring), 1.2),
       ...(single ? [] : [line(circlePath(cx, cy, ring - 2.5), 1.2)]),
@@ -50,12 +64,14 @@ function centralGlyphs({ base, has, marks, cx, cy, r, ink, line }) {
     ];
   }
   if (base.gateway) {
-    const kinds = marks.filter(mark => GLYPH[`gateway ${mark}`]);
-    return kinds.flatMap(mark => glyph(`gateway ${mark}`, cx, cy, r * 1.07, false, ink, weightOf(base, r)));
+    const kinds = marks.filter((mark) => GLYPH[`gateway ${mark}`]);
+    return kinds.flatMap((mark) => glyph(`gateway ${mark}`, cx, cy, r * 1.07, false, ink, weightOf(base, r)));
   }
   if (base.event) {
     const filled = base.event === 'end' || has('throw');
-    return marks.filter(mark => GLYPH[mark]).flatMap(mark => glyph(mark, cx, cy, r * 1.05, filled, ink, weightOf(base, r)));
+    return marks
+      .filter((mark) => GLYPH[mark])
+      .flatMap((mark) => glyph(mark, cx, cy, r * 1.05, filled, ink, weightOf(base, r)));
   }
   return [];
 }
@@ -65,7 +81,10 @@ const BOTTOM_DRAWN = {
   'ad-hoc': ({ mx, my, ink }) => glyph('ad-hoc', mx, my, 13, false, ink),
   compensation: ({ mx, my, ink }) => glyph('compensation', mx, my, 13, false, ink),
   subprocess: ({ mx, my, line }) => {
-    const left = fmt(mx - 6), right = fmt(mx + 6), top = fmt(my - 6), bottom = fmt(my + 6);
+    const left = fmt(mx - 6),
+      right = fmt(mx + 6),
+      top = fmt(my - 6),
+      bottom = fmt(my + 6);
     const plus = `M${fmt(mx - 3.5)},${fmt(my)} H${fmt(mx + 3.5)} M${fmt(mx)},${fmt(my - 3.5)} V${fmt(my + 3.5)}`;
     return [line(`M${left},${top} H${right} V${bottom} H${left} Z ${plus}`, 1.2)];
   },
@@ -74,7 +93,7 @@ const BOTTOM_DRAWN = {
     return [line(`M${fmt(mx + 4.5)},${fmt(my + 3.5)} A5.5,5.5 0 1 0 ${end} M${end} l-0.5,-3.5 M${end} l3.3,-1`, 1.3)];
   },
   sequential: ({ mx, my, line }) => {
-    const bar = dy => `M${fmt(mx - 5)},${fmt(my + dy)} H${fmt(mx + 5)}`;
+    const bar = (dy) => `M${fmt(mx - 5)},${fmt(my + dy)} H${fmt(mx + 5)}`;
     return [line(`${bar(-4)} ${bar(0)} ${bar(4)}`, 1.5)];
   },
   multi: ({ mx, my, line }) => [line(uprightBars(mx, my), 1.5)],
@@ -83,7 +102,7 @@ const BOTTOM_DRAWN = {
 
 // Three upright bars: multi-instance in parallel, or a collection.
 function uprightBars(mx, my) {
-  const bar = dx => `M${fmt(mx + dx)},${fmt(my - 5)} V${fmt(my + 5)}`;
+  const bar = (dx) => `M${fmt(mx + dx)},${fmt(my - 5)} V${fmt(my + 5)}`;
   return `${bar(-4)} ${bar(0)} ${bar(4)}`;
 }
 
@@ -93,9 +112,9 @@ function uprightBars(mx, my) {
 // rewind glyph) sit among them.
 function bottomMarkers({ base, has, marks, box, inset, cx, ink, line }) {
   if (base.event || base.gateway) return [];
-  const shown = marks.filter(mark => Object.hasOwn(BOTTOM_DRAWN, mark) && !(mark === 'multi' && has('sequential')));
+  const shown = marks.filter((mark) => Object.hasOwn(BOTTOM_DRAWN, mark) && !(mark === 'multi' && has('sequential')));
   const my = box.y + box.h - inset - 12 / 2 - 5;
-  const centreXOf = index => cx + (index - (shown.length - 1) / 2) * (12 + 6);
+  const centreXOf = (index) => cx + (index - (shown.length - 1) / 2) * (12 + 6);
   return shown.flatMap((mark, index) => BOTTOM_DRAWN[mark]({ mx: centreXOf(index), my, ink, line }));
 }
 
@@ -103,7 +122,9 @@ function bottomMarkers({ base, has, marks, box, inset, cx, ink, line }) {
 function eventRing({ base, cx, cy, r, inset, style, outline, broken }) {
   if (base.event !== 'event') return [];
   const width = Math.min(style.width || 1.5, 1.5);
-  return [outline(circlePath(cx, cy, r - inset - 3.5), width, 'none', { 'stroke-dasharray': broken ? '3.4 2.2' : null })];
+  return [
+    outline(circlePath(cx, cy, r - inset - 3.5), width, 'none', { 'stroke-dasharray': broken ? '3.4 2.2' : null }),
+  ];
 }
 
 // A task's type sits in its top-left corner (BPMN 2.0.2, 10.3.3); send and receive are the
@@ -111,7 +132,7 @@ function eventRing({ base, cx, cy, r, inset, style, outline, broken }) {
 // In a task smaller than the 52px a task is at least (a symbol in a key), the marker shrinks with
 // it, down to six tenths of its size, and keeps its place in proportion.
 function taskType({ base, marks, box, inset, ink }) {
-  const type = !base.event && !base.gateway && marks.find(mark => TASK_TYPES.includes(mark));
+  const type = !base.event && !base.gateway && marks.find((mark) => TASK_TYPES.includes(mark));
   if (!type) return [];
   const name = type === 'send' || type === 'receive' ? 'message' : type;
   const scale = Math.min(1, Math.max(0.6, Math.min(box.w, box.h) / 52));
@@ -139,8 +160,10 @@ const MARKERS = [eventRing, cycleArrows, centralGlyphs, taskType, transactionBor
 // markers' colour (ink); outline(…) one in the outline's, for the parts of the outline drawn
 // here: an intermediate event's second ring, a transaction's inner border.
 export function markersOf({ base, spec, box, inset, style, ink, line, outline = line, broken }) {
-  const cx = box.x + box.w / 2, cy = box.y + box.h / 2, r = Math.min(box.w, box.h) / 2;
-  const has = mark => spec.marks.includes(mark);
+  const cx = box.x + box.w / 2,
+    cy = box.y + box.h / 2,
+    r = Math.min(box.w, box.h) / 2;
+  const has = (mark) => spec.marks.includes(mark);
   const shape = { base, spec, has, marks: spec.marks, box, inset, style, cx, cy, r, ink, line, outline, broken };
-  return MARKERS.flatMap(draw => draw(shape));
+  return MARKERS.flatMap((draw) => draw(shape));
 }

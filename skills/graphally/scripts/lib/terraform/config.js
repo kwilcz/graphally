@@ -11,8 +11,12 @@ const REFERENCE = /\b(data\.)?([a-z][a-z0-9]*_[a-z0-9_]+)\.([A-Za-z_][\w-]*)(?:\
 // What a module's locals, variable and output blocks add to its scope.
 const SCOPE_BLOCKS = {
   locals: (scope, block) => Object.assign(scope.locals, block.attrs),
-  variable: (scope, block) => { scope.vars[block.labels[0]] = block.attrs; },
-  output: (scope, block) => { scope.outputs[block.labels[0]] = block.attrs.value || ''; },
+  variable: (scope, block) => {
+    scope.vars[block.labels[0]] = block.attrs;
+  },
+  output: (scope, block) => {
+    scope.outputs[block.labels[0]] = block.attrs.value || '';
+  },
 };
 
 const blocksIn = (dir, file) => parseHcl(fs.readFileSync(path.join(dir, file), 'utf8')).blocks;
@@ -20,8 +24,13 @@ const blocksIn = (dir, file) => parseHcl(fs.readFileSync(path.join(dir, file), '
 // The blocks of a module's .tf files, in file order: its scope filled in, its resources and data
 // sources, and the modules it calls.
 function readModule(dir, scope) {
-  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(file => file.endsWith('.tf')).sort() : [];
-  const blocks = files.flatMap(file => blocksIn(dir, file).map(block => [block, file]));
+  const files = fs.existsSync(dir)
+    ? fs
+        .readdirSync(dir)
+        .filter((file) => file.endsWith('.tf'))
+        .sort()
+    : [];
+  const blocks = files.flatMap((file) => blocksIn(dir, file).map((block) => [block, file]));
   for (const [block] of blocks) if (Object.hasOwn(SCOPE_BLOCKS, block.type)) SCOPE_BLOCKS[block.type](scope, block);
   return {
     resources: blocks.filter(([block]) => block.type === 'resource' || block.type === 'data'),
@@ -29,7 +38,7 @@ function readModule(dir, scope) {
   };
 }
 
-const isLocalSource = source => source && (source.startsWith('./') || source.startsWith('../'));
+const isLocalSource = (source) => source && (source.startsWith('./') || source.startsWith('../'));
 
 // resources: address to resource, in the order they are written. expanded: the address of a
 // for_each over a literal map or set to its instances' addresses ("snet-aks", "snet-db"…).
@@ -49,7 +58,8 @@ class Config {
   }
 
   addResource(block, file, scope) {
-    const [type, name] = block.labels, data = block.type === 'data';
+    const [type, name] = block.labels,
+      data = block.type === 'data';
     const address = `${scope.prefix}${data ? 'data.' : ''}${type}.${name}`;
     const resource = { addr: address, type, name, data, body: block, scope, file };
     const keys = block.attrs.for_each ? collection(block.attrs.for_each, scope) : null;
@@ -57,15 +67,17 @@ class Config {
       this.resources.set(address, resource);
       return;
     }
-    const instance = key => `${address}["${key.key}"]`;
+    const instance = (key) => `${address}["${key.key}"]`;
     this.expanded.set(address, keys.map(instance));
-    const instanceResource = key => ({ ...resource, addr: instance(key), name: `${name}_${key.key}`, each: key });
+    const instanceResource = (key) => ({ ...resource, addr: instance(key), name: `${name}_${key.key}`, each: key });
     for (const key of keys) this.resources.set(instance(key), instanceResource(key));
   }
 
   // A local module is read as part of the configuration; a remote one is one resource.
   addCall(call, dir, scope) {
-    const source = literal(call.attrs.source), [name] = call.labels, address = `${scope.prefix}module.${name}`;
+    const source = literal(call.attrs.source),
+      [name] = call.labels,
+      address = `${scope.prefix}module.${name}`;
     if (isLocalSource(source)) {
       this.load(path.resolve(dir, source), `${address}.`, call.attrs, scope, name);
       return;
@@ -85,7 +97,8 @@ export function loadConfig(root) {
 // it picks by key.
 function directReferences({ resources, expanded }, raw, scope) {
   return [...raw.matchAll(REFERENCE)].flatMap(([, data, type, name, key]) => {
-    const address = `${scope.prefix}${data || ''}${type}.${name}`, instances = expanded.get(address);
+    const address = `${scope.prefix}${data || ''}${type}.${name}`,
+      instances = expanded.get(address);
     const own = resources.has(address) ? [address] : [];
     if (!instances) return own;
     const one = `${address}["${key}"]`;
@@ -95,10 +108,11 @@ function directReferences({ resources, expanded }, raw, scope) {
 
 // Every resource an expression points at, following var., local. and module outputs.
 function referencesIn(config, raw, scope, seen = new Set()) {
-  const found = new Set(), key = `${scope.prefix}|${raw}`;
+  const found = new Set(),
+    key = `${scope.prefix}|${raw}`;
   if (!raw || seen.size > 40 || seen.has(key)) return found;
   seen.add(key);
-  const add = addresses => addresses.forEach(address => found.add(address));
+  const add = (addresses) => addresses.forEach((address) => found.add(address));
   const follow = (expression, inScope) => add(referencesIn(config, expression, inScope, seen));
   add(directReferences(config, raw, scope));
   for (const [, name] of raw.matchAll(/\bvar\.([\w-]+)/g)) {
@@ -108,7 +122,7 @@ function referencesIn(config, raw, scope, seen = new Set()) {
     if (scope.locals[name] !== undefined) follow(scope.locals[name], scope);
   }
   for (const [, module, output] of raw.matchAll(/\bmodule\.([\w-]+)\.([\w-]+)/g)) {
-    const child = config.modules.find(each => each.prefix === `${scope.prefix}module.${module}.`);
+    const child = config.modules.find((each) => each.prefix === `${scope.prefix}module.${module}.`);
     if (child && child.outputs[output] !== undefined) follow(child.outputs[output], child);
     else if (config.resources.has(`${scope.prefix}module.${module}`)) add([`${scope.prefix}module.${module}`]);
   }
@@ -118,15 +132,17 @@ function referencesIn(config, raw, scope, seen = new Set()) {
 // Every attribute of a block, nested blocks flattened to dotted keys.
 function attributesOf(body, prefix = '') {
   const own = Object.entries(body.attrs).map(([key, value]) => [prefix + key, value]);
-  return [...own, ...body.blocks.flatMap(block => attributesOf(block, `${prefix}${block.type}.`))];
+  return [...own, ...body.blocks.flatMap((block) => attributesOf(block, `${prefix}${block.type}.`))];
 }
 
 // A resource's references: { key, to, raw } for every attribute that points at another.
 function referencesOf(config, resource) {
   if (resource.type === 'module') return [];
-  return attributesOf(resource.body).flatMap(([key, value]) => [...referencesIn(config, value, resource.scope)]
-    .filter(address => address !== resource.addr)
-    .map(address => ({ key, to: address, raw: value })));
+  return attributesOf(resource.body).flatMap(([key, value]) =>
+    [...referencesIn(config, value, resource.scope)]
+      .filter((address) => address !== resource.addr)
+      .map((address) => ({ key, to: address, raw: value })),
+  );
 }
 
 export function addReferences(config) {

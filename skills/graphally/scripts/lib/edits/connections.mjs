@@ -27,7 +27,8 @@ function closeBracket(state, i, spans) {
 }
 
 function entrySpans(body) {
-  const spans = [], state = { depth: 0, inString: false, start: -1 };
+  const spans = [],
+    state = { depth: 0, inString: false, start: -1 };
   for (let i = 0; i < body.length; i++) i = scan(body, i, state, spans);
   return spans;
 }
@@ -36,7 +37,8 @@ function entrySpans(body) {
 export function connectionsBlock(text) {
   const match = text.match(BLOCK);
   if (!match) return null;
-  const start = match.index + match[1].length, body = match[2];
+  const start = match.index + match[1].length,
+    body = match[2];
   return { start, end: start + body.length, body, entries: entrySpans(body), value: JSON.parse(body) };
 }
 
@@ -56,12 +58,12 @@ export function keyOf(entry, seen) {
 }
 
 // An entry as an object: ["a", "b", "label"] is { from, to, label }.
-const arrayAsObject = entry => ({ from: entry[0], to: entry[1], ...(entry[2] ? { label: entry[2] } : {}) });
-export const asObject = entry => (Array.isArray(entry) ? arrayAsObject(entry) : { ...entry });
+const arrayAsObject = (entry) => ({ from: entry[0], to: entry[1], ...(entry[2] ? { label: entry[2] } : {}) });
+export const asObject = (entry) => (Array.isArray(entry) ? arrayAsObject(entry) : { ...entry });
 
 // A value as JSON, with a space after each comma between its items; a comma in a string stays.
-const formatValue = value => JSON.stringify(value)
-  .replace(/"(?:[^"\\]|\\.)*"|,/g, token => (token === ',' ? ', ' : token));
+const formatValue = (value) =>
+  JSON.stringify(value).replace(/"(?:[^"\\]|\\.)*"|,/g, (token) => (token === ',' ? ', ' : token));
 
 // One entry in the house style: { "from": "a", "to": "b", "label": "x" }.
 function formatEntry(entry) {
@@ -72,7 +74,8 @@ function formatEntry(entry) {
 
 // The entry's index by its key; an unknown key is an error.
 function indexOfKey(block, key) {
-  const seen = new Map(), index = block.value.findIndex(entry => keyOf(entry, seen) === key);
+  const seen = new Map(),
+    index = block.value.findIndex((entry) => keyOf(entry, seen) === key);
   if (index < 0) throw new Error(`no connection "${key}" in the JSON connections`);
   return index;
 }
@@ -88,7 +91,9 @@ function connect({ body, entries }, { op, ...entry }) {
 
 // A connection's options changed; a null value removes one.
 function changeLine(block, { key, set }) {
-  const index = indexOfKey(block, key), [start, end] = block.entries[index], entry = asObject(block.value[index]);
+  const index = indexOfKey(block, key),
+    [start, end] = block.entries[index],
+    entry = asObject(block.value[index]);
   for (const [name, value] of Object.entries(set || {})) {
     if (value == null) delete entry[name];
     else entry[name] = value;
@@ -98,7 +103,9 @@ function changeLine(block, { key, set }) {
 
 // A connection removed, with the comma and line break that separate it from a neighbour.
 function removeLine(block, { key }) {
-  const index = indexOfKey(block, key), [start, end] = block.entries[index], { body } = block;
+  const index = indexOfKey(block, key),
+    [start, end] = block.entries[index],
+    { body } = block;
   const after = body.slice(end);
   if (index > 0) return body.slice(0, start).replace(/,\s*$/, '') + after;
   return body.slice(0, start) + after.replace(/^\s*,\s*/, '');
@@ -111,11 +118,12 @@ export const CONNECTION_EDITS = { connect, line: changeLine, unline: removeLine 
 function lineToAny(block, ids) {
   const seen = new Map();
   for (const entry of Array.isArray(block.value) ? block.value : []) {
-    const key = keyOf(entry, seen), line = asObject(entry);
-    const ends = ['from', 'to'].filter(end => [line[end]].flat().some(name => ids.has(name)));
+    const key = keyOf(entry, seen),
+      line = asObject(entry);
+    const ends = ['from', 'to'].filter((end) => [line[end]].flat().some((name) => ids.has(name)));
     if (!ends.length) continue;
-    const kept = Object.fromEntries(ends.map(end => [end, [line[end]].flat().filter(name => !ids.has(name))]));
-    const keepsList = ends.every(end => Array.isArray(line[end]) && kept[end].length);
+    const kept = Object.fromEntries(ends.map((end) => [end, [line[end]].flat().filter((name) => !ids.has(name))]));
+    const keepsList = ends.every((end) => Array.isArray(line[end]) && kept[end].length);
     return keepsList ? changeLine(block, { key, set: kept }) : removeLine(block, { key });
   }
   return null;

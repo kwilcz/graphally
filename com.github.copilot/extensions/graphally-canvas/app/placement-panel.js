@@ -22,15 +22,15 @@ function lineRow(model, entry, axis, act) {
   const set = (from, across) => act.edit(placementEdits(entry.src, { [property]: lineValue(from, across) }));
   return element('div', { className: 'inline-fields' }, [
     element('span', { textContent: axis === 'col' ? 'Column' : 'Row' }),
-    number(start ?? '', from => set(from, span), tracks),
+    number(start ?? '', (from) => set(from, span), tracks),
     element('span', { textContent: 'span' }),
-    number(span, across => set(start ?? 1, across), tracks),
+    number(span, (across) => set(start ?? 1, across), tracks),
   ]);
 }
 
 function areaRow(grid, entry, act) {
-  const names = [...new Set(grid.layout.areas.flat().filter(name => name !== '.'))];
-  const select = element('select', {}, [new Option('auto', ''), ...names.map(name => new Option(name, name))]);
+  const names = [...new Set(grid.layout.areas.flat().filter((name) => name !== '.'))];
+  const select = element('select', {}, [new Option('auto', ''), ...names.map((name) => new Option(name, name))]);
   select.value = areaOf(entry) ?? '';
   select.addEventListener('change', () => act.edit(placementEdits(entry.src, { 'grid-area': select.value || 'auto' })));
   return element('label', { className: 'inline-fields' }, [element('span', { textContent: 'Area' }), select]);
@@ -38,16 +38,24 @@ function areaRow(grid, entry, act) {
 
 function nudgeRow(layer, act) {
   const [x, y] = (layer.nudge || '0,0').split(',').map(Number);
-  const set = (nx, ny) => act.edit([{
-    op: 'attr', path: layer.path, name: 'nudge', value: nx || ny ? `${nx},${ny}` : null,
-  }]);
+  const set = (nx, ny) =>
+    act.edit([
+      {
+        op: 'attr',
+        path: layer.path,
+        name: 'nudge',
+        value: nx || ny ? `${nx},${ny}` : null,
+      },
+    ]);
   const field = (value, onChange) => {
     const input = element('input', { type: 'number', value, className: 'number' });
     input.addEventListener('change', () => onChange(Math.round(Number(input.value) || 0)));
     return input;
   };
   return element('div', { className: 'inline-fields' }, [
-    element('span', { textContent: 'Nudge' }), field(x, nx => set(nx, y)), field(y, ny => set(x, ny)),
+    element('span', { textContent: 'Nudge' }),
+    field(x, (nx) => set(nx, y)),
+    field(y, (ny) => set(x, ny)),
   ]);
 }
 
@@ -55,6 +63,6 @@ export function placementControls(model, entry, layer, act) {
   const grid = entry && model.parentOf(entry);
   const rows = [];
   if (grid?.layout.kind === 'grid' && grid.layout.areas) rows.push(areaRow(grid, entry, act));
-  else if (grid?.layout.kind === 'grid') rows.push(...['col', 'row'].map(axis => lineRow(model, entry, axis, act)));
+  else if (grid?.layout.kind === 'grid') rows.push(...['col', 'row'].map((axis) => lineRow(model, entry, axis, act)));
   return [...rows.filter(Boolean), nudgeRow(layer, act)];
 }

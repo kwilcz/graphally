@@ -2,8 +2,10 @@
 // The way from the diagram to the selection, each step a button that selects that element: the
 // quickest way out to a parent several levels up.
 
-const labelOf = layer => `${layer.tag}${layer.id ? `#${layer.id}` : ''}${layer.classes
-  ? `.${layer.classes.split(/\s+/).find(name => name && !/[[:]/.test(name)) ?? ''}` : ''}`.replace(/\.$/, '');
+const labelOf = (layer) =>
+  `${layer.tag}${layer.id ? `#${layer.id}` : ''}${
+    layer.classes ? `.${layer.classes.split(/\s+/).find((name) => name && !/[[:]/.test(name)) ?? ''}` : ''
+  }`.replace(/\.$/, '');
 
 function crumb(text, onClick, current) {
   const made = Object.assign(document.createElement('button'), { type: 'button', textContent: text });

@@ -6,24 +6,42 @@ import { T, TEXT_SIZE } from '../style.js';
 
 export function createFigure({ root, diagram, options, measurer, problems }) {
   const figure = {
-    root, diagram, options, measurer, problems,
+    root,
+    diagram,
+    options,
+    measurer,
+    problems,
     id: diagram.id || 'pg',
     // The icons' symbols for the defs, by id.
     symbols: new Map(),
     // What the script adds: connections, drawn marks and animations (an element's by the element,
     // a mark's on the mark), and the upright runs of its dependency lines.
-    edges: [], drawings: [], animations: [], animationOf: new Map(), dependRuns: [],
+    edges: [],
+    drawings: [],
+    animations: [],
+    animationOf: new Map(),
+    dependRuns: [],
     // What the walk adds: the markup, the boxes and lines of text the router and the checks see,
     // the paints for the defs, the outlines of turned elements, the steps, and whether anything
     // is drawn grey.
-    out: [], boxes: [], texts: [], paints: [], turnedOutlines: [], steps: new Set(), greyed: false,
+    out: [],
+    boxes: [],
+    texts: [],
+    paints: [],
+    turnedOutlines: [],
+    steps: new Set(),
+    greyed: false,
     // Set when the page is measured.
-    pageRect: null, paintOf: null, colorOf: null, lineLabel: { font: '', color: null },
+    pageRect: null,
+    paintOf: null,
+    colorOf: null,
+    lineLabel: { font: '', color: null },
     // Colours worked out from the tokens, with a value per theme: property name -> [light, dark].
     themed: new Map(),
     // An element's box on the page.
-    boxOf: element => {
-      const rect = element.getBoundingClientRect(), page = figure.pageRect;
+    boxOf: (element) => {
+      const rect = element.getBoundingClientRect(),
+        page = figure.pageRect;
       return { x: rect.left - page.left, y: rect.top - page.top, w: rect.width, h: rect.height };
     },
   };
@@ -59,7 +77,8 @@ function scaledLabelFont(textSizeValue) {
 }
 
 function readLineLabel(figure) {
-  const style = getComputedStyle(figure.root), own = name => style.getPropertyValue(name).trim();
+  const style = getComputedStyle(figure.root),
+    own = (name) => style.getPropertyValue(name).trim();
   // The font goes into a double-quoted style attribute: its family names take single quotes.
   const font = (own('--line-label-font') || scaledLabelFont(own('--text-size'))).replace(/"/g, "'");
   const color = writtenProperty(figure.root, '--line-label-color') || own('--line-label-color');

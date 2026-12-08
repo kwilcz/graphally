@@ -6,7 +6,9 @@
 // Top-level parts of a list, split at this character, never inside (…), […] or quotes.
 export function partsOf(text, separator) {
   const parts = [];
-  let depth = 0, quote = null, start = 0;
+  let depth = 0,
+    quote = null,
+    start = 0;
   [...text].forEach((char, at) => {
     if (quote) quote = char === quote ? null : quote;
     else if (char === '"' || char === "'") quote = char;
@@ -16,11 +18,11 @@ export function partsOf(text, separator) {
       start = at + 1;
     }
   });
-  return [...parts, text.slice(start)].map(part => part.trim()).filter(Boolean);
+  return [...parts, text.slice(start)].map((part) => part.trim()).filter(Boolean);
 }
 
 const add = (one, other) => one.map((value, at) => value + other[at]);
-const greatest = list => list.reduce((best, weight) => (compareWeights(weight, best) > 0 ? weight : best), [0, 0, 0]);
+const greatest = (list) => list.reduce((best, weight) => (compareWeights(weight, best) > 0 ? weight : best), [0, 0, 0]);
 const LEGACY_ELEMENTS = new Set(['before', 'after', 'first-line', 'first-letter']);
 const NAME = String.raw`(?:[\w-]|\\.)+`;
 const SIMPLE = new RegExp(String.raw`^(#${NAME})|^(\.${NAME}|\[[^\]]*\]|:${NAME})|^(::${NAME}|[a-zA-Z](?:[\w-]|\\.)*)`);
@@ -57,7 +59,8 @@ function simple(token) {
 export function specificity(selector) {
   let weight = [0, 0, 0];
   for (let at = 0; at < selector.length;) {
-    const rest = selector.slice(at), call = /^(::?)([\w-]+)\(/.exec(rest);
+    const rest = selector.slice(at),
+      call = /^(::?)([\w-]+)\(/.exec(rest);
     if (call) {
       const close = closingParen(selector, at + call[0].length - 1);
       const name = call[1] === '::' ? `:${call[2]}` : call[2];

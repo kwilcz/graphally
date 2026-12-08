@@ -6,10 +6,16 @@ import { diagramSpan, getAttribute } from '../../../skills/graphally/scripts/lib
 import { sourceTree, nodesOf } from '../../../skills/graphally/scripts/lib/edits/tree.mjs';
 
 function layerOf(text, node) {
-  const tag = text.slice(node.start, node.openEnd), run = node.texts[0];
+  const tag = text.slice(node.start, node.openEnd),
+    run = node.texts[0];
   return {
-    path: node.path, depth: node.path.split('.').length - 1, tag: node.tag, virtual: Boolean(node.virtual),
-    id: getAttribute(tag, 'id'), classes: getAttribute(tag, 'class') || '', nudge: getAttribute(tag, 'nudge'),
+    path: node.path,
+    depth: node.path.split('.').length - 1,
+    tag: node.tag,
+    virtual: Boolean(node.virtual),
+    id: getAttribute(tag, 'id'),
+    classes: getAttribute(tag, 'class') || '',
+    nudge: getAttribute(tag, 'nudge'),
     text: run ? text.slice(run.start, run.end).replace(/\s+/g, ' ') : '',
   };
 }
@@ -18,7 +24,7 @@ function layerOf(text, node) {
 export function outlineOf(source) {
   try {
     const text = diagramSpan(source).text;
-    return nodesOf(sourceTree(text)).map(node => layerOf(text, node));
+    return nodesOf(sourceTree(text)).map((node) => layerOf(text, node));
   } catch {
     return [];
   }

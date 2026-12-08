@@ -12,7 +12,8 @@ const minMax = (a, b) => [Math.min(a, b), Math.max(a, b)];
 
 // The first index of the sorted values above low (or at least as high as high, when inclusive).
 function searchSorted(values, bound, from, inclusive) {
-  let low = from, high = values.length;
+  let low = from,
+    high = values.length;
   while (low < high) {
     const middle = (low + high) >> 1;
     if (inclusive ? values[middle] >= bound : values[middle] > bound) high = middle;
@@ -39,12 +40,13 @@ function gridLines(lines, size) {
   for (let i = 0; i + 1 < sorted.length; i++) {
     if (sorted[i + 1] - sorted[i] > 24) lines.add((sorted[i] + sorted[i + 1]) / 2);
   }
-  const rounded = [...lines].map(value => Math.round(value * 2) / 2).filter(value => value >= 0 && value <= size);
+  const rounded = [...lines].map((value) => Math.round(value * 2) / 2).filter((value) => value >= 0 && value <= size);
   return [...new Set(rounded.sort((a, b) => a - b))];
 }
 
 function gridLinesThrough({ geometry, obstacles, containers }, extraX, extraY) {
-  const xLines = new Set([2, geometry.width - 2, ...extraX]), yLines = new Set([2, geometry.height - 2, ...extraY]);
+  const xLines = new Set([2, geometry.width - 2, ...extraX]),
+    yLines = new Set([2, geometry.height - 2, ...extraY]);
   const add = (x0, x1, y0, y1) => {
     xLines.add(x0);
     xLines.add(x1);
@@ -71,10 +73,15 @@ function gridLinesThrough({ geometry, obstacles, containers }, extraX, extraY) {
 
 // The lines, and the midpoints of the segments between them, where segments are tested.
 function linesOf(xs, ys) {
-  const midpoints = values => range(0, values.length - 1).map(i => (values[i] + values[i + 1]) / 2);
+  const midpoints = (values) => range(0, values.length - 1).map((i) => (values[i] + values[i + 1]) / 2);
   return {
-    xs, ys, nx: xs.length, ny: ys.length, cells: xs.length * ys.length,
-    midX: midpoints(xs), midY: midpoints(ys),
+    xs,
+    ys,
+    nx: xs.length,
+    ny: ys.length,
+    cells: xs.length * ys.length,
+    midX: midpoints(xs),
+    midY: midpoints(ys),
   };
 }
 
@@ -84,7 +91,9 @@ function obstacleFlags(obstacles, { nx, cells, xs, ys, midX, midY }) {
   const mark = (target, xValues, yValues, o) => {
     const across = indexRange(xValues, o.x + 0.01, o.x + o.w - 0.01);
     const down = indexRange(yValues, o.y + 0.01, o.y + o.h - 0.01);
-    eachCell(nx, across, down, cell => { target[cell] = 1; });
+    eachCell(nx, across, down, (cell) => {
+      target[cell] = 1;
+    });
   };
   for (const o of obstacles) {
     mark(flags.point, xs, ys, o);
@@ -98,7 +107,7 @@ function obstacleFlags(obstacles, { nx, cells, xs, ys, midX, midY }) {
 function markInnermost(container, index, { owner, depth }, nx, xValues, yValues) {
   const across = indexRange(xValues, container.x, container.x + container.w);
   const down = indexRange(yValues, container.y, container.y + container.h);
-  eachCell(nx, across, down, cell => {
+  eachCell(nx, across, down, (cell) => {
     if (container.depth <= depth[cell]) return;
     depth[cell] = container.depth;
     owner[cell] = index;
@@ -109,14 +118,15 @@ function markInnermost(container, index, { owner, depth }, nx, xValues, yValues)
 const nearEdge = (line, start, size) => Math.abs(line - start) < 5 || Math.abs(line - start - size) < 5;
 function edgeLines(values, start, size) {
   const ranges = [indexRange(values, start - 6, start + 6), indexRange(values, start + size - 6, start + size + 6)];
-  return ranges.flatMap(([first, last]) => range(first, last)).filter(index => nearEdge(values[index], start, size));
+  return ranges.flatMap(([first, last]) => range(first, last)).filter((index) => nearEdge(values[index], start, size));
 }
 
 // Running along a container's border reads as part of the box: the segments along its top and
 // bottom, and down its sides, are flagged.
 function markBorders(container, flags, { nx, xs, ys, midX, midY }) {
   const { x, y, w, h } = container;
-  const [across0, across1] = indexRange(midX, x - 2, x + w + 2), [down0, down1] = indexRange(midY, y - 2, y + h + 2);
+  const [across0, across1] = indexRange(midX, x - 2, x + w + 2),
+    [down0, down1] = indexRange(midY, y - 2, y + h + 2);
   for (const j of edgeLines(ys, y, h)) for (let i = across0; i < across1; i++) flags.hugH[j * nx + i] = 1;
   for (const i of edgeLines(xs, x, w)) for (let j = down0; j < down1; j++) flags.hugV[j * nx + i] = 1;
 }
@@ -138,10 +148,13 @@ function containerFlags(containers, lines) {
 // container and border flags.
 function segments({ nx, ny, cells }, inside, around) {
   const grid = {
-    freePoint: inside.point.map(flag => (flag ? 0 : 1)),
-    freeH: new Uint8Array(cells), freeV: new Uint8Array(cells),
-    containerH: new Int16Array(cells), containerV: new Int16Array(cells),
-    hugH: new Uint8Array(cells), hugV: new Uint8Array(cells),
+    freePoint: inside.point.map((flag) => (flag ? 0 : 1)),
+    freeH: new Uint8Array(cells),
+    freeV: new Uint8Array(cells),
+    containerH: new Int16Array(cells),
+    containerV: new Int16Array(cells),
+    hugH: new Uint8Array(cells),
+    hugV: new Uint8Array(cells),
   };
   const open = (cell, next, run, inner, hug, axis) => {
     if (!grid.freePoint[cell] || !grid.freePoint[next]) return;
@@ -150,7 +163,7 @@ function segments({ nx, ny, cells }, inside, around) {
     grid[`hug${axis}`][cell] = hug[cell];
   };
   for (let cell = 0; cell < cells; cell++) {
-    if (cell % nx + 1 < nx) open(cell, cell + 1, inside.runH, around.innerH, around.hugH, 'H');
+    if ((cell % nx) + 1 < nx) open(cell, cell + 1, inside.runH, around.innerH, around.hugH, 'H');
     if (((cell / nx) | 0) + 1 < ny) open(cell, cell + nx, inside.runV, around.innerV, around.hugV, 'V');
   }
   return grid;
@@ -160,29 +173,39 @@ function segments({ nx, ny, cells }, inside, around) {
 // overlap, crossing one as a crossing. A grid line within 3px of a drawn line counts as on it.
 function takenFlags(taken, { nx, ny, cells, xs, ys }) {
   const used = { usedH: new Uint8Array(cells), usedV: new Uint8Array(cells) };
-  const near = (values, at) => range(0, values.length).filter(index => Math.abs(values[index] - at) <= 3);
-  const within = (values, count, lo, hi) => range(0, count - 1)
-    .filter(k => values[k] >= lo - 0.5 && values[k + 1] <= hi + 0.5);
+  const near = (values, at) => range(0, values.length).filter((index) => Math.abs(values[index] - at) <= 3);
+  const within = (values, count, lo, hi) =>
+    range(0, count - 1).filter((k) => values[k] >= lo - 0.5 && values[k + 1] <= hi + 0.5);
   for (const run of taken) {
     const upright = run.x1 === run.x2;
     const [lo, hi] = upright ? minMax(run.y1, run.y2) : minMax(run.x1, run.x2);
     const lines = upright ? near(xs, run.x1) : near(ys, run.y1);
     const steps = upright ? within(ys, ny, lo, hi) : within(xs, nx, lo, hi);
     const mark = upright
-      ? (line, step) => { used.usedV[step * nx + line] = 1; }
-      : (line, step) => { used.usedH[line * nx + step] = 1; };
-    for (const line of lines) steps.forEach(step => mark(line, step));
+      ? (line, step) => {
+          used.usedV[step * nx + line] = 1;
+        }
+      : (line, step) => {
+          used.usedH[line * nx + step] = 1;
+        };
+    for (const line of lines) steps.forEach((step) => mark(line, step));
   }
   return used;
 }
 
 export function buildGrid(router, extraX, extraY) {
-  const { xs, ys } = gridLinesThrough(router, extraX, extraY), lines = linesOf(xs, ys);
+  const { xs, ys } = gridLinesThrough(router, extraX, extraY),
+    lines = linesOf(xs, ys);
   const grid = segments(lines, obstacleFlags(router.obstacles, lines), containerFlags(router.containers, lines));
   return {
-    ...grid, ...takenFlags(router.geometry.taken || [], lines),
-    xs, ys, nx: lines.nx, ny: lines.ny,
-    bundleH: new Int16Array(lines.cells), bundleV: new Int16Array(lines.cells),
+    ...grid,
+    ...takenFlags(router.geometry.taken || [], lines),
+    xs,
+    ys,
+    nx: lines.nx,
+    ny: lines.ny,
+    bundleH: new Int16Array(lines.cells),
+    bundleV: new Int16Array(lines.cells),
     endLength: router.endLength,
     indexOfX: new Map(xs.map((value, index) => [value, index])),
     indexOfY: new Map(ys.map((value, index) => [value, index])),

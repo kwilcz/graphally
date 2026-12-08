@@ -4,13 +4,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { reportDiagram } from './report.mjs';
 
-const RESULTS = 'window.__results.map(({ id, svg, width, height, problems, stats, snapshot }) =>'
-  + ' ({ id, svg, width, height, problems, stats, snapshot }))';
+const RESULTS =
+  'window.__results.map(({ id, svg, width, height, problems, stats, snapshot }) =>' +
+  ' ({ id, svg, width, height, problems, stats, snapshot }))';
 
 function pageUrl({ origin }, job, options) {
   const query = new URLSearchParams({
-    src: `${origin}/src/${job.index}/${encodeURIComponent(path.basename(job.file))}`, source: job.source,
-    theme: options.dark ? 'dark' : '', inline: options.inline ? '1' : '', debug: options.debug ? '1' : '',
+    src: `${origin}/src/${job.index}/${encodeURIComponent(path.basename(job.file))}`,
+    source: job.source,
+    theme: options.dark ? 'dark' : '',
+    inline: options.inline ? '1' : '',
+    debug: options.debug ? '1' : '',
     prev: options.recompute ? '' : `/previous/${job.index}.json`,
   });
   return `${origin}/scripts/lib/harness.html?${query}`;
@@ -30,19 +34,21 @@ async function compileFile(page, job, { options, server }) {
 
 // The dark copy: the same layout, the dark tokens.
 const UNTHEMED_ROOT = /^<svg ([^>]*?)class="graphally"(?! data-theme)/;
-const darkCopy = svg => svg.replace(UNTHEMED_ROOT, '<svg $1class="graphally" data-theme="dark"');
+const darkCopy = (svg) => svg.replace(UNTHEMED_ROOT, '<svg $1class="graphally" data-theme="dark"');
 
 // The page goes dark too: the dark tokens apply to the whole page, the figure's halos included.
 async function captureDark(page, selector, file, box, fast) {
-  await page.evaluate(`${selector}.setAttribute('data-theme', 'dark');`
-    + " document.documentElement.dataset.theme = 'dark'");
+  await page.evaluate(
+    `${selector}.setAttribute('data-theme', 'dark');` + " document.documentElement.dataset.theme = 'dark'",
+  );
   fs.writeFileSync(file, await page.screenshot(box, { fast }));
   await page.evaluate(`${selector}.removeAttribute('data-theme'); delete document.documentElement.dataset.theme`);
 }
 
 // The expression for where the element the selector finds sits on the page, scrolling included.
-const pageBoxExpression = selector => `(() => { const b = ${selector}.getBoundingClientRect();`
-  + ' return { x: b.x + scrollX, y: b.y + scrollY, width: b.width, height: b.height }; })()';
+const pageBoxExpression = (selector) =>
+  `(() => { const b = ${selector}.getBoundingClientRect();` +
+  ' return { x: b.x + scrollX, y: b.y + scrollY, width: b.width, height: b.height }; })()';
 
 // --frames 600,1800: the moving figure as it stands that many ms after it is shown, one PNG each
 // (<name>-600ms.png), every animation paused at that time, so the motion can be checked by eye.
@@ -75,8 +81,10 @@ async function writeFrames(page, job, frames, selector, box, name, fast) {
 // Previews are encoded for speed; --png2x is for publishing, encoded small. A later diagram of the
 // file sits below the first: the window grows to hold it, so the capture stays inside the window.
 async function writePngs(page, job, { scale, dark, options }, result, index, name) {
-  const fast = scale <= 1, selector = `document.querySelectorAll('.out svg')[${index}]`;
-  const width = Math.max(800, result.width), height = Math.max(600, result.height);
+  const fast = scale <= 1,
+    selector = `document.querySelectorAll('.out svg')[${index}]`;
+  const width = Math.max(800, result.width),
+    height = Math.max(600, result.height);
   await page.viewport(width, height, scale);
   const box = await page.evaluate(pageBoxExpression(selector));
   if (box.y + box.height > height) await page.viewport(width, box.y + box.height, scale);
@@ -94,7 +102,8 @@ async function writePngs(page, job, { scale, dark, options }, result, index, nam
 
 // --themes: the dark copy beside it (<name>-dark.svg).
 async function writeDiagram(page, job, context, result, index, name) {
-  const svg = path.join(job.outDir, `${name}.svg`), darkSvg = path.join(job.outDir, `${name}-dark.svg`);
+  const svg = path.join(job.outDir, `${name}.svg`),
+    darkSvg = path.join(job.outDir, `${name}-dark.svg`);
   const { dark, options } = context;
   fs.writeFileSync(svg, `${result.svg}\n`);
   if (dark) fs.writeFileSync(darkSvg, `${darkCopy(result.svg)}\n`);
@@ -108,11 +117,12 @@ async function writeDiagram(page, job, context, result, index, name) {
 function previousFor(job, id, taken) {
   const k = taken.get(id) || 0;
   taken.set(id, k + 1);
-  return job.previous.filter(layout => (layout.id || '') === id)[k];
+  return job.previous.filter((layout) => (layout.id || '') === id)[k];
 }
 
 export async function renderFile(page, job, context) {
-  const results = await compileFile(page, job, context), taken = new Map();
+  const results = await compileFile(page, job, context),
+    taken = new Map();
   for (const [index, result] of results.entries()) {
     const previous = previousFor(job, result.id || '', taken);
     const name = results.length === 1 ? job.base : `${job.base}.${result.id || index + 1}`;

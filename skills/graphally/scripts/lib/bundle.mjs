@@ -18,15 +18,21 @@ const DECLARATION = /^export\s+((?:async\s+)?(?:function\*?|const|class)\s+([A-Z
 const resolve = (from, specifier) => path.posix.join(path.posix.dirname(from), specifier);
 
 // The names of an import or export list: { a, b as c } as [{ name: 'a', alias: 'a' }, …].
-const namesOf = list => list.split(',').map(part => part.trim()).filter(Boolean).map(part => {
-  const [name, alias = name] = part.split(/\s+as\s+/);
-  return { name, alias };
-});
+const namesOf = (list) =>
+  list
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const [name, alias = name] = part.split(/\s+as\s+/);
+      return { name, alias };
+    });
 
 // The modules in evaluation order: each after the modules it imports, in the order it imports them.
 function modulesFrom(folder, entry) {
-  const seen = new Set(), ordered = new Map();
-  const visit = file => {
+  const seen = new Set(),
+    ordered = new Map();
+  const visit = (file) => {
     if (seen.has(file)) return;
     seen.add(file);
     const source = fs.readFileSync(path.join(folder, file), 'utf8');
@@ -39,7 +45,7 @@ function modulesFrom(folder, entry) {
 
 // The bindings a module imports from another, checked against what that module exports.
 function importedNames(file, list, from, exportsOf) {
-  return namesOf(list).map(binding => {
+  return namesOf(list).map((binding) => {
     if (!exportsOf.get(from).includes(binding.name)) {
       throw new Error(`bundle: ${file} imports ${binding.name}, which ${from} does not export`);
     }
@@ -51,8 +57,9 @@ function importedNames(file, list, from, exportsOf) {
 // names, and the properties of the object the bundle keeps for it. exportsOf holds the names of
 // the modules before it.
 function scoped(file, source, table, exportsOf) {
-  const names = [], properties = [];
-  const moduleOf = from => `${table}[${JSON.stringify(from)}]`;
+  const names = [],
+    properties = [];
+  const moduleOf = (from) => `${table}[${JSON.stringify(from)}]`;
   const importing = (list, specifier) => importedNames(file, list, resolve(file, specifier), exportsOf);
   const imports = (_, list, specifier) => {
     const bindings = importing(list, specifier).map(({ name, alias }) => (alias === name ? name : `${name}: ${alias}`));
@@ -76,7 +83,9 @@ function scoped(file, source, table, exportsOf) {
 
 // The entry stays at the top level of the bundle, where it may await.
 export function bundle(folder, entry) {
-  const table = 'graphallyModules', chunks = [`const ${table} = {};`], exportsOf = new Map();
+  const table = 'graphallyModules',
+    chunks = [`const ${table} = {};`],
+    exportsOf = new Map();
   for (const [file, source] of modulesFrom(folder, entry)) {
     const { code, names, properties } = scoped(file, source, table, exportsOf);
     exportsOf.set(file, names);

@@ -3,9 +3,9 @@
 import { fmt, svgElement, escapeXml } from '../svg.js';
 
 const textMeasure = document.createElement('canvas').getContext('2d');
-const fontOf = style => `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-const CASE = { uppercase: text => text.toUpperCase(), lowercase: text => text.toLowerCase() };
-const casedFor = style => CASE[style.textTransform] || (text => text);
+const fontOf = (style) => `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+const CASE = { uppercase: (text) => text.toUpperCase(), lowercase: (text) => text.toLowerCase() };
+const casedFor = (style) => CASE[style.textTransform] || ((text) => text);
 
 function ascentOf(style) {
   textMeasure.font = fontOf(style);
@@ -24,17 +24,22 @@ function piecesOf(rectsOf, start, word) {
     if (top != null) lineTop = top;
   }
   breaks.push(word.length);
-  return breaks.slice(1).map((pieceEnd, piece) =>
-    [word.slice(breaks[piece], pieceEnd), rectsOf(start + breaks[piece], start + pieceEnd)[0]]);
+  return breaks
+    .slice(1)
+    .map((pieceEnd, piece) => [
+      word.slice(breaks[piece], pieceEnd),
+      rectsOf(start + breaks[piece], start + pieceEnd)[0],
+    ]);
 }
 
 // The lines a text node wraps to, each with its words and its place on the page.
 function linesOf(node, pageRect) {
-  const range = document.createRange(), lines = [];
+  const range = document.createRange(),
+    lines = [];
   const rectsOf = (from, to) => {
     range.setStart(node, from);
     range.setEnd(node, to);
-    return [...range.getClientRects()].filter(rect => rect.width);
+    return [...range.getClientRects()].filter((rect) => rect.width);
   };
   for (const match of node.textContent.matchAll(/\S+/g)) {
     const pieces = piecesOf(rectsOf, match.index, match[0]).filter(([, rect]) => rect);
@@ -46,7 +51,7 @@ function linesOf(node, pageRect) {
 // A piece of a word on the line at its height, a new line when none is there yet.
 function addToLine(lines, word, rect, pageRect) {
   const top = rect.top - pageRect.top;
-  let line = lines.find(candidate => Math.abs(candidate.top - top) < 2);
+  let line = lines.find((candidate) => Math.abs(candidate.top - top) < 2);
   if (!line) {
     line = { top, left: rect.left - pageRect.left, right: 0, words: [], height: rect.height };
     lines.push(line);
@@ -61,7 +66,7 @@ function decorationsOf(owner, root) {
   for (let element = owner; element && element !== root; element = element.parentElement) {
     lines.push(...getComputedStyle(element).textDecorationLine.split(' '));
   }
-  return [...new Set(lines.filter(line => line === 'underline' || line === 'line-through'))];
+  return [...new Set(lines.filter((line) => line === 'underline' || line === 'line-through'))];
 }
 
 // The style attribute of a line of text: its font, spacing, decoration and colour.
@@ -75,14 +80,16 @@ function textStyleOf(figure, style, owner) {
     style.letterSpacing !== 'normal' && `letter-spacing: ${style.letterSpacing}`,
     decorations.length && `text-decoration: ${decorations.join(' ')}`,
     `fill: ${figure.paintOf(style.color) || 'var(--ink)'}`,
-  ].filter(Boolean).join('; ');
+  ]
+    .filter(Boolean)
+    .join('; ');
 }
 
 // text-overflow: ellipsis on the block that clips a line: the right edge of the block's content
 // box, where the browser cuts the line. Null when nothing cuts it.
 function ellipsisEdgeOf(owner, root, pageRect) {
   let block = owner;
-  const isInline = element => getComputedStyle(element).display.startsWith('inline');
+  const isInline = (element) => getComputedStyle(element).display.startsWith('inline');
   while (block !== root && isInline(block)) block = block.parentElement;
   const blockStyle = getComputedStyle(block);
   if (blockStyle.textOverflow !== 'ellipsis' || blockStyle.overflowX === 'visible') return null;
@@ -104,15 +111,32 @@ function withEllipsis(text, style, width) {
 function drawSideways(figure, node, owner, style) {
   const range = document.createRange();
   range.selectNodeContents(node);
-  const rect = range.getBoundingClientRect(), page = figure.pageRect;
-  const cx = rect.left - page.left + rect.width / 2, cy = rect.top - page.top + rect.height / 2;
+  const rect = range.getBoundingClientRect(),
+    page = figure.pageRect;
+  const cx = rect.left - page.left + rect.width / 2,
+    cy = rect.top - page.top + rect.height / 2;
   const turn = style.writingMode === 'sideways-lr' ? -90 : 90;
   const text = casedFor(style)(node.textContent.trim().replace(/\s+/g, ' '));
-  const size = parseFloat(style.fontSize), base = cy - rect.width / 2 + ascentOf(style);
-  figure.texts.push({ x: cx - rect.width / 2, y: cy - rect.height / 2, w: rect.width, h: rect.height,
-    owner, text, base, size, sideways: true });
-  const attributes = { x: fmt(cx), y: fmt(base), 'text-anchor': 'middle',
-    transform: `rotate(${turn} ${fmt(cx)} ${fmt(cy)})`, style: textStyleOf(figure, style, owner) };
+  const size = parseFloat(style.fontSize),
+    base = cy - rect.width / 2 + ascentOf(style);
+  figure.texts.push({
+    x: cx - rect.width / 2,
+    y: cy - rect.height / 2,
+    w: rect.width,
+    h: rect.height,
+    owner,
+    text,
+    base,
+    size,
+    sideways: true,
+  });
+  const attributes = {
+    x: fmt(cx),
+    y: fmt(base),
+    'text-anchor': 'middle',
+    transform: `rotate(${turn} ${fmt(cx)} ${fmt(cy)})`,
+    style: textStyleOf(figure, style, owner),
+  };
   figure.out.push(svgElement('text', attributes, escapeXml(text)));
 }
 
@@ -120,7 +144,8 @@ export function drawText(figure, node, owner) {
   if (!node.textContent.trim()) return;
   const style = getComputedStyle(owner);
   if (style.writingMode !== 'horizontal-tb') return drawSideways(figure, node, owner, style);
-  const ascent = ascentOf(style), cased = casedFor(style);
+  const ascent = ascentOf(style),
+    cased = casedFor(style);
   const lines = linesOf(node, figure.pageRect);
   const textStyle = textStyleOf(figure, style, owner);
   const ellipsisEdge = ellipsisEdgeOf(owner, figure.root, figure.pageRect);
@@ -130,7 +155,8 @@ export function drawText(figure, node, owner) {
       text = withEllipsis(text, style, ellipsisEdge - line.left);
       line.right = line.left + textMeasure.measureText(text).width;
     }
-    const base = line.top + ascent, size = parseFloat(style.fontSize);
+    const base = line.top + ascent,
+      size = parseFloat(style.fontSize);
     const w = line.right - line.left;
     figure.texts.push({ x: line.left, y: line.top, w, h: line.height, owner, text, base, size });
     const position = { x: fmt(line.left), y: fmt(line.top + ascent) };

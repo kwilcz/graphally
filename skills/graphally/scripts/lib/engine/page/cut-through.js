@@ -13,12 +13,11 @@ const LEAVES = 'path|rect|circle|ellipse|polygon|polyline|line|text';
 const TOKEN = new RegExp(`<g\\b([^>]*)>|</g>|<(${LEAVES})\\b([^>]*?)(?:/>|>([\\s\\S]*?)</\\2>)`, 'g');
 const TAG = /<(\/?)[\w:-]+[^>]*?(\/?)>/g;
 const GROUND = /\b(fill|stroke)(\s*:\s*|=")var\(--bg\)/g;
-const groundIn = (attributes, paint) =>
-  new RegExp(`\\b${paint}(\\s*:\\s*|=")var\\(--bg\\)`).test(attributes);
+const groundIn = (attributes, paint) => new RegExp(`\\b${paint}(\\s*:\\s*|=")var\\(--bg\\)`).test(attributes);
 
 // What a hole keeps of a group around it: its place and its motion, so the hole moves with it.
 const KEPT = /\s(transform|opacity|data-anim|data-step)="[^"]*"/g;
-const ownGroup = attributes => (attributes.match(KEPT) || []).join('');
+const ownGroup = (attributes) => (attributes.match(KEPT) || []).join('');
 
 // The element as a hole: black where it paints the ground, nothing elsewhere, with no id, end
 // marks, filter, mask or hooks of its own.
@@ -26,7 +25,9 @@ function holeOf(name, attributes, content) {
   const fill = groundIn(attributes, 'fill') ? '#000' : 'none';
   const stroke = groundIn(attributes, 'stroke') ? '#000' : 'none';
   const style = (/\sstyle="([^"]*)"/.exec(attributes)?.[1] || '')
-    .split(';').map(rule => rule.trim()).filter(rule => rule && !/^(fill|stroke)\s*:/.test(rule));
+    .split(';')
+    .map((rule) => rule.trim())
+    .filter((rule) => rule && !/^(fill|stroke)\s*:/.test(rule));
   const rest = attributes
     .replace(/\s(style|id|fill|stroke|marker-(?:start|mid|end)|filter|mask)="[^"]*"/g, '')
     .replace(/\sdata-(?!anim=|step=)[\w-]+="[^"]*"/g, '');
@@ -37,7 +38,8 @@ function holeOf(name, attributes, content) {
 // A part of the drawing with its ground paints left out, and the holes they make, each in the
 // groups it sits in.
 function cutsOf(part) {
-  const open = [], holes = [];
+  const open = [],
+    holes = [];
   const shown = part.replace(TOKEN, (match, group, name, attributes, content) => {
     if (match === '</g>') {
       open.pop();
@@ -49,9 +51,10 @@ function cutsOf(part) {
     }
     if (!groundIn(attributes, 'fill') && !groundIn(attributes, 'stroke')) return match;
     if (/\bclass="[^"]*\bg-flow\b/.test(attributes)) return match;
-    const around = open.filter(Boolean), hole = holeOf(name, attributes, content);
-    holes.push(`${around.map(kept => `<g${kept}>`).join('')}${hole}${'</g>'.repeat(around.length)}`);
-    return match.replace(/^<[^>]*>/, tag => tag.replace(GROUND, '$1$2none'));
+    const around = open.filter(Boolean),
+      hole = holeOf(name, attributes, content);
+    holes.push(`${around.map((kept) => `<g${kept}>`).join('')}${hole}${'</g>'.repeat(around.length)}`);
+    return match.replace(/^<[^>]*>/, (tag) => tag.replace(GROUND, '$1$2none'));
   });
   return { shown, holes };
 }
@@ -59,7 +62,8 @@ function cutsOf(part) {
 // A layer's parts in painting order: each element at its top, whole, with the text before it.
 function partsOf(layer) {
   const parts = [];
-  let depth = 0, start = 0;
+  let depth = 0,
+    start = 0;
   for (const { 0: tag, 1: closing, 2: closed, index } of layer.matchAll(TAG)) {
     if (closing) depth--;
     else if (!closed) depth++;
@@ -89,13 +93,20 @@ export function cutThrough(layers, figureId, { width, height }) {
       run.holes.push(...holes);
     } else runs.push({ shown, holes: [...holes] });
   }
-  const defs = [], drawing = runs.map(({ shown }, index) => {
-    if (index === runs.length - 1) return shown;
-    const id = `${figureId}-cut${index}`, next = `#${figureId}-holes${index + 1}`;
-    defs.push(svgElement('mask', { id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width, height },
-      `${svgElement('rect', { width, height, style: 'fill: #fff' })}${svgElement('use', { href: next })}`));
-    return `${openTag('g', { mask: `url(#${id})` })}${shown}</g>`;
-  });
+  const defs = [],
+    drawing = runs.map(({ shown }, index) => {
+      if (index === runs.length - 1) return shown;
+      const id = `${figureId}-cut${index}`,
+        next = `#${figureId}-holes${index + 1}`;
+      defs.push(
+        svgElement(
+          'mask',
+          { id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width, height },
+          `${svgElement('rect', { width, height, style: 'fill: #fff' })}${svgElement('use', { href: next })}`,
+        ),
+      );
+      return `${openTag('g', { mask: `url(#${id})` })}${shown}</g>`;
+    });
   runs.slice(1).forEach(({ holes }, index) => {
     const after = index + 2 < runs.length ? svgElement('use', { href: `#${figureId}-holes${index + 2}` }) : '';
     defs.push(svgElement('g', { id: `${figureId}-holes${index + 1}` }, `${holes.join('')}${after}`));

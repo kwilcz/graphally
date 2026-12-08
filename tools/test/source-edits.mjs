@@ -23,7 +23,11 @@ function edited(edits) {
   return result.source;
 }
 
-const lineOf = (source, needle) => source.split('\n').find(line => line.includes(needle))?.trim();
+const lineOf = (source, needle) =>
+  source
+    .split('\n')
+    .find((line) => line.includes(needle))
+    ?.trim();
 
 function checkStyleEdits() {
   const rule = edited([{ op: 'rule', selector: '.lane', set: { gap: '12px', 'align-items': 'center' } }]);
@@ -43,12 +47,14 @@ function checkStructureEdits() {
   const wrapper = /<div class="group col-\[2\]">\n {4}<div class="lane" id=lane>/;
   check(wrapper.test(wrapped), 'wrap: placing classes go to the wrapper');
   const back = applyEdits(wrapped, [{ op: 'unwrap', path: '1' }]).source;
-  check(back.includes('<div class="lane col-[2]" id=lane>') && !back.includes('group'),
-    'unwrap: the classes come back');
+  check(
+    back.includes('<div class="lane col-[2]" id=lane>') && !back.includes('group'),
+    'unwrap: the classes come back',
+  );
   const out = edited([{ op: 'unwrap', id: 'lane' }]);
   const children = /\n {2}<div class=card id=a>A<\/div>\n {2}<div class=card id=b>B<\/div>\n/;
   check(children.test(out), 'unwrap: children one level out');
-  check(out.includes('"from": "a"') && !out.includes('"from": "lane"'), 'unwrap: the container\'s lines go');
+  check(out.includes('"from": "a"') && !out.includes('"from": "lane"'), "unwrap: the container's lines go");
   const withParagraph = SOURCE.replace('<div class=card id=b>B</div>', '<p id=b>B</p>');
   const nested = applyEdits(withParagraph, [{ op: 'place', id: 'a', into: '1.1' }]);
   check(nested.errors.length === 1, 'place: a <div> is refused inside a <p>');

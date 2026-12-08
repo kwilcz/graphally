@@ -17,10 +17,12 @@ function lightDefaults(css) {
 export function ownTokensCss(figure) {
   const { options, root } = figure;
   if (options.theme === 'dark' || !options.css) return '';
-  const defaults = lightDefaults(options.css), style = getComputedStyle(root);
-  const own = TOKENS.map(token => [token, style.getPropertyValue(`--${token}`).trim()])
-    .filter(([token, value]) => value && SAFE.test(value) && defaults.has(token)
-      && value.toLowerCase() !== defaults.get(token).toLowerCase());
+  const defaults = lightDefaults(options.css),
+    style = getComputedStyle(root);
+  const own = TOKENS.map((token) => [token, style.getPropertyValue(`--${token}`).trim()]).filter(
+    ([token, value]) =>
+      value && SAFE.test(value) && defaults.has(token) && value.toLowerCase() !== defaults.get(token).toLowerCase(),
+  );
   if (!own.length) return '';
   return `<style>svg.graphally { ${own.map(([token, value]) => `--${token}: ${value};`).join(' ')} }</style>\n`;
 }

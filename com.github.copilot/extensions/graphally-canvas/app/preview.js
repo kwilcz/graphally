@@ -8,7 +8,12 @@ import { api } from './api.js';
 import { view, byId } from './view.js';
 import { drawPreview, hidePreview } from './stage.js';
 
-let wanted = null, shown = null, busy = false, generation = 0, onDrawn = () => {}, basis;
+let wanted = null,
+  shown = null,
+  busy = false,
+  generation = 0,
+  onDrawn = () => {},
+  basis;
 
 function hide() {
   view.svg?.classList.remove('canvas-previewing');

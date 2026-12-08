@@ -6,9 +6,13 @@ const THEME_COLORS = new Set(TOKENS);
 const NAMED_COLORS = { white: '#fff', black: '#000', current: 'currentColor', transparent: 'transparent' };
 
 // An arbitrary value: [130px], with an underscore for a space, as in Tailwind.
-export const isArbitrary = value => /^\[.+\]$/.test(value);
-export const arbitrary = text => text.replace(/\\_/g, '\u0000').replace(/_/g, ' ').replace(/\u0000/g, '_');
-export const unbracket = value => arbitrary(value.slice(1, -1));
+export const isArbitrary = (value) => /^\[.+\]$/.test(value);
+export const arbitrary = (text) =>
+  text
+    .replace(/\\_/g, '\u0000')
+    .replace(/_/g, ' ')
+    .replace(/\u0000/g, '_');
+export const unbracket = (value) => arbitrary(value.slice(1, -1));
 
 // "6" is 24px, "1.5" 6px, "px" 1px, "1/2" 50% (where fractions are allowed), "[130px]" 130px.
 export function lengthOf(value, { fraction = true } = {}) {
@@ -18,7 +22,7 @@ export function lengthOf(value, { fraction = true } = {}) {
   if (/^\d+(\.(25|5|75))?$/.test(value)) return value === '0' ? '0' : `${Number(value) * 4}px`;
   if (!fraction || !/^\d+\/\d+$/.test(value)) return null;
   const [numerator, denominator] = value.split('/').map(Number);
-  return denominator ? `${+(numerator / denominator * 100).toFixed(4)}%` : null;
+  return denominator ? `${+((numerator / denominator) * 100).toFixed(4)}%` : null;
 }
 
 // A theme token as its variable, an arbitrary colour, or one of a few names.

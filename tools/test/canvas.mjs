@@ -7,11 +7,16 @@ import path from 'node:path';
 import { check, root, work } from './helpers.mjs';
 import { openCanvas, closeCanvas } from '../../com.github.copilot/extensions/graphally-canvas/instances.mjs';
 
-const json = body => ({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+const json = (body) => ({
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify(body),
+});
 const RENAME = [{ op: 'text', id: 'sql', text: 'Orders DB' }];
 
 async function checkEdits(url, file) {
-  const state = await (await fetch(`${url}api/state`)).json(), original = fs.readFileSync(file, 'utf8');
+  const state = await (await fetch(`${url}api/state`)).json(),
+    original = fs.readFileSync(file, 'utf8');
   const preview = await (await fetch(`${url}api/preview`, json({ edits: RENAME, version: state.version }))).json();
   const unwritten = fs.readFileSync(file, 'utf8') === original;
   check(preview.source.includes('Orders DB') && unwritten, 'preview: drawn, not written');
@@ -24,10 +29,11 @@ async function checkEdits(url, file) {
 }
 
 async function checkGuards(url, file) {
-  const { origin } = new URL(url), before = fs.readFileSync(file, 'utf8');
+  const { origin } = new URL(url),
+    before = fs.readFileSync(file, 'utf8');
   check((await fetch(`${origin}/api/state`)).status === 404, 'the state without the secret path');
   const plain = { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ edits: RENAME }) };
-  check((await fetch(`${url}api/edits`, plain)).status === 403, 'a plain-text edit (another site\'s form)');
+  check((await fetch(`${url}api/edits`, plain)).status === 403, "a plain-text edit (another site's form)");
   const headers = { 'content-type': 'application/json', origin: 'https://example.com' };
   const foreign = { ...json({ edits: RENAME }), headers };
   check((await fetch(`${url}api/edits`, foreign)).status === 403, 'an edit from another origin');

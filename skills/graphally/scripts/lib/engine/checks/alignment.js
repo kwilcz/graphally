@@ -27,12 +27,12 @@ function centreOf(item, axis) {
 // The items by id: not a box that holds other named boxes, nor a sample in a key.
 function itemsById(boxes) {
   const items = new Map();
-  const holdsNamed = element => boxes.some(other => other.element.id && other.element !== element
-    && element.contains(other.element));
+  const holdsNamed = (element) =>
+    boxes.some((other) => other.element.id && other.element !== element && element.contains(other.element));
   for (const entry of boxes) {
     const { element } = entry;
     if (!element.id || items.has(element.id) || element.closest('.key') || holdsNamed(element)) continue;
-    const icon = boxes.find(other => other.element.tagName === 'ICON' && other.element.parentElement === element);
+    const icon = boxes.find((other) => other.element.tagName === 'ICON' && other.element.parentElement === element);
     items.set(element.id, { box: entry.box, icon: icon?.box, framed: entry.painted && !entry.plain });
   }
   return items;
@@ -40,7 +40,8 @@ function itemsById(boxes) {
 
 // How many lines leave or enter each item by each side.
 function linesPerSide(routes) {
-  const count = new Map(), add = key => count.set(key, (count.get(key) || 0) + 1);
+  const count = new Map(),
+    add = (key) => count.set(key, (count.get(key) || 0) + 1);
   for (const { edge, out, in: into } of routes) {
     add(`${edge.from}|${out}`);
     add(`${edge.to}|${into}`);
@@ -51,9 +52,13 @@ function linesPerSide(routes) {
 // A straight line that meets a lone end away from its centre: how far off, at the worse end.
 function offCentre(points, ends) {
   if (points.length !== 2) return null;
-  const axis = flat(points[0], points[1]) ? 'y' : 'x', at = points[0][axis];
-  const offsets = ends.map(item => centreOf(item, axis)).filter(centre => centre !== null)
-    .map(centre => Math.abs(at - centre)).filter(offset => offset <= FAR);
+  const axis = flat(points[0], points[1]) ? 'y' : 'x',
+    at = points[0][axis];
+  const offsets = ends
+    .map((item) => centreOf(item, axis))
+    .filter((centre) => centre !== null)
+    .map((centre) => Math.abs(at - centre))
+    .filter((offset) => offset <= FAR);
   const offset = Math.max(0, ...offsets);
   return offset >= LEAST ? { offset, axis } : null;
 }
@@ -73,11 +78,13 @@ const crosses = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h 
 function straightWay(a, b) {
   const apart = (p, q, axis, size) => p[axis] + p[size] <= q[axis] || q[axis] + q[size] <= p[axis];
   if (Math.abs(middle(a, 'x') - middle(b, 'x')) < LEAST && apart(a, b, 'y', 'h')) {
-    const top = Math.min(a.y + a.h, b.y + b.h), bottom = Math.max(a.y, b.y);
+    const top = Math.min(a.y + a.h, b.y + b.h),
+      bottom = Math.max(a.y, b.y);
     return { x: (middle(a, 'x') + middle(b, 'x')) / 2 - 1, y: top, w: 2, h: bottom - top };
   }
   if (Math.abs(middle(a, 'y') - middle(b, 'y')) < LEAST && apart(a, b, 'x', 'w')) {
-    const left = Math.min(a.x + a.w, b.x + b.w), right = Math.max(a.x, b.x);
+    const left = Math.min(a.x + a.w, b.x + b.w),
+      right = Math.max(a.x, b.x);
     return { x: left, y: (middle(a, 'y') + middle(b, 'y')) / 2 - 1, w: right - left, h: 2 };
   }
   return null;
@@ -88,36 +95,59 @@ function detourMessage(edge, text) {
   const title = text.owner?.closest?.('h4');
   const words = title ? title.textContent.trim().replace(/\s+/g, ' ') : text.text;
   return {
-    rule: 'detour', warn: true, line: edge.key, [title ? 'title' : 'text']: `"${excerpt(words)}"`,
-    hint: `it stands in the straight way from ${edge.from} to ${edge.to}, so the line goes round it: move it `
-      + 'clear (order: 9 on a title puts it below the items; justify-end at the far end, if it is short) or move the items',
+    rule: 'detour',
+    warn: true,
+    line: edge.key,
+    [title ? 'title' : 'text']: `"${excerpt(words)}"`,
+    hint:
+      `it stands in the straight way from ${edge.from} to ${edge.to}, so the line goes round it: move it ` +
+      'clear (order: 9 on a title puts it below the items; justify-end at the far end, if it is short) or move the items',
   };
 }
 
 const slipMessage = (edge, slip) => ({
-  rule: 'off-centre', warn: true, line: edge.key, by: `${Math.round(slip.offset)}px`,
-  hint: `${edge.from} and ${edge.to} nearly share a ${slip.axis === 'x' ? 'column' : 'row'}, so the line `
-    + `${slip.step ? 'steps' : 'meets one off its centre'}: line up their centres (one grid column or row, `
-    + 'matching widths, justify-self or align-self: center)',
+  rule: 'off-centre',
+  warn: true,
+  line: edge.key,
+  by: `${Math.round(slip.offset)}px`,
+  hint:
+    `${edge.from} and ${edge.to} nearly share a ${slip.axis === 'x' ? 'column' : 'row'}, so the line ` +
+    `${slip.step ? 'steps' : 'meets one off its centre'}: line up their centres (one grid column or row, ` +
+    'matching widths, justify-self or align-self: center)',
 });
 
 export function checkAlignment(figure, routes) {
-  const items = itemsById(figure.boxes), sides = linesPerSide(routes);
+  const items = itemsById(figure.boxes),
+    sides = linesPerSide(routes);
   for (const { edge, points, tree, out, in: into, legs } of routes) {
     // A line joined to another line (a note's association) meets its item where the target allows.
     if (tree || edge.join) continue;
-    const way = points.length > 2 && !legs && items.has(edge.from) && items.has(edge.to)
-      && straightWay(items.get(edge.from).box, items.get(edge.to).box);
+    const way =
+      points.length > 2 &&
+      !legs &&
+      items.has(edge.from) &&
+      items.has(edge.to) &&
+      straightWay(items.get(edge.from).box, items.get(edge.to).box);
     // Text of an item in the way (its name) means the item is in the way: not this warning.
-    const inItem = each => [...items.values()].some(({ box }) => each.x >= box.x - 1 && each.y >= box.y - 1
-      && each.x + each.w <= box.x + box.w + 1 && each.y + each.h <= box.y + box.h + 1);
-    const text = way && figure.texts.find(each => crosses(each, way) && !inItem(each));
+    const inItem = (each) =>
+      [...items.values()].some(
+        ({ box }) =>
+          each.x >= box.x - 1 &&
+          each.y >= box.y - 1 &&
+          each.x + each.w <= box.x + box.w + 1 &&
+          each.y + each.h <= box.y + box.h + 1,
+      );
+    const text = way && figure.texts.find((each) => crosses(each, way) && !inItem(each));
     if (text) {
       figure.problems.push(detourMessage(edge, text));
       continue;
     }
-    const lone = [[edge.from, out], [edge.to, into]]
-      .filter(([id, side]) => items.has(id) && sides.get(`${id}|${side}`) === 1).map(([id]) => items.get(id));
+    const lone = [
+      [edge.from, out],
+      [edge.to, into],
+    ]
+      .filter(([id, side]) => items.has(id) && sides.get(`${id}|${side}`) === 1)
+      .map(([id]) => items.get(id));
     const slip = offCentre(points, lone) || stepped(points, lone);
     if (slip) figure.problems.push(slipMessage(edge, slip));
   }

@@ -4,7 +4,7 @@
 const STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.25, 1.5, 2, 3, 4];
 const GUTTER = 32;
 
-const naturalWidth = svg => svg.viewBox.baseVal?.width || svg.getBBox().width;
+const naturalWidth = (svg) => svg.viewBox.baseVal?.width || svg.getBBox().width;
 
 export function scaleOf(stage, svg, zoom) {
   if (zoom !== 'fit') return zoom;
@@ -22,17 +22,20 @@ export function applyZoom(stage, svg, zoom) {
 
 // The next step in from the current scale (direction 1) or out (-1).
 export function stepped(scale, direction) {
-  const next = direction > 0 ? STEPS.find(step => step > scale + 0.001) : STEPS.findLast(step => step < scale - 0.001);
+  const next =
+    direction > 0 ? STEPS.find((step) => step > scale + 0.001) : STEPS.findLast((step) => step < scale - 0.001);
   return next ?? scale;
 }
 
 // Changes the scale keeping a point of the stage (client coordinates) over the same part of the
 // drawing.
 export function zoomAround(stage, svg, zoom, point) {
-  const before = stage.getBoundingClientRect(), old = svg.getBoundingClientRect();
+  const before = stage.getBoundingClientRect(),
+    old = svg.getBoundingClientRect();
   const at = point ?? { x: before.left + stage.clientWidth / 2, y: before.top + stage.clientHeight / 2 };
   const fraction = { x: (at.x - old.left) / old.width, y: (at.y - old.top) / old.height };
-  const scale = applyZoom(stage, svg, zoom), now = svg.getBoundingClientRect();
+  const scale = applyZoom(stage, svg, zoom),
+    now = svg.getBoundingClientRect();
   stage.scrollLeft += now.left + fraction.x * now.width - at.x;
   stage.scrollTop += now.top + fraction.y * now.height - at.y;
   return scale;

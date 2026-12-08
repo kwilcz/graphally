@@ -13,15 +13,19 @@ const FAMILIES = {
   'grid-row': ['grid-row', 'grid-row-start', 'grid-row-end', 'grid-area'],
   'grid-area': ['grid-area', 'grid-column', 'grid-row', 'grid-column-start', 'grid-row-start'],
 };
-const asClassValue = value => String(value).replace(/\s*\/\s*/g, '/').replace(/\s+/g, '_');
+const asClassValue = (value) =>
+  String(value)
+    .replace(/\s*\/\s*/g, '/')
+    .replace(/\s+/g, '_');
 const UTILITIES = {
-  'grid-column': value => `col-[${asClassValue(value)}]`,
-  'grid-row': value => `row-[${asClassValue(value)}]`,
-  'grid-area': value => `[grid-area:${asClassValue(value)}]`,
+  'grid-column': (value) => `col-[${asClassValue(value)}]`,
+  'grid-row': (value) => `row-[${asClassValue(value)}]`,
+  'grid-area': (value) => `[grid-area:${asClassValue(value)}]`,
 };
 // The utility classes that place an element on each property's axis.
 const PLACING = {
-  'grid-column': /^col-|^\[grid-column[:-]/, 'grid-row': /^row-|^\[grid-row[:-]/,
+  'grid-column': /^col-|^\[grid-column[:-]/,
+  'grid-row': /^row-|^\[grid-row[:-]/,
   'grid-area': /^\[grid-area:|^col-|^row-|^\[grid-(column|row)[:-]/,
 };
 const UTILITY_WEIGHT = [0, 2, 0];
@@ -46,16 +50,18 @@ function whereTo(winner) {
 
 // The class list with a new placing class where the first old one stood (or last), and no other.
 function withUtility(classes, placing, added) {
-  const at = classes.findIndex(name => placing.test(name));
+  const at = classes.findIndex((name) => placing.test(name));
   const kept = classes.filter((name, index) => index === at || !placing.test(name));
-  return at < 0 ? [...kept, added] : kept.map(name => (placing.test(name) ? added : name));
+  return at < 0 ? [...kept, added] : kept.map((name) => (placing.test(name) ? added : name));
 }
 
 // The edits that set these placement properties ({ 'grid-column': '3 / span 2' }) on an element.
 export function placementEdits(path, set) {
   const element = sourceElement(path);
   if (!element) return [];
-  const cascade = cascadeOf(element, view.parsed, view.state.styles), inline = {}, rules = new Map();
+  const cascade = cascadeOf(element, view.parsed, view.state.styles),
+    inline = {},
+    rules = new Map();
   let classes = (element.getAttribute('class') || '').split(/\s+/).filter(Boolean);
   for (const [property, value] of Object.entries(set)) {
     const where = whereTo(placingNow(cascade, property));

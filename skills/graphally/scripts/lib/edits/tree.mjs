@@ -6,23 +6,77 @@
 import { getAttribute } from './markup.mjs';
 
 const VOID = new Set([
-  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr',
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'param',
+  'source',
+  'track',
+  'wbr',
 ]);
 // Elements whose content is no children of theirs: raw text, or a template's own fragment.
 const RAW = new Set(['script', 'style', 'textarea', 'title', 'template']);
 // Elements whose start ends an open <p>, as the HTML parser does.
 const CLOSES_P = new Set([
-  'address', 'article', 'aside', 'blockquote', 'details', 'div', 'dl', 'fieldset', 'figcaption', 'figure', 'footer',
-  'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'main', 'nav', 'ol', 'p', 'pre', 'section', 'table', 'ul',
-  'li', 'dd', 'dt',
+  'address',
+  'article',
+  'aside',
+  'blockquote',
+  'details',
+  'div',
+  'dl',
+  'fieldset',
+  'figcaption',
+  'figure',
+  'footer',
+  'form',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'header',
+  'hr',
+  'main',
+  'nav',
+  'ol',
+  'p',
+  'pre',
+  'section',
+  'table',
+  'ul',
+  'li',
+  'dd',
+  'dt',
 ]);
 // An element whose start ends an open sibling of these kinds.
-const ENDS_SIBLING = { li: ['li'], dt: ['dt', 'dd'], dd: ['dt', 'dd'], tr: ['td', 'th', 'tr'], td: ['td', 'th'],
-  th: ['td', 'th'], option: ['option'] };
+const ENDS_SIBLING = {
+  li: ['li'],
+  dt: ['dt', 'dd'],
+  dd: ['dt', 'dd'],
+  tr: ['td', 'th', 'tr'],
+  td: ['td', 'th'],
+  th: ['td', 'th'],
+  option: ['option'],
+};
 const TAG = /<!--[\s\S]*?-->|<\/([a-zA-Z][\w-]*)\s*>|<([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
 
 const elementNode = (tag, start, openEnd) => ({
-  tag, start, openEnd, closeStart: null, end: null, children: [], texts: [],
+  tag,
+  start,
+  openEnd,
+  closeStart: null,
+  end: null,
+  children: [],
+  texts: [],
 });
 
 // Ends the element on top of the stack where the next markup starts, as an end tag left out does.
@@ -61,7 +115,8 @@ function inForeign(stack, tag) {
 
 // An element starts; returns where reading goes on (past the content of a raw-text element).
 function openElement(stack, text, match, next) {
-  const name = match[2].toLowerCase(), start = match.index;
+  const name = match[2].toLowerCase(),
+    start = match.index;
   // Outside an <svg> or MathML, the browser reads <image> as <img>.
   const foreign = inForeign(stack, name);
   const tag = name === 'image' && !foreign ? 'img' : name;
@@ -79,8 +134,12 @@ function openElement(stack, text, match, next) {
     return next;
   }
   const close = text.toLowerCase().indexOf(`</${tag}`, next);
-  Object.assign(node, close < 0 ? { closeStart: text.length, end: text.length }
-    : { closeStart: close, end: text.indexOf('>', close) + 1 });
+  Object.assign(
+    node,
+    close < 0
+      ? { closeStart: text.length, end: text.length }
+      : { closeStart: close, end: text.indexOf('>', close) + 1 },
+  );
   return node.end;
 }
 
@@ -108,8 +167,10 @@ function number(node, path) {
 // The tree of a diagram's text (from <diagram> to </diagram>): its root's one child is the
 // diagram, whose descendants carry their paths.
 export function sourceTree(text) {
-  const root = elementNode('#root', 0, 0), stack = [root];
-  let at = 0, match;
+  const root = elementNode('#root', 0, 0),
+    stack = [root];
+  let at = 0,
+    match;
   TAG.lastIndex = 0;
   while ((match = TAG.exec(text))) {
     addText(stack.at(-1), text, at, match.index);
@@ -126,11 +187,15 @@ export function sourceTree(text) {
 
 export function nodeAtPath(tree, path) {
   if (path === '' || path === undefined) return tree;
-  return String(path).split('.').reduce((node, index) => node?.children[Number(index)], tree) || null;
+  return (
+    String(path)
+      .split('.')
+      .reduce((node, index) => node?.children[Number(index)], tree) || null
+  );
 }
 
 export function nodeWithId(tree, text, id) {
-  const walk = node => {
+  const walk = (node) => {
     if (getAttribute(text.slice(node.start, node.openEnd), 'id') === id) return node;
     for (const child of node.children) {
       const found = walk(child);
@@ -142,4 +207,4 @@ export function nodeWithId(tree, text, id) {
 }
 
 // Every element of the tree, depth first.
-export const nodesOf = tree => tree.children.flatMap(child => [child, ...nodesOf(child)]);
+export const nodesOf = (tree) => tree.children.flatMap((child) => [child, ...nodesOf(child)]);

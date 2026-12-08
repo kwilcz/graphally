@@ -20,8 +20,10 @@ function toggle(id, name) {
 
 // The files an export wrote, each a link that opens it (they lie beside the diagram).
 function showWritten(written, problems) {
-  const links = written.flatMap((name, index) => [index ? ', ' : '',
-    element('a', { href: encodeURIComponent(name), target: '_blank', rel: 'noopener', textContent: name })]);
+  const links = written.flatMap((name, index) => [
+    index ? ', ' : '',
+    element('a', { href: encodeURIComponent(name), target: '_blank', rel: 'noopener', textContent: name }),
+  ]);
   const note = problems.length ? ` (${problems.length} note${problems.length > 1 ? 's' : ''}: ${problems[0]})` : '';
   setStatus('');
   byId('status').replaceChildren('Wrote ', ...links, ` beside the diagram.${note}`);
@@ -29,14 +31,18 @@ function showWritten(written, problems) {
 
 async function exportTo(png) {
   const buttons = [byId('export-svg'), byId('export-png')];
-  buttons.forEach(button => { button.disabled = true; });
+  buttons.forEach((button) => {
+    button.disabled = true;
+  });
   setStatus(png ? 'Rendering the SVG and the PNG…' : 'Rendering the SVG…');
   try {
     const { written = [], problems = [], ok } = await api.exportDiagram(png);
     if (ok) showWritten(written, problems);
     else setStatus(`Not exported: ${problems.join('; ') || 'the render failed'}`, true);
   } finally {
-    buttons.forEach(button => { button.disabled = false; });
+    buttons.forEach((button) => {
+      button.disabled = false;
+    });
   }
 }
 
@@ -52,7 +58,7 @@ export function enableToolbar(zoom) {
   toggle('toggle-snap', 'snap');
   byId('export-svg').addEventListener('click', () => exportTo(false));
   byId('export-png').addEventListener('click', () => exportTo(true));
-  byId('toggle-layers').addEventListener('click', event => {
+  byId('toggle-layers').addEventListener('click', (event) => {
     const open = document.body.classList.toggle('layers-open');
     event.currentTarget.setAttribute('aria-expanded', String(open));
   });

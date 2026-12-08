@@ -8,7 +8,12 @@ import { KIND, CHILD, CHILD_WORD, SKU_OF, IGNORE, PLUMBING, isAzure, azureType }
 // takes its module's name before it.
 export function idOf(draft, resource) {
   const type = azureType(resource);
-  const short = KIND[type]?.[2] || type.split('_').map(word => word[0]).join('');
+  const short =
+    KIND[type]?.[2] ||
+    type
+      .split('_')
+      .map((word) => word[0])
+      .join('');
   let id = `${short}_${resource.name}`.replace(/[^\w-]/g, '_');
   if (draft.ids.has(id)) id = `${resource.scope.name || 'root'}_${id}`;
   while (draft.ids.has(id)) id += '_';
@@ -16,7 +21,7 @@ export function idOf(draft, resource) {
   return id;
 }
 
-export const labelOf = resource =>
+export const labelOf = (resource) =>
   literal(resource.body.attrs.name, resource.scope, resource.each) || resource.name.replace(/_/g, '-');
 
 // How many there are: a count, or each for a for_each.
@@ -30,7 +35,7 @@ function skuOf(resource, type) {
   const key = SKU_OF[type];
   if (!key) return '';
   const raw = key.includes('.')
-    ? resource.body.blocks.find(block => block.type === 'sku')?.attrs.tier
+    ? resource.body.blocks.find((block) => block.type === 'sku')?.attrs.tier
     : resource.body.attrs[key];
   return literal(raw || '', resource.scope);
 }
@@ -42,17 +47,27 @@ function itemOf(draft, resource) {
   }
   if (!isAzure(resource)) {
     return {
-      resource, id: idOf(draft, resource), label: labelOf(resource),
-      kind: resource.type.replace(/_/g, ' '), icon: '', details: [],
+      resource,
+      id: idOf(draft, resource),
+      label: labelOf(resource),
+      kind: resource.type.replace(/_/g, ' '),
+      icon: '',
+      details: [],
     };
   }
   const type = azureType(resource);
   if (IGNORE.test(type) || type in CHILD || PLUMBING.test(type)) return null;
-  const kind = KIND[type], sku = skuOf(resource, type);
+  const kind = KIND[type],
+    sku = skuOf(resource, type);
   return {
-    resource, id: idOf(draft, resource), label: labelOf(resource),
-    kind: kind ? kind[0] : type.replace(/_/g, ' '), icon: kind ? kind[1] : '',
-    sku: sku.length <= 10 ? sku : '', details: [], count: countOf(resource),
+    resource,
+    id: idOf(draft, resource),
+    label: labelOf(resource),
+    kind: kind ? kind[0] : type.replace(/_/g, ' '),
+    icon: kind ? kind[1] : '',
+    sku: sku.length <= 10 ? sku : '',
+    details: [],
+    count: countOf(resource),
   };
 }
 
@@ -94,9 +109,9 @@ export function foldPublicIps(draft) {
   for (const item of [...draft.items.values()]) {
     if (azureType(item.resource) !== 'public_ip') continue;
     const address = item.resource.addr;
-    const users = [...draft.items.values()].filter(other => other.resource.refs.some(ref => ref.to === address));
+    const users = [...draft.items.values()].filter((other) => other.resource.refs.some((ref) => ref.to === address));
     if (!users.length) continue;
-    users.forEach(user => user.details.push('public IP'));
+    users.forEach((user) => user.details.push('public IP'));
     draft.items.delete(address);
     draft.fold('public IPs');
   }

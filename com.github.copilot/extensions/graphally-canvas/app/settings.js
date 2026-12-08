@@ -19,5 +19,7 @@ export function setSetting(name, value) {
   settings[name] = value;
   try {
     localStorage.setItem(KEY, JSON.stringify(settings));
-  } catch { /* kept for this page only */ }
+  } catch {
+    /* kept for this page only */
+  }
 }

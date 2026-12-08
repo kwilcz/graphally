@@ -1,14 +1,8 @@
 # Plans: Gantt charts and roadmaps
 
-Tasks carry dates; `schedule()` works out the dates that follow from others, and
-`timeline()` turns the plan into a grid with one column per day, so each bar's left edge is
-its start date. Nothing about a date is computed by hand. Dependencies are drawn by
-`depend()`, which keeps the lines off the bars.
+Tasks carry dates; `schedule()` works out the dates that follow from others, and `timeline()` turns the plan into a grid with one column per day, so each bar's left edge is its start date. Nothing about a date is computed by hand. Dependencies are drawn by `depend()`, which keeps the lines off the bars.
 
-A plan is a working document: people read it row by row and come back to it. Its title is
-small and plain, the size of a document's figure heading, and the chart takes the space; the
-point (the critical path, a blocker, the date at risk) is carried by the bars and their colour,
-with a short line under the title if it needs words.
+A plan is a working document: people read it row by row and come back to it. Its title is small and plain, the size of a document's figure heading, and the chart takes the space; the point (the critical path, a blocker, the date at risk) is carried by the bars and their colour, with a short line under the title if it needs words.
 
 ```html
 <diagram width=1300 title="Open the north warehouse" subtitle="Spring 2027">
@@ -61,38 +55,19 @@ for (const task of all('[data-after]')) {
 
 ## How to
 
-- **Dates** on any element: `data-start=2027-03-01`, `data-end=2027-04-30` (a boundary:
-  the bar stops at the start of that day), `data-duration=5d` or `2w`, `data-after="lease permit"`
-  (starts when the last of them ends; ids separated by spaces or commas), `data-at` for a single day. An end with a duration
-  counts back: `data-end=2027-06-14 data-duration=2w` starts on 31 May.
-- **`schedule()`** resolves them; **`timeline('#plan', { lead: '280px' })`** makes `#plan` a
-  grid: a `lead` column for the task table, then one column per day from the start of the
-  first month to after the last date (`from`, `to` set it; `unit: 'week'` for long plans).
-  It returns `months`, `quarters` and `years`, each with a `label` and a `column`, to make
-  header cells and month lines from.
-- **One task per row**: a full-width subgrid row holds the task's cells in the lead column
-  and its bar on its dates. Names belong in the table, not beside the bars, so the
-  dependency lines have room.
-- **Dependencies**: `depend(from, to)` in the drawing script, from the end of one bar to
-  the start of the other. Draw only the ones that tell the story (the critical path, a blocker); a task
-  that is only scheduled by date needs no arrow.
-- **Progress** is a child of the bar with a width: `<i class="w-[60%]"></i>`. **Critical
-  path**, **blocked**, **external** and **done** are classes of yours, in theme colours.
-- **Milestones**: a small diamond (`shape=diamond`) with `data-at` or `data-after` and
-  `data-duration=0d`.
-- **A today line**: `<i class=today data-at=2027-04-05>` placed absolutely
-  (`top: 0; bottom: 0; width: 0`), drawn by the script:
-  `draw.moveTo(el('.today').top).lineTo(el('.today').bottom).style({ color: 'rust', width: 2 })`.
+- **Dates** on any element: `data-start=2027-03-01`, `data-end=2027-04-30` (a boundary: the bar stops at the start of that day), `data-duration=5d` or `2w`, `data-after="lease permit"` (starts when the last of them ends; ids separated by spaces or commas), `data-at` for a single day. An end with a duration counts back: `data-end=2027-06-14 data-duration=2w` starts on 31 May.
+- **`schedule()`** resolves them; **`timeline('#plan', { lead: '280px' })`** makes `#plan` a grid: a `lead` column for the task table, then one column per day from the start of the first month to after the last date (`from`, `to` set it; `unit: 'week'` for long plans). It returns `months`, `quarters` and `years`, each with a `label` and a `column`, to make header cells and month lines from.
+- **One task per row**: a full-width subgrid row holds the task's cells in the lead column and its bar on its dates. Names belong in the table, not beside the bars, so the dependency lines have room.
+- **Dependencies**: `depend(from, to)` in the drawing script, from the end of one bar to the start of the other. Draw only the ones that tell the story (the critical path, a blocker); a task that is only scheduled by date needs no arrow.
+- **Progress** is a child of the bar with a width: `<i class="w-[60%]"></i>`. **Critical path**, **blocked**, **external** and **done** are classes of yours, in theme colours.
+- **Milestones**: a small diamond (`shape=diamond`) with `data-at` or `data-after` and `data-duration=0d`.
+- **A today line**: `<i class=today data-at=2027-04-05>` placed absolutely (`top: 0; bottom: 0; width: 0`), drawn by the script: `draw.moveTo(el('.today').top).lineTo(el('.today').bottom).style({ color: 'rust', width: 2 })`.
 
 ## Roadmaps
 
-The same dates with a lighter look: lanes of chevrons (`shape=chevron`, `border: 0`, a
-background per workstream), quarters and months on top, cross-lane dependencies as dashed
-`connect` lines. A label too long for its chevron goes beside it in an absolutely placed
-`<span>`.
+The same dates with a lighter look: lanes of chevrons (`shape=chevron`, `border: 0`, a background per workstream), quarters and months on top, cross-lane dependencies as dashed `connect` lines. A label too long for its chevron goes beside it in an absolutely placed `<span>`.
 
 ## Pitfalls
 
-- Colours written as hex stay light in the dark theme: use the tokens (`var(--lane-b)`,
-  `var(--icon-soft)`).
+- Colours written as hex stay light in the dark theme: use the tokens (`var(--lane-b)`, `var(--icon-soft)`).
 - A milestone shrinks to its one-day column unless it has `width: max-content` or a fixed size.

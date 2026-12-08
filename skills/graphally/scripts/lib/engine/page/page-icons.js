@@ -3,7 +3,7 @@
 import { resolveIcon, symbolFor } from '../icons/icons.js';
 
 // The packs a name is looked up in, in order: icons="aws" puts AWS first.
-const packOrderOf = diagram => {
+const packOrderOf = (diagram) => {
   const first = String(diagram.getAttribute('icons') || 'azure').toLowerCase();
   return first === 'aws' ? ['aws', 'azure'] : ['azure', 'aws'];
 };

@@ -15,15 +15,17 @@ const linesOf = (box, axis) => {
 // The nearest line of another box to one of the moved box's lines, within reach, on one axis.
 function nearest(moved, others, axis, reach) {
   const have = linesOf(moved, axis);
-  const pairs = others.flatMap(other => linesOf(other.box, axis)
-    .flatMap(want => have.map(line => ({ gap: want - line, at: want, other }))));
-  const near = pairs.filter(pair => Math.abs(pair.gap) <= reach);
+  const pairs = others.flatMap((other) =>
+    linesOf(other.box, axis).flatMap((want) => have.map((line) => ({ gap: want - line, at: want, other }))),
+  );
+  const near = pairs.filter((pair) => Math.abs(pair.gap) <= reach);
   return near.reduce((best, pair) => (!best || Math.abs(pair.gap) < Math.abs(best.gap) ? pair : best), null);
 }
 
 // The guide along a snapped line, from the moved box to the one it lines up with.
 function guide(found, moved, axis) {
-  const [, , across, length] = AXES[axis], { box } = found.other;
+  const [, , across, length] = AXES[axis],
+    { box } = found.other;
   const from = Math.min(moved[across], box[across]);
   const to = Math.max(moved[across] + moved[length], box[across] + box[length]);
   if (axis === 'x') return { x1: found.at, y1: from, x2: found.at, y2: to };
@@ -32,9 +34,14 @@ function guide(found, moved, axis) {
 
 // The nudge's delta snapped to the boxes around, and the guides of the lines it snapped to.
 export function snapped(model, entry, delta, scale) {
-  const reach = REACH / scale, guides = [], result = { ...delta };
+  const reach = REACH / scale,
+    guides = [],
+    result = { ...delta };
   const parent = model.parentOf(entry);
-  const others = [...model.childrenOf(entry.parent).filter(other => other !== entry), ...(parent?.src ? [parent] : [])];
+  const others = [
+    ...model.childrenOf(entry.parent).filter((other) => other !== entry),
+    ...(parent?.src ? [parent] : []),
+  ];
   for (const axis of ['x', 'y']) {
     const moved = { ...entry.box, x: entry.box.x + result.x, y: entry.box.y + result.y };
     const found = nearest(moved, others, axis, reach);

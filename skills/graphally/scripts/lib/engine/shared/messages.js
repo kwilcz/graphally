@@ -19,12 +19,10 @@ function editDistance(from, to) {
 // The candidate nearest to the name, if it is near enough to be what was meant: within two
 // edits, or a third of the name's length for a long name.
 export function closestName(name, candidates) {
-  const ranked = candidates
-    .map(candidate => [candidate, editDistance(name, candidate)])
-    .sort((a, b) => a[1] - b[1]);
+  const ranked = candidates.map((candidate) => [candidate, editDistance(name, candidate)]).sort((a, b) => a[1] - b[1]);
   const [best] = ranked;
   return best && best[1] <= Math.max(2, name.length / 3) ? best[0] : undefined;
 }
 
 // A text as a problem quotes it: its first 24 characters.
-export const excerpt = text => (text.length > 24 ? `${text.slice(0, 24)}…` : text);
+export const excerpt = (text) => (text.length > 24 ? `${text.slice(0, 24)}…` : text);
