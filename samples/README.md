@@ -49,7 +49,7 @@ weighed and the one kept, what the numbers and colours carry, and how it is buil
 
 ### Architecture
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="architecture/diagram-dark.svg"><img alt="Field-service platform on Azure: requests run across, events drop below" src="architecture/diagram.svg"></picture>
+<img alt="Field-service platform on Azure: requests run across, events drop below" src="architecture/diagram.svg#gh-light-mode-only"><img alt="Field-service platform on Azure: requests run across, events drop below" src="architecture/diagram-dark.svg#gh-dark-mode-only">
 
 The subscription is one tinted territory. A request runs straight across its middle row in
 solid blue; the events Service Bus carries drop below it in dashed purple, to be handled
@@ -61,7 +61,7 @@ runs straight; connections coloured by kind; badges for the shared services.
 
 ### AWS
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="aws/diagram-dark.svg"><img alt="Serverless photo sharing on AWS: the request path, and what a queue runs afterwards" src="aws/diagram.svg"></picture>
+<img alt="Serverless photo sharing on AWS: the request path, and what a queue runs afterwards" src="aws/diagram.svg#gh-light-mode-only"><img alt="Serverless photo sharing on AWS: the request path, and what a queue runs afterwards" src="aws/diagram-dark.svg#gh-dark-mode-only">
 
 A loop. The customer's request runs left to right along a blue lane until it ends in
 storage; once a photo lands in S3, the asynchronous work turns back along a purple lane
@@ -73,7 +73,7 @@ band); lane tints painted behind the region's rows; connections coloured by path
 
 ### Network
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="network/diagram-dark.svg"><img alt="Hub-and-spoke network: three doors in and out of Azure" src="network/diagram.svg"></picture>
+<img alt="Hub-and-spoke network: three doors in and out of Azure" src="network/diagram.svg#gh-light-mode-only"><img alt="Hub-and-spoke network: three doors in and out of Azure" src="network/diagram-dark.svg#gh-dark-mode-only">
 
 The hub between its two spokes, each peering a grey bar that the firewall-bound traffic
 runs through, and the three ways in and out of Azure numbered on its boundary. Route tables
@@ -83,7 +83,7 @@ note lists what the brief leaves open.
 
 ### Terraform repository
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="terraform/diagram-dark.svg"><img alt="Diagram of a Terraform repository" src="terraform/diagram.svg"></picture>
+<img alt="Diagram of a Terraform repository" src="terraform/diagram.svg#gh-light-mode-only"><img alt="Diagram of a Terraform repository" src="terraform/diagram-dark.svg#gh-dark-mode-only">
 
 `tf2graphally` read the configuration in [`repo/`](terraform/repo) and wrote
 [`draft.html`](terraform/draft.html) ([rendered](terraform/draft.svg)), without the agent
@@ -93,7 +93,7 @@ from head office, and rearranged the services.
 
 ### Process (BPMN)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="process/diagram-dark.svg"><img alt="Expense claim approval in BPMN: Finance reviews only approved claims over £1,000" src="process/diagram.svg"></picture>
+<img alt="Expense claim approval in BPMN: Finance reviews only approved claims over £1,000" src="process/diagram.svg#gh-light-mode-only"><img alt="Expense claim approval in BPMN: Finance reviews only approved claims over £1,000" src="process/diagram-dark.svg#gh-dark-mode-only">
 
 Real BPMN, designed within the notation: one pool, four lanes, typed tasks and a
 non-interrupting timer, with colour and size used as BPMN 2.0.2 section 7.5 allows. The
@@ -106,7 +106,7 @@ by outcome with `labelColor`; `--marker` keeps the envelopes dark.
 
 ### Flowchart
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="flowchart/diagram-dark.svg"><img alt="Release pipeline: when the pipeline pages you, it has already undone its change" src="flowchart/diagram.svg"></picture>
+<img alt="Release pipeline: when the pipeline pages you, it has already undone its change" src="flowchart/diagram.svg#gh-light-mode-only"><img alt="Release pipeline: when the pipeline pages you, it has already undone its change" src="flowchart/diagram-dark.svg#gh-dark-mode-only">
 
 Height is how far the new image has reached: not deployed, the staging slot, production.
 The release climbs at the deploy and at the swap; each failure that pages on-call drops
@@ -119,7 +119,7 @@ script, IBM Plex through `fonts=`.
 
 ### Sequence
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="sequence/diagram-dark.svg"><img alt="Checkout sequence: only Stripe's webhook marks the order paid" src="sequence/diagram.svg"></picture>
+<img alt="Checkout sequence: only Stripe's webhook marks the order paid" src="sequence/diagram.svg#gh-light-mode-only"><img alt="Checkout sequence: only Stripe's webhook marks the order paid" src="sequence/diagram-dark.svg#gh-dark-mode-only">
 
 UML 2.5, designed within the notation. Columns tinted by owner (the shopper, third parties,
 our Azure services) with the trust boundary as a line, a ring where each message crosses it.
@@ -131,7 +131,7 @@ drawing script; labels placed at the sender.
 
 ### Hierarchy
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="hierarchy/diagram-dark.svg"><img alt="Fabrikam: ten subscriptions, one root" src="hierarchy/diagram.svg"></picture>
+<img alt="Fabrikam: ten subscriptions, one root" src="hierarchy/diagram.svg#gh-light-mode-only"><img alt="Fabrikam: ten subscriptions, one root" src="hierarchy/diagram-dark.svg#gh-dark-mode-only">
 
 Each subscription is one strand, traced from the tenant root to its leaf; a bundle is as thick
 as the subscriptions under its group, and each strand keeps its branch's colour.
@@ -143,7 +143,7 @@ offset within each bundle.
 
 ### Icon diagram
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="icons/diagram-dark.svg"><img alt="Entra application proxy: one connection crosses the firewall, outward" src="icons/diagram.svg"></picture>
+<img alt="Entra application proxy: one connection crosses the firewall, outward" src="icons/diagram.svg#gh-light-mode-only"><img alt="Entra application proxy: one connection crosses the firewall, outward" src="icons/diagram-dark.svg#gh-dark-mode-only">
 
 Remote users reach on-premises apps through Azure, along numbered steps read left to right.
 The on-premises network is walled with bricks, and the only line through the wall is the
@@ -158,7 +158,7 @@ script.
 
 ### Plan (Gantt)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="plan/diagram-dark.svg"><img alt="Go-live on 25 May rests on the AKS cluster" src="plan/diagram.svg"></picture>
+<img alt="Go-live on 25 May rests on the AKS cluster" src="plan/diagram.svg#gh-light-mode-only"><img alt="Go-live on 25 May rests on the AKS cluster" src="plan/diagram-dark.svg#gh-dark-mode-only">
 
 The title states the finding: go-live on 25 May rests on the AKS cluster. The chain through
 the cluster is one red path from the hub to go-live, today's line cuts the cluster's bar, and
@@ -172,7 +172,7 @@ spare weeks come from the drawing script.
 
 ### Phase and role chart
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="phases/diagram-dark.svg"><img alt="The platform is built once; the services then move in waves, each tested by Security" src="phases/diagram.svg"></picture>
+<img alt="The platform is built once; the services then move in waves, each tested by Security" src="phases/diagram.svg#gh-light-mode-only"><img alt="The platform is built once; the services then move in waves, each tested by Security" src="phases/diagram-dark.svg#gh-dark-mode-only">
 
 Each team is a line through the four phases, as on a transit map. In Migrate, the
 application teams' line waves, dipping to Security's line for a test at every wave and
@@ -186,7 +186,7 @@ lines are `track()` and `line()` calls in the drawing script; Barlow Condensed t
 
 ### Governance pyramid
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="governance/diagram-dark.svg"><img alt="Each level meets its counterpart, and an issue rises a level within two working days" src="governance/diagram.svg"></picture>
+<img alt="Each level meets its counterpart, and an issue rises a level within two working days" src="governance/diagram.svg#gh-light-mode-only"><img alt="Each level meets its counterpart, and an issue rises a level within two working days" src="governance/diagram-dark.svg#gh-dark-mode-only">
 
 The governance pyramid split down the middle: Northwind's half on the left, Contoso's on the
 right, each standing meeting a clasp across the seam. Inside each clasp, a mark per meeting
@@ -199,7 +199,7 @@ drawing script ([`documents.md`](../skills/graphally/references/documents.md)).
 
 ### Scope target
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="scope/diagram-dark.svg"><img alt="Eight capabilities inside the fixed price, live in nine months; four options wait for a second phase" src="scope/diagram.svg"></picture>
+<img alt="Eight capabilities inside the fixed price, live in nine months; four options wait for a second phase" src="scope/diagram.svg#gh-light-mode-only"><img alt="Eight capabilities inside the fixed price, live in nine months; four options wait for a second phase" src="scope/diagram-dark.svg#gh-dark-mode-only">
 
 Certainty as rings around the platform, with the four areas as quarters: the eight committed
 capabilities on a solid blue disc at the centre, one phase-2 option per area in a pale amber
@@ -214,7 +214,7 @@ and distance; the spokes and the ring are drawn by the drawing script, the ring 
 
 ### Solution stack
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="stack/diagram-dark.svg"><img alt="Five layers on Azure, from the landing zone up to what customers use, run and protected from day one" src="stack/diagram.svg"></picture>
+<img alt="Five layers on Azure, from the landing zone up to what customers use, run and protected from day one" src="stack/diagram.svg#gh-light-mode-only"><img alt="Five layers on Azure, from the landing zone up to what customers use, run and protected from day one" src="stack/diagram-dark.svg#gh-dark-mode-only">
 
 Five isometric plates, from the landing zone at the bottom to what customers use at the top,
 each carrying its services' icons on its top face, with a leader to the layer's name and its
@@ -231,7 +231,7 @@ script draws the plates and the core bottom-up and sets the icons on the top fac
 
 ### Why the cloud bill grew
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="cost-rise/diagram-dark.svg"><img alt="The cloud bill grew by 24k a month, and 14k of it came with new customers" src="cost-rise/diagram.svg"></picture>
+<img alt="The cloud bill grew by 24k a month, and 14k of it came with new customers" src="cost-rise/diagram.svg#gh-light-mode-only"><img alt="The cloud bill grew by 24k a month, and 14k of it came with new customers" src="cost-rise/diagram-dark.svg#gh-dark-mode-only">
 
 The bill, printed twice and hung from one slot, its length to scale. The bill from the start
 of the year ends at 60k; today's runs on to 84k, and the extra paper is the three causes in
@@ -245,7 +245,7 @@ bracket come from the drawing script.
 
 ### Where customer data comes from
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="data-lineage/diagram-dark.svg"><img alt="The customer data on your dashboards starts in four systems" src="data-lineage/diagram.svg"></picture>
+<img alt="The customer data on your dashboards starts in four systems" src="data-lineage/diagram.svg#gh-light-mode-only"><img alt="The customer data on your dashboards starts in four systems" src="data-lineage/diagram-dark.svg#gh-dark-mode-only">
 
 A metro map. Each of the four source systems is a coloured line; the four run side by side
 through three stops in the lakehouse and end at two termini, with "you are here" on
@@ -257,7 +257,7 @@ as a polyline at 45 degrees, offset so the four run parallel, then the stops on 
 
 ### The same brief, another design
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="data-lake/diagram-dark.svg"><img alt="Every number on your dashboards starts in one of four systems" src="data-lake/diagram.svg"></picture>
+<img alt="Every number on your dashboards starts in one of four systems" src="data-lake/diagram.svg#gh-light-mode-only"><img alt="Every number on your dashboards starts in one of four systems" src="data-lake/diagram-dark.svg#gh-dark-mode-only">
 
 The brief above, designed again. Four coloured strands arrive ragged, are straightened by
 cleaning, and are bundled into one striped ribbon in the business-ready stage, so the ribbon
@@ -270,7 +270,7 @@ points.
 
 ### Three waves to Azure
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="migration-waves/diagram-dark.svg"><img alt="Each wave moves fewer apps at higher stakes, the 10 core apps last" src="migration-waves/diagram.svg"></picture>
+<img alt="Each wave moves fewer apps at higher stakes, the 10 core apps last" src="migration-waves/diagram.svg#gh-light-mode-only"><img alt="Each wave moves fewer apps at higher stakes, the 10 core apps last" src="migration-waves/diagram-dark.svg#gh-dark-mode-only">
 
 A timeline across the boundary between the data centre and Azure, 18 months to scale. Each
 application is a square piled in its wave's months, so the piles shrink (70, 40, 10) while
@@ -282,7 +282,7 @@ an 18-month grid; the ties to the mainframe come from the drawing script.
 
 ### How a change reaches production
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="release-gates/diagram-dark.svg"><img alt="Your change passes four gates before everyone gets it, and a failure at any of them sends it back to you" src="release-gates/diagram.svg"></picture>
+<img alt="Your change passes four gates before everyone gets it, and a failure at any of them sends it back to you" src="release-gates/diagram.svg#gh-light-mode-only"><img alt="Your change passes four gates before everyone gets it, and a failure at any of them sends it back to you" src="release-gates/diagram-dark.svg#gh-dark-mode-only">
 
 A track through four gates, in order, with one red way back running under it: a failure at
 any gate drops onto it and returns to you. Before production nobody has the change; once it
@@ -296,7 +296,7 @@ pale field behind the production columns; the track, the sleeve and the way back
 
 ### Who is responsible for what
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="responsibility-split/diagram-dark.svg"><img alt="The provider runs operations, the client keeps the business, and both share security and change" src="responsibility-split/diagram.svg"></picture>
+<img alt="The provider runs operations, the client keeps the business, and both share security and change" src="responsibility-split/diagram.svg#gh-light-mode-only"><img alt="The provider runs operations, the client keeps the business, and both share security and change" src="responsibility-split/diagram-dark.svg#gh-dark-mode-only">
 
 Two fields that overlap, the provider's in blue and the client's in red, each area in the
 field of the party that answers for it. Where they cross, the colours mix into purple; the
@@ -308,7 +308,7 @@ only body both parties sit on, is the strongest mark on the page.
 
 ### The orders diagram, for business
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="order-journey/diagram-dark.svg"><img alt="An order is saved while the shopper waits; the follow-up happens behind the scenes" src="order-journey/diagram.svg"></picture>
+<img alt="An order is saved while the shopper waits; the follow-up happens behind the scenes" src="order-journey/diagram.svg#gh-light-mode-only"><img alt="An order is saved while the shopper waits; the follow-up happens behind the scenes" src="order-journey/diagram-dark.svg#gh-dark-mode-only">
 
 An engineer's topology of six systems, redrawn for business readers. The order's journey
 runs left to right along the top, above a line marked "the shopper waits for everything
@@ -322,7 +322,7 @@ the back room is a band painted behind; the journey is two `line()` calls throug
 
 ### A card that tilts as it's dragged
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="drag-tilt/diagram-dark.svg"><img alt="A quick drag leans the card fully in 0.12 s; it swings almost a third past its aim, and is still 0.35 s after you stop" src="drag-tilt/diagram.svg"></picture>
+<img alt="A quick drag leans the card fully in 0.12 s; it swings almost a third past its aim, and is still 0.35 s after you stop" src="drag-tilt/diagram.svg#gh-light-mode-only"><img alt="A quick drag leans the card fully in 0.12 s; it swings almost a third past its aim, and is still 0.35 s after you stop" src="drag-tilt/diagram-dark.svg#gh-dark-mode-only">
 
 A drag interaction for the designers who review it, from the spring model engineering
 shipped. Key poses, the card at its true angle at each moment that matters, stand over a
@@ -337,7 +337,7 @@ card, the playhead and the dot.
 
 ### Agents on your backlog
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="agent-pitch/diagram-dark.svg"><img alt="Routine tickets reach production in 9 hours, and a Contoso engineer approves every change" src="agent-pitch/diagram.svg"></picture>
+<img alt="Routine tickets reach production in 9 hours, and a Contoso engineer approves every change" src="agent-pitch/diagram.svg#gh-light-mode-only"><img alt="Routine tickets reach production in 9 hours, and a Contoso engineer approves every change" src="agent-pitch/diagram-dark.svg#gh-dark-mode-only">
 
 A slide for a proposal. Tickets from three sources join one rail through Contoso's own
 sandbox and staging, which stops at production: the only way through is a Contoso engineer,
@@ -353,7 +353,7 @@ The same skill on the everyday technical diagrams, from briefs an engineer would
 
 #### Order platform on Azure
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="azure-platform/diagram-dark.svg"><img alt="Order platform: production architecture" src="azure-platform/diagram.svg"></picture>
+<img alt="Order platform: production architecture" src="azure-platform/diagram.svg#gh-light-mode-only"><img alt="Order platform: production architecture" src="azure-platform/diagram-dark.svg#gh-dark-mode-only">
 
 The order's path in two colours: blue while the customer waits, purple once the order is
 an event on Service Bus. AKS sits behind an internal Application Gateway that Front Door
@@ -367,7 +367,7 @@ the region's edge, badges on the items that use the shared services, connections
 
 #### Telemetry ingestion on AWS
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="aws-telemetry/diagram-dark.svg"><img alt="Telemetry is validated once, then split three ways" src="aws-telemetry/diagram.svg"></picture>
+<img alt="Telemetry is validated once, then split three ways" src="aws-telemetry/diagram.svg#gh-light-mode-only"><img alt="Telemetry is validated once, then split three ways" src="aws-telemetry/diagram-dark.svg#gh-dark-mode-only">
 
 Every record passes one Lambda check, drawn as a slab standing across three tinted lanes:
 live dashboards, the data lake and analytics, and the failure path. Solid lines move
@@ -379,7 +379,7 @@ and the gate spanning the lane rows so its lines leave straight.
 
 #### Landing zone network
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="landing-zone/diagram-dark.svg"><img alt="Every packet leaving a spoke passes the hub firewall" src="landing-zone/diagram.svg"></picture>
+<img alt="Every packet leaving a spoke passes the hub firewall" src="landing-zone/diagram.svg#gh-light-mode-only"><img alt="Every packet leaving a spoke passes the hub firewall" src="landing-zone/diagram-dark.svg#gh-dark-mode-only">
 
 Every packet leaving a spoke passes the hub firewall. Lines are coloured by where the
 traffic goes, and each route table is written in the subnet it applies to. Peering is a
@@ -392,7 +392,7 @@ through the peering bands are paths from the drawing script, the rest routed.
 
 #### Retail platform landing zone
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="retail-landing-zone/diagram-dark.svg"><img alt="Retail order platform: online and corp landing zones, hub and spoke" src="retail-landing-zone/diagram.svg"></picture>
+<img alt="Retail order platform: online and corp landing zones, hub and spoke" src="retail-landing-zone/diagram.svg#gh-light-mode-only"><img alt="Retail order platform: online and corp landing zones, hub and spoke" src="retail-landing-zone/diagram-dark.svg#gh-dark-mode-only">
 
 The whole platform in one figure, as the brief asked. Both spokes sit above the hub, so each
 peering is a short bar that its traffic runs through: DNS into the resolver, egress into the
@@ -406,7 +406,7 @@ Service Bus fan drawn by the script.
 
 #### Insurance claim process
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="claims-process/diagram-dark.svg"><img alt="Insurance claims: who decides, and the four ways a claim ends" src="claims-process/diagram.svg"></picture>
+<img alt="Insurance claims: who decides, and the four ways a claim ends" src="claims-process/diagram.svg#gh-light-mode-only"><img alt="Insurance claims: who decides, and the four ways a claim ends" src="claims-process/diagram-dark.svg#gh-dark-mode-only">
 
 A BPMN pool with a lane per role: who down the rows, when along the columns. The customer is
 a separate pool, so every message across the company boundary is a dashed message flow. The

@@ -19,18 +19,12 @@ Design
    them (UML create messages), so a reader sees nothing exists there before steps 3 and 4.
 3. Numbers: none to compare; ten steps and four participants are written, not drawn.
 4. Rest: colour by where traffic goes (red leaves the machine, blue is HTTP on 127.0.0.1,
-   ink is the command line and the DevTools pipe); a key; a note on what is assumed.
+   ink is the command line and the DevTools pipe).
 5. Build: sequence() for rows, columns re-set in px so each label centres between its two
    lifelines; heads moved to their create rows; drawn arrows, rings on the edge.
 -->
 <style>
   code { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; }
-  .intro { margin-bottom: 18px; }
-  .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .intro h1 { margin: 6px 0 6px; font-size: 19px; line-height: 25px; font-weight: 650; color: var(--ink); }
-  .intro h1 em { font-style: normal; color: var(--rust); }
-  .intro p { margin: 0; font-size: 12.5px; line-height: 18px; color: var(--muted); max-width: 640px; }
-
   .seq { padding: 34px 0 14px; }
   .machine { background: var(--wash); border: 1px solid var(--rule); border-right: 2px solid var(--ink); border-radius: 10px 0 0 10px; position: relative; }
   .zone { position: absolute; top: 10px; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
@@ -64,17 +58,7 @@ Design
 
   .nothing { align-self: start; margin: 4px 0 0 -12px; font-size: 12px; line-height: 17px; color: var(--muted); }
   .nothing b { display: block; color: var(--rust); font-weight: 600; }
-
-  .foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
-  .foot .key { gap: 22px; }
-  .foot .note { font-size: 11.5px; line-height: 16px; color: var(--muted); }
 </style>
-
-<header class=intro>
-  <div class=eyebrow>graphally · one render</div>
-  <h1>A render stays on this machine, <em>apart from one-time downloads</em></h1>
-  <p>One call of <code>node scripts/graphally.mjs render diagram.html --png</code>, read from top to bottom. The local server and the browser exist only from the step that starts them.</p>
-</header>
 
 <div class=seq id=seq>
   <div class=who id=agent data-who><icon name="ph:robot"></icon>Agent<small>runs the command</small></div>
@@ -104,16 +88,6 @@ Design
   <div class=machine id=machine><span class=zone>This machine</span></div>
   <div class=outside id=outside><span class=zone>Internet</span></div>
   <p class=nothing id=nothing><b>Nothing else crosses this edge.</b>The rest runs over the command line, a pipe and <code>127.0.0.1</code>.</p>
-</div>
-
-<div class=foot>
-  <div class=key>
-    <span><i class=swatch style="border-color: var(--rust)"></i>leaves the machine</span>
-    <span><i class=swatch style="border-color: var(--woad)"></i>HTTP on 127.0.0.1</span>
-    <span><i class=swatch style="border-color: var(--ink)"></i>command line, DevTools pipe</span>
-    <span><i class="swatch dashed"></i>reply, or a process started</span>
-  </div>
-  <div class=note>When the server and the browser stop is not drawn, so their lifelines run to the foot.</div>
 </div>
 
 <script type="graphally" before>

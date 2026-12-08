@@ -17,18 +17,12 @@ Design
    problems leave the window in a thick rust loop that climbs back to the agent: the one line
    that crosses the browser's edge back out.
 3. The numbers: eight stages, written as station numbers; nothing to draw to scale.
-4. The rest: the stage's words beside each station, a key at the foot.
+4. The rest: the stage's words beside each station.
 5. The build: one grid; the window and the blue band painted behind the cells they share; the
    track drawn station to station, the loop with line().
 -->
 <style>
-  .page { display: flex; flex-direction: column; gap: 22px; }
-  .head .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  .head h1 { margin: 6px 0 0; font-size: 21px; line-height: 28px; font-weight: 700; color: var(--ink); }
-  .head h1 em { font-style: normal; color: var(--rust); }
-  .head p { margin: 6px 0 0; font-size: 13px; line-height: 19px; color: var(--muted); max-width: 660px; }
-
-  .run { display: grid; grid-template-columns: 132px 20px 36px 184px 1fr 20px; grid-template-rows: auto 26px auto repeat(8, minmax(54px, auto)) 12px 26px auto auto; }
+  .run { display: grid; grid-template-columns: 132px 20px 36px 184px 1fr 20px; grid-template-rows: auto 26px auto repeat(8, minmax(54px, auto)) 12px 26px auto; }
   .window { grid-column: 2 / -1; grid-row: 3 / 13; background: var(--wash); border: 1.5px solid var(--line); border-radius: 12px; }
   .bar { grid-column: 4 / 6; grid-row: 3; display: flex; align-items: center; gap: 8px; padding: 13px 0 11px 4px; font-size: 12.5px; color: var(--ink); }
   .bar .dots { display: flex; gap: 5px; margin-right: 6px; }
@@ -54,76 +48,60 @@ Design
   .file { grid-column: 3; justify-self: center; align-self: center; width: 30px; height: 30px; color: var(--ink); }
   .disc.out { grid-column: 3; justify-self: center; align-self: center; width: 36px; height: 36px; background: var(--green); }
   .disc.out icon { width: 22px; height: 22px; }
-  .key { grid-column: 1 / -1; grid-row: 15; display: flex; align-items: center; gap: 22px; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink); }
-  .key .kh { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  .key span { display: flex; align-items: center; gap: 7px; }
-  .key i { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
-  .key i.browser { background: var(--woad); }
-  .key i.script { width: 12px; height: 12px; background: var(--card); border: 2px dashed var(--purple); }
   .fname { grid-column: 4 / 6; align-self: center; padding-left: 4px; font-size: 14px; font-weight: 600; color: var(--ink); }
   .fname span { font-weight: 400; color: var(--muted); font-size: 12.5px; margin-left: 6px; }
   .fname.out { color: var(--green); }
   .gap { grid-column: 1 / -1; height: 26px; }
   .foot { grid-column: 4 / 6; grid-row: 12; height: 12px; }
 </style>
-<div class=page>
-  <div class=head>
-    <div class=eyebrow>graphally · the pipeline</div>
-    <h1>Eight stages in one browser, and <em>problems go back to the agent</em></h1>
-    <p>A render turns diagram.html into diagram.svg inside a headless browser, so text is measured with the font that draws it. The browser lays the page out by itself; graphally's engine does every other stage.</p>
-  </div>
+<div class=run>
+  <div class=window></div>
+  <div class=browserband></div>
 
-  <div class=run>
-    <div class=window></div>
-    <div class=browserband></div>
+  <div class=agent id=agent style="grid-row: 1"><span class=disc id=bot><icon name="ph:robot"></icon></span>Agent</div>
+  <icon class=file id=src name="ph:file-html" style="grid-row: 1; align-self: start; margin-top: 7px"></icon>
+  <div class=fname style="grid-row: 1; align-self: start; margin-top: 12px">diagram.html<span>the source</span></div>
+  <div class=gap style="grid-row: 2"></div>
 
-    <div class=agent id=agent style="grid-row: 1"><span class=disc id=bot><icon name="ph:robot"></icon></span>Agent</div>
-    <icon class=file id=src name="ph:file-html" style="grid-row: 1; align-self: start; margin-top: 7px"></icon>
-    <div class=fname style="grid-row: 1; align-self: start; margin-top: 12px">diagram.html<span>the source</span></div>
-    <div class=gap style="grid-row: 2"></div>
+  <div class=bar><span class=dots><i></i><i></i><i></i></span><b>Headless Chrome, Chromium or Edge</b><span>driven over the DevTools protocol</span></div>
 
-    <div class=bar><span class=dots><i></i><i></i><i></i></span><b>Headless Chrome, Chromium or Edge</b><span>driven over the DevTools protocol</span></div>
+  <b class="stn script" id=s1 style="grid-row: 4">1</b>
+  <div class="name script" style="grid-row: 4">Before script<small>only when the diagram has one</small></div>
+  <div class=what style="grid-row: 4">Makes or places elements before layout, with the helpers schedule(), timeline() and sequence().</div>
 
-    <b class="stn script" id=s1 style="grid-row: 4">1</b>
-    <div class="name script" style="grid-row: 4">Before script<small>only when the diagram has one</small></div>
-    <div class=what style="grid-row: 4">Makes or places elements before layout, with the helpers schedule(), timeline() and sequence().</div>
+  <b class=stn id=s2 style="grid-row: 5">2</b>
+  <div class=name style="grid-row: 5">Utility classes<small>graphally's engine</small></div>
+  <div class=what style="grid-row: 5">The classes the page uses become CSS; a class that reads like a utility but means nothing is reported.</div>
 
-    <b class=stn id=s2 style="grid-row: 5">2</b>
-    <div class=name style="grid-row: 5">Utility classes</div>
-    <div class=what style="grid-row: 5">The classes the page uses become CSS; a class that reads like a utility but means nothing is reported.</div>
+  <b class="stn browser" id=s3 style="grid-row: 6">3</b>
+  <div class="name browser" style="grid-row: 6">Lay out<small>the browser, by itself</small></div>
+  <div class=what style="grid-row: 6">Building blocks and shapes are defaults with zero specificity, so any rule of the author wins.</div>
 
-    <b class="stn browser" id=s3 style="grid-row: 6">3</b>
-    <div class="name browser" style="grid-row: 6">Lay out<small>the browser, by itself</small></div>
-    <div class=what style="grid-row: 6">Building blocks and shapes are defaults with zero specificity, so any rule of the author wins.</div>
+  <b class=stn id=s4 style="grid-row: 7">4</b>
+  <div class=name style="grid-row: 7">Read geometry<small>graphally's engine</small></div>
+  <div class=what style="grid-row: 7">Every element's box, and every line of text with its own position and baseline.</div>
 
-    <b class=stn id=s4 style="grid-row: 7">4</b>
-    <div class=name style="grid-row: 7">Read geometry</div>
-    <div class=what style="grid-row: 7">Every element's box, and every line of text with its own position and baseline.</div>
+  <b class=stn id=s5 style="grid-row: 8">5</b>
+  <div class=name style="grid-row: 8">Route<small>graphally's engine</small></div>
+  <div class=what style="grid-row: 8">The JSON connections, at right angles, around the boxes.</div>
 
-    <b class=stn id=s5 style="grid-row: 8">5</b>
-    <div class=name style="grid-row: 8">Route</div>
-    <div class=what style="grid-row: 8">The JSON connections, at right angles, around the boxes.</div>
+  <b class="stn script" id=s6 style="grid-row: 9">6</b>
+  <div class="name script" style="grid-row: 9">Drawing script<small>only when the diagram has one</small></div>
+  <div class=what style="grid-row: 9">Runs with the geometry of every element and draws what has no box: arrows, gates, drawn lines and tracks, dependency lines, text, shapes.</div>
 
-    <b class="stn script" id=s6 style="grid-row: 9">6</b>
-    <div class="name script" style="grid-row: 9">Drawing script<small>only when the diagram has one</small></div>
-    <div class=what style="grid-row: 9">Runs with the geometry of every element and draws what has no box: arrows, gates, drawn lines and tracks, dependency lines, text, shapes.</div>
+  <b class=stn id=s7 style="grid-row: 10">7</b>
+  <div class=name style="grid-row: 10">Render<small>graphally's engine</small></div>
+  <div class=what style="grid-row: 10">SVG with colours as theme tokens, icons as reusable symbols, shapes drawn from path templates over the boxes the browser gave them.</div>
 
-    <b class=stn id=s7 style="grid-row: 10">7</b>
-    <div class=name style="grid-row: 10">Render</div>
-    <div class=what style="grid-row: 10">SVG with colours as theme tokens, icons as reusable symbols, shapes drawn from path templates over the boxes the browser gave them.</div>
+  <b class="stn check" id=s8 shape=diamond style="grid-row: 11">8</b>
+  <div class=name style="grid-row: 11">Check<small>graphally's engine</small></div>
+  <div class=what style="grid-row: 11">Unknown ids, icons, shapes and classes; crowded labels; overlapping lines and text; content wider than the page. <b>Each problem is one line that names its fix.</b></div>
 
-    <b class="stn check" id=s8 shape=diamond style="grid-row: 11">8</b>
-    <div class=name style="grid-row: 11">Check</div>
-    <div class=what style="grid-row: 11">Unknown ids, icons, shapes and classes; crowded labels; overlapping lines and text; content wider than the page. <b>Each problem is one line that names its fix.</b></div>
+  <div class=foot></div>
+  <div class=gap style="grid-row: 13"></div>
 
-    <div class=foot></div>
-    <div class=gap style="grid-row: 13"></div>
-
-    <span class="disc out" id=svg style="grid-row: 14"><icon name="ph:file-svg"></icon></span>
-    <div class="fname out" style="grid-row: 14">diagram.svg<span>done</span></div>
-
-    <div class=key><span class=kh>Stages</span><span><i></i>graphally's engine</span><span><i class=browser></i>the browser, by itself</span><span><i class=script></i>the diagram's own script, only when it has one</span></div>
-  </div>
+  <span class="disc out" id=svg style="grid-row: 14"><icon name="ph:file-svg"></icon></span>
+  <div class="fname out" style="grid-row: 14">diagram.svg<span>done</span></div>
 </div>
 <script type="graphally">
 const s8 = el('s8'), agent = el('agent'), gx = agent.center.x;

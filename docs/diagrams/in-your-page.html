@@ -1,0 +1,153 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<!--
+Design
+1. The point: web developers putting diagrams in a page of their own, and worried about CSS
+   collisions, see that every diagram is sealed: the page's CSS stops at its edge, and the one
+   thing that crosses is the theme's tokens, set on the box it is drawn in (.graphally-view).
+2. The hero, three candidates:
+   - from the structure: walls with one door. The page holds sealed diagrams; the page's rules
+     hit each wall and stop, the token rule passes through a port in every wall.
+   - from the reader's world: the DOM tree in devtools, each <diagram> with a #shadow-root line
+     the cascade stops at, and custom properties seeping through.
+   - from the main number: ten diagram tiles, each with its own .card and #api, under one
+     script tag.
+   Chosen: walls with one door, drawn as the reader's own page. A page column holds the script
+   once at its head, the page's text, a .card of its own and three sealed diagrams, each with
+   a .card and an #api of its own. The page's stylesheet on the left reaches the page's .card
+   but stops in a bar at every diagram's wall; the token rule on the right passes through a gap
+   in every wall, and every diagram's accent is its red: the only red on the page.
+3. The numbers: none to compare. One script, any number of diagrams: written.
+4. The rest: callouts beside what they explain (stops, reaches, gets in), the reader's light or
+   dark setting as a small switch under the token rule.
+5. The build: a three-column grid, the page a tinted field in the middle; the combs drawn in
+   the script, level into each wall; the ports are short strokes of the card's colour over the
+   wall.
+-->
+<diagram background="none" width=832 fonts="JetBrains Mono:500,600">
+<style>
+  code, .mono { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+  .red { color: #e30613; }
+
+  .stage { display: grid; grid-template-columns: 188px 1fr 188px; column-gap: 40px; align-items: start; }
+  .left, .right { align-self: stretch; display: flex; flex-direction: column; }
+  .label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; padding-bottom: 6px; border-bottom: 1px solid var(--rule); margin-bottom: 10px; }
+  .src { font-size: 11.5px; line-height: 19px; white-space: pre; color: var(--ink); }
+  .src .c { color: var(--muted); }
+  .aside { font-size: 11.5px; line-height: 16px; color: var(--muted); margin-top: 10px; }
+  #tok + .aside { margin-top: 24px; }
+  .aside code { white-space: nowrap; }
+  .aside b { display: block; font-weight: 600; color: var(--ink); }
+  .aside b.red { color: #e30613; }
+  .note { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); margin-right: 66px; width: 186px; font-size: 11.5px; line-height: 16px; color: var(--muted); }
+  .note b { display: block; color: var(--ink); font-weight: 600; }
+
+  /* The reader's page */
+  .page { background: var(--wash); border-radius: 10px; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .script { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .script code { font-size: 11.5px; padding: 4px 8px; border-radius: 4px; background: var(--card); border: 1px solid var(--rule); }
+  .once { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--ink); margin-right: 2px; }
+  .scriptnote { font-size: 11px; line-height: 15px; color: var(--muted); margin-top: -8px; }
+  .text { display: flex; flex-direction: column; gap: 6px; }
+  .text i { height: 6px; border-radius: 3px; background: var(--rule); }
+  .pagecard { position: relative; border: 3px solid var(--ink); padding: 8px 12px; font-size: 12px; }
+  .pagecard .note { margin-right: 62px; }
+  .pagecard code { font-weight: 600; }
+
+  /* A diagram: drawn in .graphally-view, sealed */
+  .view { position: relative; background: var(--card); border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; border-radius: 6px; padding: 10px 14px 14px; margin: 4px; }
+  .vhead { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; color: var(--muted); margin-bottom: 10px; }
+  .vhead code { font-size: 10.5px; }
+  .vhead code b { color: var(--ink); font-weight: 600; }
+  .mini { display: flex; align-items: center; gap: 34px; }
+  .mini .acc { margin-left: auto; }
+  .m { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; padding: 5px 10px; border: 1.5px solid var(--line); border-radius: 4px; background: var(--card); }
+  .m.acc { border-color: #e30613; color: #fdfdfd; background: #e30613; }
+  .more { border: 1.5px dashed var(--line); border-radius: 6px; padding: 10px; text-align: center; font-size: 12px; color: var(--muted); margin: 4px; }
+
+  .theme { margin-top: auto; }
+  .modes { display: flex; border: 1.5px solid var(--line); border-radius: 6px; overflow: hidden; width: max-content; }
+  .mode { display: flex; align-items: center; gap: 6px; padding: 5px 10px; font-size: 12px; background: #fdfdfd; color: #1a1a1a; }
+  .mode.dark { background: #212830; color: #e3e8f3; }
+  .mode icon { width: 15px; height: 15px; }
+</style>
+
+<div class=stage>
+  <div class=left>
+    <div class=label>Your page's CSS</div>
+    <div class="src mono" id=css><span class=c>/* site.css */</span>
+.card { border: 3px solid; }
+#api  { display: none; }
+svg   { max-width: 50%; }</div>
+  </div>
+
+  <div class=page id=page>
+    <div class=script>
+      <code>&lt;script src=&quot;…/graphally.min.js&quot;&gt;&lt;/script&gt;</code>
+    </div>
+    <div class=scriptnote><span class=once>Once</span> per page, from jsDelivr or a committed copy</div>
+    <div class=text><i style="width: 92%"></i><i style="width: 70%"></i></div>
+    <div class=view id=v1>
+      <div class=note><b>Stops at every diagram</b>each is drawn in a shadow root of its own</div>
+      <div class=vhead><code>&lt;diagram&gt;</code><code>&lt;style&gt; <b>.card</b> { … }</code></div>
+      <div class=mini><span class=m id=a1>.card</span><span class=m id=b1>#api</span><span class="m acc" id=c1>var(--woad)</span></div>
+    </div>
+    <div class=text><i style="width: 86%"></i><i style="width: 54%"></i></div>
+    <div class=pagecard id=pc>the page's own <code>.card</code><div class=note><b>Reaches the page's own .card</b>and gives it the 3px border</div></div>
+    <div class=view id=v2>
+      <div class=note><b>Hides no diagram's #api</b>and leaves each diagram's .card the look its own &lt;style&gt; gives it</div>
+      <div class=vhead><code>&lt;diagram&gt;</code><code>&lt;style&gt; <b>.card</b> { … }</code></div>
+      <div class=mini><span class=m id=b2>#api</span><span class=m id=a2>.card</span><span class="m acc" id=c2>var(--woad)</span></div>
+    </div>
+    <div class=view id=v3>
+      <div class=vhead><code>&lt;diagram&gt;</code><code>&lt;style&gt; <b>.card</b> { … }</code></div>
+      <div class=mini><span class=m id=a3>.card</span><span class=m id=b3>#api</span><span class="m acc" id=c3>var(--woad)</span></div>
+    </div>
+    <div class=more>… any number more, each with its own <code>&lt;style&gt;</code>, scripts, connections and ids</div>
+  </div>
+
+  <div class=right>
+    <div class="label red">The one way in</div>
+    <div class="src mono" id=tok><span class=c>/* the theme's tokens */</span>
+.graphally-view {
+  --woad: <span class=red>#e30613</span>;
+}</div>
+    <div class=aside><b class=red>Gets into every diagram</b>set on the box each is drawn in: <code>--woad</code>, the accent blue, turns red in all of them</div>
+    <div class=theme>
+      <div class=label>And the reader's theme</div>
+      <div class=modes><span class=mode><icon name="ph:sun"></icon>light</span><span class="mode dark"><icon name="ph:moon"></icon>dark</span></div>
+      <div class=aside>the viewer draws each diagram light or dark, as the reader's system is set, and redraws it when the setting changes</div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json">
+[
+  ["a1", "b1"], ["b1", "c1"], ["b2", "a2"], ["a2", "c2"], ["a3", "b3"], ["b3", "c3"]
+]
+</script>
+<script type="graphally">
+// The page's CSS: a comb from under site.css, reaching the page's .card, stopping in a bar at every wall.
+const css = el('css'), tx = el('page').x - 20, y0 = css.bottom.y + 10;
+const walls = ['v1', 'v2', 'v3'].map(id => el(id));
+draw.moveTo(pt(css.x, y0)).lineTo(pt(tx, y0)).lineTo(pt(tx, walls[2].center.y)).style({ color: 'ink', width: 1.6 });
+for (const w of walls) {
+  const y = w.center.y, x = w.x - 7;
+  draw.moveTo(pt(tx, y)).lineTo(pt(x, y)).style({ color: 'line', width: 1.6 });
+  draw.moveTo(pt(x, y - 9)).lineTo(pt(x, y + 9)).style({ color: 'ink', width: 3, cap: 'butt' });
+}
+arrow(pt(tx, el('pc').center.y), el('pc').left, { color: 'ink', width: 1.6 });
+
+// The theme's tokens: a comb from under the rule, through a gap in every wall, to what uses var(--woad).
+const tok = el('tok'), rx = el('page').right.x + 20, r0 = tok.bottom.y + 10;
+draw.moveTo(pt(tok.right.x - 2, r0)).lineTo(pt(rx, r0)).lineTo(pt(rx, el('c3').center.y)).style({ color: '#e30613', width: 1.8 });
+for (const [v, c] of [['v1', 'c1'], ['v2', 'c2'], ['v3', 'c3']]) {
+  const y = el(c).center.y, wall = el(v).right.x;
+  draw.moveTo(pt(wall - 1, y - 9)).lineTo(pt(wall - 1, y + 9)).style({ color: 'card', width: 3, cap: 'butt' });
+  draw.moveTo(pt(wall + 3.5, y - 9)).lineTo(pt(wall + 3.5, y + 9)).style({ color: 'wash', width: 2, cap: 'butt' });
+  arrow(pt(rx, y), el(c).right, { color: '#e30613', width: 1.8 });
+}
+</script>
+</diagram>

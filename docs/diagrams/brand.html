@@ -1,0 +1,193 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
+<script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
+<!--
+Design
+1. The point. Reader: a team whose diagrams must carry the company's fonts, icons and colours,
+   reading the graphally guide. What it must see: two lines in each diagram bring in the company's
+   look, the icon set from the brand folder beside the diagrams and the house style from next to
+   them (which loads the fonts from the brand folder); the shared house style is what makes the set
+   look alike.
+2. The hero. (a) Three coloured threads, one per part, run from where each part lives through a
+   diagram's source to the render (the content's structure: a few sources supply many diagrams).
+   (b) A bus bar every diagram plugs into (the reader's world). (c) The same set of figures twice:
+   four looks, then one (the contrast the house style makes). Chosen: (a), with (c) as the strip
+   under it, the two rows column-aligned so each figure is compared with itself.
+3. The numbers. Two lines, three parts, written; nothing measured, so nothing drawn to scale.
+4. The rest. The font thread drops from the brand folder into the house style's @font-face, enters
+   the diagram with the include, and forks at the render: embedded, or left out with
+   embed-fonts="no". The house style sits next to the diagrams because an include reads only the
+   diagram's own folder and below.
+5. The build. Three grid columns: the brand folder (cut with clip-path) over the house style, the
+   diagram's source centred beside them, the render's notes; the threads drawn by the script gather
+   into the source's two lines and fan out again; thumbnails as small pages.
+-->
+<diagram width=1040 background="none" fonts="Space Grotesk:500,700; JetBrains Mono:400,600; Fraunces:600; Oswald:600">
+<style>
+  :root { --mono: 'JetBrains Mono', monospace; --brandface: 'Space Grotesk', sans-serif; }
+  .t-ic { color: var(--teal); } .t-fo { color: var(--purple); } .t-hs { color: var(--woad); }
+
+  .matrix { display: grid; grid-template-columns: 338px 338px 1fr; column-gap: 50px; }
+  .colhead { grid-row: 1; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
+  .tab { position: absolute; left: 14px; top: 0; font: 600 12px/16px var(--mono); color: var(--ink); }
+
+  .folder { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 6px; background: var(--wash); padding: 34px 18px 12px;
+            clip-path: polygon(0 0, 92px 0, 108px 16px, 100% 16px, 100% 100%, 0 100%); position: relative; }
+  .part { display: grid; grid-template-columns: 58px 1fr; column-gap: 12px; align-items: center; padding: 8px 0; }
+  .glyph { display: flex; align-items: center; justify-content: center; }
+  .icons4 { display: grid; grid-template-columns: repeat(2, 22px); gap: 6px; }
+  .icons4 icon { width: 22px; height: 22px; color: var(--teal); }
+  .specimen { font: 700 36px/40px var(--brandface); color: var(--purple); }
+  .fname { font: 600 12px/17px var(--mono); }
+  .nw { white-space: nowrap; }
+  .fdesc { font-size: 12px; line-height: 16px; color: var(--muted); margin-top: 2px; }
+
+  .sheet { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; position: relative; }
+  .sheet .tab { left: 14px; top: 10px; color: var(--muted); }
+  .hsheet { grid-column: 1; grid-row: 3; margin-top: 30px; padding: 34px 0 12px; }
+  .src { grid-column: 2; grid-row: 2 / span 3; align-self: center; padding: 34px 0 12px;
+         box-shadow: 6px -6px 0 -1px var(--card), 6px -6px 0 0 var(--rule), 12px -12px 0 -1px var(--card), 12px -12px 0 0 var(--rule); }
+  .code { font: 400 11.5px/18px var(--mono); color: var(--ink); white-space: pre; padding: 0 14px; }
+  .code.dim { color: var(--muted); }
+  .hl { padding: 3px 14px; font-weight: 600; }
+  .hl.ic { background: color-mix(in srgb, var(--teal) 14%, var(--card)); color: var(--teal); }
+  .hl.fo { background: color-mix(in srgb, var(--purple) 14%, var(--card)); color: var(--purple); }
+  .hl.hs { background: color-mix(in srgb, var(--woad) 14%, var(--card)); color: var(--woad); }
+  #c-include { padding: 7px 14px; margin-top: 6px; }
+  .why { grid-column: 1; grid-row: 4; align-self: start; margin-top: 10px; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .why b { color: var(--woad); font-weight: 600; }
+  .why code { font: 600 11.5px var(--mono); }
+
+  .out { grid-column: 3; font-size: 13px; line-height: 18px; color: var(--ink); }
+  .out b { font-weight: 600; }
+  .out small { display: block; font-size: 12px; line-height: 16px; color: var(--muted); margin-top: 3px; }
+  .out code { font: 600 12px var(--mono); }
+  #r-icons { grid-row: 2; align-self: center; }
+  .pair { display: flex; gap: 8px; margin-bottom: 6px; }
+  .pair icon { width: 26px; height: 26px; }
+  .fork { grid-row: 3 / span 2; align-self: start; padding-top: 24px; display: flex; flex-direction: column; gap: 18px; }
+
+  .set { margin-top: 40px; display: grid; grid-template-columns: 256px 8px repeat(4, 1fr); column-gap: 22px; row-gap: 18px; align-items: center; }
+  .sethead { grid-column: 1 / -1; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  .rowlabel { grid-column: 1; font-size: 13px; line-height: 18px; font-weight: 600; }
+  .rowlabel small { display: block; font-weight: 400; font-size: 12px; line-height: 16px; color: var(--muted); margin-top: 3px; }
+  .page { height: 104px; border: 1px solid var(--rule); border-radius: 4px; background: var(--card); padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; --c: var(--ink); }
+  .page .hd { display: flex; align-items: center; gap: 6px; }
+  .page .aa { font-size: 17px; line-height: 18px; color: var(--c); }
+  .page .bar { height: 5px; width: 56px; border-radius: 3px; background: var(--rule); }
+  .page .hd icon { width: 16px; height: 16px; color: var(--c); margin-left: auto; }
+  .page .body { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .flow { display: flex; align-items: center; }
+  .flow i { width: 26px; height: 18px; background: var(--c); border-radius: var(--r, 4px); }
+  .flow b { width: 12px; height: 2px; background: var(--c); }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 40px; }
+  .bars i { width: 14px; background: var(--c); border-radius: var(--r, 2px) var(--r, 2px) 0 0; }
+  .tline { position: relative; width: 120px; height: 30px; }
+  .tline .ax { position: absolute; left: 0; right: 0; top: 14px; height: 2px; background: var(--c); }
+  .tline .dot { position: absolute; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+  .tree { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .tree .root { width: 30px; height: 14px; background: var(--c); border-radius: var(--r, 3px); }
+  .tree .stem { width: 2px; height: 7px; background: var(--c); }
+  .tree .bus { width: 76px; height: 2px; background: var(--c); }
+  .tree .kids { display: flex; gap: 14px; }
+  .tree .kids span { display: flex; flex-direction: column; align-items: center; }
+  .tree .kids i { width: 2px; height: 7px; background: var(--c); }
+  .tree .kids b { width: 20px; height: 12px; background: var(--c); border-radius: var(--r, 3px); }
+
+  .own1 { --c: var(--amber); } .own1 .aa { font-family: 'Fraunces', serif; font-weight: 600; }
+  .own2 { --c: var(--green); --r: 0; } .own2 .aa { font-family: 'Oswald', sans-serif; font-weight: 600; }
+  .own3 { --c: var(--rust); --r: 9px; } .own3 .aa { font-family: var(--mono); }
+  .own4 { --c: var(--muted); --r: 0; } .own4 .aa { font-weight: 700; }
+  .house { --c: var(--woad); --r: 4px; border-color: color-mix(in srgb, var(--woad) 45%, var(--card)); }
+  .house .aa { font-family: var(--brandface); font-weight: 700; }
+</style>
+
+<div class=matrix>
+  <div class=colhead style="grid-column:1">Beside the diagrams</div>
+  <div class=colhead style="grid-column:2">In each diagram's source</div>
+  <div class=colhead style="grid-column:3">At the render</div>
+
+  <div class=folder>
+    <span class=tab>brand/</span>
+    <div class=part id=f-icons>
+      <div class="glyph icons4"><icon name="ph:shield"></icon><icon name="ph:cloud"></icon><icon name="ph:database"></icon><icon name="ph:user"></icon></div>
+      <div><div class="fname t-ic">icons/</div><div class=fdesc>a folder of SVG files, or one sprite</div></div>
+    </div>
+    <div class=part id=f-fonts>
+      <div class=glyph><span class=specimen id=aa>Aa</span></div>
+      <div><div class="fname t-fo">fonts/</div><div class=fdesc>the files the licence covers: <span class=nw>AcmeSans.woff2</span>, …</div></div>
+    </div>
+  </div>
+
+  <div class="sheet hsheet">
+    <span class=tab>diagrams/house-style.html</span>
+    <div class=code>&lt;style&gt;</div>
+    <div class="code hl fo" id=h-fonts>  @font-face { font-family: 'Acme Sans';
+    src: url(../brand/fonts/AcmeSans.woff2); }</div>
+    <div class="code hl hs" id=h-style>  :root { --acme-blue: #0b5cad; … }
+  .stage { border-radius: 4px; … }</div>
+    <div class=code>&lt;/style&gt;</div>
+  </div>
+  <div class=why><b>Next to the diagrams, not in brand/:</b> an <code>&lt;include&gt;</code> reads only the diagram's own folder and below it.</div>
+
+  <div class="sheet src">
+    <span class=tab>diagrams/network.html</span>
+    <div class="code hl ic" id=c-icons>&lt;diagram icon-sets="acme: ../brand/icons"&gt;</div>
+    <div class="code hl hs" id=c-include>  &lt;include src="house-style.html"&gt;&lt;/include&gt;</div>
+    <div class="code dim">  …</div>
+    <div class="code hl ic" id=c-use>  &lt;icon name="acme:shield"&gt;&lt;/icon&gt;</div>
+    <div class="code dim">  …</div>
+    <div class="code dim">&lt;/diagram&gt;</div>
+  </div>
+
+  <div class=out id=r-icons>
+    <div class=pair><icon name="ph:shield" style="color:var(--woad)"></icon><icon name="ph:shield" style="color:var(--rust)"></icon></div>
+    <b>One-colour icons take the colour the CSS gives them</b>
+  </div>
+  <div class="out fork">
+    <div id=r-embed><b>Text measured in Acme Sans, the font embedded in the SVG</b></div>
+    <div id=r-noembed><b><code>embed-fonts="no"</code> where the licence forbids embedding:</b><small>the file stays out, and the reader's machine must have the font</small></div>
+    <div id=r-style><b>The palette and the shared classes, the same in every diagram that includes the house style</b></div>
+  </div>
+</div>
+
+<div class=set>
+  <div class=sethead>What the house style does to a set of diagrams</div>
+  <div class=rowlabel>Without a shared style<small>the agent designs each figure for its content and reader: a look of its own</small></div>
+  <div class="page own1" style="grid-column:3"><div class=hd><span class=aa>Aa</span><i class=bar></i><icon name="ph:lightning-fill"></icon></div><div class=body><div class=flow><i></i><b></b><i></i><b></b><i></i></div></div></div>
+  <div class="page own2"><div class=hd><span class=aa>Aa</span><i class=bar></i><icon name="ph:leaf"></icon></div><div class=body><div class=bars><i style="height:40%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:100%"></i></div></div></div>
+  <div class="page own3"><div class=hd><span class=aa>Aa</span><i class=bar></i><icon name="ph:fire-bold"></icon></div><div class=body><div class=tline><i class=ax></i><i class=dot style="left:6px"></i><i class=dot style="left:52px"></i><i class=dot style="left:100px"></i></div></div></div>
+  <div class="page own4"><div class=hd><span class=aa>Aa</span><i class=bar></i><icon name="ph:cube-thin"></icon></div><div class=body><div class=tree><i class=root></i><i class=stem></i><i class=bus></i><div class=kids><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></div></div></div></div>
+
+  <div class="rowlabel t-hs">With house-style.html<small>the set looks alike: one palette, one font, one icon set</small></div>
+  <div class="page house" style="grid-column:3"><div class=hd><span class=aa>Aa</span><i class=bar></i><icon name="ph:shield"></icon></div><div class=body><div class=flow><i></i><b></b><i></i><b></b><i></i></div></div></div>
+  <div class="page house"><div class=hd><span class=aa>Aa</span><i class=bar></i><icon name="ph:shield"></icon></div><div class=body><div class=bars><i style="height:40%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:100%"></i></div></div></div>
+  <div class="page house"><div class=hd><span class=aa>Aa</span><i class=bar></i><icon name="ph:shield"></icon></div><div class=body><div class=tline><i class=ax></i><i class=dot style="left:6px"></i><i class=dot style="left:52px"></i><i class=dot style="left:100px"></i></div></div></div>
+  <div class="page house"><div class=hd><span class=aa>Aa</span><i class=bar></i><icon name="ph:shield"></icon></div><div class=body><div class=tree><i class=root></i><i class=stem></i><i class=bus></i><div class=kids><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></div></div></div></div>
+</div>
+
+<script type="graphally">
+// Both sources gather into the diagram's two lines, and fan out again at the render.
+const folder = el('.folder'), hs = el('.hsheet'), src = el('.src'), w = { width: 2, radius: 8, turn: 'straight' };
+const y1 = el('#c-icons').center.y, inc = el('#c-include'), yp = inc.center.y - 6, yw = inc.center.y + 6;
+const gx = folder.right.x, sl = src.left.x;
+// Icons: from the brand folder into the icon-sets line.
+const yi = el('#f-icons').center.y;
+line([pt(gx, yi), pt(gx + 20, yi), pt(gx + 20, y1), pt(sl, y1)], { ...w, color: 'teal' });
+// Fonts: down from the brand folder into the house style's @font-face.
+const xa = el('#aa').center.x;
+arrow(pt(xa, folder.bottom.y), pt(xa, hs.top.y), { width: 2, color: 'purple' });
+// The include brings the house style in: its fonts above, its palette and classes below.
+const yf = el('#h-fonts').center.y, ys = el('#h-style').center.y;
+line([pt(gx, yf), pt(gx + 20, yf), pt(gx + 20, yp), pt(sl, yp)], { ...w, color: 'purple' });
+line([pt(gx, ys), pt(gx + 34, ys), pt(gx + 34, yw), pt(sl, yw)], { ...w, color: 'woad' });
+// At the render: icons up, the font straight on (or left out), the palette and classes down.
+const xs = src.right.x, xr = el('#r-embed').left.x - 4;
+const ri = el('#r-icons'), ye = el('#r-embed').center.y, yn = el('#r-noembed').top.y + 9, yst = el('#r-style').top.y + 9;
+line([pt(xs, y1), pt(xs + 34, y1), pt(xs + 34, ri.center.y), pt(ri.left.x - 4, ri.center.y)], { ...w, color: 'teal' });
+line([pt(xs, yp), pt(xs + 20, yp), pt(xs + 20, ye), pt(xr, ye)], { ...w, color: 'purple' });
+line([pt(xs + 20, ye), pt(xs + 20, yn), pt(xr, yn)], { ...w, color: 'purple', dashed: true });
+line([pt(xs, yw), pt(xs + 8, yw), pt(xs + 8, yst), pt(xr, yst)], { ...w, color: 'woad' });
+</script>
+</diagram>

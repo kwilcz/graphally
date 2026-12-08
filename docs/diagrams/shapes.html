@@ -16,23 +16,15 @@ Design
    markers" becomes the layout.
 3. The numbers. 29 general and 71 BPMN names of 100: written large at each field, and a strip
    of 100 marks, one per name, to scale. Family counts written in each heading.
-4. The rest. Blue = marker words (the subtitle says so), grey = CSS on a named shape (call
-   activity, event subprocess). A note: aliases; a blank table cell is a combination not listed.
+4. The rest. Blue = marker words, grey = CSS on a named shape (call activity, event
+   subprocess): both said at the head of the BPMN field. A note: aliases; a blank table cell
+   is a combination not listed.
 5. The build. One 11-column grid shared by both fields; families as subgrids; the event table a
    grid of 13 trigger columns with angled headings; shapes drawn bare with shape=.
 -->
 <diagram background="none" width=832>
 <style>
   :root { --name-font: 'Inter', sans-serif; }
-  .head { padding: 0 11px 18px; }
-  .kicker { font: 600 10px Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .kicker code { font: 700 12.5px var(--name-font); letter-spacing: 0; text-transform: none; color: var(--ink); }
-  .title { margin-top: 6px; font: 700 21px/26px Inter; color: var(--ink); letter-spacing: -.01em; }
-  .title span { color: var(--woad); }
-  .lede { margin-top: 6px; max-width: 700px; font: 400 12.5px/18px Inter; color: var(--muted); }
-  .lede code { font: 700 12.5px var(--name-font); color: var(--ink); }
-  .lede em { font: 700 12.5px var(--name-font); font-style: normal; color: var(--woad); }
-
   .field { padding: 14px 11px 18px; border-radius: 10px; background: var(--wash); }
   .field.bpmn { background: var(--lane-a); margin-top: 12px; }
   .fhead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
@@ -40,6 +32,7 @@ Design
   .bpmn .fhead b { color: var(--woad); }
   .fhead span { font: 600 13px Inter; color: var(--ink); }
   .fhead small { font: 400 11.5px Inter; color: var(--muted); }
+  .fhead small em { font: 700 11.5px var(--name-font); font-style: normal; color: var(--woad); }
 
   .sheet { display: grid; grid-template-columns: repeat(11, 70px); column-gap: 4px; row-gap: 14px; }
   .fam { display: grid; grid-template-columns: subgrid; align-content: start; }
@@ -111,12 +104,6 @@ Design
   .ring { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--woad); display: flex; align-items: center; justify-content: center; }
 </style>
 
-<div class=head>
-  <div class=kicker>graphally design · <code>shape="…"</code></div>
-  <div class=title>100 shape names: 29 general shapes, <span>71 for BPMN 2.0</span></div>
-  <div class=lede>The first word of a name draws the shape over the element's box, filled with its background and outlined with its border; <em>blue words</em> after it add markers. Each drawing is the name on its own, at its default fill and outline.</div>
-</div>
-
 <div class=field>
   <div class=fhead><b>29</b><span>general shapes</span><small>for any figure, flowcharts included</small></div>
   <div class=sheet>
@@ -164,7 +151,7 @@ Design
 </div>
 
 <div class="field bpmn">
-  <div class=fhead><b>71</b><span>BPMN 2.0 names</span><small>and two activities drawn with CSS on a named shape, in grey</small></div>
+  <div class=fhead><b>71</b><span>BPMN 2.0 names</span><small>and two activities drawn with CSS on a named shape, in grey; <em>blue words</em> after a name add markers</small></div>
   <div class=sheet>
     <div class="fam s11"><h3>Activities<b>11</b></h3>
       <div class=c><b><i shape=task></i></b><code>task</code></div>

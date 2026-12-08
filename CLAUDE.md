@@ -25,6 +25,9 @@ freely, or freely within a notation), that look becomes what the skill does by d
 - Render samples with the viewer header, `--png2x --themes`, and `--recompute` after a redesign.
   Every sample and docs figure has `background="none"`, so it sits on GitHub's white and dark
   pages (`#0d1117`, `#212830`) without a box; check a new one on all three grounds.
+- A page shows a figure's two copies as
+  `<img src="….svg#gh-light-mode-only"><img src="…-dark.svg#gh-dark-mode-only">`: GitHub shows
+  the one for the reader's GitHub theme, where `<picture>` follows the system theme instead.
 - After an engine change, rebuild the viewer (`node tools/build-viewer.mjs`); before committing
   engine or docs changes, run `node tools/test.mjs`.
 - The installed graphally plugin can be an older release than this repository: test the skill
