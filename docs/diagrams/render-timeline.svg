@@ -90,7 +90,7 @@
 <rect x="560" y="264" width="1" height="5" rx="0" style="fill: var(--line)"></rect>
 <text x="549.5" y="283" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">400</text>
 <rect x="652.5" y="264" width="1" height="5" rx="0" style="fill: var(--line)"></rect>
-<text x="642.2" y="283" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">500</text>
+<text x="642.3" y="283" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">500</text>
 <rect x="745" y="264" width="1" height="5" rx="0" style="fill: var(--line)"></rect>
 <text x="734.6" y="283" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 400; fill: var(--muted)">600</text>
 <rect x="837.5" y="264" width="1" height="5" rx="0" style="fill: var(--line)"></rect>
