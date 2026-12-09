@@ -7,27 +7,26 @@ import { SKILL_ROOT } from '../skill-root.mjs';
 
 const has = (object, key) => Object.hasOwn(object || {}, key);
 
+// An override of the previous render that the next no longer has, on a box or a connection that
+// is still there: its attribute was removed ("attribute removed"). One whose box or connection
+// is gone was removed with it, by the author: nothing to say.
 function droppedNudges(previous, next) {
   return Object.keys(previous.overrides?.nodes || {})
-    .filter((id) => !has(next.overrides?.nodes, id))
-    .map((id) => `  note: override dropped: nudge on ${id} (${has(next.nodes, id) ? 'attribute' : 'node'} removed)`);
+    .filter((id) => !has(next.overrides?.nodes, id) && has(next.nodes, id))
+    .map((id) => `  note: override dropped: nudge on ${id} (attribute removed)`);
 }
 
 function droppedSides(previous, next) {
   return Object.entries(previous.overrides?.edges || {}).flatMap(([key, was]) => {
+    if (!has(next.edges, key)) return [];
     const now = next.overrides?.edges?.[key];
-    if (!now) {
-      const removed = has(next.edges, key) ? 'attribute' : 'connection';
-      return [`  note: override dropped: sides of ${key} (${removed} removed)`];
-    }
+    if (!now) return [`  note: override dropped: sides of ${key} (attribute removed)`];
     return ['out', 'in']
       .filter((end) => was[end] && !now[end])
       .map((end) => `  note: override dropped: ${end} side of ${key} (attribute removed)`);
   });
 }
 
-// One line per override of the previous render that the next no longer has. A box or connection
-// that is gone is "removed"; one that is still there lost its override ("attribute removed").
 const droppedOverrides = (previous, next) => [...droppedNudges(previous, next), ...droppedSides(previous, next)];
 
 const counted = (count) => `${count} warning${count > 1 ? 's' : ''}`;
@@ -61,15 +60,36 @@ function problemLine({ rule, hint, warn, ...fields }) {
 }
 
 // Icons from a pack that is not downloaded are one note, not a problem to fix. A warning (warn:
-// true) is printed but passes: what it finds may be meant.
+// true) is printed but passes: what it finds may be meant. A note (a warning with a note: the
+// room the engine gave by itself, a page or a gap widened) says what was done; nothing is asked.
 function sortProblems(all) {
   const offline = all.filter((problem) => problem.rule === 'unknown-icon' && /not downloaded/.test(problem.hint || ''));
   const rest = all.filter((problem) => !offline.includes(problem));
   return {
     offline,
-    problems: rest.filter((problem) => !problem.warn),
-    warnings: rest.filter((problem) => problem.warn),
+    notes: rest.filter((problem) => problem.note),
+    problems: rest.filter((problem) => !problem.warn && !problem.note),
+    warnings: rest.filter((problem) => problem.warn && !problem.note),
   };
+}
+
+// --boxes: every element with an id, as x, y, width and height, and each line's two ends, as the
+// SVG draws them, so that geometry is read here rather than searched for in the SVG.
+const pairsOf = (d) => [...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map((match) => `${match[1]},${match[2]}`);
+function boxLines(svg) {
+  const layout = readLayout(svg),
+    lines = [];
+  for (const [id, [x, y, w, h]] of Object.entries(layout?.nodes || {}))
+    lines.push(`  box: ${id}  x=${x} y=${y} w=${w} h=${h}`);
+  for (const [, tag, d] of svg.matchAll(/<g (data-edge="[^"]*"[^>]*)><path d="([^"]+)"/g)) {
+    const key = /data-edge="([^"]*)"/.exec(tag)[1].replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+    const [out, inn] = (/data-sides="([^"]*)"/.exec(tag)?.[1] || ',').split(','),
+      points = pairsOf(d);
+    if (!points.length) continue;
+    const side = (name) => (name ? ` (${name})` : '');
+    lines.push(`  line: ${key}  from ${points[0]}${side(out)}  to ${points.at(-1)}${side(inn)}`);
+  }
+  return lines;
 }
 
 // With --json, the diagram's result as one line, whatever its problems.
@@ -78,11 +98,13 @@ export function reportDiagram(job, result, svg, previous, options) {
     job.out.push(JSON.stringify({ ...result, svg }));
     return;
   }
-  const { offline, problems, warnings } = sortProblems(result.problems);
+  const { offline, notes, problems, warnings } = sortProblems(result.problems);
   job.out.push(summaryLine(result, svg, problems, warnings));
   const now = result.snapshot || readLayout(result.svg);
   if (previous && now) job.out.push(...droppedOverrides(previous, now));
   if (offline.length) job.out.push(offlineNote(offline));
+  job.out.push(...notes.map((problem) => `  note: ${problem.note}`));
   job.out.push(...[...problems, ...warnings].map(problemLine));
+  if (options.boxes) job.out.push(...boxLines(result.svg));
   if (problems.length) job.exit = 1;
 }

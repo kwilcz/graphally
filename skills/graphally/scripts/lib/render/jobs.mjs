@@ -19,8 +19,9 @@ export function checkFiles(files, options) {
   }
 }
 
-// Adds the viewer header to the file when it lacks one, or moves an older major range forward:
-// 'added', 'updated', or null when the file is left as it was.
+// With --viewer: adds the viewer header to the file when it lacks one, or moves an older major
+// range forward: 'added', 'updated', or null when the file is left as it was. Without it the
+// source is only read.
 function addViewer(file) {
   const text = fs.readFileSync(file, 'utf8'),
     withHeader = withViewer(text);
@@ -30,7 +31,7 @@ function addViewer(file) {
 }
 
 function viewerNotes(file, options) {
-  const header = options.viewer === false ? null : addViewer(file);
+  const header = options.viewer === true ? addViewer(file) : null;
   if (header === 'added') return [`${file}: added the viewer header; the file now opens in a browser`];
   return header === 'updated' ? [`${file}: the viewer header now loads ${VIEWER}`] : [];
 }

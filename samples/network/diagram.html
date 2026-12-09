@@ -29,7 +29,7 @@ Design
    web app's way to the firewall runs level; peering bridges and doors from the drawing script;
    the ruler is a strip with marks placed by calc().
 -->
-<diagram background="none" width=1200 title="Fabrikam Retail: Azure network" subtitle="Hub and spoke, West Europe. Three doors: customers come in at the Application Gateway; everything a spoke sends out leaves through the hub firewall">
+<diagram background="none" width=1248 title="Fabrikam Retail: Azure network" subtitle="Hub and spoke, West Europe. Three doors: customers come in at the Application Gateway; everything a spoke sends out leaves through the hub firewall">
 <style>
   :root { --text-size: 14.5px; }
   .map { display: grid; grid-template-columns: auto auto auto; column-gap: 38px; }
@@ -180,17 +180,17 @@ const y = el('fw').center.y;
 for (const [a, b] of [[el('#ecom').right.x, hub.x], [hub.right.x, el('#ana').x]]) {
   draw.moveTo(pt(a, y - 64)).lineTo(pt(b, y - 64)).lineTo(pt(b, y + 24)).lineTo(pt(a, y + 24)).closePath()
     .style({ fill: 'color-mix(in srgb, var(--line) 26%, transparent)', width: 0 });
-  text(pt((a + b) / 2, y - 36), 'peering', { size: 11, color: 'muted', rotate: -90 });
+  text(pt((a + b) / 2, y - 36), 'peering', { size: 11, color: 'muted', rotate: -90, anchor: 'middle', baseline: 'middle' });
 }
 // Databricks' way out drops down the right-hand bridge, not along the hub's edge.
 connect('dbw', 'fw', { via: [pt(mid(hub.right, el('#ana').left).x, y)], color: 'rust' });
 // Both spokes' routes named where they arrive, either side of the firewall.
 const fw = el('fw'), fs = el('#fwsub');
-for (const x of [mid(fs.left, fw.left).x, mid(fw.right, fs.right).x]) text(pt(x, y - 11), '0.0.0.0/0', { size: 12.5 });
+for (const x of [mid(fs.left, fw.left).x, mid(fw.right, fs.right).x]) text(pt(x, y - 11), '0.0.0.0/0', { size: 12.5, anchor: 'middle', baseline: 'middle' });
 // The three doors in the wall, numbered as the callouts are.
 const door = (p, n, color) => {
   shape('circle', p, { size: 22, fill: `var(--${color})`, stroke: 'var(--card)', width: 2 });
-  text(p.down(0.5), String(n), { size: 12, weight: 700, color: 'card' });
+  text(p.down(0.5), String(n), { size: 12, weight: 700, color: 'card', anchor: 'middle', baseline: 'middle' });
 };
 door(pt(el('agw').center.x, az.y), 1, 'woad');
 door(pt(el('fw').center.x, az.y), 2, 'rust');

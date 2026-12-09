@@ -29,7 +29,7 @@ Design
    spoke's items; JSON connections coloured by path; peering as a light bar and the
    ExpressRoute circuit as a mark on the region's edge, both drawn by the script.
 -->
-<diagram background="none" width=1156 title="Order platform: production architecture on Azure" subtitle="Orders are taken behind Front Door and stored over private endpoints; everything after the order runs off Service Bus">
+<diagram background="none" width=1204 title="Order platform: production architecture on Azure" subtitle="Orders are taken behind Front Door and stored over private endpoints; everything after the order runs off Service Bus">
 <style>
   :root { --text-size: 14px; }
   .map { display: grid; grid-template-columns: auto auto auto auto; column-gap: 28px; align-items: start; }
@@ -124,7 +124,7 @@ const spoke = el('spoke'), hub = el('hub');
 const x0 = hub.x + 24, x1 = hub.right.x - 24;
 draw.moveTo(pt(x0, spoke.bottom.y)).lineTo(pt(x1, spoke.bottom.y)).lineTo(pt(x1, hub.y)).lineTo(pt(x0, hub.y)).closePath()
   .style({ fill: 'color-mix(in srgb, var(--line) 22%, transparent)', width: 0 });
-text(pt(x1 + 6, (spoke.bottom.y + hub.y) / 2), 'peering', { size: 11, color: 'var(--muted)', anchor: 'start' });
+text(pt(x1 + 6, (spoke.bottom.y + hub.y) / 2), 'peering', { size: 11, color: 'var(--muted)', anchor: 'start', baseline: 'middle' });
 // API calls enter the region over Private Link: marked on the region's edge.
 const pl = pt(el('#azure').x, el('agw').center.y);
 connect('fd', 'agw', { via: [pl], label: 'API', color: 'woad' });

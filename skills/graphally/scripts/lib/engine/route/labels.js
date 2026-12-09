@@ -4,8 +4,7 @@
 // channel.
 import { T } from '../style.js';
 import { intersects } from './geometry.js';
-
-const HEIGHT = 14;
+import { readsAsOther, runsOf } from '../shared/label-line.js';
 
 // What a label may not cover: nodes (their routing margin aside), drawn lines, the script's marks
 // (a lock where a line crosses a boundary), and the borders of boxes, which a label straddling
@@ -37,7 +36,8 @@ function blocksOf(router) {
     inner = clearance - 3,
     edge = 3;
   const blocks = obstacles.flatMap((o) => solidOf(o, inner));
-  for (const run of geometry.taken || []) {
+  // The runs of lines laid out by rule are routes, kept off as lines are, not as drawn lines.
+  for (const run of (geometry.taken || []).filter((each) => !each.placed)) {
     const x = Math.min(run.x1, run.x2) - 3,
       y = Math.min(run.y1, run.y2) - 3;
     blocks.push({ x, y, w: Math.abs(run.x2 - run.x1) + 6, h: Math.abs(run.y2 - run.y1) + 6 });
@@ -93,7 +93,11 @@ function spotsAt(run, t, { w: width, h: height }, away = null) {
     spots.push(at(cx - width / 2, cy - height - 3, 0), at(cx - width / 2, cy + 4, 0.15));
   }
   if (!horizontal && length >= height + 16) {
-    spots.push(at(cx + 7, cy - height / 2, 0.25), at(cx - 7 - width, cy - height / 2, 0.35));
+    const beside = (side) => ({ side, runX: cx });
+    spots.push(
+      at(cx + 7, cy - height / 2, 0.25, beside('right')),
+      at(cx - 7 - width, cy - height / 2, 0.35, beside('left')),
+    );
   }
   if (!horizontal && length >= height + 24) spots.push(at(cx - width / 2, cy - height / 2, 0.6, { inline: true }));
   if (horizontal && length >= width + 24) spots.push(at(cx - width / 2, cy - height / 2, 0.7, { inline: true }));
@@ -159,6 +163,22 @@ class LabelSpace {
         };
       }),
     );
+    // Each route as a line a label reads as: its runs, its tree, and the line it is a leg of.
+    this.lines = routes.map((route) => ({
+      runs: runsOf(route.points),
+      tree: route.tree,
+      line: route.edge.leg?.edge || route.edge,
+    }));
+  }
+
+  // A spot where the label may read as another line's (shared/label-line.js): the routed lines
+  // are checked the same way, so a label is put there only when no better place is free. The
+  // legs of a line through via points are one line; a tree's lines share their label.
+  strays(spot, index) {
+    const mine = this.lines[index],
+      own = this.lines.filter((each) => each.line === mine.line).flatMap((each) => each.runs);
+    const another = (each) => each.line !== mine.line && !(mine.tree && mine.tree === each.tree) && each.runs.length;
+    return this.lines.some((each) => another(each) && readsAsOther(spot, own, each.runs));
   }
 
   // A label off its line (not on it, halo and all) that lies across its own line elsewhere.
@@ -179,13 +199,22 @@ class LabelSpace {
     return this.nearLines.some((boxes, other) => other !== index && boxes.some((b) => intersects(spot, b)));
   }
 
-  // Best: touches nothing. Next: lies over another line (its halo cuts the line).
+  // Best: touches nothing. Next: lies over another line (its halo cuts the line). Of either,
+  // first a spot where the label reads as its own line's.
   cleanSpot(candidates, index) {
-    const free = (c) => !this.hits(c) && !this.crossesOwn(c, index);
-    return candidates.find((c) => free(c) && !this.crossesLine(c, index)) || candidates.find(free);
+    const free = (c) => !this.hits(c) && !this.crossesOwn(c, index),
+      clear = (c) => free(c) && !this.crossesLine(c, index),
+      own = (c) => !this.strays(c, index);
+    return (
+      candidates.find((c) => clear(c) && own(c)) ||
+      candidates.find(clear) ||
+      candidates.find((c) => free(c) && own(c)) ||
+      candidates.find(free)
+    );
   }
 
-  // Nowhere clean: the spot that covers the least, text and boxes weighing most.
+  // Nowhere clean: the spot that covers the least, text and boxes weighing most; one where the
+  // label may read as another line's weighs more than a box's border, less than a box.
   leastCovering(candidates, index) {
     const cost = (c) =>
       10 * covered(c, this.solids) +
@@ -193,6 +222,7 @@ class LabelSpace {
       3 * covered(c, this.blocks) +
       (this.crossesLine(c, index) ? 1 : 0) +
       (this.crossesOwn(c, index) ? 10 : 0) +
+      (this.strays(c, index) ? 8 : 0) +
       c.score +
       (this.offPage(c) ? 100 : 0);
     return candidates.reduce((best, c) => (!best || cost(c) < cost(best) ? c : best), null);
@@ -205,20 +235,44 @@ class LabelSpace {
     return (
       this.solids.some((o) => intersects(spot, o) && (o.node || o.id.includes('#'))) ||
       this.placed.some((b) => intersects(spot, b)) ||
-      (this.geometry.taken || []).some((run) =>
-        intersects(spot, {
-          x: Math.min(run.x1, run.x2) - 1,
-          y: Math.min(run.y1, run.y2) - 1,
-          w: Math.abs(run.x2 - run.x1) + 2,
-          h: Math.abs(run.y2 - run.y1) + 2,
-        }),
+      (this.geometry.taken || []).some(
+        (run) =>
+          !run.placed &&
+          intersects(spot, {
+            x: Math.min(run.x1, run.x2) - 1,
+            y: Math.min(run.y1, run.y2) - 1,
+            w: Math.abs(run.x2 - run.x1) + 2,
+            h: Math.abs(run.y2 - run.y1) + 2,
+          }),
       )
     );
   }
 
   // A placed label keeps its neighbours a little apart.
   place(spot) {
-    this.placed.push({ x: spot.x - 4, y: spot.y - 1, w: spot.w + 8, h: spot.h + 2 });
+    this.placed.push(this.margin(spot));
+  }
+
+  margin(spot) {
+    return { x: spot.x - 4, y: spot.y - 1, w: spot.w + 8, h: spot.h + 2 };
+  }
+
+  // A label's spot on the other side of its upright run, at the same height, when it is clean.
+  otherSide(route, index, side) {
+    const spot = route.labelSpot,
+      x = side === 'left' ? spot.runX - 7 - spot.w : spot.runX + 7;
+    const there = { ...spot, x, side };
+    const own = this.placed[spot.placed];
+    this.placed[spot.placed] = { x: -1e6, y: -1e6, w: 0, h: 0 };
+    const clean = !this.hits(there) && !this.crossesOwn(there, index) && !this.crossesLine(there, index);
+    this.placed[spot.placed] = own;
+    return clean ? there : null;
+  }
+
+  move(route, spot) {
+    this.placed[spot.placed] = this.margin(spot);
+    route.labelSpot = spot;
+    route.label = { ...route.label, x: spot.x, y: spot.y };
   }
 }
 
@@ -229,34 +283,103 @@ function middleSpot(points, { w, h }) {
   return { x: (a.x + b.x) / 2 - w / 2, y: (a.y + b.y) / 2 - h / 2, w, h };
 }
 
-function placeLabel(space, route, index, size) {
-  const candidates = candidatesOf(route.points, size, route.edge.near);
+// A label near one end of its line ("near": "from") keeps NEAR_GAP clear of the box at that end,
+// as any label keeps clear of a figure's words, so that it reads as the line's and not as part
+// of the box: a place closer to the box moves out to that gap, along the line.
+const NEAR_GAP = 6;
+function clearOfEnd(router, edge, candidates) {
+  const rect = edge.near && router.rectOf(edge.near === 'from' ? edge.from : edge.to);
+  if (!rect || rect.virtual || rect.parts) return candidates;
+  const kept = { x: rect.x - NEAR_GAP, y: rect.y - NEAR_GAP, w: rect.w + 2 * NEAR_GAP, h: rect.h + 2 * NEAR_GAP };
+  const beside = (c) => c.y < rect.y + rect.h && c.y + c.h > rect.y;
+  return candidates.map((c) => {
+    if (!intersects(c, kept)) return c;
+    if (beside(c)) return { ...c, x: c.x + c.w / 2 > rect.x + rect.w / 2 ? kept.x + kept.w : kept.x - c.w };
+    return { ...c, y: c.y + c.h / 2 > rect.y + rect.h / 2 ? kept.y + kept.h : kept.y - c.h };
+  });
+}
+
+function placeLabel(space, route, index, size, router) {
+  // A line laid out by rule takes its label on the run it gives (connect/buses.js).
+  const points = route.labelPoints || route.points;
+  const candidates = clearOfEnd(router, route.edge, candidatesOf(points, size, route.edge.near));
   let spot = space.cleanSpot(candidates, index);
   if (!spot) {
-    spot = space.leastCovering(candidates, index) || middleSpot(route.points, size);
+    spot = space.leastCovering(candidates, index) || middleSpot(points, size);
     route.labelCrowded = space.isCrowded(spot);
   }
   space.place(spot);
   route.label = { text: route.edge.label, x: spot.x, y: spot.y, w: size.w, h: size.h };
+  route.labelSpot = { ...spot, placed: space.placed.length - 1 };
+}
+
+// Labels beside the upright runs of one column sit on one side of it: where one has to sit left
+// (a box or a line takes its right), the others move left too when their left is free; else it
+// moves right when its right is free. The right is the default, as an upright line's label reads
+// after it.
+function oneSidePerColumn(space, routes) {
+  const columns = new Map();
+  routes.forEach((route, index) => {
+    const spot = route.labelSpot;
+    if (!spot?.side || spot.inline) return;
+    const key = Math.round(spot.runX);
+    if (!columns.has(key)) columns.set(key, []);
+    columns.get(key).push(index);
+  });
+  for (const members of columns.values()) {
+    const sides = new Set(members.map((index) => routes[index].labelSpot.side));
+    if (sides.size < 2) continue;
+    for (const side of ['left', 'right']) {
+      const moving = members.filter((index) => routes[index].labelSpot.side !== side);
+      const moved = moving.map((index) => space.otherSide(routes[index], index, side));
+      if (moved.some((spot) => !spot)) continue;
+      moving.forEach((index, k) => space.move(routes[index], moved[k]));
+      break;
+    }
+  }
 }
 
 // Longest labels first: they have the fewest places to go. The lines of a bundle that merged
 // into one tree carry one label, drawn on the first of them to be placed; a line of the bundle
-// that runs on its own keeps its label.
+// that runs on its own keeps its label. Then each column's labels are put on one side.
 export function placeLabels(router, routes) {
+  // A label is as wide and as tall as it measures, in the lines' label font.
   const space = new LabelSpace(router, routes),
-    widthOf = (text) => router.measurer.width(text, T.edge);
-  // A label in the theme's font is 14px tall; one in a font of the author's own, as tall as it measures.
-  const height = router.measurer.styles.has(T.edge) ? Math.ceil(router.measurer.text('Hg', T.edge).h) : HEIGHT;
+    { measurer } = router;
+  const widthOf = (edge) => measurer.width(edge.label, T.edge),
+    height = Math.ceil(measurer.text('Hg', T.edge).h);
   const order = routes
     .map((route, index) => index)
     .filter((index) => routes[index].edge.label)
-    .sort((a, b) => widthOf(routes[b].edge.label) - widthOf(routes[a].edge.label));
-  const labelledTrees = new Set();
+    .sort((a, b) => widthOf(routes[b].edge) - widthOf(routes[a].edge));
+  // The lines of a tree share its one label (the lines to a thin element keep each theirs,
+  // connect/buses.js). One written apart from the line whose label is drawn had a label of its
+  // own: the render says so.
+  const labelledTrees = new Map();
   for (const index of order) {
-    const { tree } = routes[index];
-    if (tree && labelledTrees.has(tree)) continue;
-    if (tree) labelledTrees.add(tree);
-    placeLabel(space, routes[index], index, { w: widthOf(routes[index].edge.label), h: height });
+    const { tree, edge, placed } = routes[index];
+    const shared = tree && !placed ? labelledTrees.get(tree) : null;
+    if (shared) {
+      if (shared.edge.stmt !== edge.stmt) sharedLabel(router.model.problems, edge, shared.edge);
+      continue;
+    }
+    if (tree && !placed) labelledTrees.set(tree, routes[index]);
+    placeLabel(space, routes[index], index, { w: widthOf(edge), h: height }, router);
   }
+  oneSidePerColumn(space, routes);
+}
+
+// A line's label left out because its line merged with another line labelled alike.
+function sharedLabel(problems, edge, drawn) {
+  problems.push({
+    rule: 'label-shared',
+    warn: true,
+    line: edge.key,
+    label: edge.label,
+    on: drawn.key,
+    hint:
+      `lines labelled alike that meet one box merge into one trunk and show their label once, on ${drawn.key}: ` +
+      'to label each branch, place a trunk of your own (a thin element with an id, w-0.5 self-stretch) and connect each box to it, ' +
+      'each connection with its label; or tell them apart with another label, colour or dash',
+  });
 }

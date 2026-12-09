@@ -73,7 +73,7 @@ export function motionCss({ order, delayOf }, animation) {
   const stepDelays = order.map(
     (step) => `  svg.graphally [data-step="${step}"] { animation-delay: ${fmt(delayOf(step))}s; }`,
   );
-  return `@media (prefers-reduced-motion: no-preference) {
+  return `${animation.still}@media (prefers-reduced-motion: no-preference) {
   svg.graphally .g-flow, svg.graphally .g-dot { visibility: visible; }
   svg.graphally .g-flow { stroke-dasharray: 3 9; animation: g-flow 0.9s linear infinite; }
   svg.graphally [data-step] { animation: g-in 0.5s backwards; }

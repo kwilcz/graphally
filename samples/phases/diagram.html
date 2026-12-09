@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
-<diagram background="none" width=1552 fonts="Barlow Condensed:600,700,800; Barlow:400,500,600">
+<diagram background="none" width=1600 fonts="Barlow Condensed:600,700,800; Barlow:400,500,600">
 <!--
 Design
 1. The point. The steering group should see that the platform is built once and the services then
@@ -125,8 +125,8 @@ for (const i of [1, 2, 3]) {
   const x = b(i), y = ms.y + 14;
   line([pt(x, y + 58), pt(x, bottom)], { layer: 'back', color: 'line', dashed: true, width: 1.2, arrow: false });
   shape('diamond', pt(x, y), { size: 18, fill: 'ink', stroke: 'ink' });
-  text(pt(x, y + 26), 'M' + i, { size: 16, weight: 700, font: 'Barlow' });
-  text(pt(x, y + 46), names[i - 1], { size: 15, color: 'muted', font: 'Barlow' });
+  text(pt(x, y + 26), 'M' + i, { size: 16, weight: 700, font: 'Barlow', anchor: 'middle', baseline: 'middle' });
+  text(pt(x, y + 46), names[i - 1], { size: 15, color: 'muted', font: 'Barlow', anchor: 'middle', baseline: 'middle' });
 }
 
 const ring = (at, color) => ({ at, mark: 'ring', color });
@@ -150,7 +150,7 @@ for (const t of [T1, Tn]) draw.moveTo(t.move(9, -13)).bezierCurveTo(t.move(46, -
 // Hand-off: the platform's build delivers the cluster and pipelines to the first wave.
 line([{ at: pt(b(2) - 30, yP), dir: 90 }, { at: el('a3').center.left(10), dir: 0 }], { turn: 'smooth', color: 'woad', width: 2.5 });
 
-const lab = (p, s, color, anchor = 'middle') => text(p, s, { size: 15, weight: 600, color, font: 'Barlow', anchor });
+const lab = (p, s, color, anchor = 'middle') => text(p, s, { size: 15, weight: 600, color, font: 'Barlow', anchor, baseline: 'middle' });
 lab(pt(T1.x, yA + 26), 'first wave', 'teal');
 lab(pt(Tm.x, yA + 26), 'more waves', 'teal');
 lab(pt(Tn.x, yA + 26), 'last wave', 'teal');

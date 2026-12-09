@@ -14,7 +14,7 @@ When the user approves a figure an agent made with a creative prompt (one that l
 - Commit only what the user approved; drafts stay outside the repository until then.
 - Prettier formats every file but diagrams and build output (`.prettierignore`); a paragraph of Markdown stays on one line. `npm install` once sets up the pre-commit hook that formats staged files, and `npm run format` formats everything.
 - A sample's brief states the facts its figure depends on (counts, who reads what, what crosses which boundary), not drawing instructions.
-- Render samples with the viewer header, `--png2x --themes`, and `--recompute` after a redesign. Every sample and docs figure has `background="none"`, so it sits on GitHub's white and dark pages (`#0d1117`, `#212830`) without a box; check a new one on all three grounds.
+- Render samples with the viewer header (`--viewer`; `tools/render-diagrams.sh` passes it), `--png2x --themes`, and `--recompute` after a redesign. Every sample and docs figure has `background="none"`, so it sits on GitHub's white and dark pages (`#0d1117`, `#212830`) without a box; check a new one on all three grounds.
 - A page shows a figure's two copies as `<img src="….svg#gh-light-mode-only"><img src="…-dark.svg#gh-dark-mode-only">`: GitHub shows the one for the reader's GitHub theme, where `<picture>` follows the system theme instead.
 - After an engine change, rebuild the viewer (`node tools/build-viewer.mjs`); before committing engine or docs changes, run `node tools/test.mjs`.
 - The installed graphally plugin can be an older release than this repository: test the skill from `skills/graphally`.

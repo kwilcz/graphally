@@ -6,10 +6,10 @@
 // nothing (labels.js).
 import { listAt } from '../shared/maps.js';
 import { TRUNK, SIDE_TAKEN, marksOf } from './costs.js';
-import { sharedSpan, simplify, spanOf } from './geometry.js';
+import { sharedSpan, simplify, spanOf, withoutTurnBacks } from './geometry.js';
 import { Router } from './router.js';
 import { buildGrid } from './grid.js';
-import { portAt } from './ports.js';
+import { facingRoom, portAt } from './ports.js';
 import { astar, markUse } from './search.js';
 import { bundlesOf, alignBundleSides } from './bundles.js';
 import { spreadPorts } from './spread.js';
@@ -47,7 +47,8 @@ const addLines = (lines, xs, ys) => {
 function firstPassLines({ geometry, endLength }, connections) {
   const lines = { x: new Set(), y: new Set() },
     rects = [...geometry.nodes.values(), ...geometry.groups.values()];
-  for (const rect of rects) addLines(lines, [rect.x + rect.w / 2], [rect.y + rect.h / 2]);
+  for (const rect of rects)
+    addLines(lines, [rect.x + rect.w / 2], [rect.y + rect.h / 2, ...(rect.iconY ? [rect.iconY] : [])]);
   const real = endLength ? rects.filter((rect) => !rect.virtual) : [];
   for (const rect of real) {
     const xs = [rect.x - endLength, rect.x + rect.w + endLength];
@@ -158,7 +159,8 @@ function fixedPortsOf(router, grid, connection, fixed) {
     const port = fixed[which];
     if (!port) return router.freePorts(connection, which, grid);
     const longer = hasTrunkRoom(connection, which) ? TRUNK : 0;
-    return [portAt(connection[which], port.side, port.coord, grid, router.clearance, longer)];
+    const most = facingRoom(connection, which, port.side, grid);
+    return [portAt(connection[which], port.side, port.coord, grid, router.clearance, longer, most)];
   };
   return [portsAt('source').filter(Boolean), portsAt('target').filter(Boolean)];
 }
@@ -181,7 +183,14 @@ function routeOf(model, connection, path, index) {
     return null;
   }
   const tree = bundle ? `${bundle}.${path.tree ?? index}` : 0;
-  return { edge, bundle, tree, points: simplify(path.points), out: path.startSide, in: path.goalSide };
+  return {
+    edge,
+    bundle,
+    tree,
+    points: withoutTurnBacks(simplify(path.points)),
+    out: path.startSide,
+    in: path.goalSide,
+  };
 }
 
 function exposeObstacles(router) {
@@ -202,6 +211,9 @@ export function routeEdges(model, geometry, measurer) {
   const routes = connections
     .map((connection, index) => routeOf(model, connection, paths[index] || first[index], index))
     .filter(Boolean);
+  // Routes laid out by rule (lines to a thin element, connect/buses.js) are drawn as given and
+  // labelled with the rest.
+  routes.push(...(model.prebuilt || []));
   separateParallels(routes);
   placeLabels(router, routes);
   return routes;

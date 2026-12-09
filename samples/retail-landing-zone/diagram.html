@@ -12,7 +12,7 @@
   runs through; each crossing a disc on the edge it crosses; shared services as badges on the
   environments that use them; subnets whose routes lead to the firewall marked with a signpost.
 -->
-<diagram background="none" width=2100 title="Retail order platform" subtitle="Azure landing zone: online and corp workloads, hub and spoke, one region (West Europe)">
+<diagram background="none" width=2148 title="Retail order platform" subtitle="Azure landing zone: online and corp workloads, hub and spoke, one region (West Europe)">
 <style>
   :root { --text-size: 16px; }
   /* One grid for the whole map. Each service has its own row, and the store or bus it uses sits
@@ -193,7 +193,7 @@ const zoneEdge = { stroke: 'var(--rule)', width: 1 }, vnetEdge = { stroke: 'var(
 const crossing = (p, symbol, edge, name, size = 40) => {
   shape('circle', p, { size, fill: 'var(--bg)', ...edge });
   icon(p, symbol, { size: size * 0.6 });
-  if (name) text(p.down(size / 2 + 13), name, { size: 12, color: 'muted', halo: true });
+  if (name) text(p.down(size / 2 + 13), name, { size: 12, color: 'muted', halo: true, anchor: 'middle', baseline: 'middle' });
 };
 const pass = (from, to, via, at, symbol, edge, name, options) => { connect(from, to, { via, ...options }); crossing(at, symbol, edge, name); };
 const cross = (from, to, p, symbol, edge, name, options) => pass(from, to, [p], p, symbol, edge, name, options);
@@ -237,7 +237,7 @@ const peering = (x, from, to) => {
   const half = 14, y1 = el(from).bottom.y, y2 = el(to).y;
   draw.moveTo(pt(x - half, y1)).lineTo(pt(x + half, y1)).lineTo(pt(x + half, y2)).lineTo(pt(x - half, y2)).closePath()
     .style({ fill: 'color-mix(in srgb, var(--line) 22%, transparent)', width: 0 });
-  text(pt(x + half + 10, mid(pt(x, y1), pt(x, y2)).y), 'peering', { size: 12, color: 'muted', rotate: -90 });
+  text(pt(x + half + 10, mid(pt(x, y1), pt(x, y2)).y), 'peering', { size: 12, color: 'muted', rotate: -90, anchor: 'middle', baseline: 'middle' });
 };
 const dnsLane = el('dns').center.x;
 peering(dnsLane, 'shop', 'hub');

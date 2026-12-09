@@ -5,6 +5,7 @@ import { SIDES } from '../route/geometry.js';
 import { endsOf } from '../page/markers.js';
 import { pageModel } from './page-model.js';
 import { closestName } from '../shared/messages.js';
+import { busesOf, routeBuses, runsOfBuses, extentOf } from './buses.js';
 
 // The sides a line leaves and enters by, where the author fixed them, as route.js's numbers.
 function sidesFixed(options, problems) {
@@ -28,6 +29,21 @@ function nearEnd(options, problems) {
   return null;
 }
 
+// A label is one text. A list (one per line of a bundle) is reported once, and its first drawn.
+const listed = new WeakSet();
+function labelOf(options, problems) {
+  if (!Array.isArray(options.label)) return options.label || '';
+  if (listed.has(options)) return String(options.label[0] ?? '');
+  listed.add(options);
+  problems.push({
+    rule: 'bad-option',
+    option: 'label',
+    value: JSON.stringify(options.label),
+    hint: 'one text per connection: to label each line, write each as a connection of its own',
+  });
+  return String(options.label[0] ?? '');
+}
+
 // The step an element appears in: its own, or that of the stepped box it sits in.
 const stepIn = (element) => Number(element?.closest('[data-step]')?.getAttribute('data-step')) || 0;
 
@@ -44,7 +60,7 @@ function edgeOf(call, index, from, to, key, problems) {
     key,
     from,
     to,
-    label: options.label || '',
+    label: labelOf(options, problems),
     near: nearEnd(options, problems),
     ends,
     off,
@@ -398,7 +414,10 @@ export function routeConnections(figure, size) {
   // The lines that end on another line wait for it to be routed.
   const joins = [];
   allCalls.forEach((call, index) => (call.toLine || call.fromLine) && joins.push({ call, index }));
-  const page = pageModel({ boxes, texts, drawings, calls: allCalls, problems, previous, size });
+  // Connections that end on a line in the page (buses.js) are laid out by rule.
+  const buses = busesOf(figure, allCalls),
+    busParts = [];
+  const page = pageModel({ boxes, texts, drawings, calls: allCalls, problems, previous, size, buses });
   const boxOf = (element) => boxes.find((entry) => entry.element === element);
   const repeats = new Map();
   allCalls.forEach((call, index) => {
@@ -417,9 +436,16 @@ export function routeConnections(figure, size) {
       repeat = (repeats.get(base) || 0) + 1;
     repeats.set(base, repeat);
     const edge = edgeOf(call, index, from, to, repeat > 1 ? `${base}#${repeat}` : base, problems);
-    if (call.via.length) addLegs(page, edge, call.via);
+    if (buses.has(call.from) || buses.has(call.to)) busParts.push({ call, edge });
+    else if (call.via.length) addLegs(page, edge, call.via);
     else page.model.edges.push(edge);
   });
+  const nodes = [...page.geometry.nodes]
+    .filter(([, rect]) => !rect.virtual)
+    .map(([key, rect]) => ({ key, ...extentOf(rect) }));
+  const onBuses = routeBuses(figure, buses, busParts, nodes);
+  page.geometry.taken = [...page.geometry.taken, ...runsOfBuses(buses, onBuses)];
+  page.model.prebuilt = onBuses;
   const routes = joinLegs(routeEdges(page.model, page.geometry, figure.measurer));
   return joins.length ? [...routes, ...routeOntoLines(figure, page, routes, joins)] : routes;
 }

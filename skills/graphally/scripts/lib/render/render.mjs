@@ -74,10 +74,9 @@ async function renderAll(pages, jobs, context, log) {
   );
 }
 
-// --png is the agent's preview at half size: an image costs tokens by its pixels, and in a blind
-// test labels read as well at 0.5x as at 1x (geometry is the checks' job, not the picture's).
-// --png1x is the full-size look; --png2x is sharp enough to publish.
-const pngScale = (options) => (options.png2x ? 2 : options.png1x ? 1 : 0.5);
+// --png is the figure at its own size, as a reader sees it: small text is judged there (--png1x,
+// its name before 3.1, is the same); --png2x is sharp enough to publish.
+const pngScale = (options) => (options.png2x ? 2 : 1);
 
 async function runJobs(jobs, options, log) {
   let browser, server;

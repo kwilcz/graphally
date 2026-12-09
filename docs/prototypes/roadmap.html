@@ -1,4 +1,4 @@
-<diagram width=1300 title="Logistics move to AKS: roadmap" subtitle="The plan of samples/plan, built as a roadmap: phases per workstream, quarters and months on top, today marked">
+<diagram width=1348 title="Logistics move to AKS: roadmap" subtitle="The plan of samples/plan, built as a roadmap: phases per workstream, quarters and months on top, today marked">
 <style>
   .plan { display: grid; position: relative; }
   .head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
@@ -48,6 +48,6 @@ for (const t of all('[data-after]')) for (const d of t.el.dataset.after.split(',
   if (el(d).el.closest('.lane') !== t.el.closest('.lane')) connect(d, t, { dashed: true, color: 'muted' });
 const today = el('.today');
 draw.moveTo(today.top).lineTo(today.bottom).style({ color: 'rust', width: 2 });
-text(today.bottom.down(12), 'today, 2 March', { size: 11, color: 'rust' });
+text(today.bottom.down(12), 'today, 2 March', { size: 11, color: 'rust', anchor: 'middle', baseline: 'middle' });
 </script>
 </diagram>

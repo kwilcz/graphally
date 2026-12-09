@@ -10,19 +10,7 @@ import { launch } from '../../skills/graphally/scripts/lib/browser/launch.mjs';
 import { openPage } from '../../skills/graphally/scripts/lib/browser/page.mjs';
 import { findPack } from '../../skills/graphally/scripts/lib/iconpack.mjs';
 import { MAJOR, VIEWER } from '../../skills/graphally/scripts/lib/viewerheader.mjs';
-import {
-  check,
-  checkReported,
-  checkSucceeded,
-  folder,
-  pageDiagram,
-  render,
-  root,
-  skillDir,
-  tail,
-  work,
-  write,
-} from './helpers.mjs';
+import { check, checkSucceeded, folder, pageDiagram, render, root, skillDir, tail, work, write } from './helpers.mjs';
 
 const VIEW = "document.querySelector('.graphally-view').shadowRoot";
 const ICON_SYMBOL = /<symbol id="[^"]+" viewBox="[^"]+"><(?:path|g|defs|rect|circle|ellipse|polygon)/;
@@ -50,12 +38,12 @@ async function serveIcons() {
   return { base: `http://127.0.0.1:${server.address().port}`, served, server };
 }
 
-// A fixed diagram (tools/test/fixtures) as a file that loads the viewer, with its icons and font
-// served from base.
+// A fixed diagram (tools/test/fixtures) as a file that loads this viewer, with its icons and font
+// served from base, without the released viewer its header loads, which would draw it too.
 function writeViewerFile(dir, base, name) {
   const source = fs
     .readFileSync(path.join(root, 'tools/test/fixtures', `${name}.html`), 'utf8')
-    .replace(/<script src="[^"]*graphally\.js"><\/script>\n?/, '');
+    .replace(/<script src="[^"]*graphally(\.min)?\.js"><\/script>\n?/, '');
   const options = `graphallyOptions = { azure: '${base}/azure/', aws: '${base}/aws/', font: '${base}/font/' }`;
   const file = path.join(dir, `${name}.html`);
   const loader = `<script>${options}</script>\n<script src="graphally.min.js"></script>`;
@@ -156,7 +144,7 @@ async function checkEmbedded(browser, dir) {
 // A header on an older major moves forward. Returns the file as moved.
 async function checkOlderMajor(file, out, text) {
   fs.writeFileSync(file, text.replace(VIEWER, VIEWER.replace(`@${MAJOR}/`, `@${MAJOR - 1}/`)));
-  const result = await render(file, out);
+  const result = await render(file, out, ['--viewer']);
   const moved = fs.readFileSync(file, 'utf8');
   const forward = moved.includes(VIEWER) && moved.split('graphally.min.js').length === 2;
   check(
@@ -170,14 +158,14 @@ async function checkOlderMajor(file, out, text) {
 async function checkPinned(file, out, moved) {
   const pinned = VIEWER.replace(`@${MAJOR}/`, '@0ae0df1/');
   fs.writeFileSync(file, moved.replace(VIEWER, pinned));
-  checkSucceeded(await render(file, out));
+  checkSucceeded(await render(file, out, ['--viewer']));
   check(fs.readFileSync(file, 'utf8').includes(pinned), 'a header pinned to a commit was changed');
 }
 
 // A header drawn before 2.11 loads graphally.js, which is gone: it moves to the .min.js.
 async function checkRenamed(file, out, moved) {
   fs.writeFileSync(file, moved.replace(VIEWER, VIEWER.replace('graphally.min.js', 'graphally.js')));
-  const result = await render(file, out);
+  const result = await render(file, out, ['--viewer']);
   const forward = fs.readFileSync(file, 'utf8');
   check(
     result.code === 0 && forward.includes(VIEWER) && forward.split('/viewer/graphally').length === 2,
@@ -185,12 +173,20 @@ async function checkRenamed(file, out, moved) {
   );
 }
 
-// The render adds the header once. It loads the skill's major version (@2 for 2.x).
+// The render leaves the source as it is; with --viewer it adds the header, once. The header
+// loads the skill's major version (@2 for 2.x).
 async function checkHeader() {
-  const file = write(folder('viewer-header'), pageDiagram('<div class=card id=a>A</div>', ''));
+  const source = pageDiagram('<div class=card id=a>A</div>', '');
+  const file = write(folder('viewer-header'), source);
   const out = path.join(path.dirname(file), 'out');
-  checkSucceeded(await render(file, out));
-  checkSucceeded(await render(file, out));
+  const plain = await render(file, out);
+  checkSucceeded(plain);
+  check(
+    fs.readFileSync(file, 'utf8') === source && !/viewer header/.test(plain.text),
+    `a render without --viewer changed the source: ${tail(plain.text)}`,
+  );
+  checkSucceeded(await render(file, out, ['--viewer']));
+  checkSucceeded(await render(file, out, ['--viewer']));
   const text = fs.readFileSync(file, 'utf8');
   check(
     text.startsWith('<!doctype html>') && text.split('graphally.min.js').length === 2,
@@ -205,11 +201,52 @@ async function checkHeader() {
   await checkRenamed(file, out, moved);
 }
 
-// A plain drawing script, without type="graphally", is reported.
-async function checkPlainScript() {
-  const plain = pageDiagram('<div class=card id=a>A</div>', '').replace('<script type="graphally">', '<script>');
-  const result = await render(write(folder('viewer-plain'), plain), path.join(work, 'viewer-plain', 'out'));
-  checkReported(result, /plain-script/, 'plain-script');
+// A page built by a plain <script>, as in any page: cards from a list, a line to one of them, and
+// two bars laid out on dates by timeline(), a global of the page as in a render.
+const SCRIPTED = [
+  '<diagram width=500>',
+  '<div class="grid grid-cols-3 gap-10 pt-8" id=row></div>',
+  '<div id=dates class="mt-6 gap-y-2">',
+  '<div id=build class="h-4 bg-woad" style="grid-row: 1" data-start=2027-03-01 data-duration=2w></div>',
+  '<div id=launch class="h-4 bg-rust" style="grid-row: 2" data-after=build data-duration=1w></div>',
+  '</div>',
+  '<script>',
+  'window.pageScriptRuns = (window.pageScriptRuns || 0) + 1;',
+  "const names = ['parse', 'plan', 'ship'];",
+  "document.getElementById('row').innerHTML = names.map((name) => `<div class=card id=${name}>${name}</div>`).join('');",
+  "timeline('#dates');",
+  '</script>',
+  '<script type="application/json">[["parse", "plan"]]</script>',
+  '</diagram>',
+  '',
+].join('\n');
+
+// The script runs once, before layout, in a render and in a browser alike: both draw its cards
+// and its bars in the same places, and drawing the diagram again in the browser does not run it
+// again.
+async function checkPageScript(browser, dir) {
+  const file = path.join(dir, 'scripted.html'),
+    out = path.join(dir, 'out-scripted');
+  fs.writeFileSync(file, `<!doctype html>\n<script src="graphally.min.js"></script>\n${SCRIPTED}`);
+  checkSucceeded(await render(file, out, ['--recompute']));
+  const svg = fs.readFileSync(path.join(out, 'scripted.svg'), 'utf8'),
+    rendered = readLayout(svg);
+  check(
+    /data-edge="parse-(>|&gt;)plan"/.test(svg) && rendered.nodes.ship,
+    'the render lacks what the page script built',
+  );
+  const [buildX, , buildW] = rendered.nodes.build,
+    [launchX] = rendered.nodes.launch;
+  check(buildW > 0 && Math.abs(launchX - (buildX + buildW)) < 1.5, 'timeline() did not place launch after build');
+  const tab = await openPage(browser, { width: 1200, height: 800 });
+  await openWhenReady(tab, file);
+  await tab.evaluate('graphally.render()');
+  const shownSvg = await tab.evaluate(`${VIEW}.querySelector('svg').outerHTML`),
+    shown = readLayout(shownSvg);
+  const moved = Object.keys(rendered.nodes).filter((nodeId) => movedFrom(rendered.nodes[nodeId], shown.nodes[nodeId]));
+  check(!moved.length, `the viewer placed ${moved.join(', ')} of a scripted page elsewhere than the render`);
+  const runs = await tab.evaluate('window.pageScriptRuns');
+  check(runs === 1, `the page script ran ${runs} times in the browser`);
 }
 
 export async function viewer() {
@@ -223,10 +260,10 @@ export async function viewer() {
     }
     check(icons.served.count > 10, `the viewer fetched only ${icons.served.count} icons`);
     await checkEmbedded(browser, dir);
+    await checkPageScript(browser, dir);
   } finally {
     await browser.close();
     icons.server.close();
   }
   await checkHeader();
-  await checkPlainScript();
 }

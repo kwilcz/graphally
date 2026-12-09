@@ -6,12 +6,17 @@
 // And a line between two items that do line up which goes round: the text in its straight way
 // (a group's title, as a rule) is named.
 import { excerpt } from '../shared/messages.js';
+import { figureIcon } from '../page/line-up.js';
+import { nameOf, overflowFix, overflowedBoxOf } from './boxes.js';
 
 // An offset this small is not seen; a step longer than STEP, or a line further than FAR from an
 // item's centre (a long bar met at one end), is a layout, not a slip.
 const LEAST = 3;
 const STEP = 24;
 const FAR = 64;
+// A box this many times longer across the line than a figure at its other end (a tall bar beside
+// a row of figures) is met on the figure's icon line (page/line-up.js): nothing to line up there.
+const BAR = 4;
 
 const flat = (from, to) => Math.abs(from.y - to.y) < 0.5;
 const middle = (box, axis) => (axis === 'x' ? box.x + box.w / 2 : box.y + box.h / 2);
@@ -33,7 +38,8 @@ function itemsById(boxes) {
     const { element } = entry;
     if (!element.id || items.has(element.id) || element.closest('.key') || holdsNamed(element)) continue;
     const icon = boxes.find((other) => other.element.tagName === 'ICON' && other.element.parentElement === element);
-    items.set(element.id, { box: entry.box, icon: icon?.box, framed: entry.painted && !entry.plain });
+    const onIcon = Boolean(icon && figureIcon(element) === icon.element);
+    items.set(element.id, { box: entry.box, icon: icon?.box, framed: entry.painted && !entry.plain, onIcon });
   }
   return items;
 }
@@ -49,12 +55,27 @@ function linesPerSide(routes) {
   return count;
 }
 
+// Two items whose centres across a line agree: a line between them that still meets one off its
+// centre was moved there by the lines that share the other's side, not by the layout.
+function linedUp(items, axis) {
+  const centres = items.map((item) => centreOf(item, axis));
+  return (
+    centres.length === 2 && centres.every((centre) => centre !== null) && Math.abs(centres[0] - centres[1]) < LEAST
+  );
+}
+
 // A straight line that meets a lone end away from its centre: how far off, at the worse end.
-function offCentre(points, ends) {
+// Not between two items that are lined up: there is nothing in the layout to line up.
+function offCentre(points, ends, both) {
   if (points.length !== 2) return null;
   const axis = flat(points[0], points[1]) ? 'y' : 'x',
     at = points[0][axis];
+  if (linedUp(both, axis)) return null;
+  const across = (item) => (axis === 'y' ? item.box.h : item.box.w);
+  const bar = (item) =>
+    axis === 'y' && both.some((other) => other !== item && other.onIcon && across(item) > BAR * across(other));
   const offsets = ends
+    .filter((item) => !bar(item))
     .map((item) => centreOf(item, axis))
     .filter((centre) => centre !== null)
     .map((centre) => Math.abs(at - centre))
@@ -90,18 +111,21 @@ function straightWay(a, b) {
   return null;
 }
 
-// The text named: a group's whole title when the text is part of one.
-function detourMessage(edge, text) {
+// The text named: a group's whole title when the text is part of one. Text that has run out of a
+// box of a fixed size stands there because of that size: the size is the fix.
+function detourMessage(figure, edge, text) {
   const title = text.owner?.closest?.('h4');
   const words = title ? title.textContent.trim().replace(/\s+/g, ' ') : text.text;
+  const overflowed = text.owner && overflowedBoxOf(figure, text);
   return {
     rule: 'detour',
     warn: true,
     line: edge.key,
     [title ? 'title' : 'text']: `"${excerpt(words)}"`,
-    hint:
-      `it stands in the straight way from ${edge.from} to ${edge.to}, so the line goes round it: move it ` +
-      'clear (order: 9 on a title puts it below the items; justify-end at the far end, if it is short) or move the items',
+    hint: overflowed
+      ? `it has run out of ${nameOf(overflowed.element)} into the straight way from ${edge.from} to ${edge.to}, so the line goes round it: ${overflowFix(overflowed)}`
+      : `it stands in the straight way from ${edge.from} to ${edge.to}, so the line goes round it: move it ` +
+        'clear (order: 9 on a title puts it below the items; justify-end at the far end, if it is short) or move the items',
   };
 }
 
@@ -115,6 +139,20 @@ const slipMessage = (edge, slip) => ({
     `${slip.step ? 'steps' : 'meets one off its centre'}: line up their centres (one grid column or row, ` +
     'matching widths, justify-self or align-self: center)',
 });
+
+// The lines whose two items are lined up neither across nor down, by their middles. A
+// layout changed for a label's room (page/room.js) is kept only where it adds none: it must not
+// put two connected items out of line.
+export function linesOutOfLine(figure, routes) {
+  const items = itemsById(figure.boxes);
+  // A figure lines up on its icon (page/line-up.js), not on its box.
+  const centre = ({ box, icon, onIcon }, axis) => middle(axis === 'y' && onIcon ? icon : box, axis);
+  const apart = ([a, b], axis) => Math.abs(centre(a, axis) - centre(b, axis)) >= LEAST;
+  return routes
+    .map(({ edge }) => ({ edge, both: [edge.from, edge.to].filter((id) => items.has(id)).map((id) => items.get(id)) }))
+    .filter(({ both }) => both.length === 2 && apart(both, 'x') && apart(both, 'y'))
+    .map(({ edge }) => edge.key);
+}
 
 export function checkAlignment(figure, routes) {
   const items = itemsById(figure.boxes),
@@ -139,7 +177,7 @@ export function checkAlignment(figure, routes) {
       );
     const text = way && figure.texts.find((each) => crosses(each, way) && !inItem(each));
     if (text) {
-      figure.problems.push(detourMessage(edge, text));
+      figure.problems.push(detourMessage(figure, edge, text));
       continue;
     }
     const lone = [
@@ -148,7 +186,8 @@ export function checkAlignment(figure, routes) {
     ]
       .filter(([id, side]) => items.has(id) && sides.get(`${id}|${side}`) === 1)
       .map(([id]) => items.get(id));
-    const slip = offCentre(points, lone) || stepped(points, lone);
+    const both = [edge.from, edge.to].filter((id) => items.has(id)).map((id) => items.get(id));
+    const slip = offCentre(points, lone, both) || stepped(points, lone);
     if (slip) figure.problems.push(slipMessage(edge, slip));
   }
 }

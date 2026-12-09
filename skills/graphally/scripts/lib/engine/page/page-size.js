@@ -2,6 +2,7 @@
 // The figure's size: the diagram's top-level elements, what the page shows, a turned element by
 // its outline on the page, and the script's drawings, which may reach past the page.
 import { S } from '../style.js';
+import { anchorOf, middleOf } from '../shared/text-mark.js';
 import { endsOf } from './markers.js';
 
 // The points of a path's data, control points included (a curve stays inside them).
@@ -26,8 +27,8 @@ function pathReach(drawing, options) {
 function textReach({ at, text }, options) {
   const size = options.size || 12,
     width = text.length * size * 0.6;
-  const rightOfAnchor = { start: width, middle: width / 2, end: 0 }[options.anchor || 'middle'] ?? 0;
-  return [{ x: at.x + rightOfAnchor, y: at.y + size }];
+  const rightOfAnchor = { start: width, middle: width / 2, end: 0 }[anchorOf(options)] ?? 0;
+  return [{ x: at.x + rightOfAnchor, y: middleOf(at, options) + size }];
 }
 
 const squareReach =
@@ -45,7 +46,7 @@ function shapeReach({ at }, options) {
 }
 
 // How far right and down each kind of drawing reaches.
-const labelReach = (drawing) => textReach(drawing, { size: 12, anchor: drawing.anchor });
+const labelReach = (drawing) => textReach(drawing, { size: 12, anchor: drawing.anchor, baseline: 'middle' });
 const REACH = {
   path: pathReach,
   text: textReach,
@@ -72,17 +73,20 @@ function drawingsReach(drawings) {
 // The diagram's own top-level elements, painted or not: a slide of a fixed height keeps it, its
 // empty padding included, though nothing is drawn at its edge.
 const NOT_LAID_OUT = new Set(['STYLE', 'SCRIPT', 'TEMPLATE', 'LINK']);
-const topLevelRects = (figure) =>
+const topLevelRects = (figure, layers) =>
   [...figure.root.children]
-    .filter((element) => !NOT_LAID_OUT.has(element.tagName))
+    .filter((element) => !NOT_LAID_OUT.has(element.tagName) && !layers.has(element))
     .map((element) => figure.boxOf(element))
     .filter((box) => box && box.w > 0 && box.h > 0);
 
+// A layer of marks over the page (walk.js) is as large as what it lies on, the page's padding
+// included: it adds no size of its own.
 export function pageSize(figure) {
-  const far = drawingsReach(figure.drawings);
+  const far = drawingsReach(figure.drawings),
+    layers = new Set(figure.boxes.filter((entry) => entry.layer).map((entry) => entry.element));
   const shownRects = [
-    ...topLevelRects(figure),
-    ...figure.boxes.filter((entry) => !entry.turned).map((entry) => entry.box),
+    ...topLevelRects(figure, layers),
+    ...figure.boxes.filter((entry) => !entry.turned && !entry.layer).map((entry) => entry.box),
     ...figure.texts.filter((text) => !text.turned),
     ...figure.turnedOutlines,
   ];

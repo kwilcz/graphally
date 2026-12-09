@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
-<diagram background="none" width=1200 title="Microsoft Entra application proxy" subtitle="Remote access to on-premises web apps without opening inbound ports">
+<diagram background="none" width=1248 title="Microsoft Entra application proxy" subtitle="Remote access to on-premises web apps without opening inbound ports">
 <!--
   Point: help-desk staff see that remote users reach on-premises apps through Azure, and that the
          on-premises side only calls out: one connection crosses the firewall, outward.
@@ -50,8 +50,8 @@ const U = el('i-users'), E = el('i-entra'), P = el('i-proxy'), C = el('i-connect
 function step(n, centre, words, tone = 'muted') {
   const w = 24 + words.length * 6.8, x = centre.x - w / 2 + 10;
   shape('circle', pt(x, centre.y), { size: 20, fill: tone === 'muted' ? 'ink' : tone, stroke: 'none' });
-  text(pt(x, centre.y + 0.5), String(n), { size: 11, weight: 700, color: 'card' });
-  text(pt(x + 16, centre.y), words, { size: 12.5, weight: 500, color: tone === 'muted' ? 'ink' : tone, anchor: 'start' });
+  text(pt(x, centre.y + 0.5), String(n), { size: 11, weight: 700, color: 'card', anchor: 'middle', baseline: 'middle' });
+  text(pt(x + 16, centre.y), words, { size: 12.5, weight: 500, color: tone === 'muted' ? 'ink' : tone, anchor: 'start', baseline: 'middle' });
 }
 const row = P.center.y;
 step(1, pt((U.center.x + E.left.x) / 2 + 20, E.center.y - 16), 'Sign in first');
@@ -74,6 +74,6 @@ const yb = row + 36;
 draw.moveTo(pt(x0 - 112, yb)).lineTo(pt(x0 - 22, yb)).style({ color: 'rust', dashed: true, width: 1.6 });
 draw.moveTo(pt(x0 - 16, yb - 6)).lineTo(pt(x0 - 4, yb + 6)).style({ color: 'rust', width: 2.4, head: 'none' });
 draw.moveTo(pt(x0 - 16, yb + 6)).lineTo(pt(x0 - 4, yb - 6)).style({ color: 'rust', width: 2.4, head: 'none' });
-text(pt(x0 - 10, yb + 22), 'No inbound ports open', { size: 12.5, weight: 650, color: 'rust', anchor: 'end' });
+text(pt(x0 - 10, yb + 22), 'No inbound ports open', { size: 12.5, weight: 650, color: 'rust', anchor: 'end', baseline: 'middle' });
 </script>
 </diagram>

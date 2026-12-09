@@ -26,7 +26,7 @@ Design
    the back room as a band painted behind; the journey drawn as two lines through the stops;
    one order token and one notice token moved with animate().
 -->
-<diagram background="none" width=1120>
+<diagram background="none" width=1168>
 <style>
   :root { --text-size: 14px; }
   .head { margin-bottom: 22px; }
@@ -111,7 +111,7 @@ line(['api', 'topic', 'worker'], { width: 3, color: 'purple', dashed: true, laye
 // Where the notice drops through the line: the hand-off.
 const cross = pt(api.center.x, wl.y);
 shape('circle', cross, { size: 14, fill: 'card', stroke: 'purple', width: 2.5 });
-text(cross.move(14, 14), 'the "order placed" notice drops through', { anchor: 'start', size: 12, weight: 600, color: 'purple' });
+text(cross.move(14, 14), 'the "order placed" notice drops through', { anchor: 'start', size: 12, weight: 600, color: 'purple', baseline: 'middle' });
 
 // Motion: one order travels the top line, hidden inside each stop while it is handled there
 // (the tokens lie behind the page, so a stop covers them); then its notice drops through the

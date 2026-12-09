@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
-// The utility classes' names and values, as Tailwind has them; text sizes follow the diagram's
-// scale (text-base is 13px, the size of a label).
+// The utility classes' names and values, as Tailwind has them (version 4's names where the two
+// differ: rounded-sm is 4px, shadow-sm the small shadow). Text sizes follow the diagram's scale
+// (text-base is 13px, the size of a label), and font-sans is the theme's family.
 
 export const ALIGN = {
   start: 'flex-start',
@@ -20,7 +21,10 @@ export const SELF = {
   center: 'center',
   stretch: 'stretch',
   baseline: 'baseline',
+  normal: 'normal',
 };
+// place-content takes the ALIGN values, with start and end as they are.
+export const PLACE_CONTENT = { ...ALIGN, start: 'start', end: 'end' };
 export const TEXT = {
   xs: ['11px', '15px'],
   sm: ['11.5px', '16px'],
@@ -29,19 +33,50 @@ export const TEXT = {
   xl: ['17px', '23px'],
   '2xl': ['22px', '28px'],
   '3xl': ['28px', '34px'],
+  '4xl': ['34px', '38px'],
+  '5xl': ['45px', '1'],
+  '6xl': ['56px', '1'],
+  '7xl': ['68px', '1'],
+  '8xl': ['90px', '1'],
+  '9xl': ['120px', '1'],
 };
-export const WEIGHT = { thin: 100, light: 300, normal: 400, medium: 500, semibold: 600, bold: 700, extrabold: 800 };
-export const TRACKING = { tight: '-0.025em', normal: '0', wide: '0.025em', wider: '0.05em', widest: '0.1em' };
+export const WEIGHT = {
+  thin: 100,
+  extralight: 200,
+  light: 300,
+  normal: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+  extrabold: 800,
+  black: 900,
+};
+// font-sans is the family the page is set in (page-css.js), so it changes nothing by default.
+export const FAMILY = {
+  sans: 'Inter, "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif',
+  serif: 'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
+  mono: 'ui-monospace, Consolas, monospace',
+};
+export const LEADING = { none: '1', tight: '1.25', snug: '1.375', normal: '1.5', relaxed: '1.625', loose: '2' };
+export const TRACKING = {
+  tighter: '-0.05em',
+  tight: '-0.025em',
+  normal: '0',
+  wide: '0.025em',
+  wider: '0.05em',
+  widest: '0.1em',
+};
 export const RADIUS = {
   none: '0',
   xs: '2px',
   sm: '4px',
-  '': '6px',
+  '': '4px',
   md: '6px',
   lg: '8px',
   xl: '12px',
   '2xl': '16px',
   '3xl': '24px',
+  '4xl': '32px',
   full: '9999px',
 };
 export const CORNERS = {
@@ -54,7 +89,16 @@ export const CORNERS = {
   bl: ['bottom-left'],
   br: ['bottom-right'],
 };
-export const BORDER_SIDE = { x: 'inline', y: 'block', t: 'top', r: 'right', b: 'bottom', l: 'left' };
+export const BORDER_SIDE = {
+  x: 'inline',
+  y: 'block',
+  t: 'top',
+  r: 'right',
+  b: 'bottom',
+  l: 'left',
+  s: 'inline-start',
+  e: 'inline-end',
+};
 export const SIZE = {
   full: '100%',
   auto: 'auto',
@@ -73,6 +117,12 @@ export const WIDTH = {
   lg: '512px',
   xl: '576px',
   '2xl': '672px',
+  '3xl': '768px',
+  '4xl': '896px',
+  '5xl': '1024px',
+  '6xl': '1152px',
+  '7xl': '1280px',
+  prose: '65ch',
 };
 export const BOX = {
   w: 'width',
@@ -91,6 +141,8 @@ export const SPACE = {
   pr: ['padding-right'],
   pb: ['padding-bottom'],
   pl: ['padding-left'],
+  ps: ['padding-inline-start'],
+  pe: ['padding-inline-end'],
   m: ['margin'],
   mx: ['margin-inline'],
   my: ['margin-block'],
@@ -98,6 +150,8 @@ export const SPACE = {
   mr: ['margin-right'],
   mb: ['margin-bottom'],
   ml: ['margin-left'],
+  ms: ['margin-inline-start'],
+  me: ['margin-inline-end'],
   gap: ['gap'],
   'gap-x': ['column-gap'],
   'gap-y': ['row-gap'],
@@ -105,10 +159,60 @@ export const SPACE = {
   right: ['right'],
   bottom: ['bottom'],
   left: ['left'],
+  start: ['inset-inline-start'],
+  end: ['inset-inline-end'],
   inset: ['inset'],
   'inset-x': ['inset-inline'],
   'inset-y': ['inset-block'],
 };
+
+// A shadow's layers, each its geometry and the opacity of its black: shadow-blue-500 gives the
+// layers another colour. A bare shadow is shadow-sm.
+export const SHADOW = {
+  '2xs': [['0 1px', 0.05]],
+  xs: [['0 1px 2px 0', 0.05]],
+  sm: [
+    ['0 1px 3px 0', 0.1],
+    ['0 1px 2px -1px', 0.1],
+  ],
+  md: [
+    ['0 4px 6px -1px', 0.1],
+    ['0 2px 4px -2px', 0.1],
+  ],
+  lg: [
+    ['0 10px 15px -3px', 0.1],
+    ['0 4px 6px -4px', 0.1],
+  ],
+  xl: [
+    ['0 20px 25px -5px', 0.1],
+    ['0 8px 10px -6px', 0.1],
+  ],
+  '2xl': [['0 25px 50px -12px', 0.25]],
+  inner: [['inset 0 2px 4px 0', 0.05]],
+};
+// Where a gradient runs to (bg-gradient-to-br) and where a transform turns about (origin-top-left).
+export const DIRECTION = {
+  t: 'top',
+  tr: 'top right',
+  r: 'right',
+  br: 'bottom right',
+  b: 'bottom',
+  bl: 'bottom left',
+  l: 'left',
+  tl: 'top left',
+};
+export const ORIGIN = {
+  center: 'center',
+  top: 'top',
+  'top-right': 'top right',
+  right: 'right',
+  'bottom-right': 'bottom right',
+  bottom: 'bottom',
+  'bottom-left': 'bottom left',
+  left: 'left',
+  'top-left': 'top left',
+};
+export const AUTO_TRACK = { auto: 'auto', min: 'min-content', max: 'max-content', fr: 'minmax(0, 1fr)' };
 
 // The classes that are one fixed declaration.
 export const STATIC = {
@@ -135,9 +239,16 @@ export const STATIC = {
   'grow-0': 'flex-grow:0',
   shrink: 'flex-shrink:1',
   'shrink-0': 'flex-shrink:0',
+  'flex-grow': 'flex-grow:1',
+  'flex-grow-0': 'flex-grow:0',
+  'flex-shrink': 'flex-shrink:1',
+  'flex-shrink-0': 'flex-shrink:0',
+  'flex-wrap-reverse': 'flex-wrap:wrap-reverse',
   'grid-flow-row': 'grid-auto-flow:row',
   'grid-flow-col': 'grid-auto-flow:column',
   'grid-flow-dense': 'grid-auto-flow:dense',
+  'grid-flow-row-dense': 'grid-auto-flow:row dense',
+  'grid-flow-col-dense': 'grid-auto-flow:column dense',
   'col-span-full': 'grid-column:1 / -1',
   'row-span-full': 'grid-row:1 / -1',
   'col-auto': 'grid-column:auto',
@@ -147,46 +258,70 @@ export const STATIC = {
   relative: 'position:relative',
   absolute: 'position:absolute',
   static: 'position:static',
+  visible: 'visibility:visible',
+  invisible: 'visibility:hidden',
+  isolate: 'isolation:isolate',
+  'box-border': 'box-sizing:border-box',
+  'box-content': 'box-sizing:content-box',
+  'z-auto': 'z-index:auto',
+  'order-first': 'order:-9999',
+  'order-last': 'order:9999',
+  'order-none': 'order:0',
+  table: 'display:table',
+  'table-row': 'display:table-row',
+  'table-cell': 'display:table-cell',
+  'flow-root': 'display:flow-root',
+  'list-item': 'display:list-item',
+  'border-collapse': 'border-collapse:collapse',
+  'border-separate': 'border-collapse:separate',
   'text-left': 'text-align:left',
   'text-center': 'text-align:center',
   'text-right': 'text-align:right',
+  'text-justify': 'text-align:justify',
+  'text-start': 'text-align:start',
+  'text-end': 'text-align:end',
   italic: 'font-style:italic',
   'not-italic': 'font-style:normal',
   uppercase: 'text-transform:uppercase',
   lowercase: 'text-transform:lowercase',
   capitalize: 'text-transform:capitalize',
+  'normal-case': 'text-transform:none',
   underline: 'text-decoration-line:underline',
+  overline: 'text-decoration-line:overline',
   'line-through': 'text-decoration-line:line-through',
-  'whitespace-nowrap': 'white-space:nowrap',
-  'whitespace-pre-line': 'white-space:pre-line',
+  'no-underline': 'text-decoration-line:none',
+  'tabular-nums': 'font-variant-numeric:tabular-nums',
+  'lining-nums': 'font-variant-numeric:lining-nums',
+  'oldstyle-nums': 'font-variant-numeric:oldstyle-nums',
+  'slashed-zero': 'font-variant-numeric:slashed-zero',
+  'normal-nums': 'font-variant-numeric:normal',
   truncate: 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap',
-  'overflow-hidden': 'overflow:hidden',
-  'leading-none': 'line-height:1',
-  'leading-tight': 'line-height:1.25',
-  'leading-snug': 'line-height:1.375',
-  'leading-normal': 'line-height:1.5',
-  border: 'border-width:1px;border-style:solid',
-  'border-solid': 'border-style:solid',
-  'border-dashed': 'border-style:dashed',
-  'border-dotted': 'border-style:dotted',
-  'border-none': 'border-style:none',
-  'border-t': 'border-top-width:1px;border-top-style:solid',
-  'border-b': 'border-bottom-width:1px;border-bottom-style:solid',
-  'border-l': 'border-left-width:1px;border-left-style:solid',
-  'border-r': 'border-right-width:1px;border-right-style:solid',
-  'border-x': 'border-inline-width:1px;border-inline-style:solid',
-  'border-y': 'border-block-width:1px;border-block-style:solid',
-  'bg-none': 'background:none',
+  'text-ellipsis': 'text-overflow:ellipsis',
+  'text-clip': 'text-overflow:clip',
+  'text-wrap': 'text-wrap:wrap',
+  'text-nowrap': 'text-wrap:nowrap',
+  'text-balance': 'text-wrap:balance',
+  'text-pretty': 'text-wrap:pretty',
+  'break-normal': 'overflow-wrap:normal;word-break:normal',
+  'break-words': 'overflow-wrap:break-word',
+  'break-all': 'word-break:break-all',
+  'break-keep': 'word-break:keep-all',
+  'list-none': 'list-style-type:none',
+  'list-disc': 'list-style-type:disc',
+  'list-decimal': 'list-style-type:decimal',
+  'list-inside': 'list-style-position:inside',
+  'list-outside': 'list-style-position:outside',
+  'line-clamp-none': 'overflow:visible;display:block;-webkit-box-orient:horizontal;-webkit-line-clamp:unset',
+  'bg-none': 'background-image:none',
   'bg-transparent': 'background-color:transparent',
+  'fill-none': 'fill:none',
+  'stroke-none': 'stroke:none',
+  'aspect-auto': 'aspect-ratio:auto',
   'aspect-square': 'aspect-ratio:1 / 1',
   'aspect-video': 'aspect-ratio:16 / 9',
-  'mx-auto': 'margin-inline:auto',
-  'my-auto': 'margin-block:auto',
-  'ml-auto': 'margin-left:auto',
-  'mr-auto': 'margin-right:auto',
-  'mt-auto': 'margin-top:auto',
-  'mb-auto': 'margin-bottom:auto',
-  'm-auto': 'margin:auto',
+  grayscale: 'filter:grayscale(100%)',
+  'grayscale-0': 'filter:grayscale(0)',
+  'transform-none': 'transform:none',
 };
 
 // The value of a table's key, and nothing for a name every object has (toString, constructor).

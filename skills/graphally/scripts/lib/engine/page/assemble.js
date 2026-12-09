@@ -27,7 +27,7 @@ function stylesheetOf(figure, routes, steps) {
     routes.some((route) => route.edge.flow) ||
     figure.animations.length ||
     figure.drawings.some((drawing) => drawing.kind === 'path' && drawing.options?.flow);
-  const motion = moves ? motionCss(steps, animationCss(figure.animations, figure.id, figure.problems)) : null;
+  const motion = moves ? motionCss(steps, animationCss(figure)) : null;
   const ownCss = options.standalone ? `<style>${options.css}</style>\n` : '';
   return ownCss + ownTokensCss(figure) + themedCss(figure.themed) + (motion ? `<style>${motion}</style>\n` : '');
 }

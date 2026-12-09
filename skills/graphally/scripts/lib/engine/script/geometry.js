@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // Geometry by name: the points and boxes the script works with. Nobody writes a coordinate.
 import { closestName } from '../shared/messages.js';
+import { figureIcon } from '../page/line-up.js';
 
 // A selector, as opposed to a bare id.
 const SELECTOR = /^[#.[]|[\s>:]/;
@@ -17,10 +18,12 @@ export const pointAt = (x, y) => ({
 });
 
 // An element's box with its named points: center, the middle of each side, the corners, and
-// at(side, fraction) for any point along a side.
-export function boxGeometry(element, { x, y, w, h }) {
+// at(side, fraction) for any point along a side. A figure's center and the middles of its left
+// and right sides are on its icon's middle (middleY), where its lines meet it and where the
+// figures beside it line up (page/line-up.js), so that a point taken from it is level with them.
+export function boxGeometry(element, { x, y, w, h }, middleY = y + h / 2) {
   const centerX = x + w / 2,
-    centerY = y + h / 2;
+    centerY = middleY;
   const at = (side, fraction = 0.5) => {
     if (side === 'top') return pointAt(x + w * fraction, y);
     if (side === 'bottom') return pointAt(x + w * fraction, y + h);
@@ -90,12 +93,20 @@ function findBoxes(figure, reference) {
   const name = String(reference),
     { root } = figure;
   const found = [...root.querySelectorAll(SELECTOR.test(name) ? name : `#${CSS.escape(name)}`)];
-  if (found.length) return found.map((element) => boxGeometry(element, figure.boxOf(element)));
+  if (found.length) return found.map((element) => geometryOf(figure, element));
   const suggestion = closestName(
     name,
     [...root.querySelectorAll('[id]')].map((element) => element.id),
   );
   throw new Error(`no element "${name}"${suggestion ? `; did you mean "${suggestion}"?` : ''}`);
+}
+
+// An element's box, its middle on its icon's when it is a figure whose lines meet it there.
+function geometryOf(figure, element) {
+  const box = figure.boxOf(element),
+    icon = figureIcon(element),
+    iconBox = icon && figure.boxOf(icon);
+  return boxGeometry(element, box, iconBox && iconBox.h > 0 ? iconBox.y + iconBox.h / 2 : undefined);
 }
 
 // A box (element, id or selector) or a point. Anything else is an error with the script's line,
@@ -124,7 +135,7 @@ export function createGeometry(figure) {
   const spot = (reference) => spotOf(figure, reference),
     point = (reference) => centreOf(spot(reference));
   return {
-    geometryOf: (element) => boxGeometry(element, figure.boxOf(element)),
+    geometryOf: (element) => geometryOf(figure, element),
     find: (reference) => findBoxes(figure, reference),
     spot,
     point,

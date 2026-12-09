@@ -5,9 +5,10 @@
 // then small diagrams written here: the layout each SVG carries, connection sides, blocked,
 // bad and dropped overrides, how far a layout moves when a box is added (a stable re-render
 // against --recompute), shapes, script errors, routing, problems, connections as data, the
-// viewer, utility classes, figures on no ground, dates, sequences, dependencies, batches, icon
-// packs on demand, brand fonts and icon sets, the skill's own examples, and the entry skills
-// beside it.
+// viewer, utility classes and Tailwind's palette, figures on no ground, dates, sequences,
+// dependencies, batches, icon packs on demand, brand fonts and icon sets, the skill's own
+// examples, the entry skills beside it, and what surprised agents who drew with it (bars in
+// Tailwind widths and rails among them).
 // Works in a fresh folder under os.tmpdir(), removed at the end unless --keep, which prints
 // its path. Exits 1 when a test fails. The tests live in tools/test/, one file per area; this
 // file runs them in order: the samples and their layout first, then the rest a few at a time
@@ -23,8 +24,8 @@ import {
   pageNoGround,
   pageRepeatingGradient,
   pageText,
-  pageUtilities,
 } from './test/page-paint.mjs';
+import { pageTailwind, pageUtilities } from './test/page-utilities.mjs';
 import { bundles, pageDrawingReach, pageRouting, pageScriptErrors } from './test/page-lines.mjs';
 import { pageData, pageProblems } from './test/page-problems.mjs';
 import { pageBeforeAndDates, pageDepend, pageMotion, pageSequence } from './test/page-time.mjs';
@@ -33,6 +34,9 @@ import { batch, directoryPlugin, docExamples, iconPacks, packageAndApi, versionN
 import { sourceEdits } from './test/source-edits.mjs';
 import { canvas } from './test/canvas.mjs';
 import { entrySkills } from './test/entry-skills.mjs';
+import { frictionLines, frictionPage } from './test/friction.mjs';
+import { frictionFigures, frictionMessages } from './test/friction-figures.mjs';
+import { frictionValues } from './test/friction-values.mjs';
 import {
   pageBrandFonts,
   pageIconSets,
@@ -71,6 +75,7 @@ later('page-line-labels', pageLineLabels);
 later('page-thick-lines', pageThickLines);
 later('viewer', viewer);
 later('page-utilities', pageUtilities);
+later('page-tailwind', pageTailwind);
 later('page-text', pageText);
 later('page-inline-svg-paint', pageInlineSvgPaint);
 later('page-repeating-gradient', pageRepeatingGradient);
@@ -85,6 +90,11 @@ later('batch', batch);
 later('icon-packs', iconPacks);
 later('doc-examples', docExamples);
 later('entry-skills', entrySkills);
+later('friction-page', frictionPage);
+later('friction-lines', frictionLines);
+later('friction-figures', frictionFigures);
+later('friction-messages', frictionMessages);
+later('friction-values', frictionValues);
 
 await runQueue();
 finish();

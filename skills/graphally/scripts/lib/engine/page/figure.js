@@ -31,6 +31,8 @@ export function createFigure({ root, diagram, options, measurer, problems }) {
     turnedOutlines: [],
     steps: new Set(),
     greyed: false,
+    // How many elements around the one being drawn an animation shows from hidden.
+    showing: 0,
     // Set when the page is measured.
     pageRect: null,
     paintOf: null,
@@ -52,7 +54,7 @@ export function createFigure({ root, diagram, options, measurer, problems }) {
 export function measurePage(figure) {
   figure.pageRect = figure.root.getBoundingClientRect();
   figure.paintOf = painter(tokenColors(figure.root), themePairs(figure.root), figure.themed);
-  figure.colorOf = writtenColors(figure.root, figure.paintOf);
+  figure.colorOf = writtenColors(figure.root, figure.paintOf, figure.themed, figure.problems);
   readLineLabel(figure);
 }
 
@@ -69,11 +71,14 @@ function writtenProperty(root, name) {
 
 // The lines' labels in a style of the author's own, set on :root: --line-label-font (a CSS font,
 // 600 14px 'IBM Plex Sans') and --line-label-color. Measured in it, so the router leaves them room.
-// The theme's line label, 11.5px, grows with --text-size like the rest of the theme's text.
+// The theme's line label is 13px, the least a label is read at; it grows with --text-size as
+// the theme's small text does (11.5 of 13), once that is larger.
 const LABEL_FAMILY = "Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif";
+export const LABEL_FLOOR = 13;
 function scaledLabelFont(textSizeValue) {
   const size = /^[\d.]+px$/.test(textSizeValue) ? parseFloat(textSizeValue) : TEXT_SIZE;
-  return size === TEXT_SIZE ? '' : `400 ${(11.5 * size) / TEXT_SIZE}px ${LABEL_FAMILY}`;
+  const scaled = (11.5 * size) / TEXT_SIZE;
+  return scaled <= LABEL_FLOOR ? '' : `400 ${scaled}px ${LABEL_FAMILY}`;
 }
 
 function readLineLabel(figure) {

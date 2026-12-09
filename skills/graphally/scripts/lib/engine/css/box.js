@@ -48,22 +48,37 @@ export function contentBoxOf(style, box) {
   };
 }
 
-// A computed box-shadow as a list in painting order: the last in the CSS list is painted first.
-// Inset shadows are left out: they paint inside the box, under its content, and the figure has
-// no layer there.
-export function boxShadows(boxShadow) {
+// A computed box-shadow's shadows, as written: each its colour, offset, blur and spread, and
+// whether it is inset. A shadow of no colour paints nothing and is left out (Tailwind's ring and
+// shadow classes fill the places of the parts an element does not have with such shadows).
+const UNSEEN = /^(transparent|rgba\(.*,\s*0\))$/;
+function shadowsOf(boxShadow) {
   if (!boxShadow || boxShadow === 'none') return [];
   return splitTopLevel(boxShadow)
     .map((shadow) => {
-      const words = splitTopLevel(shadow, ' ');
-      if (words.includes('inset')) return null;
+      const words = splitTopLevel(shadow, ' ').filter((word) => word !== 'inset');
       const color = words.find((word) => !LENGTH.test(word)) || 'rgb(0, 0, 0)';
       const [x = 0, y = 0, blur = 0, spread = 0] = words.filter((word) => LENGTH.test(word)).map(parseFloat);
-      return { color, x, y, blur, spread };
+      return { color, x, y, blur, spread, inset: /(^|\s)inset(\s|$)/.test(shadow) };
     })
-    .filter(Boolean)
-    .reverse();
+    .filter((shadow) => !UNSEEN.test(shadow.color));
 }
+
+// A computed box-shadow as a list in painting order: the last in the CSS list is painted first.
+// Inset shadows are not among them: they paint inside the box (see insetRings).
+export const boxShadows = (boxShadow) =>
+  shadowsOf(boxShadow)
+    .filter((shadow) => !shadow.inset)
+    .reverse();
+
+// The inset shadows that are rings: no offset and no blur, only a spread, which is a band of
+// that width just inside the border (ring-inset, or an inner border written as a shadow). In
+// painting order. Any other inset shadow shades the box under its content, and the figure has
+// no layer there: left out.
+export const insetRings = (boxShadow) =>
+  shadowsOf(boxShadow)
+    .filter((shadow) => shadow.inset && !shadow.x && !shadow.y && !shadow.blur && shadow.spread > 0)
+    .reverse();
 
 // A length of a clip-path point in pixels: px, a percentage of the box's side, or calc() of them.
 function lengthIn(value, full) {

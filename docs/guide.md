@@ -16,7 +16,7 @@ A render keeps what an edit did not touch, and corrections made by hand live in 
 
 ## A diagram opens in a browser
 
-Every source is also a page: open the `.html` file in a browser (a double-click will do) and it draws itself. The render adds a three-line header that loads graphally's viewer from [jsDelivr](https://www.jsdelivr.com), so a colleague without the skill can read the diagram, edit its text and reload. GitHub shows `.html` files as source, so the `.svg` stays the file to embed in a README. With a dark copy (`render --themes`), embed both and end each address with the theme it is for; GitHub then shows the one that matches the reader's GitHub theme, where a `<picture>` element would follow the system theme, which can differ:
+Every source is also a page: open the `.html` file in a browser (a double-click will do) and it draws itself. `render --viewer` adds a three-line header that loads graphally's viewer from [jsDelivr](https://www.jsdelivr.com), so a colleague without the skill can read the diagram, edit its text and reload. GitHub shows `.html` files as source, so the `.svg` stays the file to embed in a README. With a dark copy (`render --themes`), embed both and end each address with the theme it is for; GitHub then shows the one that matches the reader's GitHub theme, where a `<picture>` element would follow the system theme, which can differ:
 
 ```html
 <img alt="…" src="diagram.svg#gh-light-mode-only"><img alt="…" src="diagram-dark.svg#gh-dark-mode-only">
@@ -59,7 +59,7 @@ npx graphally render diagram.html --png
 From a clone, the skill's scripts do the same and more:
 
 ```sh
-node skills/graphally/scripts/graphally.mjs render diagram.html --png        # SVG and a half-size preview PNG
+node skills/graphally/scripts/graphally.mjs render diagram.html --png        # SVG and a PNG of the figure
 node skills/graphally/scripts/graphally.mjs render diagram.html --png2x      # a sharp PNG to publish
 node skills/graphally/scripts/graphally.mjs render diagram.html --themes     # also diagram-dark.svg
 node skills/graphally/scripts/graphally.mjs render diagram.html --recompute  # lay out afresh

@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
-<diagram background="none" width=1200>
+<diagram background="none" width=1248>
 <!--
 Design
 1. The point. New engineers on the wiki: a change passes four gates, in order, before everyone
@@ -131,7 +131,7 @@ const ty = you.center.y;
 const s = dest.h * 0.05;
 const x4 = gates[3].center.x, g4r = gates[3].right.x;
 draw.moveTo(pt(g4r, ty - s / 2)).lineTo(pt(dest.left.x, ty - s / 2)).lineTo(pt(dest.left.x, ty + s / 2)).lineTo(pt(g4r, ty + s / 2)).closePath().style({ fill: 'green', width: 0 });
-text(pt((g4r + dest.left.x) / 2, ty - 16), '5%', { size: 15, weight: 700, color: 'green' });
+text(pt((g4r + dest.left.x) / 2, ty - 16), '5%', { size: 15, weight: 700, color: 'green', anchor: 'middle', baseline: 'middle' });
 
 // The thread the change travels on, from mark to mark.
 const stops = [you, ...gates, dest];

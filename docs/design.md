@@ -32,7 +32,7 @@ A render turns `diagram.html` into `diagram.svg` in eight stages, and every prob
 
 All of it runs in a headless Chrome, Chromium or Edge, driven by the skill's scripts over the DevTools protocol, so text is measured with the same font that draws it. The folders named below are in `skills/graphally/scripts/lib/engine/`.
 
-1. **Before script** (`<script type="graphally" before>`): makes or places elements before layout, with the helpers `schedule()`, `timeline()` (`time/`) and `sequence()` (`sequence/`).
+1. **Page scripts** (a plain `<script>`, `page-scripts.js`): run before layout as a browser runs them, making or placing elements with the DOM and the helpers `schedule()`, `timeline()` (`time/`) and `sequence()` (`sequence/`); older files' `<script type="graphally" before>` still runs.
 2. **Utility classes** (`css/utilities.js`): the classes the page uses become CSS; a class that reads like a utility and means nothing is reported.
 3. **Lay out**: the browser lays the page out, with graphally's building blocks and shapes as zero-specificity defaults, so any rule of the author wins.
 4. **Read geometry** (`walk/`): every element's box, every line of text with its own measured position and baseline.

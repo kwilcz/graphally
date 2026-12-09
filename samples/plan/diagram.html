@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
-<diagram background="none" width=1320>
+<diagram background="none" width=1368>
 <!--
 Design
 1. The point: the steering group sees that go-live on 25 May rests on the AKS cluster, in its last
@@ -153,8 +153,8 @@ depend('pilot', 'move', red); depend('move', 'golive', red);
 // Today, and the twelve weeks from today to go-live.
 draw.moveTo(pt(today.x, top)).lineTo(pt(today.x, plan.bottom.y)).style({ color: 'ink', width: 2 });
 draw.moveTo(pt(go.center.x, top)).lineTo(go.top).style({ color: 'rust', width: 1.3, dashed: true });
-text(pt(today.x - 8, top + 4), 'Today, 2 March', { anchor: 'end', weight: 700, size: 12.5 });
+text(pt(today.x - 8, top + 4), 'Today, 2 March', { anchor: 'end', weight: 700, size: 12.5, baseline: 'middle' });
 arrow(pt(today.x + 2, top), pt(go.center.x - 2, top), { color: 'rust', both: true, width: 1.3 });
-text(pt((today.x + go.center.x) / 2, top - 10), '12 weeks to go-live on 25 May', { weight: 700, size: 12.5, color: 'rust', halo: true });
+text(pt((today.x + go.center.x) / 2, top - 10), '12 weeks to go-live on 25 May', { weight: 700, size: 12.5, color: 'rust', halo: true, anchor: 'middle', baseline: 'middle' });
 </script>
 </diagram>

@@ -5,6 +5,7 @@ import { compile, registerPack } from './engine/index.js';
 import { resolveIcon } from './engine/icons/icons.js';
 import { loadPageFonts, withFonts } from './page-fonts.js';
 import { loadIconSets } from './page-icon-sets.js';
+import { runPageScripts, pageProblemsOf } from './page-scripts.js';
 
 const text = (url) => fetch(url).then((response) => response.text());
 
@@ -130,11 +131,12 @@ function wrapPart(host) {
 }
 
 // Each diagram compiled and shown; the k-th diagram with an id gets the k-th earlier layout with it
-// (as the CLI does).
-function compileAll(host, previous, css, request, fonts) {
+// (as the CLI does). failures: what the file's page scripts threw, reported with their diagram.
+function compileAll(host, previous, css, request, fonts, failures) {
   const results = [],
-    taken = new Map();
-  for (const diagram of host.querySelectorAll('diagram')) {
+    taken = new Map(),
+    diagrams = [...host.querySelectorAll('diagram')];
+  for (const diagram of diagrams) {
     const id = diagram.id || '',
       k = taken.get(id) || 0;
     taken.set(id, k + 1);
@@ -146,6 +148,7 @@ function compileAll(host, previous, css, request, fonts) {
       debug: request.debug,
       previous: previous.filter((layout) => (layout?.id || '') === id)[k],
       source: request.source,
+      problems: pageProblemsOf(failures, diagram, diagrams[0]),
     };
     const result = withFonts(compile(diagram, options), fonts.get(diagram)),
       wrap = document.createElement('div');
@@ -167,13 +170,14 @@ async function run() {
   ]);
   const host = document.createElement('div');
   host.innerHTML = source;
+  const failures = await runPageScripts(host, request.src);
   await resolveIncludes(host, request.src);
   await embedImages(host, request.src);
   await loadPacks(packsNeeded(host, await loadIconSets(host, request.src)));
   wrapPart(host);
   const fonts = await loadPageFonts(host, request.src);
   await document.fonts.ready;
-  window.__results = compileAll(host, previous, css, request, fonts);
+  window.__results = compileAll(host, previous, css, request, fonts, failures);
 }
 
 try {

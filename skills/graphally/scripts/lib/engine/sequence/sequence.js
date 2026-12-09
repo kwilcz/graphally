@@ -1,11 +1,11 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // Sequence diagrams: the placing an author should not do by hand, as one
-// primitive a before-layout script calls. It decides where things go, not how they look:
+// primitive a plain <script> calls before layout. It decides where things go, not how they look:
 // everything it makes is a plain element with a class, styled by CSS like the rest.
 //
 //   <div class=seq id=seq>
-//     <div class=node id=shop data-who>…</div>                participants, in order
-//     <div class="group external" data-who-group="stripe bank">Third parties</div>
+//     <div id=shop data-who class="…">…</div>                participants, in order
+//     <div data-who-group="stripe bank" class="…">Third parties</div>
 //     <p class=msg data-from=shop data-to=pay>create payment</p>
 //     <p class="msg reply" data-from=pay data-to=shop>client secret</p>
 //     <div class=frag data-kind=alt data-guard="3-D Secure required">

@@ -22,7 +22,9 @@ export function iconSymbol(figure, name, written = name) {
 }
 
 // <icon name="app service" size=32> becomes a box of its size, drawn with the icon's symbol.
-// Sizes change the layout, so this runs before the page is measured.
+// Sizes change the layout, so this runs before the page is measured. Each reading of the page
+// (build-figure.js) resolves all its icons, those its layout listeners added included, into a
+// figure of its own: the symbols and an unknown name's problem are the figure's, not the page's.
 export function resolvePageIcons(figure) {
   for (const icon of figure.root.querySelectorAll('icon')) {
     const size = icon.getAttribute('size');

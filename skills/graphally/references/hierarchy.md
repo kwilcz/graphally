@@ -15,7 +15,9 @@ Management groups, org charts, module trees. A hierarchy figure shows what sits 
 One column per leaf and one row per level; a parent spans the columns of its children, so it sits centred over them without any arithmetic. A connection from a parent to a list of children draws one bus. The example shows the technique, not a look: the figure above is designed on it.
 
 ```html
-<diagram width=1000 title="Engineering" subtitle="Who reports to whom">
+<diagram width=1000>
+<p class="text-lg font-semibold">Engineering</p>
+<p class="mb-5 text-muted">Who reports to whom</p>
 <style>
   .lab { grid-column: 1; justify-self: start; align-self: start; padding: 12px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
   .subs { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 0; }

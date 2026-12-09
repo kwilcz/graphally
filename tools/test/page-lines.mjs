@@ -18,6 +18,7 @@ import {
   render,
   renderedSvg,
   svgOf,
+  tail,
   twoGroups,
   write,
 } from './helpers.mjs';
@@ -42,7 +43,8 @@ async function checkDrawingBelow(dir, out) {
   return box;
 }
 
-// Beside the page too, and a drawing wider than the page is reported like wide content.
+// Beside the page too; a drawing that reaches past the page from a box as wide as the page does
+// so at any width, and is reported.
 async function checkDrawingBeside(dir, out, box) {
   const wide = await render(write(dir, pageDiagram(CARD_A, "arrow(el('a').right, el('a').right.right(900))")), out);
   checkReported(wide, /page-overflow/, 'page-overflow');
@@ -78,6 +80,17 @@ export async function pageScriptErrors() {
   checkReported(missing, /script-error: message=no element "nope" line=3/, 'a script error for "nope" on line 3');
   const notPoint = await render(write(dir, pageDiagram(body, "arrow({ x: 3 }, 'b')")), out);
   checkReported(notPoint, /is not an element or a point line=2/, 'a script error for a non-point on line 2');
+  await checkPageScriptErrors(dir, out, body);
+}
+
+// A plain <script> is the page's own: what it throws is a problem of the diagram it is in, and a
+// drawing call in it says where that call belongs.
+async function checkPageScriptErrors(dir, out, body) {
+  const plain = (script) => `<diagram width=400>${body}<script>\n${script}\n</script></diagram>`;
+  const thrown = await render(write(dir, plain("document.getElementById('nope').textContent = 'x'")), out);
+  checkReported(thrown, /script-error: message=Cannot set properties of null[^\n]* line=2/, 'the page script error');
+  const drawing = await render(write(dir, plain("connect('a', 'b')")), out);
+  checkReported(drawing, /connect is not defined line=2 +\(a plain <script> builds the page/, 'where connect belongs');
 }
 
 // How many bends a routed line makes: each is drawn as a Q curve.
@@ -363,16 +376,26 @@ async function checkMarkedCrossing(dir, out) {
   const source = fs.readFileSync(path.join(root, 'tools/test/fixtures/crossing.html'), 'utf8');
   const result = await render(write(dir, source), out, ['--recompute']);
   check(!/label-crowded/.test(result.text), `the marked crossing crowds a label: ${result.text.slice(-400)}`);
-  // The same figure's flaws a reader sees, reported: a private endpoint's mark that leaves the
-  // arrowhead into Azure SQL a few pixels of line, and "product data" between two lines.
+  // The same figure's flaw a reader sees, reported: a private endpoint's mark that leaves the
+  // arrowhead into Azure SQL a few pixels of line.
   check(
     /mark-near-end: line=aks->sql end=head/.test(result.text),
     `no mark-near-end for aks->sql: ${result.text.slice(-400)}`,
   );
-  check(
-    /label-ambiguous: label=product data/.test(result.text),
-    `no label-ambiguous for product data: ${result.text.slice(-400)}`,
-  );
+  // "product data" and "publishes" each have a spot nearer their own line than the next one,
+  // and take it: no label reads as another line's.
+  check(!/label-ambiguous/.test(result.text), `a label reads as another line's: ${result.text.slice(-400)}`);
+}
+
+// Three lines between the same two boxes leave the middle one's label no spot that is its own
+// line's alone: it is reported.
+async function checkLabelBetweenLines(dir, out) {
+  const row =
+    '<style>.r { display: flex; gap: 160px; align-items: center }</style>' +
+    '<div class=r><div class=card id=a>A</div><div class=card id=b>B</div></div>';
+  const script = "for (const label of ['reads', 'writes', 'audits']) connect('a', 'b', { label })";
+  const result = await render(write(dir, pageDiagram(row, script)), out, ['--recompute']);
+  checkReported(result, /label-ambiguous: label=writes line=a->b#2 near=a->b/, 'label-ambiguous');
 }
 
 export async function pageRouting() {
@@ -392,6 +415,7 @@ export async function pageRouting() {
   await checkViaThrough(dir, out);
   await checkThroughMark(dir, out);
   await checkMarkedCrossing(dir, out);
+  await checkLabelBetweenLines(dir, out);
   await checkHop(dir, out);
 }
 

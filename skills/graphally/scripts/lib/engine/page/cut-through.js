@@ -16,7 +16,7 @@ const GROUND = /\b(fill|stroke)(\s*:\s*|=")var\(--bg\)/g;
 const groundIn = (attributes, paint) => new RegExp(`\\b${paint}(\\s*:\\s*|=")var\\(--bg\\)`).test(attributes);
 
 // What a hole keeps of a group around it: its place and its motion, so the hole moves with it.
-const KEPT = /\s(transform|opacity|data-anim|data-step)="[^"]*"/g;
+const KEPT = /\s(transform|opacity|visibility|data-anim|data-step)="[^"]*"/g;
 const ownGroup = (attributes) => (attributes.match(KEPT) || []).join('');
 
 // The element as a hole: black where it paints the ground, nothing elsewhere, with no id, end

@@ -3,7 +3,7 @@
 A proposal, a statement of work or a solution design needs figures that look designed: a governance pyramid, a scope target, a solution drawn as layers. They are still a grid with text in boxes; three techniques give them their shape. Reach for them in this order:
 
 1. **`clip-path: polygon(…)`** cuts any box into a straight-edged shape, in CSS.
-2. **A before-script that places elements by angle and distance** makes a radial layout.
+2. **A plain `<script>` that places elements by angle and distance** makes a radial layout.
 3. **The drawing script** draws geometry around empty cells the layout placed: 3D slabs, spokes, arrows along a slope.
 
 ## A shape cut in CSS: the governance pyramid
@@ -11,7 +11,9 @@ A proposal, a statement of work or a solution design needs figures that look des
 One organisation's levels on the left, the other's on the right, the meeting where each level meets its counterpart in the middle. Every tier is a full-width box in its grid cell, cut by `clip-path`; together the tiers make one pyramid split down the middle.
 
 ```html
-<diagram width=1000 title="Building the new wing" subtitle="Hospital and contractor, level by level">
+<diagram width=1000>
+<p class="text-lg font-semibold">Building the new wing</p>
+<p class="mb-5 text-muted">Hospital and contractor, level by level</p>
 <style>
   .gov { display: grid; grid-template-columns: 1fr 200px 1fr; grid-template-rows: repeat(3, 76px); }
   .tier { display: flex; flex-direction: column; justify-content: center; padding: 0 18px; font-size: 12px; }
@@ -61,7 +63,9 @@ for (const n of [1, 2, 3]) {
 Rings for certainty (committed at the centre, options around it, excluded outside) and spokes for areas. The rings are `shape=semicircle` boxes stacked in one corner of the container; the items are placed by angle and distance.
 
 ```html
-<diagram width=900 title="What the relaunch includes" subtitle="Committed at the centre, options around it, the rest outside">
+<diagram width=900>
+<p class="text-lg font-semibold">What the relaunch includes</p>
+<p class="mb-5 text-muted">Committed at the centre, options around it, the rest outside</p>
 <style>
   .fan { position: relative; height: 430px; }
   .fan > [shape=semicircle] { position: absolute; bottom: 0; left: 50%; translate: -50% 0; border: 0; }
@@ -69,7 +73,7 @@ Rings for certainty (committed at the centre, options around it, excluded outsid
   .option { width: 580px; height: 290px; background: var(--icon-soft); }
   .scope { width: 360px; height: 180px; background: var(--woad); }
   .core { width: 140px; height: 70px; background: var(--ink); color: var(--card); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; font-weight: 700; }
-  /* Placed by the before-script: data-r is the distance from the centre, data-a the angle (0 right, 90 up). */
+  /* Placed by the script below: data-r is the distance from the centre, data-a the angle (0 right, 90 up). */
   .fan [data-r] { position: absolute; translate: -50% -50%; white-space: nowrap; }
   .chip { padding: 4px 10px; border-radius: 999px; background: var(--card); font-size: 12px; font-weight: 600; }
   .later { border: 1.3px dashed var(--woad); font-weight: 400; }
@@ -87,8 +91,8 @@ Rings for certainty (committed at the centre, options around it, excluded outsid
   <span class="chip out" data-r=345 data-a=135>Shop tills</span>
   <span class="chip out" data-r=345 data-a=45>Staff intranet</span>
 </div>
-<script type="graphally" before>
-for (const e of all('.fan [data-r]')) {
+<script>
+for (const e of document.querySelectorAll('.fan [data-r]')) {
   const r = Number(e.dataset.r), a = e.dataset.a * Math.PI / 180;
   e.style.left = `calc(50% + ${r * Math.cos(a)}px)`;
   e.style.top = `calc(100% - ${r * Math.sin(a)}px)`;
@@ -102,7 +106,7 @@ draw.moveTo(el('core').top).lineTo(el('core').top.up(330)).style({ color: 'card'
 ```
 
 - **Rings**: absolutely placed `semicircle` boxes, each twice as wide as it is high, bottom-centred (`bottom: 0; left: 50%; translate: -50% 0`), largest first so the smaller ones paint over it. A full target is the same with `border-radius: 50%` boxes centred on both axes.
-- **Placing by angle**: `data-r` (distance from the centre in px) and `data-a` (degrees, 0 to the right, 90 straight up) on each item; the before-script turns them into `left` and `top`, and `translate: -50% -50%` centres the item on its point. Copy the script as it is.
+- **Placing by angle**: `data-r` (distance from the centre in px) and `data-a` (degrees, 0 to the right, 90 straight up) on each item; the plain script turns them into `left` and `top`, and `translate: -50% -50%` centres the item on its point. Copy the script as it is.
 - **Choosing the points**: put an item in the middle of its ring band (`data-r` halfway between two radii) and its area (`data-a` halfway between two spokes). Two items in one band and area go one above the other: near the horizontal (angles near 0 and 180) vary `data-a`; near the vertical vary `data-r`.
 - **Spokes** are drawn by the script from the core outwards, in `card` colour, so they read as gaps between the areas. Area names go outside the outer ring, placed like the items.
 - **A ruler under the rings** (a grid row whose columns match the ring widths) names the rings without a legend.
@@ -113,7 +117,9 @@ draw.moveTo(el('core').top).lineTo(el('core').top.up(330)).style({ color: 'card'
 Each layer is a row: an empty cell on the left, where the script draws an isometric slab, and beside it the layer's name, in its colour, over what it holds. The layout decides where each layer is; the script only draws around those points.
 
 ```html
-<diagram width=620 title="The lending service, in layers" subtitle="Each layer and what it is built from">
+<diagram width=620>
+<p class="text-lg font-semibold">The lending service, in layers</p>
+<p class="mb-5 text-muted">Each layer and what it is built from</p>
 <style>
   .stack { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: repeat(3, 96px); column-gap: 24px; }
   .layer { align-self: center; font-size: 12px; color: var(--muted); }

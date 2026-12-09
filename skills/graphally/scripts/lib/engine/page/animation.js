@@ -6,6 +6,7 @@
 // told), direction, fill (none unless told), and the origin it turns about, worked out when
 // animate() was called. Values go into CSS, so only plain ones pass; anything else is a problem.
 import { roundTo } from '../svg.js';
+import { cssAnimationOf } from './css-animation.js';
 
 const number = (value) => roundTo(Number(value), 3);
 const plain = (value) => /^[-\w\s.,%()#]*$/.test(String(value));
@@ -88,11 +89,24 @@ function animationOf(name, options) {
   return `${name} ${duration} ${easing} ${delay} ${count} ${direction} ${fill}`;
 }
 
-export function animationCss(animations, figureId, problems) {
+// The CSS of the figure's animations: those of animate(), and those the diagram's own CSS gives
+// its elements (css-animation.js). rules play where motion is allowed; still holds always.
+export function animationCss(figure) {
+  const { animations, id: figureId, problems } = figure,
+    names = new Map(),
+    context = { figure, figureId, names, problems, reported: new Set() };
   let rules = '',
-    keyframes = '';
-  animations.forEach(({ frames, options, origin }, index) => {
-    const name = `${figureId}-a${index}`;
+    keyframes = '',
+    still = '';
+  animations.forEach((animation, index) => {
+    if (animation.css) {
+      const css = cssAnimationOf(animation, index, context);
+      rules += css?.rule || '';
+      still += css?.still || '';
+      return;
+    }
+    const { frames, options, origin } = animation,
+      name = `${figureId}-a${index}`;
     const report = (option, value, hint) => problems.push({ rule: 'bad-option', option, value: String(value), hint });
     const body = spreadOffsets(frames)
       .map((frame) => `  ${number(frame.offset * 100)}% { ${declarationsOf(frame, report).join('; ')}; }`)
@@ -103,5 +117,6 @@ export function animationCss(animations, figureId, problems) {
       ` animation: ${animationOf(name, options)}; }`;
     keyframes += `\n@keyframes ${name} {\n${body}\n}`;
   });
-  return { rules, keyframes };
+  for (const [body, name] of names) keyframes += `\n@keyframes ${name} {\n${body}\n}`;
+  return { rules, keyframes, still };
 }

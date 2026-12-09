@@ -21,6 +21,7 @@ import { muteDiagramStyles, keepDiagramStylesMuted } from './viewer/mute-styles.
 import { registerLazyPacks, registerIconSets } from './viewer/lazy-icons.js';
 import { loadFonts } from './viewer/fonts.js';
 import { viewOf, show, problemsList, failureNote } from './viewer/diagram-view.js';
+import { pageScriptProblemsOf, watchPageScripts, whenPageBuilt } from './viewer/page-scripts.js';
 
 const prefersDark = () => globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches;
 const INCLUDE_PROBLEM = {
@@ -61,7 +62,7 @@ async function diagramNodes(diagram, view, icons, alone) {
   const theme = diagram.getAttribute('theme') || (prefersDark() ? 'dark' : 'light');
   const source = location.pathname.split('/').pop(),
     model = diagram.hasAttribute('data-edit');
-  const options = { standalone: false, css: THEME, theme, source, model };
+  const options = { standalone: false, css: THEME, theme, source, model, problems: pageScriptProblemsOf(diagram) };
   view.dataset.theme = theme;
   if (alone && diagram.getAttribute('theme')) {
     document.documentElement.dataset.graphallyTheme = diagram.getAttribute('theme');
@@ -108,11 +109,11 @@ export function start(index) {
   };
   addPageStyle(sources.font);
   keepDiagramStylesMuted();
+  watchPageScripts();
   const icons = registerLazyPacks(index, sources),
     render = (only) => renderAll(icons, only);
   globalThis.graphally = { render };
   // Switching the system theme redraws the diagrams in the other one.
   globalThis.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => render());
-  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => render(), { once: true });
-  else render();
+  whenPageBuilt(() => render());
 }

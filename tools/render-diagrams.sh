@@ -14,6 +14,7 @@ node tools/build-viewer.mjs || exit 2
 
 status=0
 # Sources that take the same flags render in one call: one browser, several pages at a time.
+# --viewer keeps the viewer header on each source, so it opens in a browser.
 # A PNG next to a source is kept, drawn at 2x so it can be published; so is a dark copy
 # (<name>-dark.svg), for pages that show the reader's theme.
 both=(); png=(); dark=(); plain=()
@@ -27,7 +28,7 @@ batch() {
   local flags=$1; shift
   [ "$#" -gt 0 ] || return 0
   # shellcheck disable=SC2086 # the flags are words
-  out=$(node skills/graphally/scripts/graphally.mjs render "$@" $flags 2>&1)
+  out=$(node skills/graphally/scripts/graphally.mjs render "$@" --viewer $flags 2>&1)
   code=$?
   printf '%s\n' "$out"
   # A render that cannot start (no browser, unreadable source) prints "error:" and exits 1.

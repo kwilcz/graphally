@@ -1,10 +1,11 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // The walk: the laid-out page, element by element, becomes the figure's markup, boxes and text.
-import { fmt, openTag, svgElement, escapeXml } from '../svg.js';
+import { fmt, roundTo, openTag, svgElement, escapeXml } from '../svg.js';
 import { drawText } from './text.js';
 import { isPicture, drawPicture } from './picture.js';
 import { clipsContent, openClip, openPolygonClip, holdsContent, outlineOf } from './paints.js';
-import { startTurn } from './turn.js';
+import { startTurn, startMotion } from './turn.js';
+import { MOVES, animationOf, animates } from '../page/css-animation.js';
 import { drawFrame } from './frame.js';
 
 // data-step="n": the element appears in its turn when the figure is shown (see motion.js).
@@ -26,17 +27,26 @@ function stepOf(figure, element) {
 }
 
 // The groups an element is drawn in, outermost first: its step and animation when the figure is
-// shown, its opacity and grey filter (what disabled does), and its turn. Returns the function
-// that closes them, innermost first.
-function openGroups(figure, element, style, turn) {
-  const opacity = parseFloat(style.opacity),
+// shown, its opacity and grey filter (what disabled does), and its turn. What an animation
+// changes sits on the animation's own group, as an attribute the animation overrides: the
+// element's opacity when it fades, visibility when it shows a hidden element, and the transform
+// it rests at when it moves. Returns the function that closes them, innermost first.
+function openGroups(figure, element, style, turn, animation) {
+  const fades = animation && animates(animation, ['opacity']),
+    ownOpacity = parseFloat(style.opacity);
+  const opacity = fades ? 1 : ownOpacity,
     grey = /grayscale\((?!0\b|0%)/.test(style.filter);
   if (grey) figure.greyed = true;
-  const step = stepOf(figure, element),
-    animation = figure.animationOf.get(element);
+  const step = stepOf(figure, element);
   const groups = [
     step && openTag('g', { 'data-step': step }),
-    animation != null && openTag('g', { 'data-anim': animation }),
+    animation &&
+      openTag('g', {
+        'data-anim': animation.index,
+        opacity: fades && ownOpacity < 1 && roundTo(ownOpacity, 3),
+        visibility: style.visibility === 'hidden' && 'hidden',
+        transform: turn?.rest,
+      }),
     (opacity < 1 || grey) &&
       openTag('g', {
         opacity: opacity < 1 && fmt(opacity),
@@ -45,10 +55,21 @@ function openGroups(figure, element, style, turn) {
     turn?.group,
   ].filter(Boolean);
   figure.out.push(...groups);
+  if (animation?.css) startsFrom(animation.css, style, fades);
   return () => {
     for (let count = 0; count < groups.length; count++) figure.out.push('</g>');
     turn?.end();
   };
+}
+
+// Where an animation that ends leaves the element faded or shown otherwise than its own style
+// does, that style holds while the figure moves: the animation starts from it.
+function startsFrom(css, style, fades) {
+  const own = [
+    fades && Number(css.base.opacity) !== Number(style.opacity) && `opacity: ${css.base.opacity}`,
+    css.base.visibility !== style.visibility && `visibility: ${css.base.visibility}`,
+  ];
+  css.from = [...own.filter(Boolean), ...(css.from || [])];
 }
 
 // A list item with disc bullets: its bullet, before its first line.
@@ -120,24 +141,62 @@ function drawElement(figure, element, style, box, parentBox) {
   if (element.id) figure.out.push('</g>');
 }
 
+// An inline SVG stretched over what holds it (position: absolute; inset: 0) is a layer of marks on
+// top, as a script draws them on the laid-out page: lines pass under it (page-model.js), and it
+// adds nothing to the figure's size (page-size.js).
+const isLayer = (element, style) =>
+  element.tagName === 'svg' &&
+  style.position === 'absolute' &&
+  ['top', 'right', 'bottom', 'left'].every((side) => style[side] === '0px');
+
 // A picture (an icon, an image, an inline SVG), in a group with its id when it has one, as any
 // element is, so the next render reads its box back too.
 function drawPictureElement(figure, element, style, box, parentBox) {
   if (element.id) figure.out.push(layoutGroup(element, box));
   drawPicture(figure, element, style, box);
   if (element.id) figure.out.push('</g>');
-  figure.boxes.push({ element, box, painted: true, parent: parentBox });
+  figure.boxes.push({
+    element,
+    box,
+    painted: true,
+    parent: parentBox,
+    ...(isLayer(element, style) ? { layer: true } : {}),
+  });
+}
+
+// What the checks need to know of all that was drawn since: it is not seen in the still (drawn
+// at no opacity, or hidden until an animation shows it), or an animation moves or fades it.
+function markSince(figure, firstBox, firstText, flags) {
+  if (!flags.hidden && !flags.moving) return;
+  for (const entry of [...figure.boxes.slice(firstBox), ...figure.texts.slice(firstText)]) {
+    if (flags.hidden) entry.hidden = true;
+    if (flags.moving) entry.moving = true;
+  }
 }
 
 function visit(figure, element, parentBox) {
-  const style = getComputedStyle(element);
-  if (style.display === 'none' || style.visibility === 'hidden') return;
-  const turn = startTurn(figure, element, style);
+  const style = getComputedStyle(element),
+    animation = animationOf(figure, element);
+  // A hidden element is not drawn, unless an animation shows it; all inside it is then drawn too.
+  const hidden = style.visibility === 'hidden',
+    shown = hidden && animation && animates(animation, ['visibility']);
+  if (style.display === 'none' || (hidden && !shown && !figure.showing)) return;
+  const moved = animation?.css && animates(animation, MOVES);
+  const turn = moved ? startMotion(figure, element, style, animation.css) : startTurn(figure, element, style);
   const box = figure.boxOf(element);
-  const closeGroups = openGroups(figure, element, style, turn);
+  if (animation?.css) animation.css.box = box;
+  const firstBox = figure.boxes.length,
+    firstText = figure.texts.length;
+  const closeGroups = openGroups(figure, element, style, turn, animation);
   const draw = isPicture(element) ? drawPictureElement : drawElement;
+  if (shown) figure.showing++;
   draw(figure, element, style, box, parentBox);
+  if (shown) figure.showing--;
   closeGroups();
+  markSince(figure, firstBox, firstText, {
+    hidden: hidden || parseFloat(style.opacity) === 0,
+    moving: animation && animates(animation, ['opacity', 'visibility', ...MOVES]),
+  });
 }
 
 export function walkPage(figure) {

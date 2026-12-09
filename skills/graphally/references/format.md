@@ -4,7 +4,7 @@ A graphally diagram is a web page. Inside `<diagram>` you write HTML and CSS; th
 
 - **The page**: HTML elements styled with CSS. Every element is a box the browser places, and `shape="…"` draws one as a flowchart or BPMN shape.
 - **The connections**: a JSON list of which element joins which. graphally routes each line around the boxes and places its label.
-- **Scripts**, for what the page cannot say. One runs _before_ layout and makes elements: bars placed by their dates, the rows of a sequence diagram. One runs _after_ layout and draws the marks no box gives (a track, a ring, a bracket), taking every point from an element.
+- **Scripts**, for what the page cannot say. A plain `<script>` runs _before_ layout, as in a browser, and makes elements: repeated items, bars placed by their dates, the rows of a sequence diagram. A `<script type="graphally">` runs _after_ layout and draws the marks no box gives (a track, a ring, a bracket), taking every point from an element.
 
 ```html
 <diagram width=1000>
@@ -32,7 +32,7 @@ Each tool below does only what the ones above it cannot, so reach for them in th
 | --- | --- |
 | place boxes in rows, columns and grids | HTML structure and utility classes: `flex justify-center gap-6` |
 | say what no class can | plain CSS in a `<style>` |
-| turn dates into grid columns, or messages into rows | the helpers, before layout |
+| make repeated elements, turn dates into grid columns or messages into rows | a plain `<script>`, before layout |
 | draw marks no box gives: tracks, rings, leaders, brackets, slabs | the drawing script, after layout |
 
 Any form a page can hold renders; `design.md` is about choosing one. This page covers what every diagram uses. A topic of its own has its own page: BPMN and standard flowcharts in `process.md`, dates in `plan.md`, sequence diagrams in `sequence.md`, icons in `icons.md`, fonts in `fonts.md`, motion in `motion.md`.
@@ -41,8 +41,8 @@ Any form a page can hold renders; `design.md` is about choosing one. This page c
 
 - [The page](#the-page): size, layout, what is drawn, colours, background and themes
 - [Shapes](#shapes)
-- [Classes and icons](#classes-and-icons): utility classes, building blocks, icons
-- [Before layout](#before-layout): making elements, the helpers
+- [Classes and icons](#classes-and-icons): utility classes, graphally's own classes, shorthands kept for older files, icons
+- [Before layout](#before-layout): a plain script, the helpers
 - [Connections](#connections)
 - [Changing a diagram](#changing-a-diagram): moving one element, the edit command
 - [The script](#the-script): boxes and points, every call and option, [the drawn line](#the-drawn-line)
@@ -66,7 +66,7 @@ Any CSS layout works: grid (with `grid-column: span 2` and `subgrid`), flexbox, 
 
 graphally draws what CSS paints:
 
-- **Boxes**: backgrounds and `linear-gradient()`, borders (solid, dashed or dotted, set per side), `border-radius`, `box-shadow`, `outline`, `clip-path: polygon(…)`, `overflow: hidden` with `text-overflow: ellipsis`, `transform`, `rotate` and `scale`, `::before` and `::after`, and shapes.
+- **Boxes**: backgrounds and `linear-gradient()`, borders (solid, dashed or dotted, set per side), `border-radius`, `box-shadow`, `outline`, `clip-path: polygon(…)`, `overflow: hidden` with `text-overflow: ellipsis`, `transform`, `rotate` and `scale`, `::before` and `::after`, and shapes. A box with a fill or a border that the layout leaves no width or height is reported (`zero-size`): it would draw nothing. A shape lays its children out as a plain box does: a block child with no width of its own fills the shape's content width.
 - **Text**: its font, size, weight, style and colour, `text-transform`, `letter-spacing`, underline and line-through, list bullets, and text turned on its side for a lane's or a band's name (`writing-mode: sideways-lr` reads upward, `vertical-rl` downward).
 - **Pictures**: `<icon>` ([Icons](#icons)), `<img src="logo.svg">` with a path relative to the diagram file, and inline `<svg>`, each sized with CSS like any element. The SVG holds the image itself, so it travels with the file.
 
@@ -99,9 +99,9 @@ Every figure paints its own background, the theme's `--bg`: white, for a documen
 
 `theme=dark` on `<diagram>` draws the dark theme, and `render --themes` writes both copies, `diagram.svg` and `diagram-dark.svg`; use the tokens for colours, so the dark copy follows. A GitHub page shows the copy for its reader's GitHub theme when the two images' addresses end in `#gh-light-mode-only` and `#gh-dark-mode-only`.
 
-### Title, fonts, several diagrams
+### Headings, fonts, several diagrams
 
-`title` and `subtitle` on `<diagram>` add the standard heading; or write your own `<h1>`. `fonts="Barlow:400,600"` loads Google fonts, and an `@font-face` rule in the `<style>` loads a font file of your own; both are embedded in the SVG (`fonts.md`).
+A heading is page text like any other: `<h2 class="text-2xl font-semibold">` and a `<p class="text-muted">` under it. `fonts="Barlow:400,600"` loads Google fonts, and an `@font-face` rule in the `<style>` loads a font file of your own; both are embedded in the SVG (`fonts.md`).
 
 A file may hold several `<diagram>` elements among HTML of its own (a report, a wiki page). Each keeps its `<style>`, scripts, connections and ids to itself, and the page's CSS does not reach into it.
 
@@ -115,7 +115,7 @@ Names in brackets are other names for the same shape.
 
 | Shapes |  |
 | --- | --- |
-| `rect`, `rounded`, `stadium` (`pill`, `terminator`), `ellipse`, `circle` | basic |
+| `rect`, `rounded`, `stadium` (`pill`, `terminator`), `ellipse`, `circle` | basic: on an element, `rounded-lg` and `rounded-full` do the same; for the script's `shape()` and a flowchart's terminal |
 | `diamond` (`decision`), `hexagon`, `triangle`, `parallelogram` (`io`), `trapezoid` | geometric |
 | `semicircle` | the top half of an ellipse filling the box: twice as wide as high is a half disc |
 | `chevron`, `chevron-start` | phase bars: a notch and a point; a flat start and a point |
@@ -134,32 +134,39 @@ Utility classes have Tailwind's names; write them on the element, with no `<styl
 
 The spacing scale is Tailwind's: one step is 4px, so `gap-6` is 24px. Square brackets take any value, with an underscore standing for a space: `w-[130px]`, `grid-cols-[160px_repeat(7,1fr)]`, `col-[2/-1]`, and any property: `[grid-template-areas:'names_bars']`.
 
-Two things differ from Tailwind. Colours are the theme's tokens, so they change with the dark theme: `bg-wash`, `bg-card`, `text-muted`, `text-woad`, `border-rust`. Text sizes follow the diagram's scale: `text-xs` (11px), `text-sm` (11.5px), `text-base` (13px, a label), `text-lg` (15px), `text-xl` (17px), `text-2xl` (22px).
+Colours are Tailwind's palette (`bg-blue-50`, `text-slate-500`, `border-red-600`, `bg-teal-500/20`) or the theme's tokens (`bg-wash`, `bg-card`, `text-muted`, `border-rust`); both change with the dark theme. Text sizes follow `--text-size`: at its default 13px, `text-xs` is 11px, `text-sm` 11.5px, `text-base` 13px (a label), `text-lg` 15px, `text-xl` 17px, `text-2xl` 22px, and all of them grow with it. Tailwind's `animate-spin`, `animate-ping`, `animate-pulse` and `animate-bounce` play (`motion.md`).
 
-A class that reads like a utility but means nothing here (`bg-blue-500`, `md:flex`, a typo) is reported as `unknown-utility`. A class you style in your own `<style>` is never reported.
+A class that reads like a utility but means nothing here (`bg-blue-450`, `md:flex`, `animate-wiggle`, a typo) is reported as `unknown-utility`. A class you style in your own `<style>` is never reported.
 
-### Building blocks
+### graphally's own classes
 
-These classes give an element the look of the rest of graphally. A utility or a rule of your own overrides any part of it.
+Everything else is Tailwind; these three mean something to the engine.
 
-| Class | Is | Variants |
-| --- | --- | --- |
-| `figure` | an icon over its name, with a `<small>` line under it and no frame: the item of a topology | `external` mutes it, `accent` colours it blue |
-| `node` | the same in a framed card, its icon beside its name | `external` dashes it, `accent` makes it blue |
-| `tile` | an icon over its name in a small frame |  |
-| `group` | a frame around items, titled by an `<h4>` | `dashed` or `external`, `vnet`, `subnet`, `region`, `plain` |
-| `band` | a full-width strip of shared services |  |
-| `badges` | a row of `badge` icons: the shared services an item uses |  |
-| `key` | a legend, one row per meaning, each led by a `swatch` | `swatch dashed`, `swatch box` |
-| `card`, `box`, `pill`, `tag`, `banner` | plain frames |  |
-| `disabled` | on any of them: a part that is there but does not run |  |
+| Class | Is |
+| --- | --- |
+| `figure` | an icon over its name, with a `<small>` line under it and no frame: the item of a topology. Lines meet its icon, and one without an icon among siblings that have one keeps the icon's room, so the names line up |
+| `badges` | a row of `badge` icons, after a `figure`'s icon at its top-right corner: the shared services an item uses |
+| `disabled` | a part that is there but does not run (switched off, kept for rollback, not yet live): grey and dashed, and so is every line to or from it. `"disabled": true` does the same to one line; CSS `opacity` or `filter: grayscale()` is drawn as written |
 
-- **Badges** go after a `figure`'s icon, at its top-right corner, or in a `group`'s `<h4>`.
-- **Missing icons.** A `figure`, `node` or `tile` without an icon, among siblings that have one, keeps the icon's room, so the names line up.
-- **Keys.** A swatch takes its line's colour with `border-color`; `swatch box` is a dashed box for an external part, `swatch box disabled` for a disabled one, and a filled one takes `border-style: solid` and a `background`: `<div class=key><span><i class=swatch style="border-color: var(--rust)"></i>stops the release</span><span><i class="swatch dashed"></i>peering</span></div>`.
-- **Disabled parts** (switched off, kept for rollback, not yet live) turn grey and dashed, and so does every line to or from them. `"disabled": true` does the same to one line. An element with CSS `opacity` or `filter: grayscale()` is drawn that way too.
+A key is a plain flex row, each sample an `<i>` drawn as its line or fill: `<div class="flex gap-8"><span class="flex items-center gap-2"><i class="w-8 border-t-2 border-dashed border-rust"></i>stops the release</span><span class="flex items-center gap-2"><i class="h-3 w-5 rounded-sm border border-dashed border-muted"></i>outside our control</span></div>`.
 
-These class names are taken, and so are the sequence helper's (`seq`, `msg`, `num`, `guard`, `lifeline`, `activation`, `frag-…`): a class of your own with one of them gets its look too, so name yours differently (`lane`, not `band`). The render warns `class-taken` where your rule leaves part of a block's look standing.
+### Shorthands kept for older files
+
+Older files use these; they still render, and a new figure writes what is beside them.
+
+| Older files write | A new figure writes |
+| --- | --- |
+| `class=node` (`accent`, `external`), `tile`, `card`, `box`, `pill`, `tag`, `banner` | a frame in utilities: `flex items-center gap-3 rounded-md border border-ink bg-card px-3 py-2`, `rounded-full px-3 py-1` |
+| `class=group` (`dashed`, `external`, `plain`, `vnet`, `subnet`, `region`), `band` | a wrapper: `flex flex-col gap-4 rounded-xl border border-line bg-wash p-4` with an `<h4 class="text-xs font-semibold text-muted">` (`network.md` for networks) |
+| `accent`, `external` on a `figure` | `text-woad font-semibold`, `text-muted` |
+| `class=key`, `swatch` | the flex row above |
+| `shape=rounded`, `stadium`, `ellipse`, `circle` | `rounded-lg`, `rounded-full`, `aspect-square rounded-full` |
+| `title`, `subtitle` on `<diagram>` | an `<h2>` and a `<p>` |
+| `"both": true`, `"arrow": false` | `"tail": "arrow"`, `"head": "none"` |
+| `"route": "direct"` with `via` | `arrow(from, to, { via })` or `line(…)` in the drawing script |
+| `<script type="graphally" before>` with `root`, `el`, `all`, `make` | a plain `<script>`: `document.querySelector`, `document.createElement` |
+
+These class names stay taken, and so are the sequence helper's (`seq`, `msg`, `num`, `guard`, `lifeline`, `activation`, `frag-…`): a class of your own with one of them gets its look too, so name yours differently (`lane`, not `band`). The render warns `class-taken` where your rule leaves part of a block's look standing.
 
 ### Icons
 
@@ -167,18 +174,30 @@ These class names are taken, and so are the sequence helper's (`seq`, `msg`, `nu
 
 ## Before layout
 
-`<script type="graphally" before>` runs on the page before the browser lays it out, to make and place elements and to call the helpers. It sees:
+A plain `<script>` runs once before layout, as a browser runs it, with the page above it already read: `document.querySelector('#steps')`, `document.createElement('div')`, `append`, `classList`, `dataset`, a loop over a list. What it makes is drawn like anything written in the page, and can be connected by its `id`.
 
-| Name                              | Gives                                                                   |
-| --------------------------------- | ----------------------------------------------------------------------- |
-| `root`                            | the diagram's own element                                               |
-| `el('id')`, `el('.selector')`     | the first matching element                                              |
-| `all('.selector')`                | every matching element, in page order                                   |
-| `make(tag, attributes, text)`     | a new element, to append: `make('div', { class: 'card' }, 'Orders')`    |
-| `schedule()`, `timeline('#plan')` | dates turned into grid columns (`plan.md`)                              |
-| `sequence('#seq')`                | messages turned into rows, with lifelines and fragments (`sequence.md`) |
+```html
+<div id=steps class="flex gap-6"></div>
+<script>
+  for (const name of ['Plan', 'Build', 'Ship']) {
+    const step = document.createElement('div');
+    step.id = name.toLowerCase();
+    step.className = 'rounded-md border border-line bg-card px-4 py-2';
+    step.textContent = name;
+    document.querySelector('#steps').append(step);
+  }
+</script>
+```
 
-Here `el` and `all` return the page's elements, to fill, style and place; in the drawing script, after layout, they return boxes. What the script makes is drawn like anything written in the page, and what the helpers make are plain elements with classes, styled like everything else.
+It can also call the helpers, which place elements from data before layout:
+
+| Call | Does |
+| --- | --- |
+| `timeline('#plan')` | turns dates into grid columns and places each dated element in its columns (`plan.md`) |
+| `schedule()` | works out dates from durations and dependencies; `timeline()` runs it itself, so call it alone only without a timeline |
+| `sequence('#seq')` | turns messages into rows, with lifelines and fragments (`sequence.md`) |
+
+What the helpers make are plain elements with classes, styled like everything else.
 
 ## Connections
 
@@ -194,7 +213,7 @@ An object takes any option of `connect` in the drawing script ([Line options](#l
 
 **Keys.** A connection is known by its key: its `"id"`, or else `from->to`, with `#2` for a second line between the same two elements. Give an `id` to a line you will refer to.
 
-**A line onto a line.** `"to": "line:<id>"` ends a line on the line with that `id`, square to it where it comes nearest. A BPMN annotation joins the flow it explains this way: `{ "from": "note", "to": "line:cheap", "dotted": true, "arrow": false }`.
+**A line onto a line.** `"to": "line:<id>"` ends a line on the line with that `id`, square to it where it comes nearest. A BPMN annotation joins the flow it explains this way: `{ "from": "note", "to": "line:cheap", "dotted": true, "head": "none" }`.
 
 **Labels** are set in the theme's small type unless the diagram says otherwise: `:root { --line-label-font: 600 15px 'IBM Plex Sans', sans-serif; --line-label-color: #31475e }`. One line's label takes its line's colour with `"labelColor": true`, or a colour of its own with `"labelColor": "rust"`.
 
@@ -214,7 +233,7 @@ Render again afterwards, without `--recompute`: every line keeps the sides it us
 
 ## The script
 
-The drawing script, `<script type="graphally">`, runs after the page is laid out and draws what is not a plain connection. Give it that type: a plain `<script>` would also run when the file is opened in a browser, and is reported as `plain-script`.
+The drawing script, `<script type="graphally">`, runs after the page is laid out and draws what is not a plain connection. Give it that type: a plain `<script>` runs before layout ([Before layout](#before-layout)), where there are no boxes yet.
 
 ### Boxes and points
 
@@ -256,11 +275,11 @@ Wherever a call below takes a place (`from`, `to`, `point`), it takes an element
 | --- | --- |
 | `shape('gateway parallel', point, { size, w, h, fill, stroke, width, dashed })` | a shape from [the list](#shapes), centred on the point: `size` for both sides, or `w` and `h` |
 | `gate(point, 'G1', { fill, size })` | a red decision diamond with a label, for phase charts |
-| `text(point, 'words', { size, weight, italic, color, anchor, halo, font, rotate })` | text centred on the point (below) |
+| `text(point, 'words', { size, weight, italic, color, anchor, baseline, halo, font, rotate })` | text at the point, as SVG's `<text>` sets it (below) |
 | `icon(point, 'name', { size, color })` | an icon centred on the point; `color` paints a line icon, or a one-colour icon of your own |
 | `animate(target, keyframes, options)` | an element or a drawn mark, moving when the figure is shown (`motion.md`) |
 
-`text`'s `anchor` is `start`, `middle` or `end`; `halo: true` rims the words in the colour under them, so a line through them does not cross the letters; `font` is a family named in `fonts` (without it, the theme's Inter); `rotate` turns the text by degrees about its point (`-90` runs it up an upright bar).
+`text` stands as SVG's `<text>` does: its baseline on the point and its words starting there. `anchor` is `start` (the default), `middle` or `end`; `baseline: 'middle'` centres the words on the point across their height; `halo: true` rims the words in the colour under them, so a line through them does not cross the letters; `font` is a family named in `fonts` (without it, the theme's Inter); `rotate` turns the text by degrees about its point (`-90` runs it up an upright bar).
 
 Every call that draws a mark returns it, for `animate`: `draw` paths, `line`, `track`, `area`, `text`, `shape`, `icon`, `gate`, `arrow` and `curve`.
 
@@ -284,11 +303,9 @@ A `draw` path takes its style from `.style({ … })`; every other call takes its
 | --- | --- |
 | `label` | the line's label |
 | `labelColor` | `true` sets the label in the line's colour; or give a colour |
-| `color` | a CSS colour, a token's name (`'teal'`, `'rust'`) or a custom property (`'var(--brand)'`) |
+| `color` | a token's name (`'teal'`, `'rust'`), a Tailwind palette name (`'red-600'`, `'slate-500/40'`), a custom property (`'var(--brand)'`) or any CSS colour; a name that is none of these is reported |
 | `width`, `dashed`, `dotted` | the stroke |
-| `head`, `tail` | the ends: `arrow`, `open`, `circle`, `dot`, `diamond`, `open-diamond`, `slash` or `none`; `head` is `arrow` by default, `tail` none |
-| `both: true` | a head at each end |
-| `arrow: false` | no head |
+| `head`, `tail` | the ends: `arrow`, `open`, `circle`, `dot`, `diamond`, `open-diamond`, `slash` or `none`; `head` is `arrow` by default, `tail` none, so `"tail": "arrow"` gives a head at each end and `"head": "none"` none |
 | `message: true`, `default: true`, `conditional: true` | BPMN's message, default and conditional flows (`process.md`) |
 | `flow: true` | gaps and a dot moving along the line (`motion.md`) |
 
@@ -297,10 +314,9 @@ A `draw` path takes its style from `.style({ … })`; every other call takes its
 | Option | Does |
 | --- | --- |
 | `out`, `in` | the sides it leaves and enters: `top`, `right`, `bottom` or `left` |
-| `near: 'from'`, `near: 'to'` | puts its label as close to that end as the space allows, rather than at the middle |
+| `near: 'from'`, `near: 'to'` | puts its label as close to that end as the space allows, rather than at the middle, and at least 6px clear of the box |
 | `via: [points]` | waypoints it passes through, its label on the longest leg between them; a waypoint may carry a mark, `{ "at": "gate.center", "mark": "ring" }`, as on a drawn line |
 | `radius` | the corners' rounding in px, 6 by default; `40` turns each jog into a soft S |
-| `route: 'direct'` | draws it exactly through its via points, as the drawn line is, instead of routing it |
 
 ### The drawn line
 
@@ -308,7 +324,6 @@ A `draw` path takes its style from `.style({ … })`; every other call takes its
 
 - `track(points, options)` draws it thick and smooth, with a marker at every point, as on a transit map.
 - `area(points, options)` closes it round and fills it (`fill`, `wash` by default) behind the page: a zone, a band, a beam of light. It has an outline only when given a `color`, and runs straight between points unless given `turn: 'smooth'`.
-- `connect(from, to, { route: 'direct', via })` draws a connection exactly through its via points.
 - `arrow(from, to, { via })` and `curve(from, to, { via })` run straight, or smooth, through the points.
 
 The points are elements (often empty ones placed in the page's grid, with a station's name beside them as page text) or points. The options:
@@ -318,13 +333,13 @@ The points are elements (often empty ones placed in the page's grid, with a stat
 - **Width.** `width` sets the whole line's width (`line` 1.5, `track` 6). A width per point, `{ at: 'review', width: 14 }` or `widths: [2, 14, 6]`, makes the line swell and narrow between them. A width is a quantity (volume, people, traffic): say what it measures.
 - **Marks.** `{ at, mark, icon, color, size }` marks a point with a `ring`, `dot`, `end` (a ring with a dot), `diamond` or `none`; `icon: 'ph:bell'` sits in the mark. A track marks every point unless given `stations: false`; a line marks only the points that ask.
 - **Labels.** `label` goes on the middle leg; `labels: ['fail', null, { text: 'above 2%', side: 'below' }]` gives one per leg, on the leg's longest straight run. `side` is `above`, `below`, `left` or `right`; `along: 0.2` puts a label that fraction of the way along its leg.
-- **The stroke.** `color`, `dashed`, `casing` (a rim of the ground colour where it crosses another line), `head` and `tail` (`track` has none, the rest an arrow; `arrow: false` drops it), `attach: 'edge'` (ends on an element's edge rather than its middle), `flow: true` (`motion.md`) and `layer: 'back'` (behind the page, as an `area` is; `shape` and `text` take it too).
+- **The stroke.** `color`, `dashed`, `casing` (a rim of the ground colour where it crosses another line), `head` and `tail` (`track` has none, the rest an arrow; `head: 'none'` drops it), `attach: 'edge'` (ends on an element's edge rather than its middle), `flow: true` (`motion.md`) and `layer: 'back'` (behind the page, as an `area` is; `shape` and `text` take it too).
 
 ```js
 area([el('van').topLeft.move(-20, -20), el('door').topRight.move(20, -20), el('door').bottomRight.move(20, 20), el('van').bottomLeft.move(-20, 20)], { radius: 14 });
 track(['depot', 'sorting', 'van', { at: 'door', mark: 'diamond' }, 'neighbour', 'delivered'], { widths: [12, 10, 6, 6, 4, 4] });
 track(['door', { at: 'locker', icon: 'ph:package', color: 'amber' }], { color: 'amber', width: 4, turn: 'round', stations: false, labels: ['nobody home'] });
-connect('author', 'archive', { route: 'direct', via: [{ at: 'gate', mark: 'diamond' }], labels: ['submits', 'files'] });
+line('author', 'archive', { via: [{ at: 'gate', mark: 'diamond' }], labels: ['submits', 'files'], attach: 'edge' });
 ```
 
 Drawn lines and texts are checked like routed ones: through the page's text, or on another text, they are reported.

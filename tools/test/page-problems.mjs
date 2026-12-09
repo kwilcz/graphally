@@ -10,6 +10,7 @@ import {
   checkReported,
   checkSucceeded,
   folder,
+  nodeRect,
   pageDiagram,
   render,
   svgOf,
@@ -62,6 +63,135 @@ async function checkBoxOverflow(dir, out) {
   );
 }
 
+// A label longer than the gap its line runs through: the engine widens the gap of the flex or
+// grid container that holds the two boxes, across or down, and on a page too narrow for the
+// wider row the page too; a note says what it widened and the render passes. A label with room
+// changes nothing. Boxes placed with position: absolute have no gap to widen: the problem stays.
+// Two groups side by side with their rows level keep them level: the gap of both widens for a
+// label in one. Where the other's rows are spaced by margins, a wider gap in the one would put
+// the connected boxes out of line, so the page is left as written and the problem stays.
+const LONG_LABEL = "connect('a', 'b', { label: 'a label far too long for this gap' })";
+const STACKED = CLOSE.replace('gap: 14px', 'flex-direction: column; align-items: start; gap: 10px');
+const FIXED = CLOSE.replace('gap: 14px', 'gap: 14px } .card { flex: none; width: 150px');
+const PLACED =
+  '<style>.r { position: relative; height: 80px } .card { position: absolute; top: 10px; width: 120px } ' +
+  '#b { left: 150px }</style><div class=r><div class=card id=a>A</div><div class=card id=b>B</div></div>';
+const TWO_GROUPS =
+  '<style>.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px } ' +
+  '.b { display: block } .b > .node { margin-top: 18px }</style><div class=two>' +
+  '<div class=group><h4>Left</h4><div class=node id=a>Orders</div><div class=node id=c>Billing</div></div>' +
+  '<div class="group SPACED"><h4>Right</h4><div class=node id=b>Ledger</div><div class=node id=d>Audit</div></div></div>';
+const ACROSS_AND_DOWN =
+  "connect('a', 'b'); connect('c', 'd'); connect('a', 'c', { label: 'charges the customer card' })";
+async function checkRowsInLine(dir, out) {
+  const level = await render(write(dir, pageDiagram(TWO_GROUPS.replace(' SPACED', ''), ACROSS_AND_DOWN)), out);
+  const both =
+    /note: row gap of div\.group "Left" \(and of 1 in line with it\) widened from 18px to \d+px \(2 gaps, \d+px in all\), for the label/;
+  check(
+    level.code === 0 && both.test(level.text) && !/warning/.test(level.text),
+    `expected both groups' gaps widened, their rows level: ${tail(level.text)}`,
+  );
+  const spaced = await render(write(dir, pageDiagram(TWO_GROUPS.replace('SPACED', 'b'), ACROSS_AND_DOWN)), out);
+  checkReported(spaced, /label-crowded: edge=a -> c/, 'label-crowded');
+  check(!/note:|off-centre/.test(spaced.text), `rows put out of line for a label: ${tail(spaced.text)}`);
+}
+
+async function checkLabelRoom(dir, out) {
+  const file = path.join(out, 'diagram.svg');
+  const row = await render(write(dir, pageDiagram(CLOSE, LONG_LABEL)), out);
+  const rowNote = /note: column gap of div\.r widened from 14px to \d+px, for the label "a label far too long/;
+  check(
+    row.code === 0 && rowNote.test(row.text) && !/label-crowded|warning/.test(row.text),
+    `expected the row's gap widened for its label: ${tail(row.text)}`,
+  );
+  const [a, b] = ['a', 'b'].map((id) => nodeRect(file, id));
+  check(b[0] - a[0] - a[2] >= 170, `the label got ${b[0] - a[0] - a[2]}px between a and b`);
+  const column = await render(write(dir, pageDiagram(STACKED, "connect('a', 'b', { label: 'reads' })")), out);
+  check(
+    column.code === 0 && /note: row gap of div\.r widened from 10px to \d+px, for the label "reads"/.test(column.text),
+    `expected the column's gap widened for its label: ${tail(column.text)}`,
+  );
+  const narrow = await render(write(dir, pageDiagram(FIXED, LONG_LABEL, 'width=360')), out);
+  check(
+    narrow.code === 0 &&
+      /note: page widened to \d+px/.test(narrow.text) &&
+      /note: column gap of div\.r/.test(narrow.text),
+    `expected the page widened with the gap: ${tail(narrow.text)}`,
+  );
+  const roomy = pageDiagram(CLOSE.replace('14px', '90px'), "connect('a', 'b', { label: 'calls' })");
+  const fine = await render(write(dir, roomy), out);
+  check(fine.code === 0 && !/note:/.test(fine.text), `a label with room gets a note: ${tail(fine.text)}`);
+  const placed = await render(write(dir, pageDiagram(PLACED, LONG_LABEL)), out);
+  checkReported(placed, /label-crowded: edge=a -> b/, 'label-crowded');
+  check(!/note:/.test(placed.text), `placed boxes get a note: ${tail(placed.text)}`);
+  await checkRowsInLine(dir, out);
+}
+
+// Content wider than the page: the page is laid out again as wide as the content needs, more
+// than once for content that moves with the page (a drawing beside a centred box), and a note
+// says so. Content that reaches past the page at any width (a negative margin) is reported.
+async function checkPageWidth(dir, out) {
+  const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
+  const wide = await render(write(dir, tooWide), out);
+  check(
+    wide.code === 0 && /ok\n  note: page widened to 948px \(the content is wider than width=600\)/.test(wide.text),
+    `expected the page widened to 948px: ${tail(wide.text)}`,
+  );
+  check(/viewBox="0 0 948 /.test(svgOf(out)), 'the figure of the widened page is not 948 wide');
+  const beside = pageDiagram(
+    '<div style="display: flex; justify-content: center"><div class=card id=a style="width: 300px">A</div></div>',
+    "text(el('a').right.right(200), 'a note drawn beside the card', { anchor: 'start' })",
+    'width=600',
+  );
+  const moved = await render(write(dir, beside), out);
+  check(
+    moved.code === 0 && /note: page widened to \d+px/.test(moved.text) && !/page-overflow|text-cut/.test(moved.text),
+    `expected the page widened for the drawing: ${tail(moved.text)}`,
+  );
+  const hung = pageDiagram('<div class=card style="margin-right: -80px">hangs out</div>', '', 'width=600');
+  const reported = await render(write(dir, hung), out);
+  checkReported(reported, /page-overflow: width=600 content=680/, 'page-overflow');
+  check(!/note:/.test(reported.text), `a page that cannot hold its content gets a note: ${tail(reported.text)}`);
+}
+
+// A page laid out again, wider, is read afresh: its icons' symbols and an unknown icon, the
+// animation of its CSS, and what its plain script added, an icon with a utility class, are all in
+// the figure; what the script threw and the class it misspelt are reported, on a page laid out
+// once too.
+const WIDENED = [
+  '<style>@keyframes pulse { from { opacity: 0.4 } to { opacity: 1 } } .beat { animation: pulse 1s infinite }</style>',
+  '<div class="flex gap-6" id=row>',
+  '<div class="node beat" id=a><icon name="ph:database-duotone" size=32></icon>Database server here</div>',
+  '<div class=node id=b><icon name="ph:queue-duotone" size=32></icon>Queue with a long name</div>',
+  '<div class=node id=c><icon name="ph:nonexistent-thing" size=32></icon>Worker process box</div>',
+  '</div>',
+  '<script>',
+  "document.querySelector('#row').insertAdjacentHTML('beforeend', '<icon id=late class=\"bg-nonsense-7\" name=\"ph:gear-duotone\"></icon>');",
+  "document.querySelector('#nope').textContent = 'x';",
+  '</script>',
+].join('\n');
+async function checkWidenedPage(dir, out) {
+  for (const width of [300, 1200]) {
+    const result = await render(write(dir, `<diagram width=${width}>\n${WIDENED}\n</diagram>\n`), out);
+    const svg = svgOf(out),
+      symbols = [...svg.matchAll(/<symbol id="pg-(ph-[\w-]+)"/g)].map((match) => match[1]).sort();
+    check(width > 1000 || /note: page widened/.test(result.text), `the page was not widened: ${tail(result.text)}`);
+    check(
+      symbols.join() === 'ph-database-duotone,ph-gear-duotone,ph-queue-duotone',
+      `width=${width}: the figure's symbols are ${symbols.join() || 'none'}`,
+    );
+    for (const [pattern, what] of [
+      [/unknown-icon: icon=ph:nonexistent-thing/, 'the unknown icon'],
+      [/unknown-utility: class=bg-nonsense-7/, "the script's unknown class"],
+      [/script-error: message=Cannot set properties of null/, "the script's error"],
+    ]) {
+      checkReported(result, pattern, `width=${width}: ${what}`);
+    }
+    check(/<g data-anim="0"/.test(svg) && /@keyframes pg-k0/.test(svg), `width=${width}: the animation is gone`);
+    check(/<g data-id="late"/.test(svg), `width=${width}: what the script added is not drawn`);
+  }
+}
+
 // Two lines squeezed through one narrow gap share a stretch.
 async function checkSharedGap(dir, out) {
   const result = await render(write(dir, pageDiagram(NARROW_GAP, THROUGH_GAP)), out);
@@ -107,18 +237,18 @@ async function checkTextHits(dir, out) {
   );
 }
 
-// Labels a page would shrink below 9px (a 1500-wide figure at the theme's 13px) are a warning that
+// Labels a page would shrink below 9px (a 1548-wide figure at the theme's 13px) are a warning that
 // names the --text-size to set; at that size, or in a figure a page shows whole, nothing is said.
 async function checkSmallText(dir, out) {
   const cards =
     '<div style="display: flex; gap: 40px"><div class=card>Orders API</div>' +
     '<div class=card style="width: 1200px">Customer records and order history</div></div>';
-  const small = await render(write(dir, pageDiagram(cards, '', 'width=1500')), out);
+  const small = await render(write(dir, pageDiagram(cards, '', 'width=1548')), out);
   check(
     small.code === 0 && /warning: text-small: labels=13px width=1548 shown=7\.4px .*--text-size: 16px/.test(small.text),
     `expected a text-small warning naming --text-size: 16px: ${tail(small.text)}`,
   );
-  const sized = pageDiagram(`<style>:root { --text-size: 16px }</style>${cards}`, '', 'width=1500');
+  const sized = pageDiagram(`<style>:root { --text-size: 16px }</style>${cards}`, '', 'width=1548');
   const narrow = pageDiagram('<div class=card>Orders API</div>');
   for (const fine of [sized, narrow]) {
     const result = await render(write(dir, fine), out);
@@ -127,7 +257,9 @@ async function checkSmallText(dir, out) {
 }
 
 // A line between two items that nearly share a column meets them off their centres; items
-// lined up, a fan of lines from one side of an item, and a badge at an icon's corner are not.
+// lined up, a fan of lines from one side of an item, a badge at an icon's corner, and a line
+// that leaves a side it shares with another (so off its centre) for an item lined up with its
+// own are not.
 const COLUMN =
   '<style>.c { display: grid; grid-template-columns: 320px; row-gap: 80px; justify-items: center }' +
   '</style><div class=c><div class=figure id=top><icon name=browser></icon>Customers</div>' +
@@ -136,6 +268,9 @@ const FAN =
   '<style>.f { display: grid; grid-template-columns: 1fr 1fr; gap: 80px 40px }</style><div class=f>' +
   '<div class=card id=hub style="grid-column: 1 / -1">Hub</div><div class=card id=a>A</div>' +
   '<div class=card id=b>B</div></div>';
+const SHARED_SIDE =
+  '<style>.s { display: grid; grid-template-columns: 140px 140px; gap: 60px 120px }</style><div class=s>' +
+  '<div></div><div class=card id=src>Source</div><div class=card id=a>A</div><div class=card id=b>B</div></div>';
 async function checkOffCentre(dir, out) {
   const shifted = pageDiagram(COLUMN.replace('SHIFT', 'margin-left: 40px'), "connect('top', 'low')");
   const result = await render(write(dir, shifted), out);
@@ -152,7 +287,8 @@ async function checkOffCentre(dir, out) {
     ),
     "connect('top', 'low')",
   );
-  for (const fine of [aligned, fan, badged]) {
+  const shared = pageDiagram(SHARED_SIDE, "connect('src', 'a', { in: 'right' }); connect('a', 'b')");
+  for (const fine of [aligned, fan, badged, shared]) {
     const lined = await render(write(dir, fine), out);
     check(lined.code === 0 && !/warning/.test(lined.text), `lined-up items report a warning: ${tail(lined.text)}`);
   }
@@ -230,7 +366,7 @@ const TRACK_LINES =
   "track(['a', 'b', { at: 'c', mark: 'diamond' }, 'd'], { labels: [null, 'climb', null] }); " +
   "track(['c', { at: 'f', icon: 'ph:bell', color: 'rust' }], { color: 'rust', width: 4, turn: 'step', stations: false, labels: ['fail'] }); " +
   "track([el('w').left.left(10), el('w').right.right(10)], { width: 2, stations: false }); " +
-  "text(pt(8, 60), 'Turned near the edge', { rotate: -90 }); connect('a', 'd', { radius: 40, out: 'bottom', in: 'bottom' })";
+  "text(pt(8, 60), 'Turned near the edge', { rotate: -90, anchor: 'middle', baseline: 'middle' }); connect('a', 'd', { radius: 40, out: 'bottom', in: 'bottom' })";
 
 async function checkTracks(dir, out) {
   const result = await render(write(dir, pageDiagram(TRACKED, TRACK_LINES, 'width=700')), out);
@@ -345,10 +481,10 @@ connect('a', 'b', 'reads');`;
   const body =
     '<div class="flex gap-40 items-center"><div class=card id=a>A</div>' +
     '<div id=c class="w-24 text-center my-16">Shared core</div><div class=card id=b>B</div></div>';
-  const clear = await render(write(dir, pageDiagram(body, ring(72), 'width=500')), out);
+  const clear = await render(write(dir, pageDiagram(body, ring(72), 'width=548')), out);
   check(!/line-through-text/.test(clear.text), `a ring clear of its label warns: ${tail(clear.text)}`);
   check(/>reads</.test(svgOf(out)), 'a text label given in place of the options is missing');
-  const through = await render(write(dir, pageDiagram(body, ring(28), 'width=500')), out);
+  const through = await render(write(dir, pageDiagram(body, ring(28), 'width=548')), out);
   check(
     /line-through-text: line=a drawn line text="Shared core"/.test(through.text),
     `a ring through its label does not warn: ${tail(through.text)}`,
@@ -379,8 +515,7 @@ export async function pageProblems() {
   const narrow = await render(write(dir, pageDiagram('<div class=card>A</div>', '', 'width=12px')), out);
   checkReported(narrow, /bad-attribute: attr=width value=12px/, 'bad-attribute for width');
   await checkBoxOverflow(dir, out);
-  const longLabel = pageDiagram(CLOSE, "connect('a', 'b', { label: 'a label far too long for this gap' })");
-  checkReported(await render(write(dir, longLabel), out), /label-crowded: edge=a -> b/, 'label-crowded');
+  await checkLabelRoom(dir, out);
   await checkSharedGap(dir, out);
   await checkShortEnds(dir, out);
   await checkTextHits(dir, out);
@@ -392,9 +527,8 @@ export async function pageProblems() {
   await checkUnified(dir, out);
   await checkArcsAndLabels(dir, out);
   await checkFrames(dir, out);
-  const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
-  const wide = await render(write(dir, tooWide), out);
-  checkReported(wide, /page-overflow: width=600 content=9\d\d/, 'page-overflow');
+  await checkPageWidth(dir, out);
+  await checkWidenedPage(dir, out);
 }
 
 // Connections as data, nudge, edits, and lines that keep their sides across an edit.

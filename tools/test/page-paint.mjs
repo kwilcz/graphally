@@ -1,10 +1,11 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
-// How a page's CSS is painted: gradients, shadows and outlines, images, the utility classes
-// that place them, and what a figure on no ground paints in the ground's colour.
+// How a page's CSS is painted: gradients, shadows and outlines, images, text set on its side,
+// and what a figure on no ground paints in the ground's colour.
 import fs from 'node:fs';
 import path from 'node:path';
 import {
   check,
+  countOf,
   checkSucceeded,
   folder,
   longPattern,
@@ -31,7 +32,7 @@ const PAINT_CSS = [
 const PAINTED =
   '<div class="flex gap-6 items-center"><div class=g></div><div class=s></div><div class=o></div>' +
   '<div class=p>x</div><div class=t>a long name that does not fit</div>' +
-  '<div class=r></div><div class=n data-n=7></div></div>';
+  '<div class=r></div><div class=n data-n=7></div><icon id=turned name=user class=rotate-90></icon></div>';
 const GRADIENT = longPattern(
   String.raw`<linearGradient id="[^"]+" gradientUnits="userSpaceOnUse"[^>]*>`,
   String.raw`<stop offset="0" stop-color="rgb\(255, 0, 0\)"><\/stop><stop offset="1" stop-color="rgb\(0, 0, 255\)">`,
@@ -55,6 +56,20 @@ function checkPainted(svg) {
   );
   check(/<g transform="matrix\(0.7071 0.7071 -0.7071 0.7071 /.test(svg), 'the rotated box is not turned');
   check(/>#7<\/text>/.test(svg), 'content: attr() is not read');
+  checkTurnedIcon(svg);
+}
+
+// An icon turns as any element does: a Tailwind rotate-90 turns it about its centre.
+function checkTurnedIcon(svg) {
+  const turn = /<g transform="matrix\(([^)]+)\)">\s*<g data-id="turned" data-box="([^"]+)"/.exec(svg);
+  check(turn, 'the icon with rotate-90 is not turned');
+  const [a, b, c, d, e, f] = turn[1].split(' ').map(Number),
+    [x, y, w, h] = turn[2].split(',').map(Number);
+  const [centreX, centreY] = [x + w / 2, y + h / 2];
+  check(
+    [a, b, c, d].join() === '0,1,-1,0' && Math.abs(e - centreY - centreX) < 1 && Math.abs(centreX + f - centreY) < 1,
+    `the icon is not turned a quarter about its centre: matrix(${turn[1]}) on ${turn[2]}`,
+  );
 }
 
 // Component styling: gradients, shadows, outlines, ::before/::after, clipping with an ellipsis,
@@ -62,7 +77,8 @@ function checkPainted(svg) {
 export async function pageCssPaint() {
   const dir = folder('page-css-paint');
   const out = path.join(dir, 'out');
-  checkPainted(await renderedSvg(dir, out, pageDiagram(`${PAINT_CSS}${PAINTED}`, '', 'width=500')));
+  // 548: a 500px content box, the 24px margins inside the width.
+  checkPainted(await renderedSvg(dir, out, pageDiagram(`${PAINT_CSS}${PAINTED}`, '', 'width=548')));
   // A plain rule drawn edge to edge, and a label turned upright in a narrow column, stay inside the page.
   const rule = "draw.moveTo(el('w').left).lineTo(el('w').right).style({ dashed: true });";
   checkSucceeded(await render(write(dir, pageDiagram(UPRIGHT_LABEL, rule, 'width=300')), out));
@@ -72,6 +88,23 @@ export async function pageCssPaint() {
     /<style>svg\.graphally \{ --woad: #0b5fff; \}<\/style>/.test(await renderedSvg(dir, out, brand)),
     'a token redefined in :root is not carried into the SVG',
   );
+  await checkSideColours(dir, out);
+}
+
+// A border of one width whose sides differ in colour: a ring with one arc in colour is two
+// colours, each on its sides, and a box of no size with one coloured side is a triangle.
+async function checkSideColours(dir, out) {
+  const css =
+    '<style>.ring { width: 28px; height: 28px; border: 4px solid var(--line); border-top-color: var(--woad);' +
+    ' border-radius: 50% } .tri { width: 0; height: 0; border: 10px solid transparent;' +
+    ' border-bottom-color: var(--rust) }</style>';
+  const svg = await renderedSvg(dir, out, pageDiagram(`${css}<div class=ring></div><div class=tri></div>`));
+  check(
+    countOf(svg, /<path d="M[^"]* A12,12 [^"]*" style="fill: none; stroke: var\(--line\)"/g) === 3 &&
+      countOf(svg, /<path d="M[^"]* A12,12 [^"]*" style="fill: none; stroke: var\(--woad\)"/g) === 1,
+    'a ring with one side in colour is not drawn side by side',
+  );
+  check(countOf(svg, /<polygon points="[^"]*" style="fill: var\(--rust\)"/g) === 1, 'the CSS triangle is not drawn');
 }
 
 const LOGO =
@@ -98,49 +131,6 @@ export async function pageImages() {
   const noImage = pageDiagram('<img src="nothing.png" style="width: 20px">', '', 'width=300');
   const missing = await render(write(dir, noImage), out);
   check(/image-missing: src=nothing\.png/.test(missing.text), `a missing image is not reported: ${tail(missing.text)}`);
-}
-
-const UTILITIES = [
-  '<style>.wobble { color: red }</style>',
-  '<div class="flex justify-center gap-6 p-4"><div class=card id=a>A</div><div class=card id=b>B</div>' +
-    '<div class=card id=c>C</div></div>',
-  '<div class="grid grid-cols-[100px_1fr_100px] gap-x-[20px] mt-10"><div class="card col-start-3" id=r>R</div>' +
-    '<div class="card col-span-full mx-auto w-40" id=w>W</div></div>',
-  '<p class="wobble text-muted">note</p>',
-].join('\n');
-
-function checkPlaced(svgFile) {
-  const [first, second, third] = ['a', 'b', 'c'].map((nodeId) => nodeRect(svgFile, nodeId));
-  // The content box is 700px wide and starts 24px in, so its middle is at 374.
-  const middle = (first[0] + third[0] + third[2]) / 2;
-  check(Math.abs(middle - 374) < 1, `justify-center: the row's middle is at ${middle}, not 374`);
-  check(
-    Math.abs(second[0] - first[0] - first[2] - 24) < 0.5,
-    `gap-6: ${second[0] - first[0] - first[2]}px between the boxes, not 24`,
-  );
-  const right = nodeRect(svgFile, 'r');
-  const wide = nodeRect(svgFile, 'w');
-  check(Math.abs(right[0] - (724 - 100)) < 1 && Math.abs(right[2] - 100) < 1, `col-start-3 in a 100px track: ${right}`);
-  check(Math.abs(wide[2] - 160) < 0.5 && Math.abs(wide[0] + wide[2] / 2 - 374) < 1, `w-40 mx-auto: ${wide}`);
-  check(
-    right[1] - (first[1] + first[3]) > 40 + 16 - 1,
-    `mt-10 and p-4: ${right[1] - (first[1] + first[3])}px below the row`,
-  );
-}
-
-export async function pageUtilities() {
-  const dir = folder('page-utilities');
-  const out = path.join(dir, 'out');
-  checkSucceeded(await render(write(dir, pageDiagram(UTILITIES, '')), out));
-  checkPlaced(path.join(out, 'diagram.svg'));
-  // A class that reads like a utility and means nothing is reported; the author's own is not.
-  const unknown = pageDiagram('<div class="flex bg-blue-500 md:flex jusitfy-center wobble">x</div>', '');
-  const bad = await render(write(dir, unknown), out);
-  check(
-    bad.code === 1 && /unknown-utility: class=bg-blue-500/.test(bad.text) && /class=md:flex/.test(bad.text),
-    `expected unknown-utility: ${tail(bad.text)}`,
-  );
-  check(!/wobble/.test(bad.text), 'an author class was reported as a utility');
 }
 
 // Text set on its side (a BPMN pool's name) is one <text> turned a quarter round about its box's
@@ -209,10 +199,16 @@ export async function pageInlineSvgPaint() {
   const dir = folder('page-inline-svg'),
     out = path.join(dir, 'out');
   const body =
-    '<style>.mk circle { fill: var(--woad); stroke: #ff0000; stroke-width: 3px }</style>' +
+    '<style>.mk circle { fill: var(--woad); stroke: #ff0000; stroke-width: 3px; stroke-linecap: round }' +
+    ' .mk .big { font-size: 20px }</style>' +
     '<svg class=mk width=40 height=40><circle cx=20 cy=20 r=15></circle>' +
-    '<rect x=2 y=2 width=6 height=6 fill="currentColor"></rect></svg>';
+    '<rect x=2 y=2 width=6 height=6 fill="currentColor"></rect><text class=big x=4 y=30>S</text></svg>';
   const svg = await renderedSvg(dir, out, pageDiagram(body));
+  check(/<circle[^>]*stroke-linecap="round"/.test(svg), 'a stylesheet line cap on an inline SVG mark was lost');
+  check(
+    /<svg [^>]*style="color: [^"]*; font-family: Inter[^"]*"/.test(svg) && /<text[^>]*font-size="20"/.test(svg),
+    "an inline SVG's text is not set in the page's type, or lost the size its class gives it",
+  );
   const filled = /<circle[^>]*fill="var\(--woad\)"/.test(svg);
   const painted = filled && /<circle[^>]*stroke="(#ff0000|rgb\(255, 0, 0\))"/.test(svg);
   check(painted, 'stylesheet paint on an inline SVG mark did not reach the figure');

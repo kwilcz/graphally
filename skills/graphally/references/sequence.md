@@ -1,6 +1,6 @@
 # Sequence diagrams
 
-Participants across the top, messages down the page in the order they happen. CSS cannot give each message a row of its own, so `sequence()` does that placing: it puts each participant in a column and each message in a row, and adds lifelines, activation bars, numbers and fragment boxes. The arrows are the drawing script's, one loop for all.
+Participants across the top, messages down the page in the order they happen. CSS cannot give each message a row of its own, so `sequence()`, called in a plain `<script>`, does that placing: it puts each participant in a column and each message in a row, and adds lifelines, activation bars, numbers and fragment boxes. The arrows are the drawing script's, one loop for all.
 
 ## UML: the rules
 
@@ -22,13 +22,15 @@ The line styles, heads, lifelines and fragments stay UML's; everything else is d
 - **A note by the point**: one sentence beside the passage, saying why it matters.
 
 ```html
-<diagram width=1100 title="Sign-in" subtitle="Password, then a one-time code">
+<diagram width=1100>
+<p class="text-[15px] font-semibold">Sign-in</p>
+<p class="mb-10 text-muted">Password, then a one-time code</p>
 <div class=seq id=seq>
-  <div class=node id=browser data-who><icon name=browser></icon>User<small>browser</small></div>
-  <div class=node id=app data-who><icon name="app service"></icon>Web app<small>App Service</small></div>
-  <div class="node external" id=idp data-who><icon name=shield></icon>Identity provider</div>
-  <div class="node external" id=sms data-who><icon name=mail></icon>SMS gateway</div>
-  <div class="group external" data-who-group="idp sms"><h4>Third parties</h4></div>
+  <div id=browser data-who class="mx-5 flex items-center gap-2.5 rounded-md border border-ink bg-card px-3 py-2 font-medium"><icon name=browser class="w-6 h-6"></icon><span>User<small class="block text-sm font-normal text-muted">browser</small></span></div>
+  <div id=app data-who class="mx-5 flex items-center gap-2.5 rounded-md border border-ink bg-card px-3 py-2 font-medium"><icon name="app service" class="w-6 h-6"></icon><span>Web app<small class="block text-sm font-normal text-muted">App Service</small></span></div>
+  <div id=idp data-who class="mx-5 flex items-center gap-2.5 rounded-md border border-dashed border-muted bg-card px-3 py-2 font-medium"><icon name=shield class="w-6 h-6"></icon>Identity provider</div>
+  <div id=sms data-who class="mx-5 flex items-center gap-2.5 rounded-md border border-dashed border-muted bg-card px-3 py-2 font-medium"><icon name=mail class="w-6 h-6"></icon>SMS gateway</div>
+  <div data-who-group="idp sms" class="rounded-[10px] border border-dashed border-muted px-4 py-2.5"><h4 class="text-xs font-semibold text-muted">Third parties</h4></div>
 
   <p class=msg data-from=browser data-to=app>POST sign-in</p>
   <p class=msg data-from=app data-to=idp>verify password</p>
@@ -42,7 +44,7 @@ The line styles, heads, lifelines and fragments stay UML's; everything else is d
   <p class="msg async" data-from=idp data-to=app>sign-in event</p>
   <p class=msg data-from=app data-to=app>start session</p>
 </div>
-<script type="graphally" before>sequence('#seq')</script>
+<script>sequence('#seq');</script>
 <script type="graphally">
 for (const message of all('.msg')) {
   const { from, to } = message.el.dataset;
@@ -71,13 +73,13 @@ for (const message of all('.msg')) {
 
 ## How to
 
-- **Participants** are direct children of the container with `data-who`, in the order of their columns. Any block works; `node` gives the usual card. The columns share the container's width equally and each head fills its own: for longer names widen the diagram (about 170px a participant holds an icon, a two-word name and a `<small>` line). A `width` on a head moves it off its lifeline; a narrower head takes `justify-self: center`.
+- **Participants** are direct children of the container with `data-who`, in the order of their columns. Any block works; the usual card is a flex row with a border, `mx-5` keeping it inside its column, and a dashed border for a participant outside your control. The columns share the container's width equally and each head fills its own: for longer names widen the diagram (about 170px a participant holds an icon, a two-word name and a `<small>` line). A `width` on a head moves it off its lifeline; a narrower head takes `justify-self: center`.
 - **Messages**: `<p class=msg data-from=client data-to=api>text</p>`. Add `reply` for a dashed return, `async` for an open arrowhead. A message to oneself loops on the right.
 - **Fragments**: `<div class=frag data-kind=alt data-guard="condition">` around messages; `<div class=else data-guard="other">` divides its parts. Kinds: `alt`, `opt`, `loop`, `par`, `break`, `critical`. Fragments nest.
-- **A group behind participants** (third parties, one system): `<div class="group external" data-who-group="idp sms"><h4>Third parties</h4></div>`.
+- **A group behind participants** (third parties, one system): `<div data-who-group="idp sms" class="rounded-[10px] border border-dashed border-muted px-4 py-2.5"><h4 class="text-xs font-semibold text-muted">Third parties</h4></div>`.
 - **Activation bars** run from a call to the reply that answers it (or one row). Numbers come first in each message; `sequence('#seq', { number: false, activations: false })` leaves them out.
 - **The arrows** are the loop in the example, copied as it is.
-- **The point's messages** (the event that changes a state, the call that fails) take a class of their own, `msg hot`: the text in CSS (`.msg.hot { color: var(--rust) }`), the arrow in the loop (`color: message.el.matches('.hot') ? 'rust' : undefined` among the options), and a `key` under the diagram names it (`format.md`).
+- **The point's messages** (the event that changes a state, the call that fails) take a class of their own, `msg hot`: the text in CSS (`.msg.hot { color: var(--rust) }`), the arrow in the loop (`color: message.el.matches('.hot') ? 'rust' : undefined` among the options), and a key under the diagram names it.
 
 ## Pitfalls
 

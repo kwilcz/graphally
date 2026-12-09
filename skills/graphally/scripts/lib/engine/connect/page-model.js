@@ -3,7 +3,10 @@
 // cross into it), the rest are nodes (lines go round them). Text that sits in no node is an
 // obstacle too, so lines do not run through headings or free text.
 import { excerpt } from '../shared/messages.js';
+import { anchorOf, middleOf } from '../shared/text-mark.js';
 import { markBox } from '../script/geometry.js';
+import { shortSelector } from '../checks/boxes.js';
+import { figureIcon } from '../page/line-up.js';
 
 // Whole pixels: the router's grid is rounded, and a fractional box edge (a 1fr column) rounds
 // inside its own box and blocks every port on that side.
@@ -80,26 +83,26 @@ export function markRects(drawings) {
     .map((drawing) => {
       if (drawing.kind !== 'text' && drawing.kind !== 'label') return markBox(drawing);
       const { at } = drawing,
-        options = drawing.kind === 'label' ? { anchor: drawing.anchor } : drawing.options || {};
-      const size = options.size || 12;
+        options = drawing.kind === 'label' ? { anchor: drawing.anchor, baseline: 'middle' } : drawing.options || {};
+      const size = options.size || 12,
+        anchor = anchorOf(options);
       const w = drawing.text.length * size * 0.56,
         h = size * 1.3;
-      const x = options.anchor === 'start' ? at.x : options.anchor === 'end' ? at.x - w : at.x - w / 2;
-      const box = { x, y: at.y - h / 2, w, h };
+      const x = anchor === 'start' ? at.x : anchor === 'end' ? at.x - w : at.x - w / 2;
+      const box = { x, y: middleOf(at, options) - h / 2, w, h };
       // Turned upright (rotate ±90), the box turns about the point with it.
       if (Math.abs(Math.abs(Number(options.rotate) || 0) - 90) > 1) return box;
       return turnedBox(box, at, Number(options.rotate));
     });
 }
 
-// Each box's name for the router: its id, else its tag and classes and a number (div.lane@2).
+// Each box's name for the router: its id, else a short selector and a number (div.lane@2).
 function keysOf(boxes) {
   const keys = new Map();
   let unnamed = 0;
   for (const entry of boxes) {
     const { element } = entry;
-    const classes = [...element.classList].map((name) => `.${name}`).join('');
-    keys.set(entry, element.id || `${element.tagName.toLowerCase()}${classes}@${unnamed++}`);
+    keys.set(entry, element.id || `${shortSelector(element)}@${unnamed++}`);
   }
   return keys;
 }
@@ -107,11 +110,12 @@ function keysOf(boxes) {
 // What each box is to the router: a group when it holds boxes, else a node; or part of the box
 // it sits in.
 class BoxRoles {
-  constructor(boxes, calls) {
+  constructor(boxes, calls, buses) {
     this.boxes = boxes;
+    this.buses = buses;
     this.holdsBoxes = new Set(
       boxes
-        .filter((entry) => !this.isDecor(entry))
+        .filter((entry) => !this.isDecor(entry) && !buses.has(entry.element))
         .map((entry) => entry.parent)
         .filter(Boolean),
     );
@@ -159,8 +163,16 @@ class BoxRoles {
     );
   }
 
+  // And a layer of marks over the page (walk.js), unless a line ends at it.
+  isLayer(entry) {
+    return Boolean(entry.layer) && !this.lineEnds.has(entry.element);
+  }
+
+  // A line connections end on (connect/buses.js) is crossed, as a line is, not gone round.
   isPartOfParent(entry) {
     return (
+      this.buses.has(entry.element) ||
+      this.isLayer(entry) ||
       this.isStrip(entry) ||
       this.isRule(entry) ||
       this.isBackdrop(entry) ||
@@ -202,7 +214,7 @@ const insideNode = (text, rect) =>
   text.y + text.h <= rect.y + rect.h + 1;
 
 class PageModel {
-  constructor({ boxes, drawings, calls, problems, previous, size }) {
+  constructor({ boxes, drawings, calls, problems, previous, size, buses = new Map() }) {
     this.rootGroup = { id: '__root', style: 'root', parent: null, depth: -1 };
     // previous: the layout of the last render; a line keeps the sides it used there (soft).
     this.model = {
@@ -222,7 +234,8 @@ class PageModel {
       taken: takenRuns(drawings),
       marks: markRects(drawings),
     };
-    this.roles = new BoxRoles(boxes, calls);
+    this.roles = new BoxRoles(boxes, calls, buses);
+    this.boxOfElement = new Map(boxes.map((entry) => [entry.element, entry.box]));
     this.keyOf = keysOf(boxes);
     this.objectOf = new Map();
   }
@@ -241,15 +254,19 @@ class PageModel {
     const parent = this.ensure(entry.parent),
       id = this.keyOf.get(entry),
       box = wholePixels(entry.box);
+    // A figure's sides are met at its icon's middle (page/line-up.js).
+    const icon = figureIcon(entry.element),
+      iconBox = icon && this.boxOfElement.get(icon);
+    const atIcon = iconBox && iconBox.h > 0 ? { iconY: Math.round(iconBox.y + iconBox.h / 2) } : {};
     if (!this.roles.isGroup(entry)) {
       const node = { id, parent };
       this.model.nodes.set(id, node);
-      this.geometry.nodes.set(id, { ...box, node, round: entry.round });
+      this.geometry.nodes.set(id, { ...box, node, round: entry.round, ...atIcon });
       return node;
     }
     const group = { id, style: entry.plain || !entry.painted ? 'plain' : 'box', parent, depth: parent.depth + 1 };
     this.model.groups.set(id, group);
-    this.geometry.groups.set(id, { ...box, group, ...(this.roles.isRow(entry) ? { lane: true } : {}) });
+    this.geometry.groups.set(id, { ...box, group, ...(this.roles.isRow(entry) ? { lane: true } : {}), ...atIcon });
     return group;
   }
 

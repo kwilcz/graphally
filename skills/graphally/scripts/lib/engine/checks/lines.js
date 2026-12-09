@@ -4,17 +4,21 @@ import { endsOf } from '../page/markers.js';
 import { pointsOfPath } from '../page/page-size.js';
 import { pairsOf } from '../shared/maps.js';
 import { lineWidth } from '../page/line-ends.js';
-import { inkOf } from './boxes.js';
+import { columnSpill, inkOf, nameOf, overflowFix, overflowedBoxOf } from './boxes.js';
+import { crampedOf, STRAIGHT_ROOM } from '../page/room.js';
 import { markRects } from '../connect/page-model.js';
+import { anchorOf, middleOf } from '../shared/text-mark.js';
+import { gap, readsAsOther, runsOf } from '../shared/label-line.js';
 
 // An end mark needs a run this long before it, or it sits on the bend.
 const SHORTEST_END = 12;
 
 const distance = (from, to) => Math.hypot(to.x - from.x, to.y - from.y);
-const segmentsOf = (points) => points.slice(1).map((point, index) => [points[index], point]);
+const segmentsOf = runsOf;
 const isStraight = ([from, to]) => Math.abs(from.x - to.x) < 0.5 || Math.abs(from.y - to.y) < 0.5;
 
-// A label the router could not fit in the gap its line runs through.
+// A label the router could not fit in the gap its line runs through. A flex or grid gap between
+// the line's two boxes was widened for it before this (page/room.js), so what is reported had none.
 function crowdedLabels(routes, problems) {
   for (const { labelCrowded, edge } of routes) {
     if (!labelCrowded) continue;
@@ -22,58 +26,96 @@ function crowdedLabels(routes, problems) {
       rule: 'label-crowded',
       edge: `${edge.from} -> ${edge.to}`,
       label: edge.label,
-      hint: 'widen the gap the line runs through, or shorten the label',
+      hint:
+        'the line has no room for its label, and the engine found no flex or grid gap between its two boxes to ' +
+        'widen for it (boxes placed with position: absolute, a line through via points or joined to another, a ' +
+        'gap that would put lined-up boxes out of line or that the layout does not follow): move the boxes ' +
+        'apart, or shorten the label',
     });
   }
 }
 
-// How far a box lies from a straight run (0 where they touch).
-function gap(box, [p, q]) {
-  const x1 = Math.min(p.x, q.x),
-    x2 = Math.max(p.x, q.x),
-    y1 = Math.min(p.y, q.y),
-    y2 = Math.max(p.y, q.y);
-  const dx = Math.max(0, x1 - (box.x + box.w), box.x - x2),
-    dy = Math.max(0, y1 - (box.y + box.h), box.y - y2);
-  return Math.hypot(dx, dy);
+// An element of the page by the router's name for it, when it has an id.
+const elementOf = (figure, key) =>
+  key && !/[@~]|^text /.test(key) ? figure.root.querySelector(`#${CSS.escape(key)}`) : null;
+
+// Why an element reaches into the gap beside it, when it is wider than its grid column.
+function spillOf(figure, key) {
+  const spill = columnSpill(elementOf(figure, key));
+  return spill > 1
+    ? `; ${key} is ${spill}px wider than its grid column and reaches into the gap: narrow it (w-full, min-w-0, a smaller width) or widen the column`
+    : '';
 }
 
-// Whether two straight segments cross (touching ends aside).
-function cross([a, b], [c, d]) {
-  const side = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
-  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+// A line between two boxes that face each other across a gap too narrow for it runs round one of
+// them; room.js widened the gap of the flex or grid container that holds them where it could, so
+// what is reported had none to widen.
+function crampedLines(figure, routes) {
+  const blocked = new Set(figure.problems.filter((each) => each.rule === 'override-ignored').map((each) => each.id));
+  for (const route of routes) {
+    const cramped = !blocked.has(route.edge.key) && crampedOf(figure, route);
+    if (!cramped) continue;
+    const { from, to } = route.edge,
+      room = Math.max(0, Math.round(cramped.room));
+    figure.problems.push({
+      rule: 'line-cramped',
+      warn: true,
+      line: route.edge.key,
+      gap: `${room}px`,
+      hint:
+        `${from} and ${to} face each other ${room}px apart, too close for the line: ` +
+        `${route.points.length > 2 ? 'it runs round one of them' : 'its arrowhead leaves no shaft'}; ` +
+        `move them ${STRAIGHT_ROOM}px apart${spillOf(figure, from) || spillOf(figure, to)}`,
+    });
+  }
 }
 
-// The point of a straight run nearest a point.
-const nearestOn = ([p, q], point) => ({
-  x: Math.min(Math.max(point.x, Math.min(p.x, q.x)), Math.max(p.x, q.x)),
-  y: Math.min(Math.max(point.y, Math.min(p.y, q.y)), Math.max(p.y, q.y)),
-});
+// A side the author fixed that is blocked: what blocks it, how far off, and what to do.
+function explainBlockedSides(figure, routes) {
+  const SIDE_NAMES = ['right', 'bottom', 'left', 'top'];
+  for (const problem of figure.problems) {
+    if (problem.rule !== 'override-ignored' || problem.hint) continue;
+    const route = routes.find((each) => each.edge.key === problem.id),
+      edge = route?.edge;
+    const end = edge && (problem.attr === 'out' ? edge.from : edge.to),
+      side = edge?.override?.[problem.attr];
+    if (end == null || side == null) continue;
+    const own = elementOf(figure, end),
+      blocker = elementOf(figure, problem.by);
+    let distance = '';
+    if (own && blocker) {
+      const a = figure.boxOf(own),
+        b = figure.boxOf(blocker);
+      const apart = [b.x - a.x - a.w, b.y - a.y - a.h, a.x - b.x - b.w, a.y - b.y - b.h][side];
+      problem.gap = `${Math.round(apart)}px`;
+      distance = ` ${Math.max(0, Math.round(apart))}px off it`;
+    }
+    const what = problem.by ? `${problem.by} stands${distance}` : 'something stands right beside it';
+    problem.hint =
+      `${end}'s ${SIDE_NAMES[side]} side has no room for the line: ${what}, and a line there needs 16px ` +
+      `(${STRAIGHT_ROOM}px to run straight across to a box): widen the gap, move ${problem.by || 'it'} away, or let the line take another side` +
+      (spillOf(figure, end) || spillOf(figure, problem.by));
+  }
+}
 
-// A label that another line comes nearly as close to as its own: a reader gives a label to the
-// nearest line (proximity, Wertheimer 1923), so between two lines it may read as the other's.
-// Another line nearer than three times the label's own gap, and within 24px, is reported, unless
-// the label's own line runs between them (the label on the outside of its line).
+// A label that another line comes nearly as close to as its own (shared/label-line.js): between
+// two lines it may read as the other's. The labels are placed clear of this where a place is
+// free (route/labels.js), so what is reported had none.
 function ambiguousLabels(routes, problems) {
   for (const route of routes) {
     if (!route.label) continue;
-    const ownRuns = segmentsOf(route.points),
-      own = Math.min(...ownRuns.map((run) => gap(route.label, run)));
-    const middle = { x: route.label.x + route.label.w / 2, y: route.label.y + route.label.h / 2 };
+    const ownRuns = segmentsOf(route.points);
     for (const other of routes) {
       if (other === route || (route.tree && route.tree === other.tree)) continue;
-      const runs = segmentsOf(other.points).map((run) => ({ run, near: gap(route.label, run) }));
-      const { run, near } = runs.reduce((best, each) => (each.near < best.near ? each : best));
-      if (near > 24 || near >= 3 * Math.max(own, 3)) continue;
-      const toOther = [middle, nearestOn(run, middle)];
-      if (ownRuns.some((ownRun) => cross(toOther, ownRun))) continue;
+      const gaps = readsAsOther(route.label, ownRuns, segmentsOf(other.points));
+      if (!gaps) continue;
       problems.push({
         rule: 'label-ambiguous',
         label: route.edge.label,
         line: route.edge.key,
         near: other.edge.key,
         hint:
-          `the label is ${Math.round(own)}px from its line and ${Math.round(near)}px from ${other.edge.key}, so it may read as that line's: ` +
+          `the label is ${Math.round(gaps.own)}px from its line and ${Math.round(gaps.near)}px from ${other.edge.key}, so it may read as that line's: ` +
           "give its line a level run with room above it, move the lines apart, or set near: 'from' or 'to'",
       });
       break;
@@ -190,12 +232,14 @@ function shortEnds(routes, drawings, problems) {
 }
 
 // Connections drawn alike (one colour, one dash) in different widths. A width is a meaning: the
-// figure states it (a key, a label), or the lines are drawn alike.
+// figure states it (a key, a label), or the lines are drawn alike. A line that runs on from a
+// trunk at the trunk's thickness (connect/buses.js) is left out: the author set no width on it.
 const lookOf = (edge) =>
   [edge.color || '', edge.accent ? 'accent' : '', edge.off ? 'off' : '', edge.ends.dash || ''].join('|');
 function unevenWidths(routes, problems) {
   const looks = new Map();
   for (const { edge } of routes) {
+    if (edge.lineWidth) continue;
     if (!looks.has(lookOf(edge))) looks.set(lookOf(edge), new Map());
     const widths = looks.get(lookOf(edge));
     if (!widths.has(lineWidth(edge))) widths.set(lineWidth(edge), edge.key);
@@ -223,22 +267,31 @@ function cutsBox([from, to], box) {
 }
 
 // A line drawn through text, judged by the band its glyphs fill: the words read struck through.
-function throughText(routes, texts, problems) {
-  const inks = texts.map((text) => ({ text: text.text, box: { x: text.x, w: text.w, ...inkOf(text) } }));
+// Text that has run out of a box of a fixed size (a figure given too small a height) is where the
+// line meets that box, and the fix is the box's size: the problem says so.
+function throughText(figure, routes, texts, problems) {
+  const inks = texts.map((text) => ({ line: text, text: text.text, box: { x: text.x, w: text.w, ...inkOf(text) } }));
   for (const { points, edge } of routes) {
     const hit = inks.find((ink) => segmentsOf(points).some((segment) => cutsBox(segment, ink.box)));
     if (!hit) continue;
+    const overflowed = hit.line.owner && overflowedBoxOf(figure, hit.line);
     problems.push({
       rule: 'line-through-text',
       line: edge.key,
       text: `"${String(hit.text).slice(0, 40)}"`,
-      hint: 'move the text or the line clear: widen the gap, move the title, or give the line out, in or via',
+      hint: overflowed
+        ? `the text has run out of ${nameOf(overflowed.element)}, so the line that meets that box runs through it: ${overflowFix(overflowed)}`
+        : 'move the text or the line clear: widen the gap, move the title, or give the line out, in or via',
     });
   }
 }
 
 export function checkLines(figure, routes) {
-  throughText(routes, figure.texts, figure.problems);
+  explainBlockedSides(figure, routes);
+  crampedLines(figure, routes);
+  crossingLines(routes, figure.problems);
+  droppedLabels(routes, figure.problems);
+  throughText(figure, routes, figure.texts, figure.problems);
   crowdedLabels(routes, figure.problems);
   overlappingLines(routes, figure.problems);
   shortEnds(routes, figure.drawings, figure.problems);
@@ -248,13 +301,13 @@ export function checkLines(figure, routes) {
 }
 
 // A drawn text's box, its width judged leniently (half the size a character), so only text that
-// is plainly cut is reported; at is its middle, across its height. Turned (rotate), the box is
+// is plainly cut is reported; it stands at at as SVG text does (shared/text-mark.js). Turned (rotate), the box is
 // the one its turned corners span: the text turns about at.
 function drawnTextBox({ at, text, options = {} }) {
   const size = options.size || 12,
     width = text.length * size * 0.5;
-  const left = { start: 0, middle: width / 2, end: width }[options.anchor || 'middle'] ?? width / 2;
-  const box = { x: at.x - left, y: at.y - size / 2, w: width, h: size };
+  const left = { start: 0, middle: width / 2, end: width }[anchorOf(options)] ?? width / 2;
+  const box = { x: at.x - left, y: middleOf(at, options) - size / 2, w: width, h: size };
   const turn = ((Number(options.rotate) || 0) * Math.PI) / 180;
   if (!turn) return box;
   const corners = [
@@ -284,7 +337,9 @@ export function checkCutText(figure, routes, size) {
   const drawn = figure.drawings
     .filter((drawing) => drawing.kind === 'text' || drawing.kind === 'label')
     .map((drawing) => ({
-      box: drawnTextBox(drawing.kind === 'label' ? { ...drawing, options: { anchor: drawing.anchor } } : drawing),
+      box: drawnTextBox(
+        drawing.kind === 'label' ? { ...drawing, options: { anchor: drawing.anchor, baseline: 'middle' } } : drawing,
+      ),
       text: drawing.text,
     }));
   for (const { box, text } of [...labels, ...drawn]) {
@@ -321,12 +376,58 @@ function crosses([a, b], [c, d]) {
   );
 }
 
+// Two lines that cross, named, so the author knows which to move: a warning, as a crossing may be
+// the best the layout allows (each is drawn with a hop). Lines of one tree share runs, not cross.
+function crossingLines(routes, problems) {
+  pairsOf(routes.map((route, index) => index)).forEach(([i, j]) => {
+    const a = routes[i],
+      b = routes[j];
+    if (a.tree && a.tree === b.tree) return;
+    const runsB = segmentsOf(b.points);
+    const count = segmentsOf(a.points).reduce((sum, run) => sum + crossingsOf(run, runsB), 0);
+    if (!count) return;
+    problems.push({
+      rule: 'lines-cross',
+      warn: true,
+      a: a.edge.key,
+      b: b.edge.key,
+      ...(count > 1 ? { times: count } : {}),
+      hint: 'give one of them other sides (out, in) or via points, or move a box so the two do not cross',
+    });
+  });
+}
+
+// A connection whose label is drawn nowhere: not by its tree (the one label of lines written in
+// one statement), and for no reason reported already (label-shared).
+function droppedLabels(routes, problems) {
+  const shared = new Set(problems.filter((each) => each.rule === 'label-shared').map((each) => each.line));
+  const drawn = new Set(
+    routes.filter((route) => route.tree && route.label).map((route) => `${route.tree}\n${route.label.text}`),
+  );
+  for (const route of routes) {
+    if (!route.edge.label || route.label || shared.has(route.edge.key)) continue;
+    if (!route.placed && drawn.has(`${route.tree}\n${route.edge.label}`)) continue;
+    // Lines of one statement merge into one tree, which shows one label.
+    const merged = !route.placed && route.tree && routes.some((other) => other.tree === route.tree && other.label);
+    problems.push({
+      rule: 'label-dropped',
+      line: route.edge.key,
+      label: route.edge.label,
+      hint: merged
+        ? 'the lines of one statement merge into one trunk that shows one label: to label each branch, write each as a connection of its own'
+        : "the line has no run long enough to hold its label: give it a straight run of the label's length",
+    });
+  }
+}
+
 // How many of the other runs one run crosses.
 const crossingsOf = (run, others) => others.filter((other) => crosses(run, other)).length;
 
 // How many times the routed lines cross each other, for the render's stats.
 export function countCrossings(routes) {
-  const segments = routes.map((route) => segmentsOf(route.points));
-  const crossingsBetween = ([a, b]) => a.reduce((count, run) => count + crossingsOf(run, b), 0);
-  return pairsOf(segments).reduce((count, pair) => count + crossingsBetween(pair), 0);
+  // The lines to one thin element meet at it, which is no crossing.
+  const parts = routes.map((route) => ({ runs: segmentsOf(route.points), tree: route.placed && route.tree }));
+  const crossingsBetween = ([a, b]) =>
+    a.tree && a.tree === b.tree ? 0 : a.runs.reduce((count, run) => count + crossingsOf(run, b.runs), 0);
+  return pairsOf(parts).reduce((count, pair) => count + crossingsBetween(pair), 0);
 }

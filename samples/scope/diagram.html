@@ -21,7 +21,7 @@ Design
 5. The build. A relative square holding three centred circles, items placed by angle and
    distance (before-script), spokes in the ground colour, the line drawn last as one ring.
 -->
-<diagram background="none" width=1060>
+<diagram background="none" width=1108>
 <style>
   .head { margin-bottom: 4px; max-width: 900px; }
   .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
@@ -121,6 +121,6 @@ draw.arc(c, R1, 0, 360).style({ color: 'ink', width: 5 });
 // The line carries its own label, a flag resting on its top.
 const t = c.up(R1 + 4), W = 108, H = 12;
 draw.moveTo(t.move(-W, -H)).lineTo(t.move(W, -H)).lineTo(t.move(W, H)).lineTo(t.move(-W, H)).closePath().style({ fill: 'ink', width: 0 });
-text(t, 'FIXED PRICE · LIVE IN 9 MONTHS', { size: 11, weight: 700, color: 'card' });
+text(t, 'FIXED PRICE · LIVE IN 9 MONTHS', { size: 11, weight: 700, color: 'card', anchor: 'middle', baseline: 'middle' });
 </script>
 </diagram>

@@ -3,7 +3,10 @@
 // dated element to the month after the last one (or from from to to). The lines are named
 // d2026-03-02 (each day), m2026-03 (each month), start and end, so CSS places anything by date;
 // dated elements go on them, and the months, quarters and years come back, ready to label a header.
+// Dates that follow from others (data-after, data-duration, data-at) are worked out first, by
+// schedule(), so a timeline needs no call before it.
 import { dayOf, isoOf, nextMonthStart } from './dates.js';
+import { schedule } from './schedule.js';
 
 const startAndEnd = (element) => [dayOf(element.dataset.start), dayOf(element.dataset.end)];
 
@@ -102,7 +105,8 @@ function placeDated(box, { lo, hi }, lineAt) {
 // The checks of a timeline's options: the problem's fields and hint when one fails.
 function invalidRange(box, range, from, to, step) {
   if (!box) return [{}, 'timeline(container): no such container'];
-  if (!range) return [{}, 'no dated elements inside: give from and to, or call schedule() first'];
+  if (!range)
+    return [{}, 'no dated elements inside: give from and to, or dates on them (data-start, data-at, data-after)'];
   const { lo, hi } = range;
   if (Number.isNaN(lo) || Number.isNaN(hi) || hi <= lo) {
     return [{ value: `${from}..${to}` }, 'from and to as YYYY-MM-DD, to after from'];
@@ -118,7 +122,17 @@ function templateColumnsOf(lines, lead, hi) {
   return `${leadTrack}${tracks} [d${isoOf(hi)} end]`;
 }
 
+// The elements inside whose dates are not worked out yet (no start and end), worked out: those
+// they follow, outside the box too, with them.
+function scheduleInside(box, problems) {
+  const open = [...box.querySelectorAll('[data-start], [data-after], [data-at], [data-end]')].filter(
+    (element) => !(element.dataset.start && element.dataset.end),
+  );
+  if (open.length) schedule(open, box.getRootNode(), problems);
+}
+
 export function timeline(box, { from, to, lead = '', unit = 'day' } = {}, problems) {
+  if (box) scheduleInside(box, problems);
   const step = unit === 'week' ? 7 : 1,
     range = box ? rangeOf(box, from, to) : null;
   const invalid = invalidRange(box, range, from, to, step);

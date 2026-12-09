@@ -4,49 +4,54 @@ A network figure shows where each part runs and which boundaries its traffic cro
 
 Each **crossing** between zones is marked so the reader sees where it happens, how (the protocol or link: HTTPS, an IPsec VPN, ExpressRoute, Private Link, peering) and why (what it carries, and what checks it on the way). The part that guards a crossing (Front Door, an Application Gateway, a firewall, a VPN or ExpressRoute gateway) sits at the edge of the zone it guards, and a crossing with no guard shows that too. A mark on the zone's edge with a label, numbered steps explained beside the figure, a callout: the form is the figure's own choice. Zones and crossings are the trust boundaries of a threat model's data-flow diagram (Shostack, _Threat Modeling: Designing for Security_, 2014) and the zones of network security zoning, each crossed at a defined interface point (Communications Security Establishment, ITSG-22, 2007).
 
-The blocks: `group region` for the cloud estate, `group external` for on-premises and third parties, a `plain` group of `figure external` items for the internet, and `group vnet` and `group subnet` inside the estate, placed on a grid. The example shows them working together, not a layout to copy.
+Each zone is a frame of utilities holding an `<h4>` title: a dashed blue frame for the cloud estate (`border-dashed border-woad`), a solid blue one on the VNet tint for each VNet (`border-woad bg-vnet`), a dashed blue one on white for each subnet, a dashed grey one for on-premises and third parties, and no frame for the internet, whose items are muted (`text-muted`). One rule in the `<style>` gives every zone its padding and title row. The zones sit on a grid; the example shows them working together, not a layout to copy.
 
 ```html
-<diagram width=1240 title="Ferry booking network" subtitle="Hub and spoke, North Europe">
+<diagram width=1240>
+<p class="text-lg font-semibold">Ferry booking network</p>
+<p class="mb-5 text-muted">Hub and spoke, North Europe</p>
 <style>
   .map { grid-template-columns: auto 1fr auto; }
   .estate { grid-template-areas: "title title" "spoke hub" "paas ."; }
+  .zone { display: flex; flex-direction: column; gap: 18px; padding: 10px 16px 16px; border-radius: 10px; }
+  .zone > h4 { display: flex; align-items: center; gap: 6px; margin-bottom: -6px; font-weight: 600; }
+  .zone > h4 icon { width: 18px; height: 18px; }
+  .zone > h4 small { font-size: inherit; font-weight: 400; }
   .figure { width: 150px; align-self: center; }
   .ring { width: 10px; height: 10px; border: 2px solid var(--rust); border-radius: 50%; }
 </style>
 <div class="map grid items-start gap-x-12">
-  <div class="group plain"><h4>Internet</h4>
-    <div class="figure external" id=passengers><icon name=browser></icon>Passengers<small>web browser</small></div>
+  <div class="zone p-0"><h4 class="text-xs text-muted">Internet</h4>
+    <div class="figure text-muted" id=passengers><icon name=browser></icon>Passengers<small>web browser</small></div>
   </div>
-  <div id=azure class="group region estate grid justify-between gap-x-16 gap-y-20"><h4 class="[grid-area:title]">Azure <small>North Europe</small></h4>
-    <div class="group vnet gap-[40px] [grid-area:spoke]" id=spoke><h4><icon name=vnet></icon>vnet-booking <small>10.30.0.0/16</small></h4>
-      <div class="group subnet"><h4>snet-agw <small>10.30.0.0/24</small></h4>
+  <div id=azure class="zone estate grid justify-between gap-x-16 gap-y-20 rounded-xl border-[1.4px] border-dashed border-woad"><h4 class="[grid-area:title] text-xs text-woad">Azure <small>North Europe</small></h4>
+    <div class="zone gap-10 [grid-area:spoke] border-[1.4px] border-woad bg-vnet" id=spoke><h4 class="text-xs text-woad"><icon name=vnet></icon>vnet-booking <small>10.30.0.0/16</small></h4>
+      <div class="zone border border-dashed border-woad bg-card"><h4 class="text-xs text-woad">snet-agw <small>10.30.0.0/24</small></h4>
         <div class=figure id=agw><icon name="app gateway"></icon>Application Gateway<small>WAF v2</small></div></div>
-      <div class="group subnet"><h4>snet-pe <small>10.30.2.0/24</small></h4>
+      <div class="zone border border-dashed border-woad bg-card"><h4 class="text-xs text-woad">snet-pe <small>10.30.2.0/24</small></h4>
         <div class=figure id=pe><icon name="private endpoint"></icon>Private endpoint<small>Azure SQL</small></div></div>
     </div>
-    <div class="group vnet grid grid-cols-[repeat(2,auto)] gap-x-10 gap-y-[18px] self-start [grid-area:hub]" id=hub><h4 class=col-span-full><icon name=vnet></icon>vnet-hub <small>10.1.0.0/16</small></h4>
-      <div class="group subnet"><h4>AzureFirewallSubnet <small>10.1.1.0/26</small></h4>
-        <div class="figure accent" id=fw><icon name=firewall></icon>Azure Firewall<small>all egress</small></div></div>
-      <div class="group subnet"><h4>GatewaySubnet <small>10.1.0.0/27</small></h4>
+    <div class="zone grid grid-cols-[repeat(2,auto)] gap-x-10 gap-y-[18px] self-start [grid-area:hub] border-[1.4px] border-woad bg-vnet" id=hub><h4 class="col-span-full text-xs text-woad"><icon name=vnet></icon>vnet-hub <small>10.1.0.0/16</small></h4>
+      <div class="zone border border-dashed border-woad bg-card"><h4 class="text-xs text-woad">AzureFirewallSubnet <small>10.1.1.0/26</small></h4>
+        <div class="figure font-semibold text-woad" id=fw><icon name=firewall></icon>Azure Firewall<small>all egress</small></div></div>
+      <div class="zone border border-dashed border-woad bg-card"><h4 class="text-xs text-woad">GatewaySubnet <small>10.1.0.0/27</small></h4>
         <div class=figure id=gw><icon name="vpn gateway"></icon>VPN gateway<small>site-to-site</small></div></div>
     </div>
     <div class="figure justify-self-center [grid-area:paas]" id=sql><icon name=sql></icon>Azure SQL<small>sailings and bookings</small></div>
   </div>
-  <div class="group external"><h4>Port office <small>10.210.0.0/16</small></h4>
-    <div class="figure external" id=dc><icon name=building></icon>Check-in systems<small>harbour terminal</small></div>
+  <div class="zone border border-dashed border-muted"><h4 class="text-xs text-muted">Port office <small>10.210.0.0/16</small></h4>
+    <div class="figure text-muted" id=dc><icon name=building></icon>Check-in systems<small>harbour terminal</small></div>
   </div>
 </div>
-<div class="key flex-row gap-[24px] mt-6">
-  <span><i class="swatch border-0 h-2" id=k1></i>traffic</span>
-  <span><i class="swatch box"></i>outside our control</span>
-  <span><i class=ring></i>a crossing between zones</span>
+<div class="mt-6 flex gap-6 text-sm text-muted">
+  <span class="flex items-center gap-2"><i class="h-2 w-8" id=k1></i>traffic</span>
+  <span class="flex items-center gap-2"><i class="h-3.5 w-6 rounded border border-dashed border-muted"></i>outside our control</span>
+  <span class="flex items-center gap-2"><i class=ring></i>a crossing between zones</span>
 </div>
 <script type="application/json">
 [
   ["gw", "fw", "UDR 0.0.0.0/0"],
-  { "from": "spoke", "to": "hub", "label": "peering", "both": true }
-
+  { "from": "spoke", "to": "hub", "label": "peering", "tail": "arrow" }
 ]
 </script>
 <script type="graphally">
@@ -67,15 +72,15 @@ for (const [from, to, edge, label] of crossings) {
 
 ## How to
 
-- **Placing the VNets**: `grid-template-areas` in a `<style>` names the cells, and each group takes one with `[grid-area:hub]`; where each goes is the design's choice.
-- **Address ranges** go in the group title's `<small>`: `<h4>snet-pe <small>10.30.2.0/24</small></h4>`. A title is a flex row, where `<br>` does nothing: two names in one title (a pair of subnets drawn as one) are two lines in `<h4 class="flex-col items-start">`, each `<span>snet-dbw-public <small>10.20.0.0/24</small></span>`.
-- **A line to the internet or on-premises** ends on the item in it (its figure's id): a `plain` group has no frame, so a line to the group stops in empty space.
-- **A hub with several subnets** is a grid inside the VNet group: `class="group vnet grid grid-cols-[repeat(2,auto)] gap-x-36 gap-y-11"` with `class=col-span-full` on its `<h4>`. Its columns are as wide as their subnets; `grid-cols-2` makes two equal columns that may be narrower than a subnet, which then sticks out of the VNet.
-- **Peering** is a connection between the two VNet groups (their ids), `"both": true`, or a light bar from one VNet's edge to the other's, drawn by the script as a filled path (`.style({ fill: 'color-mix(in srgb, var(--line) 22%, transparent)', width: 0 })`) and named along its side (`text(p, 'peering', { rotate: -90 })`). The traffic between the two VNets runs through the bar: a `via` point inside it puts a line there.
+- **Placing the VNets**: `grid-template-areas` in a `<style>` names the cells, and each zone takes one with `[grid-area:hub]`; where each goes is the design's choice.
+- **Address ranges** go in the zone title's `<small>`: `<h4>snet-pe <small>10.30.2.0/24</small></h4>`. A title is a flex row, where `<br>` does nothing: two names in one title (a pair of subnets drawn as one) are two lines in `<h4 class="flex-col items-start">`, each `<span>snet-dbw-public <small>10.20.0.0/24</small></span>`.
+- **A line to the internet or on-premises** ends on the item in it (its figure's id): the internet's zone has no frame, so a line to the zone stops in empty space.
+- **A hub with several subnets** is a grid inside the VNet's zone: `class="zone grid grid-cols-[repeat(2,auto)] gap-x-36 gap-y-11 border-woad bg-vnet"` with `class=col-span-full` on its `<h4>`. Its columns are as wide as their subnets; `grid-cols-2` makes two equal columns that may be narrower than a subnet, which then sticks out of the VNet.
+- **Peering** is a connection between the two VNets' zones (their ids) with a head at each end, `"tail": "arrow"`, or a light bar from one VNet's edge to the other's, drawn by the script as a filled path (`.style({ fill: 'color-mix(in srgb, var(--line) 22%, transparent)', width: 0 })`) and named along its side (`text(p, 'peering', { rotate: -90, anchor: 'middle', baseline: 'middle' })`). The traffic between the two VNets runs through the bar: a `via` point inside it puts a line there.
 - **Marking a crossing**: a `via` point on the zone's edge fixes where the line crosses, and anything the script draws at that point sits on the line: a shape, an icon (`icon(p, 'front door')`, `icon(p, 'private link')`), a number in a disc explained in a list. A disc drawn first (`shape('circle', p, { size: 30, fill: 'var(--bg)' })`) hides the line under an icon. The label goes on the line's longest leg, clear of the mark.
-- **Straight lines between stacked items**: items of one width, centred in their groups (`.figure { width: 150px; align-self: center; }`), share a centre, so a line between them runs straight.
-- **Aligning a group to the bottom of its row**: `self-end` on it, rather than a margin of a guessed size.
-- **A shared service used by many groups** (DNS, Key Vault, monitoring) can be drawn once and marked with a `badge` in each user's title instead of a line from each: `<h4>vnet-hub<span class=badges><span class=badge><icon name="private dns"></icon></span></span></h4>`.
+- **Straight lines between stacked items**: items of one width, centred in their zones (`.figure { width: 150px; align-self: center; }`), share a centre, so a line between them runs straight.
+- **Aligning a zone to the bottom of its row**: `self-end` on it, rather than a margin of a guessed size.
+- **A shared service used by many zones** (DNS, Key Vault, monitoring) can be drawn once and marked with a `badge` in each user's title instead of a line from each: `<h4>vnet-hub<span class=badges><span class=badge><icon name="private dns"></icon></span></span></h4>`.
 
 ## What a reviewer checks in an Azure hub and spoke
 
@@ -92,5 +97,5 @@ Sources: Microsoft Learn, _Deploy and configure Azure Firewall in a hybrid netwo
 
 ## Pitfalls
 
-- Any group's title (a zone's, a VNet's, a subnet's, a lane's) across a line's straight way makes the line go round it, and the render names it (`detour`). Below the items (`order: 9` on the `<h4>`) clears it for a line from above; at the far end (`justify-end`) clears it when the title is short; or widen the items so the line runs clear. A title taller than 48px (two lines with padding) or a centred one (`items-center` on the group) blocks a line as one box: keep titles to two lines without vertical padding, or point the line at the group instead of the item inside it.
-- A group's padding and gap move what it holds off the lines of the grid around it, so items in two groups that look lined up can miss by a few pixels (`off-centre`): give the groups the same padding, or put the items that a straight line joins in one grid.
+- Any title (a zone's, a VNet's, a subnet's, a lane's) across a line's straight way makes the line go round it, and the render names it (`detour`). Below the items (`order: 9` on the `<h4>`) clears it for a line from above; at the far end (`justify-end`) clears it when the title is short; or widen the items so the line runs clear. A title taller than 48px (two lines with padding) or a centred one (`items-center` on the zone) blocks a line as one box: keep titles to two lines without vertical padding, or point the line at the zone instead of the item inside it.
+- A zone's padding and gap move what it holds off the lines of the grid around it, so items in two zones that look lined up can miss by a few pixels (`off-centre`): give the zones the same padding, or put the items that a straight line joins in one grid.

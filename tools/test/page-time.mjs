@@ -16,6 +16,7 @@ import {
   pointsOf,
   render,
   svgOf,
+  tail,
   write,
 } from './helpers.mjs';
 
@@ -130,9 +131,73 @@ async function checkAnimate() {
   checkReported(badKey, /bad-option: option=animate value=width/, 'bad-option for a keyframe property');
 }
 
+// CSS written as in any page: a card that fades in and stays, chips that travel one after the
+// other from one spot and are hidden until they do, a card whose colour changes, and a mark of an
+// inline SVG that draws itself.
+const MOVING_CSS = [
+  '.lane { position: relative; height: 40px }',
+  '.shown { opacity: 0; animation: show 1s ease-out forwards }',
+  '@keyframes show { to { opacity: 1 } }',
+  '.chip { position: absolute; left: 0; top: 8px; opacity: 0; animation: travel 2s linear infinite }',
+  '.chip + .chip { animation-delay: 1s }',
+  '@keyframes travel { 0% { opacity: 1; transform: translateX(0) } 100% { opacity: 1; transform: translateX(200%) } }',
+  '.blink { animation: blink 1s infinite }',
+  '@keyframes blink { to { background-color: red } }',
+  '.drawn { fill: none; stroke: var(--woad); stroke-dasharray: 80; stroke-dashoffset: 80; animation: draw 1s forwards }',
+  '@keyframes draw { to { stroke-dashoffset: 0 } }',
+  '@media (prefers-reduced-motion: reduce) { .chip { animation: none } }',
+].join('\n');
+const chips = (name) => `<div class=lane><span class="${name}">job 1</span><span class="${name}">job 2</span></div>`;
+const MOVING_BODY = (chip) =>
+  `<style>${MOVING_CSS}\n.seen { opacity: 1 }</style><div class="card shown" id=a>A</div>${chips(chip)}` +
+  '<div class="card blink" id=b>B</div><svg width=90 height=20><path class=drawn d="M5 10 H85"/></svg>';
+const STILL_BODY =
+  '<style>.lane { height: 40px }</style><div class=card id=a>A</div><div class=lane></div>' +
+  '<div class=card id=b>B</div><svg width=90 height=20><path fill=none stroke="var(--woad)" d="M5 10 H85"/></svg>';
+
+const REVEAL_RULE = /\[data-anim="\d+"\] \{ opacity: 0; animation: pg-k\d+ 1000ms ease-out 0ms 1 normal forwards; \}/;
+const TRAVEL_RULE = /\[data-anim="\d+"\] \{ animation: pg-k\d+ 2000ms linear 1000ms infinite normal none; \}/;
+const TRAVEL_KEYFRAMES = /100% \{ opacity: 1; transform: translateX\([\d.]+px\); \}/;
+
+function checkCssMotion(svg, text) {
+  const media = /@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/.exec(svg)?.[1] || '';
+  check(REVEAL_RULE.test(media), `the fade-in does not start hidden where motion is allowed: ${media.slice(0, 300)}`);
+  check(TRAVEL_RULE.test(media) && TRAVEL_KEYFRAMES.test(svg), 'the chips do not travel, their share of a box as px');
+  check(countOf(svg, /<g data-anim="\d+" opacity="0"/g) === 2, 'the chips hidden at rest are not hidden in the still');
+  check(/<g data-anim="\d+">\s*<g data-id="a"/.test(svg), 'the card that has faded in is not shown in the still');
+  check(/<path[^>]* data-anim="\d+"/.test(svg), 'the mark of the inline SVG is not named for its animation');
+  check(/\{ stroke-dashoffset: 80px; animation: pg-k\d+ 1000ms/.test(media), 'the mark does not draw itself');
+  check(!/text-overlap/.test(text), `chips hidden at rest are reported as overlapping: ${text}`);
+  check(/warning: animation-property: animation=blink property=background-color/.test(text), 'no word on the colour');
+}
+
+// @keyframes and animation in the diagram's <style> play in the figure, where the reader allows
+// motion; the still, and the PNG, are the page at rest: what has ended is as it ended, what is
+// hidden until it moves is not seen, nor checked. Chips seen at rest on one spot are a warning.
+async function checkCssAnimation() {
+  const dir = folder('page-css-animation'),
+    still = folder('page-css-animation-still'),
+    out = path.join(dir, 'out');
+  const moving = await render(write(dir, pageDiagram(MOVING_BODY('chip'), '', 'width=400')), out, [
+    '--recompute',
+    '--frames',
+    '500',
+  ]);
+  checkSucceeded(moving);
+  checkCssMotion(svgOf(out), moving.text);
+  await renderWithPng(still, pageDiagram(STILL_BODY, '', 'width=400'));
+  checkSamePng(dir, still, 'the PNG of a figure with CSS animation is not the page at rest');
+  const frame = fs.readFileSync(path.join(out, 'diagram-500ms.png'));
+  check(!frame.equals(fs.readFileSync(path.join(out, 'diagram.png'))), 'the figure does not move');
+  const seen = await render(write(dir, pageDiagram(MOVING_BODY('chip seen'), '', 'width=400')), out);
+  checkSucceeded(seen);
+  check(countOf(seen.text, /warning: text-overlap/g) === 1, `chips on one spot at rest: ${seen.text}`);
+}
+
 export async function pageMotion() {
   await checkFlowAndSteps();
   await checkAnimate();
+  await checkCssAnimation();
 }
 
 const PLAN = `<div id=plan class="grid gap-y-2">
@@ -141,12 +206,26 @@ const PLAN = `<div id=plan class="grid gap-y-2">
 <div class=card id=t3 data-after="t1 t2" data-end=2026-04-30>Three</div>
 <div class=card id=t4 data-end=2026-04-30 data-duration=3w>Four</div>
 </div>`;
+// The older before-script, which files still use, and the plain script that does the same with
+// the DOM, with no schedule() before timeline(), which works the dates out itself.
 const MONTHS = [
   '<script type="graphally" before>',
   'schedule();',
   "const t = timeline('#plan');",
   "for (const m of t.months) root.querySelector('#plan').append(make('div', " +
     "{ id: 'm' + m.month, style: 'grid-row: 5; grid-column: ' + m.column }, m.label));",
+  '</script>',
+].join('\n');
+const MONTHS_PLAIN = [
+  '<script>',
+  "const plan = document.querySelector('#plan');",
+  'for (const m of timeline(plan).months) {',
+  "  const cell = document.createElement('div');",
+  "  cell.id = 'm' + m.month;",
+  "  cell.style.cssText = 'grid-row: 5; grid-column: ' + m.column;",
+  '  cell.textContent = m.label;',
+  '  plan.append(cell);',
+  '}',
   '</script>',
 ].join('\n');
 const LOOP =
@@ -178,13 +257,23 @@ function checkSchedule(svgFile) {
 export async function pageBeforeAndDates() {
   const dir = folder('page-dates');
   const out = path.join(dir, 'out');
-  checkSucceeded(await render(write(dir, pageDiagram(PLAN + MONTHS, '')), out));
-  checkSchedule(path.join(out, 'diagram.svg'));
-  const loop = pageDiagram(LOOP, '').replace(
-    '</diagram>',
-    '<script type="graphally" before>schedule()</script></diagram>',
+  for (const months of [MONTHS, MONTHS_PLAIN]) {
+    checkSucceeded(await render(write(dir, pageDiagram(PLAN + months, '')), out));
+    checkSchedule(path.join(out, 'diagram.svg'));
+  }
+  for (const script of ['<script type="graphally" before>schedule()</script>', "<script>timeline('#p')</script>"]) {
+    const loop = pageDiagram(LOOP, '').replace('</diagram>', `${script}</diagram>`);
+    checkReported(await render(write(dir, loop), out), /schedule-loop/, `schedule-loop from ${script}`);
+  }
+  // A helper's problem in a file of two diagrams is reported with the diagram it is about.
+  const two = `${pageDiagram('<div class=card id=a>A</div>', '')}\n${pageDiagram(LOOP, '').replace('</diagram>', "<script>timeline('#p')</script></diagram>")}`;
+  const both = await render(write(dir, two), out);
+  check(
+    both.code === 1 &&
+      /\.1\.svg [^\n]* ok\n/.test(both.text) &&
+      /\.2\.svg [^\n]*problem[^\n]*\n\s+schedule-loop/.test(both.text),
+    `the loop is not reported with the second diagram: ${tail(both.text)}`,
   );
-  checkReported(await render(write(dir, loop), out), /schedule-loop/, 'schedule-loop');
 }
 
 const SEQUENCE = [
@@ -194,7 +283,7 @@ const SEQUENCE = [
   '<div class=frag data-kind=alt data-guard=ok><p class=msg id=m2 data-from=c data-to=b>ask</p><div class=else></div>' +
     '<p class="msg reply" id=m3 data-from=b data-to=c>told</p></div>',
   '<p class="msg reply" id=m4 data-from=c data-to=a>done</p>',
-  `</div><script type="graphally" before>sequence('#seq')</script>`,
+  '</div>',
 ].join('\n');
 
 function checkSequenceLayout(svgFile) {
@@ -218,12 +307,18 @@ function checkSequenceLayout(svgFile) {
 export async function pageSequence() {
   const dir = folder('page-sequence');
   const out = path.join(dir, 'out');
-  checkSucceeded(await render(write(dir, pageDiagram(SEQUENCE, '', 'width=900')), out));
-  checkSequenceLayout(path.join(out, 'diagram.svg'));
-  const svg = svgOf(out);
-  const numbers = countOf(svg, />[1-4]<\/text>/g);
-  check(numbers === 4, `expected four numbers, found ${numbers}`);
-  check(/alt/.test(svg) && /\[ok\]/.test(svg), 'fragment tab missing');
+  // The older before-script and a plain script lay it out alike.
+  for (const script of [
+    `<script type="graphally" before>sequence('#seq')</script>`,
+    "<script>sequence('#seq')</script>",
+  ]) {
+    checkSucceeded(await render(write(dir, pageDiagram(SEQUENCE + script, '', 'width=900')), out));
+    checkSequenceLayout(path.join(out, 'diagram.svg'));
+    const svg = svgOf(out);
+    const numbers = countOf(svg, />[1-4]<\/text>/g);
+    check(numbers === 4, `expected four numbers, found ${numbers}`);
+    check(/alt/.test(svg) && /\[ok\]/.test(svg), 'fragment tab missing');
+  }
 }
 
 // a ends where c starts two rows down; b sits between them across that date, so the

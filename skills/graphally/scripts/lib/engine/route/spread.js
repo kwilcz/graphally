@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // After the first pass, each line's ports are fixed: lines that share a side spread along it.
 import { listAt } from '../shared/maps.js';
+import { sideMiddle } from './geometry.js';
 
 // The lines on each side of each box, and how each leaves it: walk away from the port until the
 // path leaves the port's line by more than a step of the grid (a few pixels' wobble is not a
@@ -46,8 +47,8 @@ function byLeaving(a, b) {
   return a.far - b.far;
 }
 
-// The middle of a side.
-const middleOf = (rect, side) => (side % 2 === 0 ? rect.y + rect.h / 2 : rect.x + rect.w / 2);
+// The middle of a side (a figure's sides at its icon).
+const middleOf = sideMiddle;
 
 // The least room between two lines that meet a side straight across from their other ends.
 const FACING_GAP = 16;
@@ -121,8 +122,13 @@ function spreadSide(router, { id, side, list }, connections, fixed) {
   for (let at = origin + 6; at <= origin + along - 6; at += 2) {
     if (router.sideFree(id, side, at)) free.push(at);
   }
-  const lo = free.length ? free[0] - 6 : origin,
+  let lo = free.length ? free[0] - 6 : origin,
     hi = free.length ? free.at(-1) + 6 : origin + along;
+  // One line meets a figure's left or right side at its icon's middle; more share out the side.
+  if (list.length === 1 && side % 2 === 0 && rect.iconY != null && rect.iconY > lo && rect.iconY < hi) {
+    const half = Math.min(rect.iconY - lo, hi - rect.iconY);
+    [lo, hi] = [rect.iconY - half, rect.iconY + half];
+  }
   const facing = facingCoords(router, { id, side, list }, connections, lo, hi);
   list.forEach((user, order) => {
     const coord = facing ? facing[order] : lo + ((hi - lo) * (order + 1)) / (list.length + 1);
@@ -142,16 +148,32 @@ function straightStretch(router, id, side) {
   return [origin + inset, origin + length - inset];
 }
 
+// The icon line of a figure at one end that a line also leaves or enters on its other side: a
+// line through a figure runs level with it, at its icon. The source's first, so that a row of
+// figures keeps the level it starts with; null when neither end is such a figure.
+function throughIcon(router, connection, ends, users) {
+  for (const which of ['source', 'target']) {
+    const id = connection[which].id,
+      side = ends[which].side;
+    const iconY = side % 2 === 0 ? router.rectOf(id)?.iconY : null;
+    if (iconY != null && users.get(`${id}|${(side + 2) % 4}`)?.list.length) return iconY;
+  }
+  return null;
+}
+
 // Where a line between two facing sides can run straight, clear of both sides' corners: for two
-// lone ends, the point nearest the middle of their ports; for one lone end, the port of the other
-// end, which other lines share (a bundle meets its box at one point) and so stays. Null for none.
-function straightAt(router, connection, ends, alone) {
+// lone ends, the icon line of a figure the line passes through (throughIcon), else the point
+// nearest the middle of their ports; for one lone end, the port of the other end, which other
+// lines share (a bundle meets its box at one point) and so stays. Null for none.
+function straightAt(router, connection, ends, alone, users) {
   const { source, target } = ends;
   const [sourceLo, sourceHi] = straightStretch(router, connection.source.id, source.side);
   const [targetLo, targetHi] = straightStretch(router, connection.target.id, target.side);
   const lo = Math.max(sourceLo, targetLo),
     hi = Math.min(sourceHi, targetHi);
   if (lo > hi) return null;
+  const iconY = alone.source && alone.target ? throughIcon(router, connection, ends, users) : null;
+  if (iconY != null && iconY >= lo && iconY <= hi) return iconY;
   if (alone.source && alone.target) return Math.min(hi, Math.max(lo, (source.coord + target.coord) / 2));
   const shared = alone.source ? target.coord : source.coord;
   return shared >= lo && shared <= hi ? shared : null;
@@ -165,7 +187,7 @@ function straighten(router, connection, ends, users) {
   const isAlone = (end, which) => users.get(`${connection[which].id}|${end.side}`).list.length === 1;
   const alone = { source: isAlone(source, 'source'), target: isAlone(target, 'target') };
   if (!alone.source && !alone.target) return;
-  const coord = straightAt(router, connection, ends, alone);
+  const coord = straightAt(router, connection, ends, alone, users);
   if (coord === null) return;
   if (!router.sideFree(connection.source.id, source.side, coord)) return;
   if (!router.sideFree(connection.target.id, target.side, coord)) return;

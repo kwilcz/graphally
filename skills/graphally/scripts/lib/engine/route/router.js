@@ -3,7 +3,7 @@
 // just outside a side, and which ports an end may use.
 import { S } from '../style.js';
 import { CONTAINER_MARGIN, SIDE_CHANGED, endLengthFor } from './costs.js';
-import { SIDES, inflate } from './geometry.js';
+import { SIDES, inflate, sideMiddle } from './geometry.js';
 import { portsOf } from './ports.js';
 
 // The override of each end: out at the source, in at the target.
@@ -69,7 +69,7 @@ export class Router {
   // What stands just outside the middle of a side, for the problem that reports the side blocked.
   blockerOf(id, side) {
     const rect = this.rectOf(id),
-      middle = side % 2 === 0 ? rect.y + rect.h / 2 : rect.x + rect.w / 2;
+      middle = sideMiddle(rect, side);
     const point = this.outsidePoint(id, side, middle);
     const blocker = this.obstacles.find((o) => o.id !== id && inside(point, o));
     return blocker ? { by: blocker.id } : {};

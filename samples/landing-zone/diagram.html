@@ -21,7 +21,7 @@ Design
    its cells; the spokes' lanes drawn as paths through the peering bands, the rest routed;
    rings on the region's edge; the firewall's subnet the one rust-framed box.
 -->
-<diagram background="none" width=1000 fonts="JetBrains Mono:500" title="Landing zone network: every packet leaving a spoke passes the hub firewall" subtitle="Hub and spoke, West Europe · lines coloured by where the traffic goes">
+<diagram background="none" width=1048 fonts="JetBrains Mono:500" title="Landing zone network: every packet leaving a spoke passes the hub firewall" subtitle="Hub and spoke, West Europe · lines coloured by where the traffic goes">
 <style>
   :root { --text-size: 15px; }
   .map { display: grid; grid-template-columns: 28px auto 48px auto 28px; grid-template-rows: auto 56px auto 120px auto 44px; }
@@ -103,8 +103,8 @@ for (const [id, [x0, x1]] of Object.entries(bands)) {
   draw.moveTo(pt(x0, yb)).lineTo(pt(x1, yb)).lineTo(pt(x1, el(id).y)).lineTo(pt(x0, el(id).y)).closePath()
     .style({ fill: 'color-mix(in srgb, var(--line) 22%, transparent)', width: 0 });
 }
-text(pt(bands.prod[0] - 10, ym), 'peering', { size: 12, color: 'var(--muted)', anchor: 'end' });
-text(pt(bands.non[1] + 10, ym), 'peering', { size: 12, color: 'var(--muted)', anchor: 'start' });
+text(pt(bands.prod[0] - 10, ym), 'peering', { size: 12, color: 'var(--muted)', anchor: 'end', baseline: 'middle' });
+text(pt(bands.non[1] + 10, ym), 'peering', { size: 12, color: 'var(--muted)', anchor: 'start', baseline: 'middle' });
 // Each spoke's pair of lanes runs through its band: rust up (every subnet's 0.0.0.0/0 to the
 // firewall), purple down (into the spoke, from the other spoke or from Warsaw).
 const lanes = { prod: [cx - 80, cx - 46], non: [cx + 80, cx + 46] };
@@ -136,6 +136,6 @@ const gy = prod.bottom.y - 34, ga = pt(prod.right.x, gy), gb = pt(non.x, gy), gm
 draw.moveTo(ga).lineTo(gb).style({ color: 'var(--line)', dashed: true });
 draw.moveTo(gm.move(-5, -5)).lineTo(gm.move(5, 5)).style({ color: 'rust', width: 2 });
 draw.moveTo(gm.move(-5, 5)).lineTo(gm.move(5, -5)).style({ color: 'rust', width: 2 });
-text(pt(gm.x, prod.bottom.y + 18), 'the spokes are not peered: traffic between them goes through the firewall', { size: 12, color: 'var(--muted)' });
+text(pt(gm.x, prod.bottom.y + 18), 'the spokes are not peered: traffic between them goes through the firewall', { size: 12, color: 'var(--muted)', anchor: 'middle', baseline: 'middle' });
 </script>
 </diagram>

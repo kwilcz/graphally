@@ -2,6 +2,7 @@
 // The script's drawings as SVG: paths, gates, text, icons and shapes, each where the script put
 // it; a mark that animates in a group of its own. A drawing with layer: 'back' (an area, unless it
 // says otherwise) lies behind the page.
+import { anchorOf, baselineOf } from '../shared/text-mark.js';
 import { S, T } from '../style.js';
 import { fmt, openTag, svgElement, escapeXml } from '../svg.js';
 import { toneOf } from '../shared/tokens.js';
@@ -125,9 +126,10 @@ function gateMark(figure, { at: { x, y }, label, options }) {
   ];
 }
 
-// halo: a rim of the colour under the text, as edge labels have. font: a family the diagram loads.
-// rotate: degrees clockwise about the point, so a name can run along an upright bar (-90 reads
-// bottom to top).
+// As SVG's <text>: the baseline on the point and the words starting there; anchor and baseline:
+// 'middle' move them (shared/text-mark.js). halo: a rim of the colour under the text, as edge
+// labels have. font: a family the diagram loads. rotate: degrees clockwise about the point, so a
+// name can run along an upright bar (-90 reads bottom to top).
 function textMark(figure, { at, text, options }) {
   const size = options.size || 12,
     color = colorOf(figure, options.color || options.tone, 'var(--ink)');
@@ -140,8 +142,8 @@ function textMark(figure, { at, text, options }) {
       'text',
       {
         x: fmt(at.x),
-        y: fmt(at.y + size * 0.35),
-        'text-anchor': options.anchor || 'middle',
+        y: fmt(baselineOf(at, options)),
+        'text-anchor': anchorOf(options),
         ...(turn ? { transform: `rotate(${fmt(turn)} ${fmt(at.x)} ${fmt(at.y)})` } : {}),
         style: `font: ${font}; fill: ${color}${halo}`,
       },

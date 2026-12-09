@@ -2,6 +2,7 @@
 // Pictures: icons, images and inline SVG, drawn in the element's content box.
 import { svgElement, attributesOf, boxAttributes, escapeXml } from '../svg.js';
 import { contentBoxOf } from '../css/box.js';
+import { MOVES, animatedOf, animates, animationOf, cssName, paintIn, plainMove } from '../page/css-animation.js';
 
 const IMAGE_ASPECT = { contain: 'xMidYMid meet', 'scale-down': 'xMidYMid meet', cover: 'xMidYMid slice' };
 const PICTURE_TAGS = new Set(['ICON', 'IMG', 'svg']);
@@ -9,37 +10,77 @@ const PICTURE_TAGS = new Set(['ICON', 'IMG', 'svg']);
 export const isPicture = (element) => PICTURE_TAGS.has(element.tagName);
 const inkOf = (figure, style) => figure.paintOf(style.color) || 'var(--ink)';
 
-// Paint the diagram's stylesheet gives an inline SVG's marks (`.lane path { stroke: … }`) does not
-// travel with the copy, so it goes onto the marks as attributes: each value that differs from
-// what the mark would inherit, colours as tokens where they are one. A mark's own attribute stays.
-const PAINT = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'fill-opacity', 'stroke-opacity', 'opacity'];
+// Paint and type the diagram's stylesheet gives an inline SVG's marks (`.lane path { stroke: … }`)
+// do not travel with the copy, so they go onto the marks as attributes: each value that differs
+// from what the mark would inherit, colours as tokens where they are one. A mark's own attribute
+// stays.
 const INITIAL = {
   fill: 'rgb(0, 0, 0)',
   stroke: 'none',
   'stroke-width': '1px',
   'stroke-dasharray': 'none',
+  'stroke-dashoffset': '0px',
+  'stroke-linecap': 'butt',
+  'stroke-linejoin': 'miter',
   'fill-opacity': '1',
   'stroke-opacity': '1',
   opacity: '1',
 };
+const PAINT = Object.keys(INITIAL);
+const TYPE = ['font-family', 'font-size', 'font-weight', 'font-style', 'letter-spacing', 'text-anchor'];
 const written = (figure, name, value) =>
   name === 'fill' || name === 'stroke' ? figure.paintOf(value) || 'none' : value.replace(/px\b/g, '');
 
 function paintMark(figure, mark, markCopy, parent) {
   const own = getComputedStyle(mark);
-  for (const name of PAINT) {
+  for (const name of parent ? [...PAINT, ...TYPE] : PAINT) {
     const value = own.getPropertyValue(name);
     const inherited = name === 'opacity' || !parent ? INITIAL[name] : parent.getPropertyValue(name);
     if (value !== inherited && !markCopy.hasAttribute(name)) markCopy.setAttribute(name, written(figure, name, value));
   }
 }
 
+// An inline SVG's text is set in the type of the page around it, as in a page.
+const typeOf = (element, style) =>
+  element.querySelector('text')
+    ? TYPE.slice(0, 4)
+        .map((name) => `; ${name}: ${style.getPropertyValue(name)}`)
+        .join('')
+    : '';
+
+// A mark the diagram's CSS animates (css-animation.js) plays in the figure as in the page: the
+// copy is named for its animation, and takes by CSS what the stylesheet gave the mark and does
+// not travel as paint: where each animated property rests (still), what it starts from where an
+// animation that ends leaves it elsewhere (from), and what a transform turns about.
+function carryAnimation(figure, mark, markCopy) {
+  const animation = animationOf(figure, mark);
+  if (!animation?.css) return;
+  const { css } = animation,
+    style = getComputedStyle(mark);
+  const still = animates(animation, MOVES)
+    ? [`transform-box: ${style.transformBox}`, `transform-origin: ${style.transformOrigin}`]
+    : [];
+  css.from = [];
+  for (const property of animatedOf(css.tracks)) {
+    const name = cssName(property),
+      rest = plainMove(style.getPropertyValue(name)),
+      base = css.base[property];
+    if (/[<&]/.test(rest + base)) continue;
+    if (rest !== base) css.from.push(`${name}: ${paintIn(figure, name, base)}`);
+    else if (PAINT.includes(name) || rest === 'none') continue;
+    still.push(`${name}: ${paintIn(figure, name, rest)}`);
+  }
+  css.rest = still.join('; ');
+  markCopy.setAttribute('data-anim', animation.index);
+}
+
 function carryPaint(figure, original, copy) {
   const marks = [original, ...original.querySelectorAll('*')],
     copies = [copy, ...copy.querySelectorAll('*')];
-  marks.forEach((mark, index) =>
-    paintMark(figure, mark, copies[index], mark === original ? null : getComputedStyle(mark.parentElement)),
-  );
+  marks.forEach((mark, index) => {
+    paintMark(figure, mark, copies[index], mark === original ? null : getComputedStyle(mark.parentElement));
+    if (mark !== original) carryAnimation(figure, mark, copies[index]);
+  });
 }
 
 // An inline <svg>, copied into the figure at its content box and coloured by its CSS colour.
@@ -55,7 +96,7 @@ function inlineSvgOf(figure, element, style, placement) {
   if (!copy.hasAttribute('viewBox') && Number(width) > 0 && Number(height) > 0) {
     copy.setAttribute('viewBox', `0 0 ${width} ${height}`);
   }
-  copy.setAttribute('style', `color: ${inkOf(figure, style)}`);
+  copy.setAttribute('style', `color: ${inkOf(figure, style)}${typeOf(element, style)}`);
   // An inline SVG clips to its box unless its CSS says overflow: visible, as in a page.
   if (style.overflow === 'visible') copy.setAttribute('overflow', 'visible');
   return new XMLSerializer().serializeToString(copy).replace(/^<svg /, `<svg${attributesOf(placement)} `);

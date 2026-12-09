@@ -25,7 +25,7 @@ const quoted = (text) => `"${String(text).slice(0, 40)}"`;
 
 export function checkDrawn(figure) {
   const inks = figure.texts
-    .filter((text) => !text.turned)
+    .filter((text) => !text.turned && !text.hidden)
     .map((text) => ({ text: text.text, box: { x: text.x, w: text.w, ...inkOf(text) } }));
   const drawnTexts = figure.drawings.filter((drawing) => drawing.kind === 'text' || drawing.kind === 'label');
   const boxes = markRects(drawnTexts).map((box, index) => ({

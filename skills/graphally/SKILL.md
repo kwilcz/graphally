@@ -12,199 +12,180 @@ metadata:
 
 # graphally
 
-A diagram is a small web page: HTML holds the components and their nesting, CSS sets the layout, a JSON list declares the connections, and a drawing script adds any mark a box can't hold. graphally lays the page out in a browser, routes the connections around the boxes, and writes an SVG. Never write coordinates, and never hand-write SVG.
+A diagram is a small web page, written with what you already know: HTML, Tailwind utility classes, CSS, and inline SVG where you want it. graphally lays the page out in a browser, routes the connections around the boxes and writes an SVG. You place nothing by coordinate.
 
-**A canvas, not a catalogue.** Whatever a web page can lay out, graphally draws: a pyramid cut from grid cells, rings, a track with stations, isometric slabs, a map, a building with floors. No figure needs to be supported first. The references teach techniques to combine and stretch; none of them lists the figures allowed.
+Every figure is designed, as a leading information designer would design it for this content and this reader: its own form, colour that means something, type that sets the point first. [The look](#the-look) says what that takes.
 
-## The standard to aim for
+This page is all that most figures need. Open a reference only when the last table sends you to it; what the engine's code in `scripts/` does is stated here, so leave it unread.
 
-Make the most beautiful, original figure you can for the brief: the one a leading information designer would be proud to put in front of its readers. Form, metaphor, layout, colour, typography, density and emphasis are yours to choose; be bold and inventive. Three things stay fixed:
+## The loop
 
-- **The content is accurate to the brief.** Invent no steps, numbers, people, owners or facts; where the brief leaves something open, choose, and say what you chose in the figure's note.
-- **A notation the user asks for keeps its shapes and line styles**: BPMN for a BPMN process, UML for a sequence diagram. Inside them, everything is designed. A flow, a path or a workflow to explain needs no notation: design it freely, with flowchart symbols (ISO 5807) only when the user asks for a standard flowchart.
-- **The render finishes without errors.** A warning you choose to leave is fine when you can say why.
+Send three tool calls in one message, in this order: write `diagram.html`, render it, read `diagram.png`.
 
-Everything else in this skill and its references is advice: break any of it when the figure is better for it. Look at the full-size PNG and iterate until you are proud of it. A plain figure in the theme's building blocks is drawn only when the user asks for one (plain, standard, strict, minimal).
-
-## Design the figure first
-
-**Every figure is designed.** A topology for a design document, a BPMN process, a runbook's sequence, an org chart, a slide: each takes the method below in full and a look of its own, built for its content and its reader ([references/design.md](references/design.md), The look); a page of its own adds [references/infographics.md](references/infographics.md).
-
-Design each figure for its reader before writing any HTML, by one method for every figure (a network for a README, a BPMN process, a slide). Write it in a few lines, in your reply or a comment in the file:
-
-1. **The point**: who reads the figure, and the one thing it must make obvious to them. A brief that asks one figure to carry several concerns gets a suggestion of one figure per concern (design.md, The method); the user decides.
-2. **The hero**: three candidate forms (metaphors a reader already knows), one sentence each, each from a different source, then the one only this content has. A conveyor whose two slow stations stand out; a relay baton passed between the shifts of an on-call rotation; walls in rings around what must be protected.
-3. **The numbers**: what the brief compares (ranges, durations, shares), drawn to scale; counts written; nothing drawn that the brief does not measure.
-4. **The rest**: callouts, the key, and a note of what is assumed or left out.
-5. **The build**: the techniques that make it: grid areas, `shape=`, `clip-path`, the drawing script.
-
-What a figure must hold, the research behind it and the checklist before handing over: [references/design.md](references/design.md). Read it before designing any figure. The look is the design's own choice; a notation's rules, and what its figure is free to design, are at the top of [references/process.md](references/process.md) and [references/sequence.md](references/sequence.md); slides, printed pages and posts add [references/infographics.md](references/infographics.md).
-
-A request to make a figure better, clearer or more advanced asks for a new hero, built for this content with whatever techniques it needs.
-
-## Workflow
-
-Copy this checklist and work through it; render as often as the figure needs.
-
-**Try it rather than think it through.** A render takes a second or two; working out in your head how a grid, a `clip-path`, a route or a typeface will look takes far longer, and the guess is often wrong. When a question can be answered by rendering, render: write the smallest file that answers it (`try.html` beside the diagram: one grid, one shape, two boxes and a line), look, decide, and delete it. Write each version of the figure quickly and let the render show what to change. Keep the thinking for what no render answers: who reads the figure, what it must make obvious, which form shows that. Designers who iterate through more prototypes reach better designs than those who plan longer (Dow et al., _Creativity & Cognition_, 2009).
-
-```
-- [ ] 1. Design: the point, three candidate heroes and the one chosen, the numbers, the rest, the build
-- [ ] 2. Read design.md (and a notation's standard, infographics.md for a page of its own, documents.md for a proposal); look up techniques in the others as needed
-- [ ] 3. Write diagram.html
-- [ ] 4. Render: node ${CLAUDE_SKILL_DIR}/scripts/graphally.mjs render diagram.html --png
-- [ ] 5. Fix every reported problem; render again until it prints ok
-- [ ] 6. Look at diagram.png: the form shows the point before the labels are read; rework until it does
-- [ ] 7. Render once more with --png1x --themes: check the full size and the dark copy
-- [ ] 8. Hand over diagram.svg and diagram.html; a PNG to share is rendered with --png2x
+```sh
+node ${CLAUDE_SKILL_DIR}/scripts/graphally.mjs render diagram.html --png
 ```
 
-1. **Design.** A few short lines, in your reply or a comment in the file. The design decides the figure; the references only build it. Decide the broad form here and the details on the page.
-2. **The references.** Read `design.md` and, for a notation, its standard (the rules at the top of `process.md` or `sequence.md`); for a page of its own (a slide, a poster, a one-pager), `infographics.md`; for a figure in a proposal or a solution design, `documents.md`. Every other reference is a lookup: search it for the technique, class, shape or call you need rather than reading it whole. Everything the format offers is in these references and the format in brief below; the engine's code in `scripts/` needs reading only where a reference points to it.
-3. **Write.** Build each element the design needs for this content (`design.md`, The look). The examples and the building blocks show techniques; a figure takes nothing from them unchanged unless the user asked for a plain one. Ids name what the connections and the script refer to; text is what the reader sees.
-4. **Render.** The command writes `diagram.svg` (the deliverable) and `diagram.png` (a half-size preview: enough to read every label and judge the form, at a quarter of the tokens), then prints `ok` or one line per problem. Overlaps and overflows are the problems' job, not the picture's; `--png1x` gives a full-size look when one is needed. `${CLAUDE_SKILL_DIR}` is this skill's directory: Claude Code fills it in; elsewhere, use the path of the folder that holds this file.
-5. **Fix.** Each problem names its cause and a fix (table below). Edit the file and render again. Change the file with small edits rather than rewriting it.
-6. **Look.** `ok` means nothing collides, not that the figure works. Read it as its reader would, labels last: the form alone shows the point from step 1. Then go through `design.md`'s list (Before you hand it over): one element draws the eye first, numbers that compare are to scale, every colour is in the key, nothing is invented. When the form misses the point, change the form; improve it until it would stand among the best figures of a design-led showcase.
-7. **Check.** Iterate on the light half-size preview; render `--png1x --themes` once at the end, to see the full size and the dark copy.
-8. **Hand over.** Say in a few lines the idea, the candidates you weighed, and what you assumed where the brief was open. The render adds a header to the `.html` (a doctype and a `<script>` that loads graphally's viewer), so the file itself shows the diagram when opened in a browser, with nothing installed. Keep the header; anyone can edit the text and reload. Where a font's licence keeps it out of the SVG (`embed-fonts="no"`), readers outside get the PNG rendered with `--png2x`.
+The render writes `diagram.svg` (the deliverable) and `diagram.png` (a preview at the figure's size), and prints `ok` or one line per problem with its cause and its fix. A `note:` line says what the engine fixed by itself (a page widened to its content, a gap widened for a label) and asks nothing; write that width or gap in the source to keep it. Then edit the file and send the render and the read together again. Finish when it prints `ok` and the picture reads well. Start writing straight away: a render takes a second and shows more than planning does.
 
-**Changing an existing diagram:** edit its `.html` in place, then render. The render reads the previous SVG, so what you did not change stays where it was. Keep `nudge`, `out` and `in`: they are the user's corrections. `--recompute` lays everything out afresh. A request to rethink a diagram (clearer, simpler, self-explanatory, more than boxes and arrows) is a new design: start again at step 1, and render with `--recompute`.
+`${CLAUDE_SKILL_DIR}` is the folder that holds this file. Other flags: `--png2x` (a PNG at twice the size, to publish), `--themes` (adds `diagram-dark.svg`, and with `--png` a `diagram-dark.png`, transparent under `background="none"`: judge it on a dark background, not on white), `--frames 0,800,1600` (PNGs of a moving figure at those times in ms), `--recompute` (forget the last layout after a redesign), `--boxes` (prints the x, y, width and height of each element with an id and the two ends of each line, so you need not read them from the SVG), `--viewer` (adds a line to the `.html` so that it opens in a browser). To change an existing diagram, edit its `.html` and render: lines you did not touch stay where they were.
 
-## Examples
+## The file
 
-Two examples of the format at work, not looks to copy. A topology: the system's parts in groups, as `figure` items (an icon over a name), joined by labelled lines.
+The file below shows the format's parts at work (a header, items, a tinted field, coloured lines, a key): the vocabulary, not a layout to reuse.
 
 ```html
-<diagram width=1200 title="Library catalogue" subtitle="Production, North Europe">
-<div class="grid grid-cols-4 items-center justify-between gap-x-24">
-  <div class=figure id=reader><icon name=browser></icon>Reader<small>web browser</small></div>
-  <div class=figure id=fd><icon name="front door"></icon>Front Door<small>CDN</small></div>
-  <div class="group items-center gap-12"><h4>Application</h4>
-    <div class=figure id=api><icon name="app service"></icon>Catalogue API<small>App Service</small></div>
-    <div class=figure id=indexer><icon name=functions></icon>Indexer<small>Functions</small></div>
+<diagram width="920" background="none">
+  <p class="text-xs font-semibold uppercase tracking-widest text-muted">Support desk · median hours per step</p>
+  <h1 class="mt-1 text-2xl font-bold">A ticket waits <span class="text-rust">9 hours for triage</span>, longer than every other step together</h1>
+  <p class="mt-1 text-muted">The tinted field is the support team; the red line is where a ticket waits.</p>
+  <div class="mt-6 grid grid-cols-4 items-center justify-items-center gap-x-16 px-8 py-12">
+    <div class="relative col-[2/5] row-[1] self-stretch justify-self-stretch -mx-8 -my-10 rounded-xl border border-woad bg-lane-a">
+      <p class="absolute top-3 left-4 text-xs font-semibold uppercase tracking-widest text-woad">Support team</p>
+    </div>
+    <div id="form" class="figure col-[1] row-[1]"><icon name="ph:browser-duotone"></icon>Web form<small>customer writes in</small></div>
+    <div id="triage" class="figure col-[2] row-[1] font-semibold text-rust"><icon name="ph:funnel-duotone"></icon>Triage<small>9 h</small></div>
+    <div id="agent" class="figure col-[3] row-[1]"><icon name="ph:headset-duotone"></icon>Agent<small>1.5 h</small></div>
+    <div id="done" class="figure col-[4] row-[1]"><icon name="ph:check-circle-duotone"></icon>Answered<small>0.5 h</small></div>
   </div>
-  <div class="group items-center gap-12"><h4>Data</h4>
-    <div class=figure id=db><icon name=sql></icon>Catalogue DB<small>Azure SQL</small></div>
-    <div class=figure id=covers><icon name=storage></icon>Cover images<small>Storage</small></div>
-  </div>
-</div>
-<script type="application/json">
-[
-  ["reader", "fd", "HTTPS"],
-  ["fd", "api"],
-  ["api", "db", "reads"],
-  ["api", "covers", "links"],
-  { "from": "covers", "to": "indexer", "label": "new upload", "dashed": true }
-]
-</script>
+  <div class="flex gap-8"><span class="flex items-center gap-2"><i class="w-8 border-t-2 border-rust"></i>waiting</span><span class="flex items-center gap-2"><i class="w-8 border-t-2 border-wire"></i>work</span></div>
+  <script type="application/json">
+    [
+      { "from": "form", "to": "triage", "label": "queued", "color": "rust", "labelColor": true, "width": 2.5 },
+      { "from": "triage", "to": "agent", "label": "assigned" },
+      { "from": "agent", "to": "done", "label": "replies" }
+    ]
+  </script>
 </diagram>
 ```
 
-A figure designed for its point, "two stations hold most of the delay". The track is the application's path, so no lines join the stations; the red stops and their notes carry the point.
+`<diagram>` takes `width` (the SVG's width in px, its 24px margin inside it; the height follows the content), `background` (a colour, or `none`) and `theme="dark"`. A `<style>` inside it holds any CSS of your own. Ids name what connections and scripts refer to. The field is a box placed in the same grid cells as the items it holds, before them in the HTML: it paints behind them and lets lines through.
 
-```html
-<diagram width=1200 title="Passport renewal: where applications wait">
-<style>
-  .line { display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; row-gap: 16px; }
-  .figure { width: 150px; }
-  .track { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; height: 36px; background: var(--icon-soft); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%); }
-  .stop { grid-row: 2; align-self: center; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--woad); color: var(--card); font-weight: 700; }
-  .stop.slow { background: var(--rust); }
-  .stall { grid-row: 3; width: 200px; font-size: 12px; line-height: 16px; color: var(--muted); }
-  .stall b { display: block; font-size: 15px; color: var(--rust); }
-</style>
-<div class=line>
-  <div class=figure><icon name=browser></icon>Applied<small>online form</small></div>
-  <div class=figure><icon name=shield></icon>Photo checked<small>by an officer</small></div>
-  <div class=figure><icon name=database></icon>Identity confirmed<small>records office</small></div>
-  <div class=figure><icon name=building></icon>Printed<small>print centre</small></div>
-  <div class=figure><icon name=mail></icon>Delivered<small>post</small></div>
-  <i class=track></i>
-  <b class="stop col-[1]">1</b><b class="stop slow col-[2]">2</b><b class="stop col-[3]">3</b><b class="stop slow col-[4]">4</b><b class="stop col-[5]">5</b>
-  <div class="stall col-[2]"><b>3 days</b>photos wait for an officer to look at them</div>
-  <div class="stall col-[4]"><b>1 week</b>printing waits for the weekly batch</div>
-</div>
-<script type="graphally">
-// A dashed leader from each slow station down to what holds it up.
-const stalls = all('.stall');
-all('.slow').forEach((station, index) =>
-  draw.moveTo(station.bottom).lineTo(pt(station.center.x, stalls[index].y)).style({ color: 'rust', dashed: true }));
-</script>
-</diagram>
+## Layout and style
+
+- **Whatever a browser lays out is drawn**: grid, subgrid, flex, `absolute` inside `relative`, borders per side, radius, `box-shadow`, `linear-gradient`, `clip-path: polygon()`, `transform`, `::before` and `::after`, `<img>`, inline `<svg>`. Not drawn: radial and conic gradients, background images, inset shadows, filters.
+- **Tailwind utilities** work as you know them (one spacing step is 4px): `flex`, `grid grid-cols-3`, `col-span-2`, `gap-6`, `p-4`, `mt-10`, `w-40`, `items-center`, `justify-between`, `rounded-lg`, `border-2`, `border-dashed`, `font-semibold`, `uppercase`, `text-center`, `relative`, `absolute`, and brackets for any value or property: `w-[130px]`, `grid-cols-[160px_1fr]`, `bg-[#e8f1ff]`, `[grid-area:edge]`. Names and values are Tailwind 3.4's, variants included (`first:`, `last:`, `odd:`, `even:`, `before:`, `after:`, `dark:`); a breakpoint compares with the diagram's width, and states such as `hover:` do nothing.
+- **Colours**: Tailwind's palette works (`bg-blue-500`, `text-slate-600`), and the theme's own colours carry the meaning and follow the dark copy: `ink` (text), `muted`, `line` (borders), `rule` (light separators), `wire` (lines), `card` (white), `wash` (pale grey), strong `woad` (blue), `rust` (red), `teal`, `green`, `purple`, `amber`, pale `lane-a` (blue), `lane-b` (green), `lane-c` (purple), `lane-d` (orange). Use them as classes (`bg-wash`, `text-muted`, `border-woad`), as variables (`var(--rust)`), and by name in connections and scripts, as the palette's (`"color": "red-600"`). `/N` fades any of them (`bg-woad/10`, `border-rust/40`, `"teal/50"`).
+- **Text sizes**: `text-xs` 11px, `text-sm` 11.5px, `text-base` 13px (a label), `text-lg` 15px, `text-xl` 17px, `text-2xl` 22px, `text-3xl` 28px. `:root { --text-size: 15px }` scales all text together, these sizes included.
+- **Two classes of graphally's own**: `figure` (an icon over its name and a `<small>` line, no frame: the item of most figures; 104px wide: a longer name wraps, `w-max` keeps it on one line) and `disabled` (greys an element and dashes its lines). Anything else is utilities: a framed card is `rounded-lg border border-line bg-card px-4 py-3`, a pill `rounded-full px-3 py-1`. Older files' shorthands (`card`, `box`, `node`, `group`…) still style an element, so name classes of your own otherwise.
+- **Shapes** CSS does not draw simply: `shape="…"` on any element, which stays a box sized by its content: `diamond`, `hexagon`, `triangle`, `parallelogram`, `trapezoid`, `semicircle`, `chevron`, `arrow-right` (and `-left`, `-up`, `-down`), `cylinder`, `cylinder-h`, `document`, `note`, `callout`, `cloud`. Round ones are utilities: `rounded-full` (a pill), `aspect-square rounded-full` (a circle).
+- **Icons**: `<icon name="…">`, sized and coloured with CSS (`w-10 h-10 text-woad`). Azure and AWS services by loose name (`app service`, `lambda`, `sql`), generic ones (`user`, `database`, `browser`), and any Phosphor icon by its name (`ph:rocket-launch`, `ph:database-duotone` for the two-tone weight). The render suggests the nearest names for an unknown one.
+
+## Connections
+
+One `<script type="application/json">` holds the list. graphally routes each line around the boxes and places its label.
+
+```ts
+type Connection =
+  | [from: Id, to: Id, label?: string]
+  | {
+      from: Id | Id[]; to: Id | Id[]; // a list draws one bundle with a shared trunk and one label
+      label?: string; labelColor?: true | Color; near?: 'from' | 'to';
+      out?: Side; in?: Side; // 'top' | 'right' | 'bottom' | 'left': the sides it leaves and enters
+      via?: Place[]; radius?: number; // waypoints ("id.top", "id.center", [x, y]); corner rounding
+      color?: Color; width?: number; dashed?: boolean; dotted?: boolean;
+      head?: End; tail?: End; // End: 'arrow' | 'open' | 'circle' | 'dot' | 'diamond' | 'none'; head is 'arrow', tail 'none'
+      flow?: boolean; // a dot travels the line
+      id?: string;
+    };
 ```
 
-## The format in brief
+Lines need room: a line keeps 6px from boxes, and a labelled line needs a gap wider than its label (about 7px a character), so use `gap-x-20` or more where labels sit. Boxes joined by a straight line share a grid row or column. Text outside boxes blocks lines; a caption that must not move boxes hangs `absolute` from a `relative` parent. Steer a line with `out` and `in`, or `via`; a line can start or end at any element with an id, one inside another included.
 
-- **`<diagram>`**: `width` in pixels (default 1200; the height follows the content), `title`, `subtitle`, `icons=aws` (AWS wins names both clouds share), `theme=dark`, `background` (a colour, or `none`), `fonts` and `embed-fonts=no` (below), `icon-sets` (below).
-- **Utility classes** have Tailwind's names and spacing (one step is 4px): `grid`, `grid-cols-3`, `flex`, `flex-col`, `justify-between`, `items-center`, `gap-6`, `p-4`, `mt-10`, `col-span-2`, `w-40`, `text-center`, `font-semibold`, `rounded-lg`, `border-dashed`. Brackets take any value or property: `w-[130px]`, `grid-cols-[160px_1fr]`, `[grid-area:edge]`. Colours are the theme's tokens (`bg-wash`, `text-muted`, `border-woad`); text sizes follow the diagram's scale (`text-base` is 13px).
-- **Building blocks**: `figure` (an icon over its name and a `<small>` line, with no frame: the item of a topology; `external` mutes it, `accent` colours it), `node` (the same in a framed card), `group` with an `<h4>` title (`plain`, `dashed`, `external`, `vnet`, `subnet`, `region`; `badges` of `badge` icons in the title, or at a figure's icon), `tile` (an icon over its name in a small frame), `band` (a strip of shared services), `key` with `swatch` (a legend), `card`, `box`, `pill`, `tag`, `banner`; `disabled` on any of them greys a part that is there but does not run, icon and lines included. These class names are taken, and so are the sequence helper's (`seq`, `msg`, `num`, `guard`, `lifeline`, `activation`, `frag-…`): name your own differently.
-- **Motion**: `"flow": true` on a connection moves gaps and a dot along it; `data-step="1"`, `"2"`… make elements appear in order, once; `animate(target, keyframes, options)` in the drawing script moves an element or a drawn mark, as `element.animate` does. The still figure stays complete: PNGs, print and reduced motion show it. Move only what carries the point ([references/motion.md](references/motion.md)).
-- **Labels that must not move boxes** (a column's heading, a caption, a note): hang them with `position: absolute` from a `relative` parent, so centring counts only the boxes and lines run straight; leave them room.
-- **Shapes**: `shape="cylinder"` on any element draws it as that shape: `diamond`, `hexagon`, `chevron`, `semicircle`, `document`, `cloud`, BPMN `task`, `start`, `end`, `gateway exclusive`, `event timer` and more (the BPMN and flowchart shapes and markers are in `process.md`). `clip-path: polygon(…)` cuts any other straight-edged shape.
-- **Icons**: `<icon name="app service">`: Azure and AWS services by loose names, a generic set (`user`, `database`), Phosphor line icons for any other idea (`ph:rocket-launch`), and a company's own set from a folder or a sprite (`icon-sets="acme: ../brand/icons"` on `<diagram>`, then `acme:shield`). An unknown name is reported with the nearest names. [references/icons.md](references/icons.md) has the names, weights, colours and own sets.
-- **Fonts**: the theme's Inter unless the figure says otherwise. `fonts="IBM Plex Sans:400,600"` on `<diagram>` with `:root { font-family: 'IBM Plex Sans', sans-serif }` sets the whole figure, title included; an `@font-face` rule in the `<style>` loads a font file of your own (a licensed brand font, the path relative to the diagram). Both are measured for layout and embedded in the SVG. [references/fonts.md](references/fonts.md) has choosing, loading and licences.
-- **Connections**: `<script type="application/json">`, a list of `["from", "to", "label"]` or objects with `dashed`, `out`/`in` (the sides), `both`, `via`, `color`. A list in `to` or `from` draws one bundle with a shared trunk.
-- **Drawing script**: `<script type="graphally">` runs after layout with every element's box, for marks no box gives (tracks, rings, leaders, brackets, slabs): the drawn line, `line`, `track` and `area` (one long line through points, each passed level, upright, at an angle or straight on, turning in rounded right angles, smooth curves or straight, swelling with a width per point, marking and labelling itself; `area` closes and fills it behind the page), `arrow`, `connect` (`radius` softens its corners; `route: 'direct'` draws it as the drawn line through its via points), `curve`, `depend`, `draw.moveTo(…).lineTo(…)`, `draw.arc`, `gate`, `text`, `icon`, `shape`. Drawn lines and text are checked like routed ones.
-- **Helpers**: `<script type="graphally" before>` calls `schedule()` and `timeline()` (plans) or `sequence()` (sequence diagrams) before layout.
-- **Colour tokens**: `--ink`, `--muted`, `--line`, `--rule` (light separators), `--wire` (lines), `--woad` (blue), `--rust` (red), `--teal`, `--green`, `--purple`, `--amber`; grounds `--bg`, `--card`, `--wash`, `--icon-soft`, `--vnet`, `--note`, and lane tints `--lane-a` to `--lane-d`. Each has a dark value, so a figure built from them follows the dark theme. A colour worked out from tokens (`color-mix(in srgb, var(--woad) 30%, var(--card))`, in page CSS or in the script) follows it too: the render reads it in both themes. A colour with opacity (`rgb(31 99 182 / 12%)`) follows, but darkens on the dark ground, so a light-to-strong run of tints flattens there; a mix of two tokens keeps its contrast. Hex colours stay as written.
-- **Themes**: `--themes` writes `diagram-dark.svg` beside the light one; `--dark` draws dark only.
+Figures side by side line up on their icons, whatever their captions, and a line between them runs along that line; a figure that fans out to a column has its icon on the column's middle. `self-center` on a figure centres the whole figure (icon and caption) instead, and its lines meet its middle. In a script, a figure's `center`, `left` and `right` are on its icon's middle too, so a `via` point taken from them keeps a line level.
 
-Every class, shape, option and call: [references/format.md](references/format.md) and the topic pages it points to.
+**A trunk of your own**, a thin element where many lines meet one: an element with an id at most 6px thick and at least 24px long becomes a line once connected. Each box joined to it meets it square with a dot, as a connection of its own with its own label and style, and a connection from it runs on from its end in its colour. Unpainted, it takes its lines' colour; stretched (`self-stretch`), it runs only from its first branch to its last; a paint or length of its own stays. Steps that can each fail into one stop:
 
-## Problems and fixes
-
-| Problem | Fix |
-| --- | --- |
-| `unknown-id` | a connection names an id that does not exist: the suggestion is the closest |
-| `unknown-icon`, `unknown-shape`, `unknown-utility` | use the suggested name, or a theme colour for a colour class |
-| `label-crowded` | widen the gap the line runs through, or shorten the label |
-| `override-ignored … by=x` | the side named in `out`/`in` is blocked by `x`: choose another side |
-| `short-end` | an arrowhead sits on a bend right before its box: give the line more room there |
-| `lines-overlap` | two lines share a stretch: give one other sides (`out`/`in`) or `via` points |
-| `unroutable` | the line has no way through: widen a gap, or give it `via` points |
-| `page-overflow` | the content is wider than `width`: widen `width`, or narrow the columns |
-| `text-overlap` | two texts collide (quoted in `texts`): give one more room, or move one |
-| `warning: flow-missing` | a BPMN step no sequence flow reaches or leaves: add the flow it names |
-| `line-through-text`, `text-cut`, `marker-overlap` | a line through a title, a label past the page's edge, a label under a task's marker: move it clear as the hint says |
-| `warning: class-taken` | a class of yours shares a building block's name, and the block's look stays under your rule: set what it names, or rename your class |
-| `warning: font-missing` | a Google family or an `@font-face` file could not be loaded: check the name on fonts.google.com, or the file's path; the text falls back |
-| `warning: box-overflow` | a box or text sticks out of the drawn box holding it: widen the holder or narrow what is inside. A warning, so the render passes: leave it when it is meant |
-| `label-ambiguous` | a label sits between its line and another nearly as close, so it may read as the other's: give its line a level run with room above it, or move the lines apart |
-| `mark-near-end` | a mark on a line leaves the arrowhead next to it too little line: move the item further from the mark |
-| `warning: detour` | a title stands in a line's straight way between two lined-up items, so the line goes round it: move the title as the hint says |
-| `warning: off-centre` | two connected items nearly share a column or row, so the line meets one off its centre or steps: line up their centres as the hint says |
-| `warning: text-small` | a page shows the figure at most 880px wide, and its labels would shrink below 9px: set the `--text-size` it names, or narrow the figure; a slide or a print shown at full size can leave it |
-| `script-error` | the message and line say what failed in a script |
-
-## References
-
-`design.md` is read before designing, and with it a notation's standard, `infographics.md` for a page of its own and `documents.md` for a proposal; the rest are lookups for techniques, searched when the build needs one.
-
-| Techniques | Reference |
-| --- | --- |
-| Designing any figure: what it holds (point, hero, numbers, the rest), what the reader needs, the hand-over list | [references/design.md](references/design.md) |
-| Slides, printed pages and posts: the page's standard (headline, ground, type), formats, sizes, numbers drawn to scale | [references/infographics.md](references/infographics.md) |
-| Fonts: choosing type, Google fonts, a company's licensed font files, licences and embedding | [references/fonts.md](references/fonts.md) |
-| Icons: choosing a set, cloud services, line icons, a company's own icon set | [references/icons.md](references/icons.md) |
-| Zones (internet, cloud estate, on-premises) and the crossings between them, containers in containers (VNets, subnets), peering and private links | [references/network.md](references/network.md) |
-| Hierarchies and org charts: levels named, how much sits under each node, branches by colour; the grid and buses underneath | [references/hierarchy.md](references/hierarchy.md) |
-| BPMN and standard flowcharts (ISO 5807): the standards, lanes, events, gateways and markers, and what is designed within them | [references/process.md](references/process.md) |
-| UML sequence standard and what is designed within it; participants, messages, fragments | [references/sequence.md](references/sequence.md) |
-| Dates as grid columns: bars, milestones, dependencies | [references/plan.md](references/plan.md) |
-| Rows lined up across stages (subgrid), phases, gates on boundaries, matrices | [references/charts.md](references/charts.md) |
-| Shapes cut with `clip-path`, placing by angle and distance, geometry drawn around the layout | [references/documents.md](references/documents.md) |
-| Drafting a diagram of a Terraform repository from the code | [references/terraform.md](references/terraform.md) |
-| Motion: lines that flow, elements that appear in order, animation, and the still figure that stays | [references/motion.md](references/motion.md) |
-| The format: the page, shapes, classes, connections, the drawing script and how lines find their way | [references/format.md](references/format.md) |
+```html
+<div class="grid grid-cols-[auto_auto] items-center justify-items-center gap-x-24 gap-y-8">
+  <div id="build" class="figure col-[1]"><icon name="ph:hammer"></icon>Build</div>
+  <div id="test" class="figure col-[1]"><icon name="ph:flask"></icon>Test</div>
+  <div id="ship" class="figure col-[1]"><icon name="ph:rocket-launch"></icon>Ship</div>
+  <i id="fail" class="col-[2] row-[1/4] w-0.5 self-stretch"></i>
+  <div id="stop" class="figure col-[2] text-rust"><icon name="ph:x-circle"></icon>Release stopped</div>
+</div>
+<script type="application/json">[["build", "fail", "fails"], ["test", "fail", "fails"], ["ship", "fail", "fails"], { "from": "fail", "to": "stop", "color": "rust" }]</script>
+```
 
 ## Scripts
 
-- `scripts/graphally.mjs render <file.html>... [--png | --png1x | --png2x] [--themes | --dark] [--frames ms,ms] [--out dir] [--recompute]`: compiles every `<diagram>` in the file to SVG; `--png` adds a half-size preview, `--png1x` a full-size one, `--png2x` a sharp PNG to publish (each written as `<name>.png`, in place of the last one), `--themes` a dark copy, `--frames` a PNG of a moving figure at each time (`<name>-600ms.png`), `--recompute` ignores the previous layout. Several files render in one call, in parallel; render them together rather than one by one.
-- `scripts/edit.mjs <file.html> --move id dx,dy | --connect from to [label] | --line 'a->b' json | --unline 'a->b' | --edits json | --lines`: patches moves, connections, text, structure and CSS and keeps the rest of the file as written.
-- `scripts/tf2graphally.mjs <terraform dir> [--out file.html] [--title "…"]`: drafts a diagram of a Terraform configuration.
-- `scripts/fetch-icons.mjs [azure] [aws] [--force]`: downloads the icon packs; the first render does it by itself.
+A plain `<script>` runs once before layout, as a browser runs it: make repeated elements in a loop with `document.createElement` rather than writing them out. It can call `timeline()` (bars placed by their dates, `references/plan.md`) and `sequence()` (`references/sequence.md`).
 
-They need only Node.js and an installed Chrome, Chromium or Edge. If the render prints `graphally needs Chrome, Chromium or Edge`, run `npx playwright install chromium` once, or set `CHROMIUM_PATH` to a browser executable. Offline, diagrams render without vendor icons and say how to fetch them later.
+`<script type="graphally">` runs after layout and draws marks no box gives (a track, a ring, a bracket, a leader), every position taken from an element:
+
+```ts
+declare function el(idOrSelector: string): Box;
+declare function all(selector: string): Box[];
+interface Box { x: number; y: number; w: number; h: number; el: HTMLElement;
+  center: Point; top: Point; right: Point; bottom: Point; left: Point;
+  topLeft: Point; topRight: Point; bottomLeft: Point; bottomRight: Point;
+  at(side: Side, fraction: number): Point }
+interface Point { x: number; y: number; up(d: number): Point; down(d: number): Point; left(d: number): Point; right(d: number): Point; move(dx: number, dy: number): Point }
+declare function pt(x: number, y: number): Point;
+declare function mid(a: Place, b: Place): Point;
+declare function lerp(a: Place, b: Place, t: number): Point;
+type Place = string | Box | Point; // an id, a selector, a box or a point
+
+declare function arrow(from: Place, to: Place, o?: LineOptions): Mark; // straight
+declare function curve(from: Place, to: Place, o?: LineOptions & { bend?: number }): Mark;
+declare function connect(from: Place, to: Place, o?: Connection | string): Mark; // routed, as in the list
+declare function line(points: Stop[], o?: DrawnOptions): Mark; // one long line through points
+declare function track(points: Stop[], o?: DrawnOptions): Mark; // thick, smooth, a marker at each point
+declare function area(points: Stop[], o?: DrawnOptions & { fill?: Color }): Mark; // closed and filled, behind the page
+type Stop = Place | { at: Place; dir?: 'h' | 'v' | number | 'through'; width?: number; mark?: 'ring' | 'dot' | 'end' | 'diamond' | 'none'; icon?: string; color?: Color };
+type LineOptions = { label?: string; color?: Color; width?: number; dashed?: boolean; dotted?: boolean; head?: End; tail?: End; flow?: boolean; via?: Place[] };
+type DrawnOptions = LineOptions & { turn?: 'round' | 'smooth' | 'straight'; radius?: number; widths?: number[]; labels?: (string | null | { text: string; side?: 'above' | 'below' | 'left' | 'right'; along?: number })[]; casing?: number; layer?: 'back' };
+
+declare const draw: { moveTo(p: Point): Path; arc(center: Point, radius: number, startDeg: number, endDeg: number): Path }; // degrees clockwise from the right
+interface Path { lineTo(p: Point): Path; quadraticCurveTo(c: Point, p: Point): Path; bezierCurveTo(c1: Point, c2: Point, p: Point): Path; closePath(): Path;
+  style(s: { color?: Color; width?: number; dashed?: boolean; fill?: Color; head?: End; tail?: End; cap?: 'round' | 'butt' | 'square'; casing?: number }): Mark }
+declare function text(p: Place, words: string, o?: { size?: number; weight?: number; italic?: boolean; color?: Color; anchor?: 'start' | 'middle' | 'end'; baseline?: 'middle'; halo?: boolean; rotate?: number }): Mark; // as SVG's <text>: starts at x, baseline at y
+declare function shape(name: string, p: Place, o?: { size?: number; w?: number; h?: number; fill?: Color; stroke?: Color; width?: number; dashed?: boolean }): Mark;
+declare function icon(p: Place, name: string, o?: { size?: number; color?: Color }): Mark;
+declare function animate(target: Place | Mark, keyframes: Keyframe[], options: KeyframeAnimationOptions & { origin?: string | Point }): void; // as Element.animate; keyframes take opacity, rotate (deg), translate (px or [x, y]), scale, offset
+type Color = string; // a theme name ('rust'), a palette name ('red-600', 'teal/50'), 'var(--x)', or any CSS colour
+```
+
+A mark at each box comes from a loop over `all()`: `for (const b of all('.step')) text(b.bottom.down(20), '✗', { anchor: 'middle', color: 'rust' })`; one over a row of boxes runs between points beside them: `arrow(el('a').top.up(12), el('c').top.up(12))`.
+
+**Motion** is CSS: `@keyframes` and `animation` in the diagram's `<style>`, and Tailwind's `animate-spin`, `animate-ping`, `animate-pulse` and `animate-bounce`, play in the SVG, on elements (opacity, `transform`, `translate`, `rotate`, `scale`) and on inline SVG marks (anything, SMIL too). The still and the PNG are the page at rest, so the figure is complete without the motion; an element at `opacity: 0` at rest is absent from them. Something that travels between places moves inside an inline `<svg>` whose coordinates you set, or `absolute` in a `relative` box of fixed size. Without a script or CSS: `"flow": true` on a connection, and `data-step="1"`, `"2"`… on elements, which then appear in that order. Check a moving figure with `--frames 0,1000,2000`.
+
+## The look
+
+A reader sees the point before reading a label. Decide in a sentence or two who reads the figure and the one thing it must make obvious, then build it this way:
+
+- **A header that sets the scene.** A small letter-spaced line naming the context (`text-xs uppercase tracking-widest text-muted`); the headline, which states the point as a sentence ("A ticket waits 9 hours for triage", never "Support process"), with the words that carry the point in the colour they have in the figure; one plain sentence on how to read the figure.
+- **The form shows the point.** Take it from what the facts do: what moves gets a route, what is compared gets one scale, what is contained gets a boundary, what happens in time gets an axis, what repeats gets a ring. A form the reader's genre knows (a wheel for a loop, a timeline for a plan, zones for a network) is a strong choice, filled with what only this content has.
+- **Items stand on the ground; frames are for containers.** A component, a step or a stage is a `figure` (an icon over its name and a `<small>` line) or a shape, with no card around it. What contains things (a network, a team, a phase, a zone) is a tinted field: a pale fill (`bg-lane-a` … `bg-lane-d`, or a `color-mix` tint) with a thin border in the same hue and its name in small letter-spaced type in that hue. A field is the figure's second dimension: who owns what, which side of a boundary it sits on, which stage it has reached.
+- **Colour carries meaning, everywhere it appears.** Each path, kind, outcome or owner gets one colour, used for its lines, their labels (`"labelColor": true`), its marks, its key swatch and its words in the headline, so the reader follows it without a key. Three to five colours on the neutral ground; the rest stays ink and grey.
+- **One thing stands out**: what the point is about is the largest of its kind or the only thing in the strongest colour, and everything else steps back.
+- **Masses read first.** At a glance a reader takes in large shapes and patches of colour before any line or label: tinted fields, the hero at the heaviest weight, the numbers that matter as large numerals, an outcome as a solid mark. Air between masses; hairlines and small type carry detail only.
+- **Numbers that compare are drawn to scale** (lengths on one axis, from zero) and written beside their marks; a count with nothing to compare is written, not drawn. A bar chart is HTML rows: a grid `grid-cols-[140px_1fr_56px]` of the name, a track holding a bar, and the value in its own column; a bar is a width in % of its track, `w-[25%]` (or `w-[calc(9/144*100%)]`), one that starts partway `ml-[12.5%] w-[12.5%]`, one too small to see `min-w-[3px]`. A line through every row needs all the tracks in one `relative flex flex-col justify-around` column, beside flex columns of the names and the values with the same gap, holding `<i class="absolute inset-y-0 left-[19.7%] border-l-2 border-dotted border-rust">`; an overlay cell in the 3-column grid is the trap (`row-span-full` misses auto rows, `items-center` collapses it, a placed cell pushes the others).
+- **Sized for where it is shown.** A figure in a document or README is drawn about as wide as it will be shown (900 to 1000px), with labels of 13 to 15px (`:root { --text-size: 15px }` for a busy figure); a figure drawn wider shrinks its text on the page. A slide is 1600px wide (900 tall for 16:9), with a 56 to 72px headline, labels of 16 to 20px and key numbers of 48 to 80px. Small text is where figures fail: `text-xs` is for the eyebrow alone, and sublabels, cell numbers, axis ticks and the key are 13px (`text-base`) or larger as the reader sees them (16px or larger on a slide), never paler than `text-muted`. The figure sits on the page: `background="none"` and no tinted ground of its own, a slide included, unless the brief asks for one.
+- **A moving figure keeps one clock.** Every moving part and any timeline beside it agree at each moment (a job reaches a worker when its bar starts); what moves is large and filled in the colour of its state; the still shows the moment that carries the point.
+- **A key in one row at the foot**, a plain flex row as in the file above, each sample an `<i>` drawn as its line (`w-8 border-t-2 border-dashed border-rust`) or fill (`h-3 w-5 bg-lane-a`); callouts as plain text beside the mark they explain.
+- **Only the brief's facts**: no invented steps, numbers, owners, protocols or sources, and no notes about your own process. A clean, exact figure beats an ambitious one left rough.
+
+## References
+
+Each is a lookup for one case. Open it only then.
+
+| Open | Only when |
+| --- | --- |
+| [references/process.md](references/process.md) | the user asks for BPMN or a standard (ISO 5807) flowchart |
+| [references/sequence.md](references/sequence.md) | a UML sequence diagram |
+| [references/plan.md](references/plan.md) | bars placed by dates: a Gantt chart, a roadmap |
+| [references/hierarchy.md](references/hierarchy.md) | an org chart or another tree |
+| [references/network.md](references/network.md) | cloud network zones: VNets, subnets, peering, private links |
+| [references/charts.md](references/charts.md) | rows lined up across stages (subgrid), matrices |
+| [references/infographics.md](references/infographics.md) | a slide, a poster or a one-pager: a page of its own |
+| [references/documents.md](references/documents.md) | placing by angle and distance; shapes cut with `clip-path` |
+| [references/icons.md](references/icons.md) | a company's own icon set, or icon weights |
+| [references/fonts.md](references/fonts.md) | the user names a font |
+| [references/motion.md](references/motion.md) | animation beyond the lines above |
+| [references/terraform.md](references/terraform.md) | a diagram of a Terraform repository |
+| [references/design.md](references/design.md) | the user asks for a showpiece and wants candidate forms weighed |
+| [references/format.md](references/format.md) | an option this page does not list |
 
 ---
 

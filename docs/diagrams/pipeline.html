@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <!-- Open this file in a browser to see the diagram. Edit the text and reload; the format: https://github.com/kwilcz/graphally -->
 <script src="https://cdn.jsdelivr.net/gh/kwilcz/graphally@3/skills/graphally/viewer/graphally.min.js"></script>
-<diagram background="none" width=832>
+<diagram background="none" width=880>
 <!--
 Design
 1. The point: contributors and engineers want to see what happens between diagram.html and
@@ -112,7 +112,7 @@ for (let i = 0; i < stops.length - 1; i++) draw.moveTo(stops[i].bottom.down(i ? 
 line([s8.bottom, el('svg').top], { color: 'green', width: 3, turn: 'straight', labels: [{ text: 'none', side: 'right', along: 0.78 }], labelColor: true });
 // Problems: out of the browser and back up to the agent.
 line([{ at: s8.left, dir: 'h' }, { at: agent.bottom, dir: 'v' }], { color: 'rust', width: 4, turn: 'round', radius: 18 });
-text(pt(mid(pt(gx, 0), el('s1').left).x - 4, s8.center.y - 11), 'problems', { size: 11.5, weight: 600, color: 'rust' });
+text(pt(mid(pt(gx, 0), el('s1').left).x - 4, s8.center.y - 11), 'problems', { size: 11.5, weight: 600, color: 'rust', anchor: 'middle', baseline: 'middle' });
 // The agent edits the source and renders again.
 arrow(el('bot').right, el('src').left, { color: 'rust', width: 2.5, label: 'edits', labelColor: true });
 </script>

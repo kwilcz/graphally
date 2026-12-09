@@ -39,7 +39,8 @@ BPMN 2.0 (OMG; ISO/IEC 19510), with the labelling of Silver's _BPMN Method and S
 - **Long processes.** A process too long to read where it is shown keeps its main phases on one figure and folds the detail of a phase into a collapsed `subprocess` (its + marker), drawn in a figure of its own, when the reader needs both.
 
 ```html
-<diagram width=1200 title="Support ticket process">
+<diagram width=1200>
+<p class="mb-5 text-lg font-semibold">Support ticket process</p>
 <style>
   .pool { display: flex; border: 1.5px solid var(--ink); }
   .pool > b, .lane > h4 { writing-mode: sideways-lr; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
@@ -123,7 +124,7 @@ The flows are connection options: `"message": true` (dashed, an open circle at t
 - **A task's type** (`task user`, `task service`…) is worth its marker only where the reader needs it; a plain `task` says nothing more. The marker takes the top-left corner and the task keeps 26px of `padding-left` for it; a `padding` rule of yours takes that back.
 - **Events say what they wait for or send:** the trigger after the shape name (`event timer`, `end message`), `throw` for an intermediate event that sends (`event message throw`), and `non-interrupting` for a boundary event that lets its task carry on (`event timer non-interrupting`, dashed).
 - **Activity variants** are markers and borders (Shapes and markers). A call activity is a task with a thick border (`style="border-width: 3px"`), an event subprocess a subprocess with a dotted one (`style="border-style: dotted"`).
-- **Notes and groupings** are artifacts. A text annotation is `<div shape=annotation id=n>…</div>`, joined to what it explains by a dotted line without a head: `{ "from": "n", "to": "review", "dotted": true, "arrow": false }` (with `out` and `in` when it would run along a flow). A note about a flow joins the flow itself: give the flow an `id` and join `"to": "line:<id>"`. A group, `<div shape=group>`, wraps related items in a dash-dot box; it changes no flow.
+- **Notes and groupings** are artifacts. A text annotation is `<div shape=annotation id=n>…</div>`, joined to what it explains by a dotted line without a head: `{ "from": "n", "to": "review", "dotted": true, "head": "none" }` (with `out` and `in` when it would run along a flow). A note about a flow joins the flow itself: give the flow an `id` and join `"to": "line:<id>"`. A group, `<div shape=group>`, wraps related items in a dash-dot box; it changes no flow.
 - **Data** a step reads or writes is `shape=data-object` (the folded page), joined by a dotted line with an open head: `{ "from": "form", "to": "review", "dotted": true, "head": "open" }`. Mark it `input` or `output` when the process takes it in or hands it out, `collection` when it is a list. A store that outlives the process is `shape=cylinder`.
 - **Choose the gateway by what decides.** Data decides at `gateway exclusive` (one branch), `gateway inclusive` (one or more) or `gateway complex` (a rule the caption states). An event decides at `gateway event-based`: the process waits, and the first event to happen takes its branch, so each branch starts with a catching event (`event message`, `event timer`, `event signal`) or a receive task. `gateway parallel` splits or joins without a decision.
 - **The default branch** of an exclusive or inclusive gateway, taken when no condition holds: `{ "from": "ok", "to": "retry", "label": "otherwise", "default": true }` (a slash at the source). A flow with a condition straight out of a task: `"conditional": true` (an open diamond at the source).
@@ -134,7 +135,9 @@ The flows are connection options: `"message": true` (dashed, an open circle at t
 A call to another system waits for one of two events, then decides on the data: an event-based gateway between the response and a timeout, then an exclusive gateway on the status. Captions sit outside the layout (`position: absolute`), so every shape centres on its row and the branches leave from any side.
 
 ```html
-<diagram width=1000 title="Book the courier" subtitle="Wait for the first event, then decide on the data">
+<diagram width=1000>
+<p class="text-lg font-semibold">Book the courier</p>
+<p class="mb-5 text-muted">Wait for the first event, then decide on the data</p>
 <style>
   [shape=task] { width: 130px; min-height: 52px; font-weight: 500; }
   .ev, .gw { position: relative; display: grid; justify-items: center; width: 96px; text-align: center; font-size: 11.5px; }

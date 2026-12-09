@@ -2,6 +2,8 @@
 // Colours as the figure writes them: the theme's tokens by name, everything else in a form every
 // SVG reader knows.
 import { TOKENS } from '../shared/tokens.js';
+import { PALETTE_NAMES, paletteColor } from '../css/palette.js';
+import { closestName } from '../shared/messages.js';
 
 // The colours of the theme tokens, so a box painted var(--wash) stays var(--wash) in the SVG
 // (and follows the dark theme).
@@ -38,9 +40,57 @@ function holderOf(root, value) {
   return [...root.querySelectorAll('*')].find((element) => element instanceof HTMLElement && has(element)) || root;
 }
 
-export function writtenColors(root, paintOf) {
+// A colour named as a class names it: a palette shade (red-600) or a theme token, either faded
+// (blue-500/40, rust/30). Its value in each theme: a shade mirrors in the dark one, as its class
+// does; a token follows the theme by itself. Null for any other value; a bare token is the
+// token's variable already (toneOf).
+const NAMED = /^([a-z]+(?:-[a-z]+)*?(?:-\d+)?)(?:\/(\d+(?:\.\d+)?))?$/;
+const rgbaOf = (hex, alpha) => {
+  const [red, green, blue] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+  return alpha == null ? hex : rgb(red, green, blue, alpha);
+};
+function namedPair(value) {
+  const [, name, percent] = NAMED.exec(value) || [],
+    alpha = percent === undefined ? null : Number(percent) / 100;
+  if (!name || alpha > 1) return null;
+  if (TOKENS.includes(name)) {
+    return alpha == null ? null : [`color-mix(in srgb, var(--${name}) ${+(alpha * 100).toFixed(2)}%, transparent)`];
+  }
+  const light = paletteColor(name);
+  return light ? [rgbaOf(light, alpha), rgbaOf(paletteColor(name, true), alpha)] : null;
+}
+
+// A value that is no colour: neither a CSS colour nor a name graphally knows. 'none' is no paint.
+const isColor = (value) => value === 'none' || (typeof value === 'string' && CSS.supports('color', value));
+const UNKNOWN_HINT =
+  'a theme colour (rust, woad, teal, muted…), a Tailwind palette colour (red-600, slate-500, blue-500/40) or any CSS colour (#b91c1c, var(--brand))';
+const unknownColor = (value) => {
+  const near = closestName(String(value), [...TOKENS, ...PALETTE_NAMES]);
+  return {
+    rule: 'unknown-color',
+    value: String(value),
+    hint: `${near ? `did you mean ${near}? ` : ''}${UNKNOWN_HINT}`,
+  };
+};
+
+// A colour written in a connection or a drawing script, as the figure paints it; null for none.
+// A palette colour with another value in the dark theme gets a property with both (themed). A
+// value that is no colour is reported (problems) and paints nothing: the default stands in.
+export function writtenColors(root, paintOf, themed = new Map(), problems = []) {
   const known = new Map();
   const read = (value) => {
+    const pair = namedPair(value);
+    if (pair) {
+      const [light, dark = light] = pair;
+      if (light === dark) return light;
+      const name = nameOf(`${light}|${dark}`);
+      themed.set(name, [light, dark]);
+      return `var(${name})`;
+    }
+    if (!isColor(value)) {
+      problems.push(unknownColor(value));
+      return null;
+    }
     if (!namesOwn(value)) return paintOf(value);
     const probe = document.createElement('div');
     probe.style.cssText = 'display: none';
@@ -61,8 +111,10 @@ export function writtenColors(root, paintOf) {
 // Colours the page works out from the theme's tokens (a color-mix() of them, a relative colour)
 // change with the theme, but their computed light value is no token, so the SVG would hold them
 // at their light colour. The page is read once in each theme: each colour that comes out
-// differently in the dark one is paired with its dark value. A light colour that two elements
-// turn into different dark ones is left unpaired, as before.
+// differently in the dark one is paired with its dark value. A light colour that elements turn
+// into different dark ones (one of them has a dark: class of its own) takes the dark colour most
+// of them have: the figure paints by colour, so one light colour has one dark colour. A colour
+// that turns into a token's dark colour is written as the token there.
 const COLOR_IN = /(?:rgba?|color|oklab|oklch|lab|lch|hsla?|hwb)\((?:[^()]|\([^()]*\))*\)|#[0-9a-f]{3,8}\b/gi;
 const PAINTED = [
   'color',
@@ -106,7 +158,9 @@ export function themePairs(root) {
   const host = root.getRootNode()?.host,
     pairs = new Map();
   if (!host || host.getAttribute('data-theme') === 'dark') return pairs;
-  const elements = [root, ...root.querySelectorAll('*')];
+  // The stand-in of a ::before or ::after holds the colours it was made with in both themes, so
+  // it says nothing about what a colour turns into.
+  const elements = [root, ...root.querySelectorAll('*:not(g-pseudo)')];
   const read = () =>
     elements.map((element) => {
       const style = getComputedStyle(element);
@@ -116,20 +170,26 @@ export function themePairs(root) {
     light = read();
   host.setAttribute('data-theme', 'dark');
   const restore = setOwnTokensAside(root, host);
-  const dark = read();
+  const dark = read(),
+    tokens = tokenColors(root);
   restore();
   if (before === null) host.removeAttribute('data-theme');
   else host.setAttribute('data-theme', before);
+  const seen = new Map();
   light.forEach((properties, i) =>
     properties.forEach((colors, j) => {
       const others = dark[i][j];
       if (others.length !== colors.length) return;
       colors.forEach((color, k) => {
-        if (!pairs.has(color)) pairs.set(color, others[k]);
-        else if (pairs.get(color) !== others[k]) pairs.set(color, null);
+        const times = seen.get(color) || seen.set(color, new Map()).get(color);
+        times.set(others[k], (times.get(others[k]) || 0) + 1);
       });
     }),
   );
+  for (const [color, times] of seen) {
+    const [most] = [...times].reduce((most, next) => (next[1] > most[1] ? next : most));
+    pairs.set(color, most === color ? most : tokens.get(most) || most);
+  }
   return pairs;
 }
 
@@ -151,7 +211,7 @@ export const painter =
     const dark = pairs.get(color);
     if (dark) {
       const light = portable(color),
-        night = tokens.get(dark) || portable(dark);
+        night = portable(dark);
       if (light !== night) {
         const name = nameOf(`${light}|${night}`);
         themed.set(name, [light, night]);

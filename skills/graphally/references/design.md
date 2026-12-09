@@ -53,18 +53,18 @@ Where the figure is used sets its look. A figure placed in a document (a design,
 | --- | --- |
 | areas, alignment, rows across stages | grid, `grid-template-areas`, subgrid (`charts.md`) |
 | a shape | `shape=` (chevron, hexagon, semicircle, trapezoid, cylinder …) or `clip-path: polygon(…)` for any straight-edged one (`documents.md`) |
-| a position no grid gives | a before-script that sets `left` and `top` (`documents.md`, placing by angle) |
+| a position no grid gives | a plain `<script>` that sets `left` and `top` (`documents.md`, placing by angle) |
 | a mark with no box | the drawing script around elements the layout placed: `draw` paths, `draw.arc`, `text`, `icon`, `shape` (`format.md`, The script) |
 | a callout | a short line of text beside its mark, in the page's grid, with no box or rule around it, or `text()` with a thin leader drawn to the mark |
 | a scale | a row of marks sized `calc(var(--v) / max * 100%)` on one axis (`infographics.md`, Lengths to scale) |
-| marks a page sits on (a route, a field) | an inline `<svg>` filled by a before-script (`infographics.md`, Shapes the page sits on) |
+| marks a page sits on (a route, a field) | an inline `<svg>` filled by a plain `<script>` (`infographics.md`, Shapes the page sits on) |
 | a band or region behind boxes it does not hold (a zone, a peering bridge) | a box placed in the same grid cells, before them in the HTML: it paints behind them and blocks no line (`format.md`, What blocks a line) |
 | items lined up across bands, so lines between them run straight | one grid whose columns every band shares through `subgrid` (`format.md`, `charts.md`) |
 | a group that stands out from its neighbours | a lane ground as its background (`--lane-a` to `--lane-d`, which follow the dark theme) with its border and lines in the matching token; a tint with opacity mixes with what lies under it |
 
 ## Before you hand it over
 
-Render with `--png1x` and look at the image at full size, as the reader will:
+Render with `--png` and look at the image at full size, as the reader will:
 
 - [ ] The title states the point, and the element it is about is the first thing the eye finds
 - [ ] At thumbnail size the figure still shows its structure as a few masses (fields, the hero, large numerals) and its one thing that stands out, not only thin lines and small text

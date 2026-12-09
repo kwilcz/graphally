@@ -28,7 +28,7 @@ Node.js 18 or later, and Chrome, Chromium or Edge on the machine (or `npx playwr
 npx graphally render diagram.html --png
 ```
 
-This writes `diagram.svg` and a half-size preview, `diagram.png`, next to the source. `--png1x` writes the PNG at full size and `--png2x` at twice the size, sharp enough to publish. `--themes` adds the dark variants, `--out <dir>` writes elsewhere, and `--json` prints the result as data. The render also adds a three-line header to the source, so the `.html` file draws itself when opened in a browser.
+This writes `diagram.svg` and `diagram.png` (the figure at its size) next to the source. `--png2x` writes the PNG at twice the size, sharp enough to publish. `--themes` adds the dark variants, `--out <dir>` writes elsewhere, and `--json` prints the result as data. The render only reads the source; `--viewer` adds a three-line header to it, so the `.html` file draws itself when opened in a browser.
 
 ## Node API
 
