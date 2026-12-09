@@ -44,6 +44,20 @@ class Measurer {
     return this.text(text, cls).w;
   }
 
+  // A text class's font size, in px.
+  size(cls) {
+    const key = `${cls}\u0000\u0000size`;
+    if (!this.cache.has(key)) {
+      const element = document.createElementNS(NS, 'text');
+      element.setAttribute('class', cls);
+      if (this.styles.has(cls)) element.setAttribute('style', this.styles.get(cls));
+      this.probe.appendChild(element);
+      this.cache.set(key, parseFloat(getComputedStyle(element).fontSize) || 0);
+      element.remove();
+    }
+    return this.cache.get(key);
+  }
+
   // The y of the baseline that centres one line of a text class in a box of height h at top.
   baseline(top, h, cls) {
     const line = this.text('Hg', cls);

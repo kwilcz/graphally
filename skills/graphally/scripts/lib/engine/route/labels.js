@@ -5,6 +5,7 @@
 import { T } from '../style.js';
 import { intersects } from './geometry.js';
 import { readsAsOther, runsOf } from '../shared/label-line.js';
+import { inkOf } from '../checks/boxes.js';
 
 // What a label may not cover: nodes (their routing margin aside), drawn lines, the script's marks
 // (a lock where a line crosses a boundary), and the borders of boxes, which a label straddling
@@ -54,6 +55,41 @@ function blocksOf(router) {
   return blocks;
 }
 
+// A label's letters keep this far off an edge the page paints (a field's border, the end of a
+// fill; connect/page-model.js): its halo takes half, and the edge stays a line of its own.
+export const EDGE_CLEAR = 4;
+
+// How far a label's letters lie from an edge, below 0 how far across it they reach: its box less
+// the room above and below its letters (inset), which keeps it off an edge above or below it
+// less than off one beside it.
+function edgeClearance(spot, edge) {
+  const ink = { x: spot.x, w: spot.w, y: spot.y + spot.inset.top, h: spot.h - spot.inset.top - spot.inset.bottom };
+  if (intersects(ink, edge)) {
+    const out = (start, size) => Math.min(edge[start] + edge[size] - ink[start], ink[start] + ink[size] - edge[start]);
+    return -Math.min(out('x', 'w'), out('y', 'h'));
+  }
+  const dx = Math.max(0, edge.x - (ink.x + ink.w), ink.x - (edge.x + edge.w)),
+    dy = Math.max(0, edge.y - (ink.y + ink.h), ink.y - (edge.y + edge.h));
+  return Math.hypot(dx, dy);
+}
+
+// The edges a spot's letters come within EDGE_CLEAR of, nearest first, each with how far off it
+// they are; null when none.
+function edgesNear(edges, spot) {
+  const near = edges
+    .map((edge) => ({ edge, clear: edgeClearance(spot, edge) }))
+    .filter((each) => each.clear < EDGE_CLEAR)
+    .sort((a, b) => a.clear - b.clear);
+  return near.length ? near : null;
+}
+
+// The room above and below a label's letters in its box (checks/boxes.js reads letters alike).
+function insetOf(measurer, text, h) {
+  const base = measurer.baseline(0, h, T.edge),
+    ink = inkOf({ text, base, size: measurer.size(T.edge) });
+  return { top: Math.max(0, ink.y), bottom: Math.max(0, h - ink.y - ink.h) };
+}
+
 const runLength = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 
 function routeLength(points) {
@@ -85,7 +121,7 @@ function spotsAt(run, t, { w: width, h: height }, away = null) {
   const cx = a.x + (b.x - a.x) * t,
     cy = a.y + (b.y - a.y) * t;
   const score = away ?? middle + Math.abs(t - 0.5) * 0.4;
-  const at = (x, y, extra, inline) => ({ x, y, w: width, h: height, score: score + extra, ...inline });
+  const at = (x, y, extra, inline) => ({ x, y, w: width, h: height, score: score + extra, along: [a, b], ...inline });
   const spots = [];
   // Above or below a level run is a label's best place, so a short run takes one a little longer
   // than itself, overhanging its ends.
@@ -130,6 +166,15 @@ function candidatesOf(points, size, near) {
   return candidates.sort((a, b) => a.score - b.score);
 }
 
+// A label keeps this far off the runs of its line other than the one it is beside.
+const OWN_CLEAR = 3;
+
+// Two straight runs on one track (level at one height, or upright at one x).
+const onTrack = ([p, q], [a, b]) =>
+  Math.abs(p.y - q.y) < 0.5 && Math.abs(a.y - b.y) < 0.5
+    ? Math.abs(p.y - a.y) < 0.5
+    : Math.abs(p.x - q.x) < 0.5 && Math.abs(a.x - b.x) < 0.5 && Math.abs(p.x - a.x) < 0.5;
+
 // Each run of a line, widened by 6px: another label there would read as on that line.
 const nearBoxes = (points) =>
   points.slice(1).map((q, index) => {
@@ -149,19 +194,15 @@ class LabelSpace {
       solidOf(o, router.clearance - 3).map((rect) => ({ ...rect, node: o.node, id: o.id })),
     );
     this.blocks = blocksOf(router);
+    this.edges = router.geometry.paintedEdges || [];
     this.placed = [];
     this.nearLines = routes.map((route) => nearBoxes(route.points));
-    // Each route's own runs, as drawn: a label beside one run must not lie across another.
+    // Each route's own runs and those of the lines it merges with (its tree), as drawn: a label
+    // beside one run must not lie across another, nor crowd it at a bend.
     this.ownRuns = routes.map((route) =>
-      route.points.slice(1).map((q, i) => {
-        const p = route.points[i];
-        return {
-          x: Math.min(p.x, q.x) - 1,
-          y: Math.min(p.y, q.y) - 1,
-          w: Math.abs(p.x - q.x) + 2,
-          h: Math.abs(p.y - q.y) + 2,
-        };
-      }),
+      routes
+        .filter((other) => other === route || (route.tree && other.tree === route.tree))
+        .flatMap((other) => runsOf(other.points)),
     );
     // Each route as a line a label reads as: its runs, its tree, and the line it is a leg of.
     this.lines = routes.map((route) => ({
@@ -181,9 +222,16 @@ class LabelSpace {
     return this.lines.some((each) => another(each) && readsAsOther(spot, own, each.runs));
   }
 
-  // A label off its line (not on it, halo and all) that lies across its own line elsewhere.
+  // A label off its line (not on it, halo and all) that lies across its own line elsewhere, or
+  // within OWN_CLEAR of another of its runs (or of its tree's), where its halo cuts the bend.
   crossesOwn(spot, index) {
-    return !spot.inline && this.ownRuns[index].some((run) => intersects(spot, run));
+    if (spot.inline) return false;
+    return this.ownRuns[index].some(([p, q]) => {
+      const margin = spot.along && onTrack([p, q], spot.along) ? 1 : OWN_CLEAR;
+      const x = Math.min(p.x, q.x) - margin,
+        y = Math.min(p.y, q.y) - margin;
+      return intersects(spot, { x, y, w: Math.abs(p.x - q.x) + 2 * margin, h: Math.abs(p.y - q.y) + 2 * margin });
+    });
   }
 
   offPage(r) {
@@ -195,22 +243,33 @@ class LabelSpace {
     return this.blocks.some((b) => intersects(r, b)) || this.placed.some((b) => intersects(r, b)) || this.offPage(r);
   }
 
+  // Within EDGE_CLEAR of an edge the page paints, where the label's halo cuts it.
+  onEdge(spot) {
+    return this.edges.some((edge) => edgeClearance(spot, edge) < EDGE_CLEAR);
+  }
+
   crossesLine(spot, index) {
     return this.nearLines.some((boxes, other) => other !== index && boxes.some((b) => intersects(spot, b)));
   }
 
   // Best: touches nothing. Next: lies over another line (its halo cuts the line). Of either,
-  // first a spot where the label reads as its own line's.
+  // first a spot where the label reads as its own line's, and of those first one beside its line
+  // clear of the edges the page paints (a label on its line stays the last resort it is): a label
+  // on an edge still reads as its line's, so the check names it.
   cleanSpot(candidates, index) {
     const free = (c) => !this.hits(c) && !this.crossesOwn(c, index),
       clear = (c) => free(c) && !this.crossesLine(c, index),
-      own = (c) => !this.strays(c, index);
-    return (
-      candidates.find((c) => clear(c) && own(c)) ||
-      candidates.find(clear) ||
-      candidates.find((c) => free(c) && own(c)) ||
-      candidates.find(free)
-    );
+      own = (c) => !this.strays(c, index),
+      offEdges = (c) => !c.inline && !this.onEdge(c);
+    for (const place of [clear, free]) {
+      const spot =
+        candidates.find((c) => place(c) && own(c) && offEdges(c)) ||
+        candidates.find((c) => place(c) && own(c)) ||
+        candidates.find((c) => place(c) && offEdges(c)) ||
+        candidates.find(place);
+      if (spot) return spot;
+    }
+    return null;
   }
 
   // Nowhere clean: the spot that covers the least, text and boxes weighing most; one where the
@@ -220,6 +279,7 @@ class LabelSpace {
       10 * covered(c, this.solids) +
       10 * covered(c, this.placed) +
       3 * covered(c, this.blocks) +
+      (this.onEdge(c) ? 3 : 0) +
       (this.crossesLine(c, index) ? 1 : 0) +
       (this.crossesOwn(c, index) ? 10 : 0) +
       (this.strays(c, index) ? 8 : 0) +
@@ -269,13 +329,15 @@ class LabelSpace {
     const there = { ...spot, x, side };
     const own = this.placed[spot.placed];
     this.placed[spot.placed] = { x: -1e6, y: -1e6, w: 0, h: 0 };
-    const clean = !this.hits(there) && !this.crossesOwn(there, index) && !this.crossesLine(there, index);
+    const clean =
+      !this.hits(there) && !this.crossesOwn(there, index) && !this.crossesLine(there, index) && !this.onEdge(there);
     this.placed[spot.placed] = own;
     return clean ? there : null;
   }
 
   move(route, spot) {
     delete route.labelOff;
+    delete route.labelEdges;
     this.placed[spot.placed] = this.margin(spot);
     route.labelSpot = spot;
     route.label = { ...route.label, x: spot.x, y: spot.y };
@@ -334,14 +396,20 @@ function offLine(space, points, size, spot) {
 
 function placeLabel(space, route, index, size, router) {
   // A line laid out by rule takes its label on the run it gives (connect/buses.js).
-  const points = route.labelPoints || route.points;
-  const candidates = clearOfEnd(router, route.edge, candidatesOf(points, size, route.edge.near));
+  const points = route.labelPoints || route.points,
+    inset = insetOf(router.measurer, route.edge.label, size.h);
+  const candidates = clearOfEnd(router, route.edge, candidatesOf(points, size, route.edge.near)).map((c) => ({
+    ...c,
+    inset,
+  }));
   let spot = space.cleanSpot(candidates, index);
   if (!spot) {
-    spot = space.leastCovering(candidates, index) || middleSpot(points, size);
+    spot = space.leastCovering(candidates, index) || { ...middleSpot(points, size), inset };
     route.labelCrowded = space.isCrowded(spot);
     route.labelOff = offLine(space, points, size, spot);
   }
+  // Clear of what reads wrong, it may still lie on an edge the page paints: the check names it.
+  route.labelEdges = route.labelOff ? null : edgesNear(space.edges, spot);
   space.place(spot);
   route.label = { text: route.edge.label, x: spot.x, y: spot.y, w: size.w, h: size.h };
   route.labelSpot = { ...spot, placed: space.placed.length - 1 };

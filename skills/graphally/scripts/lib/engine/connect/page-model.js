@@ -229,6 +229,7 @@ class PageModel {
       nodes: new Map(),
       groups: new Map(),
       extraObstacles: [],
+      paintedEdges: [],
       ...size,
       nodePad: 6,
       taken: takenRuns(drawings),
@@ -292,6 +293,42 @@ class PageModel {
       this.geometry.extraObstacles.push({ id: `text "${excerpt(text.text)}"`, ...wholePixels(text) });
     }
   }
+
+  // The edges the page paints, which a line's label keeps clear of (route/labels.js): each side of
+  // a box (a field, a card, a group) that draws a border, or where its fill meets another colour.
+  // A row of a stack keeps its top and bottom only, as its sides are its stack's. A shape's outline
+  // is not its box, and a line connections end on or a layer of marks is no edge.
+  addPaintedEdges(boxes) {
+    const area = ({ box }) => box.w * box.h;
+    const colourAround = (entry) =>
+      boxes
+        .filter((other) => other !== entry && other.background && holds(other.box, entry.box))
+        .reduce((inner, other) => (!inner || area(other) < area(inner) ? other : inner), null)?.background ??
+      'var(--bg)';
+    for (const entry of boxes) {
+      const { element, box } = entry;
+      if (!entry.painted || entry.plain || entry.trunk || entry.layer || entry.round || this.roles.buses.has(element))
+        continue;
+      const style = getComputedStyle(element);
+      if (box.w <= 0 || box.h <= 0 || element.hasAttribute('shape') || style.clipPath !== 'none') continue;
+      const filled = Boolean(entry.background) && entry.background !== colourAround(entry),
+        row = this.roles.isRow(entry);
+      const width = (side) =>
+        style[`border${side}Style`] !== 'none' && style[`border${side}Style`] !== 'hidden'
+          ? parseFloat(style[`border${side}Width`]) || 0
+          : 0;
+      const sides = [
+        { side: 'top', w: width('Top'), rect: (w) => ({ x: box.x, y: box.y, w: box.w, h: w }) },
+        { side: 'right', w: width('Right'), rect: (w) => ({ x: box.x + box.w - w, y: box.y, w, h: box.h }) },
+        { side: 'bottom', w: width('Bottom'), rect: (w) => ({ x: box.x, y: box.y + box.h - w, w: box.w, h: w }) },
+        { side: 'left', w: width('Left'), rect: (w) => ({ x: box.x, y: box.y, w, h: box.h }) },
+      ];
+      for (const { side, w, rect } of sides) {
+        if ((!w && !filled) || (row && (side === 'left' || side === 'right'))) continue;
+        this.geometry.paintedEdges.push({ ...rect(w), side, element });
+      }
+    }
+  }
 }
 
 export function pageModel(page) {
@@ -299,5 +336,6 @@ export function pageModel(page) {
   page.boxes.forEach((entry) => built.ensure(entry));
   built.addTextObstacles(page.texts);
   built.addVisibleParts(page.boxes, page.texts);
+  built.addPaintedEdges(page.boxes);
   return { model: built.model, geometry: built.geometry, keyOf: built.keyOf, rootGroup: built.rootGroup };
 }

@@ -8,7 +8,8 @@
 // viewer, utility classes and Tailwind's palette, figures on no ground, dates, sequences,
 // dependencies, batches, icon packs on demand, brand fonts and icon sets, the skill's own
 // examples, the entry skills beside it, and what surprised agents who drew with it (bars in
-// Tailwind widths and rails among them; widths, bundles and labels reported with their numbers).
+// Tailwind widths and rails among them; widths, bundles and labels reported with their numbers;
+// labels on a field's edge, a page a pixel wider, what a figure holds).
 // Works in a fresh folder under os.tmpdir(), removed at the end unless --keep, which prints
 // its path. Exits 1 when a test fails. The tests live in tools/test/, one file per area; this
 // file runs them in order: the samples and their layout first, then the rest a few at a time
@@ -44,6 +45,7 @@ import {
   frictionLineArrowDocs,
   frictionWidthNotes,
 } from './test/friction-reports.mjs';
+import { frictionFigureContents, frictionLabelEdges, frictionPixelNotes } from './test/friction-edges.mjs';
 import {
   pageBrandFonts,
   pageIconSets,
@@ -107,6 +109,9 @@ later('friction-bundle-gap', frictionBundleGap);
 later('friction-label-room', frictionLabelRoom);
 later('friction-icon-baseline', frictionIconBaseline);
 later('friction-line-arrow-docs', frictionLineArrowDocs);
+later('friction-label-edges', frictionLabelEdges);
+later('friction-pixel-notes', frictionPixelNotes);
+later('friction-figure-contents', frictionFigureContents);
 
 await runQueue();
 finish();

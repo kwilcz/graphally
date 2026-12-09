@@ -11,11 +11,24 @@ const clipsOverflow = (element) => styleOf(element).overflowX !== 'visible';
 
 // The content reaches past the page's right edge. A page narrower than its content is laid out
 // wider before this (page/room.js), so what is left reaches as far past a wider page. The problem
-// names what hangs out furthest (the outermost of what reaches as far), by how much, and why.
+// names what hangs out furthest (the outermost of what reaches as far), by how much, and why. A
+// pixel or less (half a stroke drawn along the edge) widens the figure by a pixel: a note says so.
 export function checkPageWidth(figure, size) {
   const width = parseFloat(figure.root.style.width);
-  if (size.width <= width + 1) return;
+  if (size.width <= width) return;
   const out = hangingOut(figure, width);
+  if (size.width <= width + 1) {
+    figure.problems.push({
+      rule: 'page-widened',
+      warn: true,
+      width,
+      to: size.width,
+      note:
+        `figure ${size.width}px wide, ${size.width - width}px wider than width=${width}: ` +
+        `${out ? `${out.name} reaches past the page's right edge` : "a drawing or its stroke reaches past the page's right edge"}, as far at any width: bring it in to keep the width`,
+    });
+    return;
+  }
   figure.problems.push({
     rule: 'page-overflow',
     width,
@@ -36,7 +49,7 @@ function hangingOut(figure, width) {
     reaching = new Map();
   const add = (element, rect) => {
     const by = rect.x + rect.w - edge;
-    if (element && by > 1 && by > (reaching.get(element) || 0)) reaching.set(element, by);
+    if (element && by > 0 && by > (reaching.get(element) || 0)) reaching.set(element, by);
   };
   for (const { element, box } of figure.boxes) if (box.w > 0 && box.h > 0) add(element, box);
   for (const text of figure.texts) add(text.owner, text);

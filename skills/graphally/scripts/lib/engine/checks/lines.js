@@ -10,6 +10,7 @@ import { crampedOf, STRAIGHT_ROOM } from '../page/room.js';
 import { markRects } from '../connect/page-model.js';
 import { anchorOf, middleOf } from '../shared/text-mark.js';
 import { gap, readsAsOther, runsOf } from '../shared/label-line.js';
+import { EDGE_CLEAR } from '../route/labels.js';
 
 // An end mark needs a run this long before it, or it sits on the bend.
 const SHORTEST_END = 12;
@@ -38,6 +39,36 @@ function crowdedLabels(routes, problems) {
         ? `the label needs ${run} run of ${off.needs}px beside its line and the longest is ${off.longest}px, so it is drawn over ${over}: ` +
           `make that run ${off.needs - off.longest}px longer (move the boxes apart), or shorten the label`
         : `every place beside its line is taken, so the label is drawn over ${over}: move what stands there, or give the line out, in or via`,
+    });
+  }
+}
+
+// A label with no place beside its line clear of the edges the page paints (a field's or a card's
+// border, the end of a fill), drawn across one or within EDGE_CLEAR of it, where its halo cuts the
+// edge: named with the edge's box and how much further apart the two must be. A label is placed
+// clear of them where its line has room (route/labels.js), so what is reported had none.
+function labelsOnEdges(routes, problems) {
+  const whereOn = ({ edge, clear }) => {
+    const gap = Math.round(clear),
+      side = `the ${edge.side} edge of ${nameOf(edge.element)}`;
+    return gap < 0 ? `run ${-gap}px across ${side}` : gap > 0 ? `are ${gap}px from ${side}` : `touch ${side}`;
+  };
+  for (const route of routes) {
+    const near = route.labelEdges;
+    if (!near || !route.label) continue;
+    const [{ edge, clear }] = near,
+      needs = Math.ceil(EDGE_CLEAR - clear);
+    problems.push({
+      rule: 'label-on-edge',
+      warn: true,
+      label: route.edge.label,
+      box: nameOf(edge.element),
+      side: edge.side,
+      gap: `${Math.round(clear)}px`,
+      needs: `${needs}px`,
+      hint:
+        `the label's letters ${near.slice(0, 2).map(whereOn).join(' and ')}, and no place beside its line keeps the ${EDGE_CLEAR}px a label needs off an edge: ` +
+        `move that edge and the line ${needs}px further apart (the box's margin or size, the gap between the boxes the line joins), or shorten the label`,
     });
   }
 }
@@ -300,6 +331,7 @@ export function checkLines(figure, routes) {
   droppedLabels(routes, figure.problems);
   throughText(figure, routes, figure.texts, figure.problems);
   crowdedLabels(routes, figure.problems);
+  labelsOnEdges(routes, figure.problems);
   overlappingLines(routes, figure.problems);
   shortEnds(routes, figure.drawings, figure.problems);
   marksNearEnds(routes, figure.drawings, figure.problems);

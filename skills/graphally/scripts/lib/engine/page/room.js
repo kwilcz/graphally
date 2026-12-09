@@ -30,16 +30,17 @@ const widthOf = (root) => parseFloat(root.style.width);
 // How far the content reaches past the page's right edge.
 const overhangOf = (root, size) => size.width - widthOf(root);
 
-// Lays the page out, wider while its content is wider than it: once for content of a fixed
-// width; content that moves with the page (centred, or hung from its right edge) keeps a share
-// of its overhang at each width, and gets the sum of that series. Content that overhangs as far
-// at any width (a negative margin, a width over 100%) is left on the page as written.
+// Lays the page out, wider while its content is wider than it, by a pixel or more (the figure's
+// size is whole pixels): once for content of a fixed width; content that moves with the page
+// (centred, or hung from its right edge) keeps a share of its overhang at each width, and gets
+// the sum of that series. Content that overhangs as far at any width (a negative margin, a width
+// over 100%) is left on the page as written.
 function layOutWide(root, layOut) {
   const written = root.style.width;
   let page = layOut(),
     over = overhangOf(root, page.size),
     last = 0;
-  for (let pass = 0; over > 1 && pass < PAGE_PASSES; pass++) {
+  for (let pass = 0; over > 0 && pass < PAGE_PASSES; pass++) {
     const share = last ? over / last : 0;
     if (share >= 0.9) break;
     root.style.width = `${widthOf(root) + Math.ceil(over / (1 - share))}px`;
@@ -47,7 +48,7 @@ function layOutWide(root, layOut) {
     page = layOut();
     over = overhangOf(root, page.size);
   }
-  if (over <= 1 || root.style.width === written) return page;
+  if (over <= 0 || root.style.width === written) return page;
   root.style.width = written;
   return layOut();
 }
@@ -395,12 +396,13 @@ function widestRow(root, written) {
   try {
     const edge = root.getBoundingClientRect().left + written - S.pad;
     let furthest = null,
-      most = 1;
+      most = 0;
     for (const element of root.querySelectorAll('*')) {
-      const rect = element.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0 && rect.right - edge > most + 0.5) {
+      const rect = element.getBoundingClientRect(),
+        reach = rect.right - edge;
+      if (rect.width > 0 && rect.height > 0 && reach > 0 && (!furthest || reach > most + 0.5)) {
         furthest = element;
-        most = rect.right - edge;
+        most = reach;
       }
     }
     if (!furthest) return null;
@@ -409,7 +411,7 @@ function widestRow(root, written) {
       const each = rowOf(holder),
         has = holder.getBoundingClientRect().width,
         over = each.parts ? each.needs + each.edges - has : 0;
-      if (over > 1 && (!row || over > row.over)) row = { holder, over, has, ...each };
+      if (over > 0.5 && (!row || over > row.over)) row = { holder, over, has, ...each };
     }
     if (!row) {
       const { width } = furthest.getBoundingClientRect();
