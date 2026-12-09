@@ -8,7 +8,7 @@
 // viewer, utility classes and Tailwind's palette, figures on no ground, dates, sequences,
 // dependencies, batches, icon packs on demand, brand fonts and icon sets, the skill's own
 // examples, the entry skills beside it, and what surprised agents who drew with it (bars in
-// Tailwind widths and rails among them).
+// Tailwind widths and rails among them; widths, bundles and labels reported with their numbers).
 // Works in a fresh folder under os.tmpdir(), removed at the end unless --keep, which prints
 // its path. Exits 1 when a test fails. The tests live in tools/test/, one file per area; this
 // file runs them in order: the samples and their layout first, then the rest a few at a time
@@ -37,6 +37,13 @@ import { entrySkills } from './test/entry-skills.mjs';
 import { frictionLines, frictionPage } from './test/friction.mjs';
 import { frictionFigures, frictionMessages } from './test/friction-figures.mjs';
 import { frictionValues } from './test/friction-values.mjs';
+import {
+  frictionBundleGap,
+  frictionIconBaseline,
+  frictionLabelRoom,
+  frictionLineArrowDocs,
+  frictionWidthNotes,
+} from './test/friction-reports.mjs';
 import {
   pageBrandFonts,
   pageIconSets,
@@ -95,6 +102,11 @@ later('friction-lines', frictionLines);
 later('friction-figures', frictionFigures);
 later('friction-messages', frictionMessages);
 later('friction-values', frictionValues);
+later('friction-width-notes', frictionWidthNotes);
+later('friction-bundle-gap', frictionBundleGap);
+later('friction-label-room', frictionLabelRoom);
+later('friction-icon-baseline', frictionIconBaseline);
+later('friction-line-arrow-docs', frictionLineArrowDocs);
 
 await runQueue();
 finish();

@@ -59,27 +59,62 @@ function hangingOut(figure, width) {
   return { name: nameOf(element), by: Math.ceil(most), why: why.length ? `, by ${why.join(' and ')}` : '' };
 }
 
-// What a grid's columns or a flex row's items and gaps take across, and the width it has for them.
-function rowOf(holder) {
+// What a grid's columns or a flex row's items and gaps take across, and the width it has for them:
+// needs (columns and gaps), inner (the width inside its padding and borders), and, for a row of
+// two or more, its parts (each column, named by the widest item in it alone, or each item, with
+// its width), its gap, and its padding and borders (edges).
+export function rowOf(holder) {
   const style = styleOf(holder),
+    rect = holder.getBoundingClientRect(),
     across = (names) => names.reduce((sum, name) => sum + (parseFloat(style[name]) || 0), 0);
-  const inner =
-    holder.getBoundingClientRect().width -
-    across(['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']);
-  const gap = parseFloat(style.columnGap) || 0;
-  if (style.display.includes('grid')) {
-    const tracks = style.gridTemplateColumns.split(/\s+/).map(parseFloat);
-    if (tracks.some((track) => !Number.isFinite(track))) return { needs: 0, inner };
-    return { needs: tracks.reduce((sum, track) => sum + track, 0) + gap * (tracks.length - 1), inner };
-  }
-  if (!style.display.includes('flex') || !style.flexDirection.startsWith('row') || style.flexWrap !== 'nowrap')
-    return { needs: 0, inner };
-  const items = [...holder.children].filter((child) => !/absolute|fixed/.test(styleOf(child).position));
+  const edges = across(['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']),
+    inner = rect.width - edges,
+    gap = parseFloat(style.columnGap) || 0;
+  const items = [...holder.children].filter((child) => !isPositioned(child) && styleOf(child).display !== 'none');
   const outer = (child) => {
     const own = styleOf(child);
     return child.getBoundingClientRect().width + (parseFloat(own.marginLeft) || 0) + (parseFloat(own.marginRight) || 0);
   };
-  return { needs: items.reduce((sum, child) => sum + outer(child), 0) + gap * Math.max(0, items.length - 1), inner };
+  const row = (parts) => ({
+    needs: parts.reduce((sum, part) => sum + part.w, 0) + gap * Math.max(0, parts.length - 1),
+    inner,
+    gap,
+    edges,
+    parts: parts.length > 1 ? parts : null,
+  });
+  if (style.display.includes('grid')) {
+    const tracks = style.gridTemplateColumns.split(/\s+/).map(parseFloat);
+    if (tracks.some((track) => !Number.isFinite(track))) return { needs: 0, inner };
+    let at = rect.left + (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.paddingLeft) || 0);
+    return row(
+      tracks.map((w) => {
+        const start = at;
+        at += w + gap;
+        const alone = items
+          .map((item) => ({ item, box: item.getBoundingClientRect() }))
+          .filter(
+            ({ box }) =>
+              box.width > 0 &&
+              box.width <= w + 1 &&
+              box.left + box.width / 2 > start &&
+              box.left + box.width / 2 < start + w,
+          )
+          .sort((a, b) => b.box.width - a.box.width);
+        return { name: alone.length ? nameOf(alone[0].item) : null, w };
+      }),
+    );
+  }
+  if (!style.display.includes('flex') || !style.flexDirection.startsWith('row') || style.flexWrap !== 'nowrap')
+    return { needs: 0, inner };
+  return row(items.map((item) => ({ name: nameOf(item), w: outer(item) })));
+}
+
+// A row's parts as words that add up: "merge 104 + build 104 + checks 232, 2 gaps of 40, padding 16".
+export function rowWords({ parts, gap, edges }) {
+  const sizes = parts.map((part, index) => `${part.name ?? `column ${index + 1}`} ${Math.round(part.w)}`).join(' + ');
+  const gaps = parts.length - 1,
+    between = gap >= 0.5 ? `, ${gaps} gap${gaps > 1 ? 's' : ''} of ${Math.round(gap)}` : '';
+  return `${sizes}${between}${edges >= 0.5 ? `, padding ${Math.round(edges)}` : ''}`;
 }
 
 const overlap = (a, b, start, size) => Math.min(a[start] + a[size], b[start] + b[size]) - Math.max(a[start], b[start]);

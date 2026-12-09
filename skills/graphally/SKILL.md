@@ -92,7 +92,7 @@ type Connection =
 
 Lines need room: a line keeps 6px from boxes, and a labelled line needs a gap wider than its label (about 7px a character), so use `gap-x-20` or more where labels sit. Boxes joined by a straight line share a grid row or column. Text outside boxes blocks lines; a caption that must not move boxes hangs `absolute` from a `relative` parent. Steer a line with `out` and `in`, or `via`; a line can start or end at any element with an id, one inside another included.
 
-Figures side by side line up on their icons, whatever their captions, and a line between them runs along that line; a figure that fans out to a column has its icon on the column's middle. `self-center` on a figure centres the whole figure (icon and caption) instead, and its lines meet its middle. In a script, a figure's `center`, `left` and `right` are on its icon's middle too, so a `via` point taken from them keeps a line level.
+Figures side by side line up on their icons, as words line up on a baseline: the row is as tall as the most any item reaches above that line plus the most below it, so a long caption adds height below the icons only; other items in the row (a column a figure fans out to) centre on that line, and a line between them runs along it. `self-center` on an item centres it whole instead (a figure's lines then meet its middle). In a script, a figure's `center`, `left` and `right` are on its icon's middle too, so a `via` point taken from them keeps a line level.
 
 **A trunk of your own**, a thin element where many lines meet one: an element with an id at most 6px thick and at least 24px long becomes a line once connected. Each box joined to it meets it square with a dot, as a connection of its own with its own label and style, and a connection from it runs on from its end in its colour. Unpainted, it takes its lines' colour; stretched (`self-stretch`), it runs only from its first branch to its last; a paint or length of its own stays. Steps that can each fail into one stop:
 
@@ -129,7 +129,7 @@ type Place = string | Box | Point; // an id, a selector, a box or a point
 declare function arrow(from: Place, to: Place, o?: LineOptions): Mark; // straight
 declare function curve(from: Place, to: Place, o?: LineOptions & { bend?: number }): Mark;
 declare function connect(from: Place, to: Place, o?: Connection | string): Mark; // routed, as in the list
-declare function line(points: Stop[], o?: DrawnOptions): Mark; // one long line through points
+declare function line(points: Stop[], o?: DrawnOptions): Mark; // one long line through points, with an arrowhead at its end unless { head: 'none' }
 declare function track(points: Stop[], o?: DrawnOptions): Mark; // thick, smooth, a marker at each point
 declare function area(points: Stop[], o?: DrawnOptions & { fill?: Color }): Mark; // closed and filled, behind the page
 type Stop = Place | { at: Place; dir?: 'h' | 'v' | number | 'through'; width?: number; mark?: 'ring' | 'dot' | 'end' | 'diamond' | 'none'; icon?: string; color?: Color };

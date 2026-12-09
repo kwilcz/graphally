@@ -2,7 +2,8 @@
 // Checks on the routed lines and the script's drawn lines: what reads wrong once drawn.
 import { endsOf } from '../page/markers.js';
 import { pointsOfPath } from '../page/page-size.js';
-import { pairsOf } from '../shared/maps.js';
+import { listAt, pairsOf } from '../shared/maps.js';
+import { TRUNK } from '../route/costs.js';
 import { lineWidth } from '../page/line-ends.js';
 import { columnSpill, inkOf, nameOf, overflowFix, overflowedBoxOf } from './boxes.js';
 import { crampedOf, STRAIGHT_ROOM } from '../page/room.js';
@@ -17,20 +18,26 @@ const distance = (from, to) => Math.hypot(to.x - from.x, to.y - from.y);
 const segmentsOf = runsOf;
 const isStraight = ([from, to]) => Math.abs(from.x - to.x) < 0.5 || Math.abs(from.y - to.y) < 0.5;
 
-// A label the router could not fit in the gap its line runs through. A flex or grid gap between
-// the line's two boxes was widened for it before this (page/room.js), so what is reported had none.
+// A label with no clean place beside its line, drawn over a box or its words, text, another label
+// or a line the script drew (route/labels.js), after a flex or grid gap between the line's two boxes was
+// widened for it where one could be (page/room.js): named with what it covers and the room it
+// needs beside its line.
 function crowdedLabels(routes, problems) {
-  for (const { labelCrowded, edge } of routes) {
-    if (!labelCrowded) continue;
+  for (const route of routes) {
+    const off = route.labelOff;
+    if (!off || !route.label) continue;
+    const over = off.over.join(' and '),
+      run = off.level ? 'a level' : 'an upright';
+    const room = off.longest < off.needs ? { room: `${off.longest}px`, needs: `${off.needs}px` } : {};
     problems.push({
       rule: 'label-crowded',
-      edge: `${edge.from} -> ${edge.to}`,
-      label: edge.label,
-      hint:
-        'the line has no room for its label, and the engine found no flex or grid gap between its two boxes to ' +
-        'widen for it (boxes placed with position: absolute, a line through via points or joined to another, a ' +
-        'gap that would put lined-up boxes out of line or that the layout does not follow): move the boxes ' +
-        'apart, or shorten the label',
+      edge: lineName(routes, route),
+      label: route.edge.label,
+      ...room,
+      hint: room.needs
+        ? `the label needs ${run} run of ${off.needs}px beside its line and the longest is ${off.longest}px, so it is drawn over ${over}: ` +
+          `make that run ${off.needs - off.longest}px longer (move the boxes apart), or shorten the label`
+        : `every place beside its line is taken, so the label is drawn over ${over}: move what stands there, or give the line out, in or via`,
     });
   }
 }
@@ -289,7 +296,7 @@ function throughText(figure, routes, texts, problems) {
 export function checkLines(figure, routes) {
   explainBlockedSides(figure, routes);
   crampedLines(figure, routes);
-  crossingLines(routes, figure.problems);
+  crossingLines(figure, routes);
   droppedLabels(routes, figure.problems);
   throughText(figure, routes, figure.texts, figure.problems);
   crowdedLabels(routes, figure.problems);
@@ -377,24 +384,112 @@ function crosses([a, b], [c, d]) {
 }
 
 // Two lines that cross, named, so the author knows which to move: a warning, as a crossing may be
-// the best the layout allows (each is drawn with a hop). Lines of one tree share runs, not cross.
-function crossingLines(routes, problems) {
-  pairsOf(routes.map((route, index) => index)).forEach(([i, j]) => {
-    const a = routes[i],
-      b = routes[j];
-    if (a.tree && a.tree === b.tree) return;
-    const runsB = segmentsOf(b.points);
-    const count = segmentsOf(a.points).reduce((sum, run) => sum + crossingsOf(run, runsB), 0);
-    if (!count) return;
-    problems.push({
+// the best the layout allows (each is drawn with a hop). The lines of a bundle cross each other
+// only where they could not meet on one trunk: that is the bundle's problem (tangledBundles).
+function crossingLines(figure, routes) {
+  const tangled = new Map();
+  for (const { a, b, times } of crossingPairs(routes)) {
+    if (a.tree && a.tree === b.tree) {
+      tangled.set(a.tree, (tangled.get(a.tree) || 0) + times);
+      continue;
+    }
+    figure.problems.push({
       rule: 'lines-cross',
       warn: true,
       a: a.edge.key,
       b: b.edge.key,
-      ...(count > 1 ? { times: count } : {}),
+      ...(times > 1 ? { times } : {}),
       hint: 'give one of them other sides (out, in) or via points, or move a box so the two do not cross',
     });
+  }
+  tangledBundles(figure, routes, tangled);
+}
+
+// The way a line of a bundle runs away from the box it shares, by the side it leaves (or enters)
+// it on: 0 right, 1 bottom, 2 left, 3 top.
+const AWAY = [
+  { x: 1, y: 0 },
+  { x: 0, y: 1 },
+  { x: -1, y: 0 },
+  { x: 0, y: -1 },
+];
+
+// A bundle's shared box and side, the boxes at its other ends, and the gap between them along
+// that side's axis (the room its lines have to meet in): null where the boxes are not all beyond
+// that side (the lines must run round, and may turn back).
+function bundleGap(figure, lines) {
+  const fanIn = new Set(lines.map((route) => route.edge.to)).size === 1,
+    shared = fanIn ? lines[0].edge.to : lines[0].edge.from,
+    side = fanIn ? lines[0].in : lines[0].out;
+  const others = [...new Set(lines.map((route) => (fanIn ? route.edge.from : route.edge.to)))];
+  const box = (key) => {
+    const element = elementOf(figure, key);
+    return element && figure.boxOf(element);
+  };
+  const own = box(shared),
+    boxes = others.map(box);
+  if (!own || boxes.some((each) => !each) || side == null) return { fanIn, shared, others, side, gap: null };
+  const apart = (other) =>
+    [
+      other.x - own.x - own.w, // right of the shared box
+      other.y - own.y - own.h,
+      own.x - other.x - other.w,
+      own.y - other.y - other.h,
+    ][side];
+  const gap = Math.min(...boxes.map(apart));
+  return { fanIn, shared, others, side, gap: gap > 0 ? gap : null };
+}
+
+// A bundle by its ends, in the order its lines were written: "a, b, c -> d"; a line by its key.
+const written = (route) => Number(String(route.edge.id).slice(1));
+function bundleName(lines) {
+  const ordered = [...lines].sort((a, b) => written(a) - written(b)),
+    ends = (end) => [...new Set(ordered.map((route) => route.edge[end]))].join(', ');
+  return `${ends('from')} -> ${ends('to')}`;
+}
+function lineName(routes, route) {
+  const tree = route.tree && !route.placed ? routes.filter((other) => other.tree === route.tree) : [];
+  return tree.length > 1 ? bundleName(tree) : `${route.edge.from} -> ${route.edge.to}`;
+}
+
+// A line of a bundle that runs back towards the box it shares (a loop at its trunk).
+function turnsBack(route, side, fanIn) {
+  const away = AWAY[side];
+  return segmentsOf(route.points).some(([p, q]) => {
+    const along = (q.x - p.x) * away.x + (q.y - p.y) * away.y;
+    return fanIn ? along > 1 : along < -1;
   });
+}
+
+// A bundle whose lines could not meet on one trunk: they cross each other, or, with every box
+// they join beyond one side of the shared box, one of them turns back to reach the trunk. It is
+// named, with the gap it had and the gap it needs where too narrow a gap is the cause: its trunk
+// runs TRUNK straight into the box it shares (route/costs.js), and in a narrower gap the trunk
+// turns among the boxes at the other ends, so the lines loop back to it.
+function tangledBundles(figure, routes, tangled) {
+  // Each bundle's lines in the order they were written.
+  const trees = new Map();
+  const inOrder = [...routes].sort((a, b) => written(a) - written(b));
+  for (const route of inOrder) if (route.tree && !route.placed) listAt(trees, route.tree).push(route);
+  for (const [tree, lines] of trees) {
+    if (lines.length < 2) continue;
+    const room = bundleGap(figure, lines),
+      times = tangled.get(tree) || 0;
+    if (!times && !(room.gap !== null && lines.some((route) => turnsBack(route, room.side, room.fanIn)))) continue;
+    const name = bundleName(lines),
+      crossed = times ? ` and cross ${times} time${times > 1 ? 's' : ''}` : '';
+    const narrow = room.gap !== null && room.gap < TRUNK ? Math.round(room.gap) : null;
+    figure.problems.push({
+      rule: 'bundle-unmerged',
+      bundle: name,
+      ...(narrow !== null ? { gap: `${narrow}px`, needs: `${TRUNK}px` } : {}),
+      hint:
+        narrow !== null
+          ? `its lines turn back${crossed} where they should meet on one trunk: ${room.others.join(', ')} ${room.others.length > 1 ? 'are' : 'is'} ${narrow}px from ${room.shared}, ` +
+            `and a bundle's trunk runs ${TRUNK}px straight into it: move them ${TRUNK - narrow}px further apart, or write each line as a connection of its own`
+          : `its lines cross each other${times ? ` ${times} time${times > 1 ? 's' : ''}` : ''} where they should meet on one trunk: put the boxes it joins on one side of ${room.shared}, give it that side (in or out), or write each line as a connection of its own`,
+    });
+  }
 }
 
 // A connection whose label is drawn nowhere: not by its tree (the one label of lines written in
@@ -423,11 +518,22 @@ function droppedLabels(routes, problems) {
 // How many of the other runs one run crosses.
 const crossingsOf = (run, others) => others.filter((other) => crosses(run, other)).length;
 
-// How many times the routed lines cross each other, for the render's stats.
+// The pairs of routed lines that cross, and how many times. The lines to one thin element meet at
+// it, which is no crossing.
+function crossingPairs(routes) {
+  const parts = routes.map((route) => ({ route, runs: segmentsOf(route.points) }));
+  return pairsOf(parts)
+    .filter(([a, b]) => !(a.route.placed && b.route.placed && a.route.tree === b.route.tree))
+    .map(([a, b]) => ({
+      a: a.route,
+      b: b.route,
+      times: a.runs.reduce((count, run) => count + crossingsOf(run, b.runs), 0),
+    }))
+    .filter((pair) => pair.times);
+}
+
+// How many times the routed lines cross each other, for the render's stats: each is named by a
+// problem (crossingLines).
 export function countCrossings(routes) {
-  // The lines to one thin element meet at it, which is no crossing.
-  const parts = routes.map((route) => ({ runs: segmentsOf(route.points), tree: route.placed && route.tree }));
-  const crossingsBetween = ([a, b]) =>
-    a.tree && a.tree === b.tree ? 0 : a.runs.reduce((count, run) => count + crossingsOf(run, b.runs), 0);
-  return pairsOf(parts).reduce((count, pair) => count + crossingsBetween(pair), 0);
+  return crossingPairs(routes).reduce((count, pair) => count + pair.times, 0);
 }

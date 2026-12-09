@@ -17,7 +17,7 @@ import { checkLoneItems } from '../checks/lone.js';
 import { checkDrawn } from '../checks/drawn.js';
 import { createFigure, measurePage } from './figure.js';
 import { resolvePageIcons } from './page-icons.js';
-import { lineUpFigures, linksOf } from './line-up.js';
+import { lineUpFigures } from './line-up.js';
 import { pageSize } from './page-size.js';
 import { createMarkers } from './markers.js';
 import { stepTimes } from './motion.js';
@@ -37,7 +37,7 @@ function layOut(setup) {
   // Icon sizes change the layout, so the page is measured after them.
   resolvePageIcons(figure);
   // Figures in a row line up on their icons (line-up.js), which changes the layout too.
-  lineUpFigures(figure.root, linksOf(figure.root, setup.connections));
+  lineUpFigures(figure.root);
   measurePage(figure);
   // The script runs on the measured page: its connections and drawings, then those given as data.
   const geometry = createGeometry(figure),

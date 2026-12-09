@@ -9,7 +9,8 @@
 // them; and where it would make the figure wider by widening every gap of a container at once (as
 // CSS does) for the one a line needs, it is reported (gap-kept). A figure that needs no room is
 // laid out once, as written.
-import { nameOf } from '../checks/boxes.js';
+import { nameOf, rowOf, rowWords } from '../checks/boxes.js';
+import { S } from '../style.js';
 
 const PAGE_PASSES = 4;
 const GAP_PASSES = 4;
@@ -350,6 +351,9 @@ function gapNote(gap) {
   const count = gap.count(),
     added = Math.round((parseFloat(now) - (parseFloat(gap.was) || 0)) * count),
     total = count > 1 && added > 0 ? ` (${count} gaps, ${added}px in all)` : '';
+  // Across, what the row now takes, part by part.
+  const row = gap.property === 'column-gap' ? rowOf(gap.container) : null,
+    takes = row?.parts ? `; it now takes ${Math.round(row.needs + row.edges)}px (${rowWords(row)})` : '';
   return {
     rule: 'gap-widened',
     warn: true,
@@ -359,7 +363,7 @@ function gapNote(gap) {
     note: `${what}${also} widened from ${gap.was} to ${to}${total}, for ${[
       ...(labels.length ? [`the label${labels.length > 1 ? 's' : ''} ${labels.join(', ')}`] : []),
       ...(lines.length ? [`a straight line ${lines.join(', ')}`] : []),
-    ].join(' and ')}`,
+    ].join(' and ')}${takes}`,
   };
 }
 
@@ -381,14 +385,52 @@ function keptNote(gap) {
   };
 }
 
+// What makes the page wider than written, read at the written width: the element that reaches
+// furthest past its right edge (the outermost of those that reach as far), and of the rows that
+// hold it (a grid's columns, a flex row's items), the one that overflows its own width the most,
+// with its parts; else that element alone. The page is put back as it was.
+function widestRow(root, written) {
+  const now = root.style.width;
+  root.style.width = `${written}px`;
+  try {
+    const edge = root.getBoundingClientRect().left + written - S.pad;
+    let furthest = null,
+      most = 1;
+    for (const element of root.querySelectorAll('*')) {
+      const rect = element.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0 && rect.right - edge > most + 0.5) {
+        furthest = element;
+        most = rect.right - edge;
+      }
+    }
+    if (!furthest) return null;
+    let row = null;
+    for (let holder = furthest.parentElement; holder && holder !== root; holder = holder.parentElement) {
+      const each = rowOf(holder),
+        has = holder.getBoundingClientRect().width,
+        over = each.parts ? each.needs + each.edges - has : 0;
+      if (over > 1 && (!row || over > row.over)) row = { holder, over, has, ...each };
+    }
+    if (!row) {
+      const { width } = furthest.getBoundingClientRect();
+      return `${nameOf(furthest)}, ${Math.round(width)}px wide, reaches ${Math.ceil(most)}px past it`;
+    }
+    const across = Math.round(row.needs + row.edges);
+    return `the widest row, ${nameOf(row.holder)}, takes ${across}px of the ${Math.round(row.has)}px it has (${rowWords(row)})`;
+  } finally {
+    root.style.width = now;
+  }
+}
+
 function pageNote(written, root) {
-  const now = widthOf(root);
+  const now = widthOf(root),
+    why = widestRow(root, written);
   return {
     rule: 'page-widened',
     warn: true,
     width: written,
     to: now,
-    note: `page widened to ${now}px (the content is wider than width=${written})`,
+    note: `page widened to ${now}px (the content is wider than width=${written})${why ? `: ${why}` : ''}`,
   };
 }
 

@@ -1,15 +1,16 @@
 // Copyright (c) 2026 Kamil Wilczyński (kwilcz). Licensed under the Apache License, Version 2.0: see LICENSE.
 // Figures line up on their icons. A figure (an icon over its name and a <small> line) in a row
-// that centres its items (items-center) is centred on its icon, not on its box: figures side by
-// side share one icon line however many lines their words take, and lines between them run
-// straight along it. In a row that centres other items too (a box, a column of checks), the icon
-// line is where it centres those a figure is joined to, so that line runs straight as well. It is
-// done with the layout's own means: each figure gets the margin above or below it that makes it
-// as tall above its icon's middle as the figures beside it (or, beside other items, as tall above
-// it as below), and the row grows to hold that, as it does for baseline alignment. self-center
-// on a figure centres the whole figure, icon and words, as CSS does: a large icon whose lines fan
-// out to a column of items, the fan centred on the figure as a whole. Lines meet a figure's sides
-// at its icon's middle, or at its box's with self-center (route/ports.js).
+// that centres its items (items-center) is aligned on its icon's middle, not on its box, as CSS
+// aligns text on its baseline: figures side by side share one icon line however many lines their
+// words take, and lines between them run straight along it. The other items centred in the row (a
+// box, a column of checks, a rail) align their own middles to that line. It is done with the
+// layout's own means and adds no room of its own: the icon line sits as far below the row's top as
+// the tallest part above it (an icon's top half, half a box), the row is that plus the deepest
+// part below it, and each item gets the margin above and below that puts its icon (or middle) on
+// the line. self-center on a figure centres the whole figure, icon and words, as CSS does: a large
+// icon whose lines fan out to a column of items, the fan centred on the figure as a whole; on
+// another item it keeps that item out of the line. Lines meet a figure's sides at its icon's
+// middle, or at its box's with self-center (route/ports.js).
 
 const styleOf = (element) => getComputedStyle(element);
 const isPlaced = (element) => /^(absolute|fixed)$/.test(styleOf(element).position);
@@ -94,47 +95,9 @@ function addMargins(lined, element, above, below) {
   if (below >= 0.5) element.style.setProperty('margin-bottom', `${bottom}px`, own[1][2]);
 }
 
-// The elements each element is joined to by the connections given as data (the JSON lists), which
-// are known before the page is laid out; a connection a drawing script makes is not.
-const SELECTOR = /^[#.[]|[\s>:]/; // as script/geometry.js reads a name
-export function linksOf(root, sources = []) {
-  const links = new Map();
-  const elementsOf = (end) =>
-    [].concat(end).flatMap((name) => {
-      if (typeof name !== 'string' || name.startsWith('line:')) return [];
-      try {
-        return [...root.querySelectorAll(SELECTOR.test(name) ? name : `#${CSS.escape(name)}`)];
-      } catch {
-        return [];
-      }
-    });
-  const join = (a, b) => {
-    if (!links.has(a)) links.set(a, new Set());
-    links.get(a).add(b);
-  };
-  for (const source of sources) {
-    let list;
-    try {
-      list = JSON.parse(source);
-    } catch {
-      continue;
-    }
-    for (const item of Array.isArray(list) ? list : []) {
-      const [from, to] = Array.isArray(item) ? item : [item?.from, item?.to];
-      for (const a of elementsOf(from))
-        for (const b of elementsOf(to)) {
-          join(a, b);
-          join(b, a);
-        }
-    }
-  }
-  return links;
-}
-
 // The rows of centred figures: per container, the figures centred on one middle (one grid row,
-// one flex line), with the other items centred there that a figure of the row is joined to (or
-// that hold an element one is joined to, as a column of the items a fan reaches).
-function rowsOf(root, links) {
+// one flex line), with the other items centred there that are not figures.
+function rowsOf(root) {
   const rows = [];
   const figures = [...root.querySelectorAll('.figure')].filter((element) => iconOf(element) && centredByRow(element));
   for (const element of figures) {
@@ -145,43 +108,45 @@ function rowsOf(root, links) {
     if (!row) rows.push((row = { container, middle, figures: [] }));
     row.figures.push(element);
   }
+  // A figure without an icon keeps its icon's room among figures with one (page/block-css.js),
+  // which lines its name up with theirs: it is left as it is.
   for (const row of rows) {
-    const joined = row.figures.flatMap((element) => [...(links.get(element) || [])]);
     row.others = [...row.container.children].filter(
       (child) =>
-        !row.figures.includes(child) &&
+        !child.matches('.figure') &&
         centredByRow(child) &&
         child.getBoundingClientRect().height > 0 &&
-        Math.abs(marginBox(child).middle - row.middle) < 1 &&
-        joined.some((element) => child === element || child.contains(element)),
+        Math.abs(marginBox(child).middle - row.middle) < 1,
     );
   }
   return rows;
 }
 
+// How tall an item's margin box is above the point it aligns on (a figure's icon's middle, another
+// item's own middle), and below it.
+function partOf(element, figure) {
+  const box = marginBox(element),
+    mark = (figure ? iconOf(element) : element).getBoundingClientRect(),
+    middle = mark.top + mark.height / 2;
+  return { element, above: middle - box.top, below: box.bottom - middle };
+}
+
 // Lines the figures up on their icons; what the last reading added is put back first. The page
 // is laid out again when it is next read.
-export function lineUpFigures(root, links = new Map()) {
+export function lineUpFigures(root) {
   if (!linedIn.has(root)) linedIn.set(root, new Set());
   const lined = linedIn.get(root);
   putBack(lined);
   const changes = [];
-  for (const row of rowsOf(root, links)) {
-    // How tall each figure's margin box is above its icon's middle, and below it.
-    const parts = row.figures.map((element) => {
-      const box = marginBox(element),
-        icon = iconOf(element).getBoundingClientRect(),
-        middle = icon.top + icon.height / 2;
-      return { element, above: middle - box.top, below: box.bottom - middle };
-    });
-    if (row.others.length) {
-      for (const { element, above, below } of parts)
-        changes.push([element, Math.max(0, below - above), Math.max(0, above - below)]);
-    } else if (parts.length > 1) {
-      const above = Math.max(...parts.map((part) => part.above)),
-        below = Math.max(...parts.map((part) => part.below));
-      for (const part of parts) changes.push([part.element, above - part.above, below - part.below]);
-    }
+  for (const row of rowsOf(root)) {
+    const parts = [
+      ...row.figures.map((element) => partOf(element, true)),
+      ...row.others.map((element) => partOf(element, false)),
+    ];
+    if (parts.length < 2) continue;
+    const above = Math.max(...parts.map((part) => part.above)),
+      below = Math.max(...parts.map((part) => part.below));
+    for (const part of parts) changes.push([part.element, above - part.above, below - part.below]);
   }
   for (const [element, above, below] of changes) addMargins(lined, element, above, below);
 }

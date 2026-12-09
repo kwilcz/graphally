@@ -235,16 +235,21 @@ class LabelSpace {
     return (
       this.solids.some((o) => intersects(spot, o) && (o.node || o.id.includes('#'))) ||
       this.placed.some((b) => intersects(spot, b)) ||
-      (this.geometry.taken || []).some(
-        (run) =>
-          !run.placed &&
-          intersects(spot, {
-            x: Math.min(run.x1, run.x2) - 1,
-            y: Math.min(run.y1, run.y2) - 1,
-            w: Math.abs(run.x2 - run.x1) + 2,
-            h: Math.abs(run.y2 - run.y1) + 2,
-          }),
-      )
+      this.overDrawnLine(spot)
+    );
+  }
+
+  // Over a line the script drew (a separator).
+  overDrawnLine(spot) {
+    return (this.geometry.taken || []).some(
+      (run) =>
+        !run.placed &&
+        intersects(spot, {
+          x: Math.min(run.x1, run.x2) - 1,
+          y: Math.min(run.y1, run.y2) - 1,
+          w: Math.abs(run.x2 - run.x1) + 2,
+          h: Math.abs(run.y2 - run.y1) + 2,
+        }),
     );
   }
 
@@ -270,6 +275,7 @@ class LabelSpace {
   }
 
   move(route, spot) {
+    delete route.labelOff;
     this.placed[spot.placed] = this.margin(spot);
     route.labelSpot = spot;
     route.label = { ...route.label, x: spot.x, y: spot.y };
@@ -299,6 +305,33 @@ function clearOfEnd(router, edge, candidates) {
   });
 }
 
+// A label beside a level run wants the run 8px longer than itself at each end; beside an upright
+// one, 9px (page/room.js asks the gaps for as much).
+const LEVEL_CLEAR = 16;
+const UPRIGHT_CLEAR = 18;
+
+// A label with no clean place, drawn where it covers least: what it covers that reads wrong (a
+// box or its words, text, another label, a line the script drew; a border, a line passing by or
+// its own line under its halo is the best a tight space allows, and the page's edge is text-cut),
+// the room it needs beside its line along the line's longer runs, and the longest such run. Null
+// when it covers nothing that reads wrong.
+function offLine(space, points, size, spot) {
+  const over = [
+    ...space.solids.filter((o) => intersects(spot, o)).map((o) => o.id.replace(/#.*/, '')),
+    ...(space.placed.some((b) => intersects(spot, b)) ? ['another label'] : []),
+    ...(space.overDrawnLine(spot) ? ['a line the script drew'] : []),
+  ];
+  if (!over.length) return null;
+  const runs = points
+    .slice(1)
+    .map((q, i) => ({ length: runLength(points[i], q), level: Math.abs(points[i].y - q.y) < 0.01 }));
+  const longest = (level) =>
+    Math.floor(Math.max(0, ...runs.filter((run) => run.level === level).map((run) => run.length)));
+  const level = longest(true) >= longest(false);
+  const needs = level ? Math.ceil(size.w) + LEVEL_CLEAR : Math.ceil(size.h) + UPRIGHT_CLEAR;
+  return { level, needs, longest: longest(level), over: [...new Set(over)].slice(0, 2) };
+}
+
 function placeLabel(space, route, index, size, router) {
   // A line laid out by rule takes its label on the run it gives (connect/buses.js).
   const points = route.labelPoints || route.points;
@@ -307,6 +340,7 @@ function placeLabel(space, route, index, size, router) {
   if (!spot) {
     spot = space.leastCovering(candidates, index) || middleSpot(points, size);
     route.labelCrowded = space.isCrowded(spot);
+    route.labelOff = offLine(space, points, size, spot);
   }
   space.place(spot);
   route.label = { text: route.edge.label, x: spot.x, y: spot.y, w: size.w, h: size.h };

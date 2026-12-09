@@ -358,4 +358,4 @@ Drawn lines and texts are checked like routed ones: through the page's text, or 
 
 **Steering.** Where a line takes a way you do not want, give it `out` and `in` sides, or `via` points taken from elements (`mid(el('api').right, el('db').left)`), and keep it routed. `arrow` and `draw` go exactly where you say: use them where the way is obvious, straight down a column or along a band. The script's drawings paint above the page, except those with `layer: 'back'`: a spine that passes behind a row of cards is a drawn line with `layer: 'back'`.
 
-Every problem the render reports names its cause and, where it can, the fix; the render's summary also counts crossings, which are not problems, though fewer read better.
+Every problem the render reports names its cause and, where it can, the fix; the render's summary also counts crossings, each named on a line of its own: a warning where two lines cross (fewer read better), a problem where the lines of one bundle cross because they could not meet on one trunk.

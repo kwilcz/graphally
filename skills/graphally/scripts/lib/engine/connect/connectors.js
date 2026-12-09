@@ -304,6 +304,7 @@ function joinLegs(routes) {
       ),
       label: legs.find((route) => route.label)?.label,
       labelCrowded: legs.some((route) => route.labelCrowded),
+      labelOff: legs.find((route) => route.labelOff)?.labelOff,
       legs: legs.length,
       out: legs[0].out,
       in: legs.at(-1).in,
