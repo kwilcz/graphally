@@ -20,6 +20,9 @@ function containersOf(geometry) {
     .map(([id, rect]) => ({ id, ...rect, depth: rect.group.depth }));
 }
 
+// How far a line keeps off text that sits in no node.
+const TEXT_MARGIN = 4;
+
 // The nodes with their clearance, and text that sits in no node.
 function obstaclesOf(geometry, clearance) {
   const nodes = [...geometry.nodes].filter(([, rect]) => !rect.virtual);
@@ -30,8 +33,22 @@ function obstaclesOf(geometry, clearance) {
       node: true,
       ...(rect.parts ? { parts: rect.parts } : {}),
     })),
-    ...(geometry.extraObstacles || []).map((text) => ({ ...inflate(text, 4), id: text.id })),
+    ...(geometry.extraObstacles || []).map((text) => ({ ...inflate(text, TEXT_MARGIN), id: text.id })),
   ];
+}
+
+// What to do about a side the author chose that has no room for the line: move what stands there
+// (text that stands at a side of its own item, as a caption does, can go to another side of it),
+// or let the line take a free side.
+function blockedHint({ end, side, direction, by, gap, needs, text }) {
+  const instead = `or remove "${direction}": "${side}" so the line takes a free side`;
+  if (!by) return `${end}'s ${side} side has no room for the line: move what stands just outside it, ${instead}`;
+  const what = text ? `the text ${by.replace(/^text /, '')}` : by,
+    stands = gap > 0 ? `stands ${gap}px from it` : gap < 0 ? `overlaps it by ${-gap}px` : 'touches it';
+  const move = text
+    ? `move the text ${needs - gap}px further off or to another side of ${end}`
+    : `move ${by} ${needs - gap}px further off (widen the gap between them)`;
+  return `${end}'s ${side} side has no room for the line: ${what} ${stands}, and a line there needs ${needs}px: ${move}, ${instead}`;
 }
 
 export class Router {
@@ -66,13 +83,22 @@ export class Router {
     return !this.obstacles.some((o) => strictlyInside(point, o));
   }
 
-  // What stands just outside the middle of a side, for the problem that reports the side blocked.
+  // What stands just outside the middle of a side, for the problem that reports the side blocked:
+  // what it is, how far it stands from the side (less than 0 where it overlaps it), and the room a
+  // line needs there: the end's clearance and the clearance kept off the blocker.
   blockerOf(id, side) {
     const rect = this.rectOf(id),
       middle = side % 2 === 0 ? rect.y + rect.h / 2 : rect.x + rect.w / 2;
     const point = this.outsidePoint(id, side, middle);
     const blocker = this.obstacles.find((o) => o.id !== id && inside(point, o));
-    return blocker ? { by: blocker.id } : {};
+    if (!blocker) return {};
+    const kept = blocker.node ? this.clearance : TEXT_MARGIN,
+      own = inflate(blocker, -kept);
+    const gap = [own.x - rect.x - rect.w, own.y - rect.y - rect.h, rect.x - own.x - own.w, rect.y - own.y - own.h][
+      side
+    ];
+    const needs = (this.model.groups.has(id) ? CONTAINER_MARGIN : this.clearance) + kept;
+    return { by: blocker.id, gap: Math.round(gap), needs, text: !blocker.node };
   }
 
   // The containers a box sits in, by index.
@@ -108,8 +134,17 @@ export class Router {
       warning = `${key}|${direction}`;
     if (this.warned.has(warning)) return;
     this.warned.add(warning);
-    const blocker = this.blockerOf(connection[which].id, side);
-    this.model.problems.push({ rule: 'override-ignored', id: key, attr: direction, why: 'side blocked', ...blocker });
+    const end = connection[which].id,
+      { by, gap, needs, text } = this.blockerOf(end, side);
+    const where = by ? { by, gap: `${gap}px`, needs: `${needs}px` } : {};
+    this.model.problems.push({
+      rule: 'override-ignored',
+      id: key,
+      attr: direction,
+      why: 'side blocked',
+      ...where,
+      hint: blockedHint({ end, side: SIDES[side], direction, by, gap, needs, text }),
+    });
   }
 
   // Without an override, the side the previous render used is preferred (soft): the ports of

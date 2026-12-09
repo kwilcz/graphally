@@ -7,6 +7,7 @@ import {
   checkReported,
   checkSucceeded,
   folder,
+  pageDiagram,
   readSnapshot,
   render,
   tail,
@@ -35,7 +36,25 @@ export async function badSides() {
     'class="group gap-0" id=ga',
   );
   const blocked = await render(write(dir, tight), out);
-  checkReported(blocked, /override-ignored: id=a1->b1 attr=out/, 'override-ignored for a1->b1 out');
+  // It names what blocks the side, how far it stands and the room a line needs, and two fixes.
+  checkReported(
+    blocked,
+    /override-ignored: id=a1->b1 attr=out why=side blocked by=a2 gap=0px needs=12px .*move a2 12px further off.*remove "out": "bottom"/,
+    'override-ignored for a1->b1 out, naming a2, its gap and the room needed',
+  );
+  // A timer's caption 4px from its right side: the text is named, with the room to give it.
+  const caption = pageDiagram(
+    '<style>.r { display: flex; gap: 160px; align-items: center } .ev { position: relative } ' +
+      '.cap { position: absolute; left: calc(100% + 4px); top: calc(50% - 15px); line-height: 15px; white-space: nowrap }' +
+      '</style><div class=r><div class=ev><i shape="start timer" id=a></i><span class=cap>14<br>days</span></div>' +
+      '<div class=card id=b>B</div></div>',
+    "connect('a', 'b', { out: 'right' })",
+  );
+  checkReported(
+    await render(write(dir, caption), out),
+    /override-ignored: id=a->b attr=out why=side blocked by=text "14" gap=4px needs=10px .*move the text 6px further off or to another side of a/,
+    'override-ignored naming the caption beside the side',
+  );
   const unknown = await render(write(dir, twoGroups({ line: '{ "from": "a1", "to": "b1", "out": "diagonal" }' })), out);
   checkReported(unknown, /diagonal/, 'a problem naming "diagonal"');
 }

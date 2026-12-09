@@ -162,11 +162,11 @@ Every class, shape, option and call: [references/format.md](references/format.md
 | `unknown-id` | a connection names an id that does not exist: the suggestion is the closest |
 | `unknown-icon`, `unknown-shape`, `unknown-utility` | use the suggested name, or a theme colour for a colour class |
 | `label-crowded` | widen the gap the line runs through, or shorten the label |
-| `override-ignored … by=x` | the side named in `out`/`in` is blocked by `x`: choose another side |
+| `override-ignored … by=x` | the side named in `out`/`in` is blocked by `x`, which stands `gap` from it where a line needs `needs`: move `x` by the difference the hint gives, or drop the side |
 | `short-end` | an arrowhead sits on a bend right before its box: give the line more room there |
 | `lines-overlap` | two lines share a stretch: give one other sides (`out`/`in`) or `via` points |
 | `unroutable` | the line has no way through: widen a gap, or give it `via` points |
-| `page-overflow` | the content is wider than `width`: widen `width`, or narrow the columns |
+| `page-overflow … box=x by=N` | `x` reaches `N`px past `width`; the hint says why (a margin, a grid's columns, a drawing) and what to change |
 | `text-overlap` | two texts collide (quoted in `texts`): give one more room, or move one |
 | `warning: flow-missing` | a BPMN step no sequence flow reaches or leaves: add the flow it names |
 | `line-through-text`, `text-cut`, `marker-overlap` | a line through a title, a label past the page's edge, a label under a task's marker: move it clear as the hint says |

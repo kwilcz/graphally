@@ -6,12 +6,13 @@ import { pairsOf } from '../shared/maps.js';
 import { lineWidth } from '../page/line-ends.js';
 import { inkOf } from './boxes.js';
 import { markRects } from '../connect/page-model.js';
+import { gap, readsAsOther, runsOf } from '../shared/label-line.js';
 
 // An end mark needs a run this long before it, or it sits on the bend.
 const SHORTEST_END = 12;
 
 const distance = (from, to) => Math.hypot(to.x - from.x, to.y - from.y);
-const segmentsOf = (points) => points.slice(1).map((point, index) => [points[index], point]);
+const segmentsOf = runsOf;
 const isStraight = ([from, to]) => Math.abs(from.x - to.x) < 0.5 || Math.abs(from.y - to.y) < 0.5;
 
 // A label the router could not fit in the gap its line runs through.
@@ -27,53 +28,24 @@ function crowdedLabels(routes, problems) {
   }
 }
 
-// How far a box lies from a straight run (0 where they touch).
-function gap(box, [p, q]) {
-  const x1 = Math.min(p.x, q.x),
-    x2 = Math.max(p.x, q.x),
-    y1 = Math.min(p.y, q.y),
-    y2 = Math.max(p.y, q.y);
-  const dx = Math.max(0, x1 - (box.x + box.w), box.x - x2),
-    dy = Math.max(0, y1 - (box.y + box.h), box.y - y2);
-  return Math.hypot(dx, dy);
-}
-
-// Whether two straight segments cross (touching ends aside).
-function cross([a, b], [c, d]) {
-  const side = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
-  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
-}
-
-// The point of a straight run nearest a point.
-const nearestOn = ([p, q], point) => ({
-  x: Math.min(Math.max(point.x, Math.min(p.x, q.x)), Math.max(p.x, q.x)),
-  y: Math.min(Math.max(point.y, Math.min(p.y, q.y)), Math.max(p.y, q.y)),
-});
-
-// A label that another line comes nearly as close to as its own: a reader gives a label to the
-// nearest line (proximity, Wertheimer 1923), so between two lines it may read as the other's.
-// Another line nearer than three times the label's own gap, and within 24px, is reported, unless
-// the label's own line runs between them (the label on the outside of its line).
+// A label that another line comes nearly as close to as its own (shared/label-line.js): between
+// two lines it may read as the other's. The labels are placed clear of this where a place is
+// free (route/labels.js), so what is reported had none.
 function ambiguousLabels(routes, problems) {
   for (const route of routes) {
     if (!route.label) continue;
-    const ownRuns = segmentsOf(route.points),
-      own = Math.min(...ownRuns.map((run) => gap(route.label, run)));
-    const middle = { x: route.label.x + route.label.w / 2, y: route.label.y + route.label.h / 2 };
+    const ownRuns = segmentsOf(route.points);
     for (const other of routes) {
       if (other === route || (route.tree && route.tree === other.tree)) continue;
-      const runs = segmentsOf(other.points).map((run) => ({ run, near: gap(route.label, run) }));
-      const { run, near } = runs.reduce((best, each) => (each.near < best.near ? each : best));
-      if (near > 24 || near >= 3 * Math.max(own, 3)) continue;
-      const toOther = [middle, nearestOn(run, middle)];
-      if (ownRuns.some((ownRun) => cross(toOther, ownRun))) continue;
+      const gaps = readsAsOther(route.label, ownRuns, segmentsOf(other.points));
+      if (!gaps) continue;
       problems.push({
         rule: 'label-ambiguous',
         label: route.edge.label,
         line: route.edge.key,
         near: other.edge.key,
         hint:
-          `the label is ${Math.round(own)}px from its line and ${Math.round(near)}px from ${other.edge.key}, so it may read as that line's: ` +
+          `the label is ${Math.round(gaps.own)}px from its line and ${Math.round(gaps.near)}px from ${other.edge.key}, so it may read as that line's: ` +
           "give its line a level run with room above it, move the lines apart, or set near: 'from' or 'to'",
       });
       break;

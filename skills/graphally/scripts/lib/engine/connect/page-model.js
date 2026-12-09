@@ -171,13 +171,16 @@ class BoxRoles {
   // A row of a stack (a BPMN lane, a band of a phase chart) is a band to cross, not a box to
   // keep out of: a line between two rows runs straight over the rows between them. A row spans
   // its parent, a row of the same width lies above or below it, and it has no frame of its own
-  // (a framed box, a subnet in a network, is a container whatever its width).
+  // (a framed box, a subnet in a network, is a container whatever its width). The parent is the
+  // box it sits in; lanes in a wrapper that draws nothing (a subgrid of the pool's columns, the
+  // pool's frame a backdrop beside it) have none, and span the element around them instead.
   isRow(entry) {
+    const around = entry.parent ? entry.parent.box.w : entry.element.parentElement?.getBoundingClientRect().width;
     return (
       this.isGroup(entry) &&
       !this.lineEnds.has(entry.element) &&
-      entry.parent &&
-      entry.box.w >= entry.parent.box.w * 0.9 &&
+      Boolean(around) &&
+      entry.box.w >= around * 0.9 &&
       !isFramed(entry.element) &&
       this.hasRowBeside(entry)
     );

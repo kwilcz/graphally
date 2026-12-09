@@ -3,21 +3,109 @@
 import { S } from '../style.js';
 import { excerpt } from '../shared/messages.js';
 import { pairsOf } from '../shared/maps.js';
+import { drawingsReach } from '../page/page-size.js';
 
 const styleOf = (element) => getComputedStyle(element);
 const isPositioned = (element) => /^(absolute|fixed)$/.test(styleOf(element).position);
 const clipsOverflow = (element) => styleOf(element).overflowX !== 'visible';
 
-// The content is wider than the width the author set.
+// The content is wider than the width the author set. The problem names what reaches furthest
+// past it, by how much, and why, so the fix is the right one: a row of columns that needs more
+// room than it has takes a wider width; an element that hangs out by its own margin hangs out as
+// far at any width.
 export function checkPageWidth(figure, size) {
   const width = parseFloat(figure.root.style.width);
   if (size.width <= width + 2 * S.pad + 1) return;
+  const content = size.width - 2 * S.pad,
+    out = hangingOut(figure, width, content - width);
   figure.problems.push({
     rule: 'page-overflow',
     width,
-    content: size.width - 2 * S.pad,
-    hint: 'the content is wider than width: widen width, or narrow the columns',
+    content,
+    ...(out ? { box: out.name, by: `${out.by}px` } : {}),
+    hint: out
+      ? `${out.name} reaches ${out.by}px past width${out.why}: ${out.fix}`
+      : 'the content is wider than width: widen width, or narrow the columns',
   });
+}
+
+// What reaches furthest past the page's width: the outermost of the elements (or the script's
+// drawings) that reach as far as the content does, by how many px, why, and the fix. Null when
+// nothing on the page reaches that far.
+function hangingOut(figure, width, overflow) {
+  const edge = S.pad + width,
+    reaching = new Map();
+  const add = (element, rect) => {
+    const by = rect.x + rect.w - edge;
+    if (element && by > (reaching.get(element) || 0)) reaching.set(element, by);
+  };
+  for (const element of figure.root.children) add(element, figure.boxOf(element));
+  for (const { element, box, turned } of figure.boxes) if (!turned && box.w > 0 && box.h > 0) add(element, box);
+  for (const text of figure.texts) if (!text.turned) add(text.owner, text);
+  const most = Math.max(0, ...reaching.values());
+  if (most < overflow - 1) {
+    const far = drawingsReach(figure.drawings).x - edge;
+    if (far < overflow - 1) return null;
+    const by = Math.ceil(far);
+    return {
+      name: 'a drawing of the script',
+      by,
+      why: '',
+      fix: `draw it inside the page, or widen width to ${width + by}`,
+    };
+  }
+  const furthest = [...reaching].filter(([, by]) => by >= most - 1).map(([element]) => element);
+  const element = furthest.find((each) => !furthest.some((other) => other !== each && other.contains(each)));
+  const by = Math.ceil(most),
+    name = nameOf(element);
+  const margin = parseFloat(styleOf(element).marginRight) || 0;
+  if (margin < -0.5)
+    return {
+      name,
+      by,
+      why: ` by its margin of ${Math.round(margin)}px`,
+      fix: 'a wider page moves its edge out with it: bring the margin in',
+    };
+  for (let holder = element; holder && holder !== figure.root; holder = holder.parentElement) {
+    const row = rowOf(holder);
+    if (row.needs <= row.inner + 1) continue;
+    const extra = Math.ceil(row.needs - row.inner);
+    return {
+      name,
+      by,
+      why: `, as ${nameOf(holder)}'s ${row.what} and gaps need ${Math.round(row.needs)}px of the ${Math.round(row.inner)}px it has`,
+      fix: `give it ${extra}px more (width=${width + extra}, where it fills the page) or narrow its ${row.what}`,
+    };
+  }
+  return { name, by, why: '', fix: `bring it in, or widen width to ${width + by}` };
+}
+
+// What a grid's columns or a flex row's items and gaps take across, and the width inside its
+// padding and borders; needs is 0 for any other box.
+function rowOf(holder) {
+  const style = styleOf(holder),
+    across = (names) => names.reduce((sum, name) => sum + (parseFloat(style[name]) || 0), 0);
+  const inner =
+      holder.getBoundingClientRect().width -
+      across(['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']),
+    gap = parseFloat(style.columnGap) || 0;
+  const sum = (sizes, what) => ({
+    needs: sizes.reduce((total, size) => total + size, 0) + gap * Math.max(0, sizes.length - 1),
+    inner,
+    what,
+  });
+  if (style.display.includes('grid')) {
+    const tracks = style.gridTemplateColumns.split(/\s+/).map(parseFloat);
+    return tracks.every(Number.isFinite) ? sum(tracks, 'columns') : { needs: 0, inner };
+  }
+  if (!style.display.includes('flex') || !style.flexDirection.startsWith('row') || style.flexWrap !== 'nowrap')
+    return { needs: 0, inner };
+  const items = [...holder.children].filter((child) => !isPositioned(child) && styleOf(child).display !== 'none');
+  const outer = (child) =>
+    child.getBoundingClientRect().width +
+    (parseFloat(styleOf(child).marginLeft) || 0) +
+    (parseFloat(styleOf(child).marginRight) || 0);
+  return sum(items.map(outer), 'items');
 }
 
 const overlap = (a, b, start, size) => Math.min(a[start] + a[size], b[start] + b[size]) - Math.max(a[start], b[start]);
@@ -60,7 +148,7 @@ function* ancestorsOf(element, root, stop = root) {
 }
 
 // An element's name in a warning: its id, else its tag and classes (utility classes left out).
-function nameOf(element) {
+export function nameOf(element) {
   if (element.id) return element.id;
   const classes = [...element.classList].filter((name) => !name.startsWith('[')).map((name) => `.${name}`);
   return `${element.tagName.toLowerCase()}${classes.join('')}`;

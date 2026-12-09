@@ -126,8 +126,19 @@ function spreadSide(router, { id, side, list }, connections, fixed) {
   const facing = facingCoords(router, { id, side, list }, connections, lo, hi);
   list.forEach((user, order) => {
     const coord = facing ? facing[order] : lo + ((hi - lo) * (order + 1)) / (list.length + 1);
-    fixed[user.index][user.which] = { side, coord };
+    fixed[user.index][user.which] = { side, coord: alone(router, { id, side, list }, connections, coord) };
   });
+}
+
+// A line alone on a side whose free stretch is cut short at one end (a caption beside a corner),
+// to a box lined up with this one, still meets it at its middle where that is free: the middle of
+// the stretch would draw it off the centres of two boxes the author has lined up (off-centre).
+function alone(router, { id, side, list }, connections, coord) {
+  const middle = middleOf(router.rectOf(id), side);
+  if (list.length !== 1 || Math.abs(coord - middle) <= 1 || !router.sideFree(id, side, middle)) return coord;
+  const [{ index, which }] = list,
+    other = router.rectOf(connections[index][which === 'source' ? 'target' : 'source'].id);
+  return Math.abs(middleOf(other, side) - middle) < 3 ? middle : coord;
 }
 
 // Where a straight line may meet a side: clear of its corners by a tenth of its length, at most
@@ -142,9 +153,16 @@ function straightStretch(router, id, side) {
   return [origin + inset, origin + length - inset];
 }
 
+// A side this many times longer than the one it faces (a pool's bar over a task) has no middle
+// for a line to meet: the line meets the short side's middle instead. A side shorter than POINT
+// (a port, a point a line lands on) is met where it stands either way.
+const BAR = 4;
+const POINT = 8;
+
 // Where a line between two facing sides can run straight, clear of both sides' corners: for two
-// lone ends, the point nearest the middle of their ports; for one lone end, the port of the other
-// end, which other lines share (a bundle meets its box at one point) and so stays. Null for none.
+// lone ends, the point nearest the middle of their ports, or the short side's port where the other
+// is a bar; for one lone end, the port of the other end, which other lines share (a bundle meets
+// its box at one point) and so stays. Null for none.
 function straightAt(router, connection, ends, alone) {
   const { source, target } = ends;
   const [sourceLo, sourceHi] = straightStretch(router, connection.source.id, source.side);
@@ -152,7 +170,18 @@ function straightAt(router, connection, ends, alone) {
   const lo = Math.max(sourceLo, targetLo),
     hi = Math.min(sourceHi, targetHi);
   if (lo > hi) return null;
-  if (alone.source && alone.target) return Math.min(hi, Math.max(lo, (source.coord + target.coord) / 2));
+  if (alone.source && alone.target) {
+    const lengthOf = (id, side) => (side % 2 === 0 ? router.rectOf(id).h : router.rectOf(id).w);
+    const sourceLength = lengthOf(connection.source.id, source.side),
+      targetLength = lengthOf(connection.target.id, target.side);
+    const shortOf = (length, other) => length >= POINT && other >= BAR * length;
+    const at = shortOf(targetLength, sourceLength)
+      ? target.coord
+      : shortOf(sourceLength, targetLength)
+        ? source.coord
+        : (source.coord + target.coord) / 2;
+    return Math.min(hi, Math.max(lo, at));
+  }
   const shared = alone.source ? target.coord : source.coord;
   return shared >= lo && shared <= hi ? shared : null;
 }
@@ -173,11 +202,71 @@ function straighten(router, connection, ends, users) {
   target.coord = coord;
 }
 
+// The lines that alone share two facing sides of two boxes (a request and its reply), when every
+// line on either side runs to the other: each side spreads them along its own length, so where the
+// two boxes differ in width every line would step a few pixels. In the order they meet the sides,
+// or null when they do not meet both in one order.
+function pairedLines(connections, fixed, users, index) {
+  const connection = connections[index],
+    { source, target } = fixed[index];
+  if (!source || !target || (source.side + 2) % 4 !== target.side) return null;
+  const here = users.get(`${connection.source.id}|${source.side}`).list,
+    there = users.get(`${connection.target.id}|${target.side}`).list;
+  if (here.length < 2 || here.length !== there.length) return null;
+  const otherEnd = ({ index: each, which }) => {
+    const other = which === 'source' ? 'target' : 'source';
+    return { id: connections[each][other].id, side: fixed[each][other]?.side };
+  };
+  const between = here.every((user) => {
+    const end = otherEnd(user);
+    return end.id === connection.target.id && end.side === target.side && !connections[user.index].bundle;
+  });
+  if (!between || there.some((user) => !here.some((each) => each.index === user.index))) return null;
+  const coordAt = (user, end) => fixed[user.index][end === 'here' ? user.which : otherOf(user.which)].coord;
+  const ordered = [...here].sort((a, b) => coordAt(a, 'here') - coordAt(b, 'here'));
+  const across = ordered.map((user) => coordAt(user, 'there'));
+  return across.every((coord, k) => k === 0 || coord > across[k - 1]) ? ordered : null;
+}
+
+const otherOf = (which) => (which === 'source' ? 'target' : 'source');
+
+// Such lines share out the stretch both sides have instead, in their order, and run straight;
+// where it is too short for them, or a place on either side is blocked, they keep their ports.
+function straightenPaired(router, connections, fixed, users) {
+  const done = new Set();
+  connections.forEach((connection, index) => {
+    if (done.has(index)) return;
+    const lines = pairedLines(connections, fixed, users, index);
+    if (!lines) return;
+    lines.forEach((user) => done.add(user.index));
+    const { source, target } = fixed[index];
+    if (router.geometry.nodes.get(connection.source.id)?.round) return;
+    if (router.geometry.nodes.get(connection.target.id)?.round) return;
+    const [sourceLo, sourceHi] = straightStretch(router, connection.source.id, source.side);
+    const [targetLo, targetHi] = straightStretch(router, connection.target.id, target.side);
+    const lo = Math.max(sourceLo, targetLo),
+      hi = Math.min(sourceHi, targetHi);
+    const coords = lines.map((user, k) => lo + ((hi - lo) * (k + 1)) / (lines.length + 1));
+    if (hi <= lo || (coords.length > 1 && coords[1] - coords[0] < FACING_GAP)) return;
+    const free = coords.every(
+      (coord) =>
+        router.sideFree(connection.source.id, source.side, coord) &&
+        router.sideFree(connection.target.id, target.side, coord),
+    );
+    if (!free) return;
+    lines.forEach((user, k) => {
+      fixed[user.index].source.coord = coords[k];
+      fixed[user.index].target.coord = coords[k];
+    });
+  });
+}
+
 // Each connection's fixed ports, { source, target } of { side, coord }, from the first pass.
 export function spreadPorts(router, connections, paths) {
   const users = sideUsers(connections, paths),
     fixed = connections.map(() => ({}));
   for (const sideUse of users.values()) spreadSide(router, sideUse, connections, fixed);
   connections.forEach((connection, index) => straighten(router, connection, fixed[index], users));
+  straightenPaired(router, connections, fixed, users);
   return fixed;
 }
