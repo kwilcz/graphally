@@ -136,21 +136,21 @@
 </g>
 <g data-id="dlq" data-box="764,739,108,105">
 <use href="#pg-aws-amazon-simple-queue-service" x="794" y="738.9" width="48" height="48" style="color: var(--ink)"></use>
-<text x="770.2" y="804.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">SQS dead-letter</text>
+<text x="770" y="804.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">SQS dead-letter</text>
 <text x="799.3" y="819.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">queue</text>
 </g>
 <g data-id="alarm" data-box="928,739,108,105">
 <use href="#pg-aws-amazon-cloud-watch-alarm" x="958" y="738.9" width="48" height="48" style="color: var(--ink)"></use>
 <text x="945.5" y="804.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">CloudWatch</text>
 <text x="965.3" y="819.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: var(--ink)">alarm</text>
-<text x="932.8" y="839.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">on a queue metric</text>
+<text x="932.9" y="839.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">on a queue metric</text>
 </g>
 <line x1="24" y1="907.6" x2="54" y2="907.6" style="stroke: var(--ink)" stroke-width="1"></line>
 <text x="62" y="910.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">records move</text>
 <line x1="164.5" y1="907.6" x2="194.5" y2="907.6" style="stroke: var(--ink)" stroke-width="1" stroke-dasharray="5 4"></line>
 <text x="202.5" y="910.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">no records move: table definitions, a queue metric</text>
-<rect x="504.1" y="903.6" width="8" height="8" rx="4" style="fill: none; stroke: var(--rust)" stroke-width="2"></rect>
-<text x="521.1" y="910.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">enters AWS</text>
+<rect x="504" y="903.6" width="8" height="8" rx="4" style="fill: none; stroke: var(--rust)" stroke-width="2"></rect>
+<text x="521" y="910.9" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">enters AWS</text>
 <text x="24" y="935.4" style="font-family: Inter, &quot;Segoe UI&quot;, system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: var(--muted)">Not shown: the devices' type, number and authentication; who the alarm notifies.</text><g data-edge="curated-&gt;crawler" data-sides="bottom,top"><path d="M818,549 L818,599" style="fill: none; stroke: var(--woad)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="catalog-&gt;athena" data-sides="top,bottom"><path d="M982,599 L982,549" style="fill: none; stroke: var(--woad)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="iot-&gt;kds" data-sides="right,left"><path d="M338,496 L394,496" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
@@ -167,8 +167,8 @@
 <g data-edge="lambda-&gt;dlq" data-sides="right,left"><path d="M682,791.5 L764,791.5" style="fill: none; stroke: var(--rust)" stroke-width="1.5" marker-end="url(#pg-m3)"></path></g><path d="M191,496.4 A5,5 0 1 1 201,496.4 A5,5 0 1 1 191,496.4 Z" style="fill: var(--card); stroke: var(--rust)" stroke-width="2"></path></g>
 <text class="g-edge" x="345.7" y="490" style="fill: var(--ink); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">IoT rule</text>
 <text class="g-edge" x="884.8" y="204" style="fill: var(--ink); paint-order: stroke; stroke: var(--gt-17vl0fo); stroke-width: 4px; stroke-linejoin: round">feeds</text>
-<text class="g-edge" x="883.4" y="638" style="fill: var(--ink); paint-order: stroke; stroke: var(--gt-yomecw); stroke-width: 4px; stroke-linejoin: round">writes</text>
-<text class="g-edge" x="882.6" y="785" style="fill: var(--ink); paint-order: stroke; stroke: var(--gt-1xijm6m); stroke-width: 4px; stroke-linejoin: round">metric</text>
+<text class="g-edge" x="883.5" y="638" style="fill: var(--ink); paint-order: stroke; stroke: var(--gt-yomecw); stroke-width: 4px; stroke-linejoin: round">writes</text>
+<text class="g-edge" x="882.8" y="785" style="fill: var(--ink); paint-order: stroke; stroke: var(--gt-1xijm6m); stroke-width: 4px; stroke-linejoin: round">metric</text>
 <text class="g-edge" x="710.3" y="490.5" style="fill: var(--ink); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">valid</text>
 <text class="g-edge" x="124.2" y="490" style="fill: var(--ink); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">MQTT</text>
 <text class="g-edge" x="710.3" y="341" style="fill: var(--ink); paint-order: stroke; stroke: none; stroke-width: 4px; stroke-linejoin: round">valid</text>
