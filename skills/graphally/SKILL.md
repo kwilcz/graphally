@@ -30,7 +30,7 @@ Everything else in this skill and its references is advice: break any of it when
 
 **Every figure is designed.** A topology for a design document, a BPMN process, a runbook's sequence, an org chart, a slide: each takes the method below in full and a look of its own, built for its content and its reader ([references/design.md](references/design.md), The look); a page of its own adds [references/infographics.md](references/infographics.md).
 
-Design each figure for its reader before writing any HTML, by one method for every figure (a network for a README, a BPMN process, a slide). Write it in a few lines, in your reply or a comment in the file:
+Design each figure for its reader before writing any HTML, by one method for every figure (a network for a README, a BPMN process, a slide). Write it in a few lines, as a comment at the top of the file:
 
 1. **The point**: who reads the figure, and the one thing it must make obvious to them. A brief that asks one figure to carry several concerns gets a suggestion of one figure per concern (design.md, The method); the user decides.
 2. **The hero**: three candidate forms (metaphors a reader already knows), one sentence each, each from a different source, then the one only this content has. A conveyor whose two slow stations stand out; a relay baton passed between the shifts of an on-call rotation; walls in rings around what must be protected.
@@ -46,11 +46,15 @@ A request to make a figure better, clearer or more advanced asks for a new hero,
 
 Copy this checklist and work through it; render as often as the figure needs.
 
+**Read first, all at once.** Your first action, before you think about the design, is one turn of parallel reads, each file whole and with your file-reading tool (`format.md` is longer than a shell prints): `references/design.md` and `references/format.md` for every figure, and with them every reference this brief needs: a notation's standard (`process.md`, `sequence.md`), `infographics.md` for a page of its own, `documents.md` for a proposal, and the page for the figure's kind from the table under [References](#references) (`network.md` and `icons.md` for an architecture, `plan.md` for dates, `hierarchy.md`, `charts.md`, `motion.md`). Then the build has what it needs; reopen a reference only to check a detail.
+
+**Few turns.** Every turn re-reads the whole conversation and thinks again, so a figure's cost is in its number of turns, not in the files read. Make each turn finish a step: calls that do not depend on each other go in one turn (the reads, several edits); write the first version of the file in one go; after a render, fix every reported problem and every flaw you see in the picture in one round of edits, then render again.
+
 **Try it rather than think it through.** A render takes a second or two; working out in your head how a grid, a `clip-path`, a route or a typeface will look takes far longer, and the guess is often wrong. When a question can be answered by rendering, render: write the smallest file that answers it (`try.html` beside the diagram: one grid, one shape, two boxes and a line), look, decide, and delete it. Write each version of the figure quickly and let the render show what to change. Keep the thinking for what no render answers: who reads the figure, what it must make obvious, which form shows that. Designers who iterate through more prototypes reach better designs than those who plan longer (Dow et al., _Creativity & Cognition_, 2009).
 
 ```
-- [ ] 1. Design: the point, three candidate heroes and the one chosen, the numbers, the rest, the build
-- [ ] 2. Read design.md (and a notation's standard, infographics.md for a page of its own, documents.md for a proposal); look up techniques in the others as needed
+- [ ] 1. Read, in one turn of parallel reads: design.md, format.md and the references this brief needs
+- [ ] 2. Design, as a comment at the top of diagram.html: the point, three candidate heroes and the one chosen, the numbers, the rest, the build
 - [ ] 3. Write diagram.html
 - [ ] 4. Render: node ${CLAUDE_SKILL_DIR}/scripts/graphally.mjs render diagram.html --png
 - [ ] 5. Fix every reported problem; render again until it prints ok
@@ -59,8 +63,8 @@ Copy this checklist and work through it; render as often as the figure needs.
 - [ ] 8. Hand over diagram.svg and diagram.html; a PNG to share is rendered with --png2x
 ```
 
-1. **Design.** A few short lines, in your reply or a comment in the file. The design decides the figure; the references only build it. Decide the broad form here and the details on the page.
-2. **The references.** Read `design.md` and, for a notation, its standard (the rules at the top of `process.md` or `sequence.md`); for a page of its own (a slide, a poster, a one-pager), `infographics.md`; for a figure in a proposal or a solution design, `documents.md`. Every other reference is a lookup: search it for the technique, class, shape or call you need rather than reading it whole. Everything the format offers is in these references and the format in brief below; the engine's code in `scripts/` needs reading only where a reference points to it.
+1. **The references.** Read them whole, in one turn: `design.md` and `format.md`; for a notation, its standard (the rules at the top of `process.md` or `sequence.md`); for a page of its own (a slide, a poster, a one-pager), `infographics.md`; for a figure in a proposal or a solution design, `documents.md`; the page for the figure's kind. Everything the format offers is in these references and the format in brief below; the engine's code in `scripts/` needs reading only where a reference points to it.
+2. **Design.** A few short lines, as a comment at the top of the file. The design decides the figure; the references only build it. Decide the broad form here and the details on the page.
 3. **Write.** Build each element the design needs for this content (`design.md`, The look). The examples and the building blocks show techniques; a figure takes nothing from them unchanged unless the user asked for a plain one. Ids name what the connections and the script refer to; text is what the reader sees.
 4. **Render.** The command writes `diagram.svg` (the deliverable) and `diagram.png` (a half-size preview: enough to read every label and judge the form, at a quarter of the tokens), then prints `ok` or one line per problem. Overlaps and overflows are the problems' job, not the picture's; `--png1x` gives a full-size look when one is needed. `${CLAUDE_SKILL_DIR}` is this skill's directory: Claude Code fills it in; elsewhere, use the path of the folder that holds this file.
 5. **Fix.** Each problem names its cause and a fix (table below). Edit the file and render again. Change the file with small edits rather than rewriting it.
@@ -158,11 +162,11 @@ Every class, shape, option and call: [references/format.md](references/format.md
 | `unknown-id` | a connection names an id that does not exist: the suggestion is the closest |
 | `unknown-icon`, `unknown-shape`, `unknown-utility` | use the suggested name, or a theme colour for a colour class |
 | `label-crowded` | widen the gap the line runs through, or shorten the label |
-| `override-ignored … by=x` | the side named in `out`/`in` is blocked by `x`: choose another side |
+| `override-ignored … by=x` | the side named in `out`/`in` is blocked by `x`, which stands `gap` from it where a line needs `needs`: move `x` by the difference the hint gives, or drop the side |
 | `short-end` | an arrowhead sits on a bend right before its box: give the line more room there |
 | `lines-overlap` | two lines share a stretch: give one other sides (`out`/`in`) or `via` points |
 | `unroutable` | the line has no way through: widen a gap, or give it `via` points |
-| `page-overflow` | the content is wider than `width`: widen `width`, or narrow the columns |
+| `page-overflow … box=x by=N` | `x` reaches `N`px past `width`; the hint says why (a margin, a grid's columns, a drawing) and what to change |
 | `text-overlap` | two texts collide (quoted in `texts`): give one more room, or move one |
 | `warning: flow-missing` | a BPMN step no sequence flow reaches or leaves: add the flow it names |
 | `line-through-text`, `text-cut`, `marker-overlap` | a line through a title, a label past the page's edge, a label under a task's marker: move it clear as the hint says |
@@ -178,7 +182,7 @@ Every class, shape, option and call: [references/format.md](references/format.md
 
 ## References
 
-`design.md` is read before designing, and with it a notation's standard, `infographics.md` for a page of its own and `documents.md` for a proposal; the rest are lookups for techniques, searched when the build needs one.
+Read at the start, in one turn: `design.md` and `format.md` always, a notation's standard, `infographics.md` for a page of its own, `documents.md` for a proposal, and the page for the figure's kind; the rest are lookups, searched when the build needs one.
 
 | Techniques | Reference |
 | --- | --- |

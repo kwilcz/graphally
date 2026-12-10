@@ -4,6 +4,7 @@
 // channel.
 import { T } from '../style.js';
 import { intersects } from './geometry.js';
+import { readsAsOther, runsOf } from '../shared/label-line.js';
 
 const HEIGHT = 14;
 
@@ -159,6 +160,22 @@ class LabelSpace {
         };
       }),
     );
+    // Each route as a line a label reads as: its runs, its tree, and the line it is a leg of.
+    this.lines = routes.map((route) => ({
+      runs: runsOf(route.points),
+      tree: route.tree,
+      line: route.edge.leg?.edge || route.edge,
+    }));
+  }
+
+  // A spot where the label may read as another line's (shared/label-line.js): the routed lines
+  // are checked the same way, so a label is put there only when no better place is free. The
+  // legs of a line through via points are one line; a tree's lines share their label.
+  strays(spot, index) {
+    const mine = this.lines[index],
+      own = this.lines.filter((each) => each.line === mine.line).flatMap((each) => each.runs);
+    const another = (each) => each.line !== mine.line && !(mine.tree && mine.tree === each.tree) && each.runs.length;
+    return this.lines.some((each) => another(each) && readsAsOther(spot, own, each.runs));
   }
 
   // A label off its line (not on it, halo and all) that lies across its own line elsewhere.
@@ -179,13 +196,22 @@ class LabelSpace {
     return this.nearLines.some((boxes, other) => other !== index && boxes.some((b) => intersects(spot, b)));
   }
 
-  // Best: touches nothing. Next: lies over another line (its halo cuts the line).
+  // Best: touches nothing. Next: lies over another line (its halo cuts the line). Of either,
+  // first a spot where the label reads as its own line's.
   cleanSpot(candidates, index) {
-    const free = (c) => !this.hits(c) && !this.crossesOwn(c, index);
-    return candidates.find((c) => free(c) && !this.crossesLine(c, index)) || candidates.find(free);
+    const free = (c) => !this.hits(c) && !this.crossesOwn(c, index),
+      clear = (c) => free(c) && !this.crossesLine(c, index),
+      own = (c) => !this.strays(c, index);
+    return (
+      candidates.find((c) => clear(c) && own(c)) ||
+      candidates.find(clear) ||
+      candidates.find((c) => free(c) && own(c)) ||
+      candidates.find(free)
+    );
   }
 
-  // Nowhere clean: the spot that covers the least, text and boxes weighing most.
+  // Nowhere clean: the spot that covers the least, text and boxes weighing most; one where the
+  // label may read as another line's weighs more than a box's border, less than a box.
   leastCovering(candidates, index) {
     const cost = (c) =>
       10 * covered(c, this.solids) +
@@ -193,6 +219,7 @@ class LabelSpace {
       3 * covered(c, this.blocks) +
       (this.crossesLine(c, index) ? 1 : 0) +
       (this.crossesOwn(c, index) ? 10 : 0) +
+      (this.strays(c, index) ? 8 : 0) +
       c.score +
       (this.offPage(c) ? 100 : 0);
     return candidates.reduce((best, c) => (!best || cost(c) < cost(best) ? c : best), null);

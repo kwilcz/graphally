@@ -9,8 +9,11 @@ import {
   check,
   checkReported,
   checkSucceeded,
+  edgePath,
   folder,
+  nodeRect,
   pageDiagram,
+  pointsOf,
   render,
   svgOf,
   tail,
@@ -118,6 +121,16 @@ async function checkSmallText(dir, out) {
     small.code === 0 && /warning: text-small: labels=13px width=1548 shown=7\.4px .*--text-size: 16px/.test(small.text),
     `expected a text-small warning naming --text-size: 16px: ${tail(small.text)}`,
   );
+  // It says how wide the labels need the figure, and what makes it wider: width, or what overhangs it.
+  check(
+    /text-small: .*need it 1271px wide at most, and width=1500 makes it 1548px/.test(small.text),
+    `text-small does not name the width it needs: ${tail(small.text)}`,
+  );
+  const over = await render(write(dir, pageDiagram(TOO_MANY_COLUMNS(400), '', 'width=1300')), out);
+  check(
+    /text-small: .*and d makes it 1768px/.test(over.text),
+    `text-small does not name what overhangs: ${tail(over.text)}`,
+  );
   const sized = pageDiagram(`<style>:root { --text-size: 16px }</style>${cards}`, '', 'width=1500');
   const narrow = pageDiagram('<div class=card>Orders API</div>');
   for (const fine of [sized, narrow]) {
@@ -155,6 +168,41 @@ async function checkOffCentre(dir, out) {
   for (const fine of [aligned, fan, badged]) {
     const lined = await render(write(dir, fine), out);
     check(lined.code === 0 && !/warning/.test(lined.text), `lined-up items report a warning: ${tail(lined.text)}`);
+  }
+  await checkCentredAnyway(dir, out);
+}
+
+// Lined up, though a caption under one corner cuts that side short, the line meets both centres;
+// a bar (an outside party over its pool) is met where the item below it stands, a task at its
+// centre, and neither is reported off its centre.
+const CAPTIONED =
+  '<style>.c { display: grid; grid-template-columns: 320px; row-gap: 80px; justify-items: center } ' +
+  '.card { width: 150px } .cap { position: absolute; top: calc(100% + 4px); right: 8px; white-space: nowrap }</style>' +
+  '<div class=c><div class=card id=top style="position: relative">Order valuation<span class=cap>+5 days</span></div>' +
+  '<div class=card id=low>Appoint valuer</div></div>';
+const UNDER_BAR = (item) =>
+  '<style>.g { display: grid; grid-template-columns: repeat(5, 120px); column-gap: 20px; row-gap: 80px } ' +
+  '.bar { grid-column: 1 / -1; height: 40px; border: 1px solid var(--line) }</style>' +
+  `<div class=g><div class=bar id=bar>Broker</div>${item}</div>`;
+async function checkCentredAnyway(dir, out) {
+  const captioned = await render(write(dir, pageDiagram(CAPTIONED, "connect('top', 'low')")), out, ['--recompute']);
+  check(!/off-centre/.test(captioned.text), `the captioned pair reports off-centre: ${tail(captioned.text)}`);
+  const x = pointsOf(edgePath(svgOf(out), 'top->low')).map((point) => point.x);
+  check(
+    x.every((each) => each === 184),
+    `the line meets the lined-up boxes off their centres (184): ${x}`,
+  );
+  const task = '<div class=card id=t style="grid-column: 2; margin-left: 30px">Start</div>';
+  const event = '<i shape="start message" id=t style="grid-column: 2; margin-left: 80px"></i>';
+  for (const item of [task, event]) {
+    const result = await render(
+      write(dir, pageDiagram(UNDER_BAR(item), "connect('bar', 't', { dashed: true })")),
+      out,
+      ['--recompute'],
+    );
+    check(!/off-centre/.test(result.text), `a line from a bar reports off-centre: ${tail(result.text)}`);
+    const [box, from] = [nodeRect(path.join(out, 'diagram.svg'), 't'), pointsOf(edgePath(svgOf(out), 'bar->t'))[0]];
+    check(Math.abs(from.x - (box[0] + box[2] / 2)) < 1, `the line from the bar meets t off its centre: ${from.x}`);
   }
 }
 
@@ -394,8 +442,25 @@ export async function pageProblems() {
   await checkFrames(dir, out);
   const tooWide = pageDiagram('<div style="width: 900px" class=card>wide</div>', '', 'width=600');
   const wide = await render(write(dir, tooWide), out);
-  checkReported(wide, /page-overflow: width=600 content=9\d\d/, 'page-overflow');
+  checkReported(
+    wide,
+    /page-overflow: width=600 content=900 box=div\.card by=300px .*div\.card reaches 300px past width: bring it in, or widen width to 900/,
+    'page-overflow naming the box and how far it reaches',
+  );
+  // Columns that need more than width: the grid is named, with what its columns need.
+  const columns = await render(write(dir, pageDiagram(TOO_MANY_COLUMNS(200), '', 'width=700')), out);
+  checkReported(
+    columns,
+    /page-overflow: width=700 content=920 box=d by=220px .*as div\.g's columns and gaps need 920px of the 700px it has/,
+    "page-overflow naming the grid's columns",
+  );
 }
+
+// Four cards in columns no narrower than they are.
+const TOO_MANY_COLUMNS = (width) =>
+  `<style>.g { display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)); gap: 40px } .card { width: ${width}px }</style>` +
+  '<div class=g><div class=card id=a>Orders API</div><div class=card id=b>Billing</div>' +
+  '<div class=card id=c>Stock</div><div class=card id=d>Delivery</div></div>';
 
 // Connections as data, nudge, edits, and lines that keep their sides across an edit.
 const DATA = `<diagram width=760>

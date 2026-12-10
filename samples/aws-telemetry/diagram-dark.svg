@@ -159,7 +159,7 @@
 <g data-edge="athena-&gt;qs" data-sides="right,left"><path d="M1036,496 L1092,496" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="crawler-&gt;catalog" data-sides="right,left"><path d="M872,644 L928,644" style="fill: none; stroke: var(--woad)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="dlq-&gt;alarm" data-sides="right,left"><path d="M872,791 L928,791" style="fill: none; stroke: var(--rust)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pg-m3)"></path></g>
-<g data-edge="kds-&gt;lambda" data-sides="right,left"><path d="M502,493.5 L558,493.5" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
+<g data-edge="kds-&gt;lambda" data-sides="right,left"><path d="M502,496 L558,496" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
 <g data-edge="lambda-&gt;curated" data-sides="right,left"><path d="M682,496.5 L764,496.5" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>
 <g data-edge="devices-&gt;iot" data-sides="right,left"><path d="M132,496 L230,496" style="fill: none; stroke: var(--wire)" stroke-width="1.5" marker-end="url(#pg-m1)"></path></g>
 <g data-edge="lambda-&gt;raw" data-sides="right,left"><path d="M682,347 L764,347" style="fill: none; stroke: var(--woad)" stroke-width="1.5" marker-end="url(#pg-m0)"></path></g>

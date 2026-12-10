@@ -100,6 +100,27 @@ const POOL = [
     '<div class=lane><h4>Two</h4><div class="card t" id=m style="grid-column: 2">M</div></div>' +
     '<div class=lane><h4>Three</h4><div class="card t" id=b style="grid-column: 3">B</div></div></div>',
 ].join('\n');
+// The pool's lanes in a wrapper that draws nothing (a subgrid of the board's columns), its frame
+// a backdrop in the same cells, and an outside party's bar above it.
+const WRAPPED_POOL = [
+  '<style>.board { display: grid; grid-template-columns: 90px 1fr 1fr; grid-template-rows: auto 60px auto } ' +
+    '.bar { grid-row: 1; grid-column: 1 / -1; height: 40px; border: 1px solid var(--line) } ' +
+    '.frame { grid-column: 1 / -1; grid-row: 3; border: 1px solid var(--line) } ' +
+    '.lanes { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: subgrid } ' +
+    '.lane { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; ' +
+    'padding: 36px 0; border-bottom: 1px solid var(--line) } .lane > h4 { grid-column: 1 } .t { margin-right: 16px }</style>',
+  '<div class=board><div class=bar id=c>Customer</div><div class=frame></div><div class=lanes>' +
+    '<div class=lane><h4>One</h4><div class="card t" id=a style="grid-column: 2">A</div></div>' +
+    '<div class=lane><h4>Two</h4><div class="card t" id=b style="grid-column: 3">B</div></div>' +
+    '<div class=lane><h4>Three</h4><div class="card t" id=m style="grid-column: 2">M</div></div></div></div>',
+].join('\n');
+// A task over a wider bar (an outside party), a request and its reply between them.
+const REQUEST_REPLY = [
+  '<style>.g { display: grid; grid-template-columns: 1fr 1fr 1fr; row-gap: 90px; justify-items: center } ' +
+    '.bar { grid-column: 1 / 3; justify-self: stretch; height: 40px; border: 1px solid var(--line) }</style>',
+  '<div class=g><div class=card id=a style="grid-column: 1">Credit</div>' +
+    '<div class=card id=x style="grid-column: 3">Other</div><div class=bar id=bur>Bureau</div></div>',
+].join('\n');
 // Three boxes in a column on the left, and a tall one on the right beside all three.
 const THREE_AND_TALL = [
   '<style>.g { display: grid; grid-template-columns: 160px 1fr 160px; gap: 30px 120px } ' +
@@ -122,6 +143,25 @@ async function checkAcrossLanes() {
   const lanes = folder('page-lanes');
   const svg = await renderedSvg(lanes, path.join(lanes, 'out'), pageDiagram(POOL, "connect('a', 'b')"));
   check(corners(edgePath(svg, 'a->b')) === 0, 'the line from lane One to lane Three goes round lane Two');
+}
+
+// A message flow from an outside party's bar to a task in the second lane runs straight over the
+// first lane, though the lanes sit in a wrapper that draws nothing, not round the pool.
+async function checkAcrossWrappedLanes(dir, out) {
+  const svg = await renderedSvg(dir, out, pageDiagram(WRAPPED_POOL, "connect('c', 'b', { dashed: true })"), [
+    '--recompute',
+  ]);
+  check(corners(edgePath(svg, 'c->b')) === 0, `the message flow goes round the pool: ${edgePath(svg, 'c->b')}`);
+}
+
+// A request and its reply between a task and a wider bar run straight, side by side, though each
+// side would spread them along its own length.
+async function checkRequestReply(dir, out) {
+  const script =
+    "connect('a', 'bur', { label: 'request', dashed: true }); connect('bur', 'a', { label: 'report', dashed: true })";
+  const svg = await renderedSvg(dir, out, pageDiagram(REQUEST_REPLY, script), ['--recompute']);
+  for (const key of ['a->bur', 'bur->a'])
+    check(corners(edgePath(svg, key)) === 0, `the line ${key} steps: ${edgePath(svg, key)}`);
 }
 
 // A section's name over a rule across the page: the line between the items above and below
@@ -363,16 +403,26 @@ async function checkMarkedCrossing(dir, out) {
   const source = fs.readFileSync(path.join(root, 'tools/test/fixtures/crossing.html'), 'utf8');
   const result = await render(write(dir, source), out, ['--recompute']);
   check(!/label-crowded/.test(result.text), `the marked crossing crowds a label: ${result.text.slice(-400)}`);
-  // The same figure's flaws a reader sees, reported: a private endpoint's mark that leaves the
-  // arrowhead into Azure SQL a few pixels of line, and "product data" between two lines.
+  // The same figure's flaw a reader sees, reported: a private endpoint's mark that leaves the
+  // arrowhead into Azure SQL a few pixels of line.
   check(
     /mark-near-end: line=aks->sql end=head/.test(result.text),
     `no mark-near-end for aks->sql: ${result.text.slice(-400)}`,
   );
-  check(
-    /label-ambiguous: label=product data/.test(result.text),
-    `no label-ambiguous for product data: ${result.text.slice(-400)}`,
-  );
+  // "product data" and "publishes" each have a spot nearer their own line than the next one,
+  // and take it: no label reads as another line's.
+  check(!/label-ambiguous/.test(result.text), `a label reads as another line's: ${result.text.slice(-400)}`);
+}
+
+// Three lines between the same two boxes leave the middle one's label no spot that is its own
+// line's alone: it is reported.
+async function checkLabelBetweenLines(dir, out) {
+  const row =
+    '<style>.r { display: flex; gap: 160px; align-items: center }</style>' +
+    '<div class=r><div class=card id=a>A</div><div class=card id=b>B</div></div>';
+  const script = "for (const label of ['reads', 'writes', 'audits']) connect('a', 'b', { label })";
+  const result = await render(write(dir, pageDiagram(row, script)), out, ['--recompute']);
+  checkReported(result, /label-ambiguous: label=writes line=a->b#2 near=a->b/, 'label-ambiguous');
 }
 
 export async function pageRouting() {
@@ -380,6 +430,8 @@ export async function pageRouting() {
   const out = path.join(dir, 'out');
   await checkLaneBackground(dir, out);
   await checkAcrossLanes();
+  await checkAcrossWrappedLanes(dir, out);
+  await checkRequestReply(dir, out);
   await checkSharedSide(dir, out);
   await checkSpreadSide(dir, out);
   await checkSectionRule(dir, out);
@@ -392,6 +444,7 @@ export async function pageRouting() {
   await checkViaThrough(dir, out);
   await checkThroughMark(dir, out);
   await checkMarkedCrossing(dir, out);
+  await checkLabelBetweenLines(dir, out);
   await checkHop(dir, out);
 }
 

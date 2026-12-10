@@ -25,7 +25,8 @@ export function checkTextSize(figure, size) {
   const label = size.width > SHOWN && labelSize(texts);
   const shown = label && Math.round((label * SHOWN * 10) / size.width) / 10;
   if (!label || shown >= LEAST) return;
-  const needed = neededTextSize(figure, label, size.width);
+  const needed = neededTextSize(figure, label, size.width),
+    fits = Math.floor((SHOWN * label) / LEAST);
   figure.problems.push({
     rule: 'text-small',
     warn: true,
@@ -33,7 +34,15 @@ export function checkTextSize(figure, size) {
     width: Math.round(size.width),
     shown: `${shown}px`,
     hint:
-      `a page shows a figure ${SHOWN}px wide at most: set :root { --text-size: ${needed}px } and give ` +
-      'the layout room to match, or narrow the figure; a slide or a print shown at full size can leave it',
+      `a page shows a figure ${SHOWN}px wide at most, so these labels need it ${fits}px wide at most, ` +
+      `and ${widestOf(figure)} makes it ${Math.round(size.width)}px: narrow it (fewer or narrower columns, rows that fit), ` +
+      `or set :root { --text-size: ${needed}px } and give the layout room to match; a slide or a print shown at full size can leave it`,
   });
+}
+
+// What makes the figure as wide as it is: width (the author's), or what reaches past it, as the
+// page-overflow problem names it.
+function widestOf(figure) {
+  const overflow = figure.problems.find((problem) => problem.rule === 'page-overflow');
+  return overflow?.box || `width=${parseFloat(figure.root.style.width)}`;
 }

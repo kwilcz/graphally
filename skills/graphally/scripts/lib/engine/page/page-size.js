@@ -59,7 +59,7 @@ function reachOf(drawing) {
   return REACH[drawing.kind](drawing, drawing.options || {});
 }
 
-function drawingsReach(drawings) {
+export function drawingsReach(drawings) {
   let right = 0,
     bottom = 0;
   for (const point of drawings.flatMap(reachOf)) {

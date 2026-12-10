@@ -12,6 +12,11 @@ import { excerpt } from '../shared/messages.js';
 const LEAST = 3;
 const STEP = 24;
 const FAR = 64;
+// A box this many times longer across the line than the item at its other end (a pool's bar over
+// its lanes, a bus) is met where that item stands: it has no centre to line up with. An end
+// narrower than POINT (a port the line lands on) is a point, not an item that sets where.
+const BAR = 4;
+const POINT = 8;
 
 const flat = (from, to) => Math.abs(from.y - to.y) < 0.5;
 const middle = (box, axis) => (axis === 'x' ? box.x + box.w / 2 : box.y + box.h / 2);
@@ -49,12 +54,28 @@ function linesPerSide(routes) {
   return count;
 }
 
-// A straight line that meets a lone end away from its centre: how far off, at the worse end.
-function offCentre(points, ends) {
+// Two items whose centres across a line agree: a line between them that still meets one off its
+// centre was moved there by the router (something stands at the middle of that side), not by
+// the layout, and lining them up is no fix.
+function linedUp(items, axis) {
+  const centres = items.map((item) => centreOf(item, axis));
+  return (
+    centres.length === 2 && centres.every((centre) => centre !== null) && Math.abs(centres[0] - centres[1]) < LEAST
+  );
+}
+
+// A straight line that meets a lone end away from its centre: how far off, at the worse end. Not
+// between two items that are lined up, nor at a bar met where the item at the other end stands.
+function offCentre(points, ends, both) {
   if (points.length !== 2) return null;
   const axis = flat(points[0], points[1]) ? 'y' : 'x',
     at = points[0][axis];
+  if (linedUp(both, axis)) return null;
+  const across = (item) => (axis === 'y' ? item.box.h : item.box.w);
+  const bar = (item) =>
+    both.some((other) => other !== item && across(other) >= POINT && across(item) >= BAR * across(other));
   const offsets = ends
+    .filter((item) => !bar(item))
     .map((item) => centreOf(item, axis))
     .filter((centre) => centre !== null)
     .map((centre) => Math.abs(at - centre))
@@ -148,7 +169,8 @@ export function checkAlignment(figure, routes) {
     ]
       .filter(([id, side]) => items.has(id) && sides.get(`${id}|${side}`) === 1)
       .map(([id]) => items.get(id));
-    const slip = offCentre(points, lone) || stepped(points, lone);
+    const both = [edge.from, edge.to].filter((id) => items.has(id)).map((id) => items.get(id));
+    const slip = offCentre(points, lone, both) || stepped(points, lone);
     if (slip) figure.problems.push(slipMessage(edge, slip));
   }
 }
